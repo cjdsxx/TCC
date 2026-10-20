@@ -3,8 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 import type { PlotWeather, TypeInsights } from "./api";
 import { IndicatorList } from "./components/IndicatorList";
 import { ReservoirCharts } from "./components/ReservoirCharts";
+import { buildRainForecast } from "./forecast";
 import { fmtDate, fmtNumber, fmtSigned, fmtValue } from "./format";
 import { weatherQuery } from "./queries";
+import { RainForecast } from "./RainForecast";
 import { RechargeList } from "./RechargeList";
 
 interface ReservoirSectionProps {
@@ -20,11 +22,7 @@ function emptyingSentence({ series, projection, trend }: TypeInsights): string {
 }
 
 function rainSentences(weather: PlotWeather): string[] {
-  const forecast =
-    weather.expectedGainNext7M3 !== null && weather.expectedGainNext7M3 > 0
-      ? `Previsão de ${fmtNumber(weather.next7Mm)} mm nos próximos 7 dias, o que deve repor cerca de ${fmtNumber(Math.round(weather.expectedGainNext7M3))} m³.`
-      : `Previsão de ${fmtNumber(weather.next7Mm)} mm nos próximos 7 dias.`;
-  return [`Nos últimos 30 dias choveu ${fmtNumber(weather.past30Mm)} mm.`, forecast];
+  return [`Nos últimos 30 dias choveu ${fmtNumber(weather.past30Mm)} mm na região.`];
 }
 
 export function ReservoirSection({ plotId, insights }: ReservoirSectionProps) {
@@ -56,6 +54,7 @@ export function ReservoirSection({ plotId, insights }: ReservoirSectionProps) {
       )}
 
       <ReservoirCharts series={insights.series} rain={weather.data?.daily ?? null} />
+      {weather.data && <RainForecast forecast={buildRainForecast(weather.data, insights)} />}
       <RechargeList events={events} />
       <IndicatorList indicators={insights.indicators} />
     </section>
