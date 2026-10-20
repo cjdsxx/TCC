@@ -12,12 +12,12 @@ export type PlotSettings = z.infer<typeof plotSettingsSchema>;
 export const DEFAULT_TREES_PER_HA = 1667;
 /**
  * Volume médio de madeira por árvore de eucalipto na idade de corte (~7 anos), em m³.
- * Derivado: IMA médio nacional de 41 m³/ha/ano em ciclo de ~7 anos (Embrapa Florestas,
- * https://www.embrapa.br/web/florestas/eucalipto/perguntas-e-respostas; 40,1 m³/ha/ano em
- * "Cultivo do Eucalipto", Embrapa 2014, https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1155567/1/EmbrapaCultivoDoEucalipto2014.pdf)
- * dá ~287 m³/ha; dividido por 1667 árvores/ha (espaçamento 3×2 m, o mais adotado segundo a mesma página) ≈ 0,17 m³.
+ * Derivado: produtividade média brasileira de 34,4 m³/ha/ano (IBÁ, 2026,
+ * https://iba.org/comunicacao/iba-na-midia/noticias/) × 7 anos de ciclo ≈ 241 m³/ha, dividido por
+ * 1667 árvores/ha (espaçamento 3×2 m, o mais adotado segundo a Embrapa Florestas,
+ * https://www.embrapa.br/web/florestas/eucalipto/perguntas-e-respostas) ≈ 0,14 m³. Ordem de grandeza; configurável por talhão.
  */
-export const DEFAULT_WOOD_VOLUME_PER_TREE_M3 = 0.17;
+export const DEFAULT_WOOD_VOLUME_PER_TREE_M3 = 0.14;
 const MS_PER_DAY = 86_400_000;
 
 export interface TrendPoint {

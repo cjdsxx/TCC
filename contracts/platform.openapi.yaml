@@ -241,7 +241,7 @@ components:
         woodVolumePerTreeM3:
           type: number
           exclusiveMinimum: 0
-          description: "Eucalipto. Padrão 0,17 m³ (IMA de 41 m³/ha/ano × 7 anos ÷ 1667 árvores/ha, Embrapa Florestas)"
+          description: "Eucalipto. Padrão 0,14 m³ (34,4 m³/ha/ano, IBÁ 2026, × 7 anos ÷ 1667 árvores/ha)"
         irrigationM3PerDay: { type: number, exclusiveMinimum: 0 }
         poolCapacityM3: { type: number, exclusiveMinimum: 0 }
     Plot:

@@ -1,5 +1,7 @@
 # Monografia: estrutura, estado e orientações
 
+> **Aviso (20/10/2026): estes rascunhos não serão entregues.** Após a reunião com o orientador, o formato final do TCC passou a ser um **artigo de desenvolvimento de sistema**, em `docs/artigo/`. Os capítulos deste diretório foram escritos no enquadramento antigo (plataforma extensível com três tipos de análise, incluindo café, e medição do erro do contador de eucalipto como objetivo deste TCC). Café foi removido do sistema e a medição de erro é do TCC do colega. Use estes arquivos apenas como material de apoio e fonte de trechos e referências para o artigo; o plano vigente está em `PLANO.md`.
+
 **Título provisório:** Plataforma extensível para análise de imagens orbitais no monitoramento rural: arquitetura de integração e estudo de caso em contagem de árvores de eucalipto
 
 **Entrega:** 1º de dezembro de 2026. Este diretório contém um arquivo Markdown por capítulo. Última atualização dos rascunhos: 16 de outubro de 2026.

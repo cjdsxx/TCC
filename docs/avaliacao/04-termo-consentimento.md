@@ -25,7 +25,7 @@ Duração total estimada: cerca de 25 minutos.
 
 Serão registrados: tempo de cada tarefa, se a tarefa foi concluída, erros observados, comentários feitos durante a sessão, respostas ao questionário e as três informações de perfil. Nenhum dado sensível é coletado. Não pedimos documento, CPF, endereço ou qualquer dado de saúde ou financeiro.
 
-Você será identificado(a) apenas por um código (por exemplo, P01). Seu nome aparece somente neste termo, que fica guardado separadamente dos dados da sessão. Os resultados serão apresentados de forma agregada na monografia e em eventual apresentação acadêmica, sem possibilidade de identificação individual.
+Você será identificado(a) apenas por um código (por exemplo, P01). Seu nome aparece somente neste termo, que fica guardado separadamente dos dados da sessão. Os resultados serão apresentados de forma agregada no artigo do trabalho e em eventual apresentação acadêmica, sem possibilidade de identificação individual.
 
 ## Gravação de tela (opcional)
 

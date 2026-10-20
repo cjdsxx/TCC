@@ -1,10 +1,10 @@
 # Protocolo de avaliação de usabilidade do Talhão Vista
 
-Instrumento do objetivo específico OE5 (avaliar usabilidade com SUS e desempenho) no ciclo de avaliação da Design Science Research. Este documento é o protocolo; o roteiro das tarefas está em `02-roteiro-tarefas.md`, o questionário em `03-questionario-sus.md` e o termo em `04-termo-consentimento.md`.
+Instrumento do objetivo específico OE5 (avaliar a usabilidade do painel com SUS) no ciclo de avaliação da Design Science Research. Os resultados entram na seção de avaliação do artigo (`docs/artigo/`). Este documento é o protocolo; o roteiro das tarefas está em `02-roteiro-tarefas.md`, o questionário em `03-questionario-sus.md` e o termo em `04-termo-consentimento.md`.
 
 ## 1. Objetivo
 
-Avaliar se uma pessoa sem treinamento prévio consegue, usando o Talhão Vista, interpretar a situação de talhões num painel, consultar projeções, ajustar parâmetros, cadastrar um talhão, disparar uma análise e localizar resultados no histórico. A usabilidade é entendida conforme a ISO 9241-11 (2018): eficácia (a tarefa foi concluída?), eficiência (quanto tempo e quantos erros?) e satisfação (como a pessoa avalia a experiência?).
+Avaliar se uma pessoa sem treinamento prévio consegue, usando o Talhão Vista, interpretar a situação das áreas num painel, ler os indicadores de um talhão no mapa, ajustar uma referência de cálculo, cadastrar um talhão por CSV, disparar uma análise e localizar resultados no histórico. A usabilidade é entendida conforme a ISO 9241-11 (2018): eficácia (a tarefa foi concluída?), eficiência (quanto tempo e quantos erros?) e satisfação (como a pessoa avalia a experiência?).
 
 Perguntas que a avaliação responde:
 
@@ -48,16 +48,17 @@ O que a avaliação não responde: se o sistema é adequado para produtores rura
 |---|---|
 | Máquina | Notebook do autor, mouse externo disponível (o participante escolhe mouse ou touchpad; anotar a escolha) |
 | Navegador | Mesmo navegador em todas as sessões (Chrome ou Edge atual), janela maximizada, zoom 100%, sem extensões visíveis, sem outras abas |
-| Sistema | `docker compose up -d` com API, worker, PostGIS e os três adaptadores no ar; frontend em http://localhost:5174 |
-| Dados | `docker compose exec -T api npm run seed` carrega os três talhões de demonstração (Eucalipto Norte, Café Serra, Reservatório Sede) com 8 semanas de histórico |
-| Internet | Necessária: a T4 baixa tiles do Esri World Imagery. Testar a conexão antes de cada sessão |
+| Sistema | `docker compose up -d` com API, worker, PostGIS e os dois adaptadores (eucalipto e reservatório) no ar; frontend em http://localhost:5174 |
+| Dados | `docker compose exec api npm run seed -- --reset` carrega 2 talhões de eucalipto (Talhão 12 e Talhão 7) e 4 reservatórios (Sede, Pivô 2, Baixada e Córrego Fundo), ao norte de Itamarandiba, MG, com 10 semanas de histórico e datas relativas ao dia |
+| Arquivo da T4 | `talhao-teste.csv` copiado para a área de trabalho do notebook |
+| Internet | Necessária: a T4 baixa tiles do Esri World Imagery e os reservatórios consultam a chuva na Open-Meteo. Testar a conexão antes de cada sessão |
 | Local | Sala silenciosa, participante sentado à frente do notebook, moderador ao lado (não atrás) |
 
 **Reset entre sessões (obrigatório):**
 
-1. Conferir que o talhão criado na T4 foi excluído na T6; se não, excluir manualmente.
-2. Rodar `docker compose exec api npm run seed`: restaura as configurações padrão dos três talhões (a T3 muda a densidade do Eucalipto Norte para 1500) e recria o que faltar.
-3. Rodar o seed novamente (recria qualquer talhão de demonstração que tenha sido excluído por engano) e recarregar a página, conferindo que o painel mostra os três talhões com o mesmo estado da sessão anterior. Registrar na folha qualquer diferença.
+1. Rodar `docker compose exec api npm run seed -- --reset`: apaga todas as áreas e análises (inclusive o Talhão Teste, se a T6 não o excluiu) e recria as 6 áreas de demonstração com as configurações padrão (a T3 muda a densidade do Talhão 7 para 1.450).
+2. Recarregar a página e conferir que o painel mostra os 2 talhões e os 4 reservatórios com o mesmo estado da sessão anterior (Talhão 7 em atenção; Baixada em atenção; Córrego Fundo crítico). Registrar na folha qualquer diferença.
+3. Conferir que `talhao-teste.csv` está na área de trabalho.
 4. Abrir o sistema na vista Painel, que é o ponto de partida da T1.
 5. Fazer uma passagem rápida pelas seis tarefas antes da primeira sessão do dia (piloto do moderador), para garantir que o worker e os adaptadores estão respondendo e que o tempo de uma análise de eucalipto está dentro do esperado.
 
@@ -71,7 +72,7 @@ Duração alvo: 25 minutos. O moderador segue a ordem abaixo em todas as sessõe
 |---|---|---|
 | 1. Recepção e termo | 3 min | Explicar o objetivo em uma frase ("avaliamos o sistema, não você"), entregar o termo, esperar leitura e assinatura. Perguntar sobre gravação de tela. |
 | 2. Perfil | 1 min | Participante responde às três perguntas de perfil (no fim do questionário SUS, mas preenchidas agora, pois ajudam o moderador a interpretar as observações). |
-| 3. Contextualização | 2 min | Ler o texto padrão: "O Talhão Vista é um sistema para acompanhar propriedades rurais por imagem de satélite. Ele já tem três talhões cadastrados: um de eucalipto, um de café e um reservatório de irrigação. Vou pedir seis tarefas. Fale em voz alta o que está pensando enquanto faz. Se travar, tente sozinho por um tempo; se não der, me avise e seguimos para a próxima. Não tem resposta errada." Não mostrar nenhuma tela além do painel inicial. |
+| 3. Contextualização | 2 min | Ler o texto padrão: "O Talhão Vista é um sistema para acompanhar uma fazenda por imagem de satélite. Ele já tem áreas cadastradas: dois talhões de eucalipto e quatro reservatórios de irrigação. Vou pedir seis tarefas. Fale em voz alta o que está pensando enquanto faz. Se travar, tente sozinho por um tempo; se não der, me avise e seguimos para a próxima. Não tem resposta errada." Não mostrar nenhuma tela além do painel inicial. |
 | 4. Tarefas T1 a T6 | 13 a 15 min | Moderador lê o enunciado de cada tarefa (texto exato do roteiro), inicia o cronômetro ao terminar de ler, para quando o participante anuncia que terminou ou desiste, e preenche a folha de observação. |
 | 5. Questionário SUS | 3 min | Participante responde sozinho, em papel, sem o moderador olhar. |
 | 6. Perguntas abertas | 3 min | Moderador faz as três perguntas abertas em voz alta e anota as respostas (ou o participante escreve, à escolha). Pode aprofundar: "Você mencionou X durante a tarefa 3, pode falar mais?" |
@@ -113,17 +114,17 @@ Desempenho do sistema (latência por etapa) é medido separadamente pelo script 
 
 ## 8. Análise prevista
 
-1. **Quantitativa.** Rodar `python calcular_sus.py sus-respostas.csv`. O script produz três tabelas em markdown: pontuação por participante, resumo (média, desvio padrão, mediana, mínimo, máximo, faixa de aceitabilidade e adjetivo) e desempenho por tarefa (taxa de conclusão, tempo médio e mediano). Colar na monografia como estão. Interpretar a média pela referência de Sauro (2011, média 68) e pelas faixas de Bangor, Kortum e Miller (2008); usar o adjetivo (Bangor, Kortum e Miller, 2009) como apoio à leitura.
+1. **Quantitativa.** Rodar `python calcular_sus.py sus-respostas.csv`. O script produz três tabelas em markdown: pontuação por participante, resumo (média, desvio padrão, mediana, mínimo, máximo, faixa de aceitabilidade e adjetivo) e desempenho por tarefa (taxa de conclusão, tempo médio e mediano). Colar no artigo como estão. Interpretar a média pela referência de Sauro (2011, média 68) e pelas faixas de Bangor, Kortum e Miller (2008); usar o adjetivo (Bangor, Kortum e Miller, 2009) como apoio à leitura.
 2. **Por tarefa.** Identificar as tarefas com taxa de conclusão abaixo de 100% ou tempo mediano acima de 1,5 vez o esperado e explicar com as observações.
 3. **Qualitativa.** Listar todos os erros e comentários, agrupar por tema (navegação, vocabulário dos indicadores, desenho no mapa, histórico, etc.), contar em quantos participantes cada tema apareceu e ordenar por frequência. Problemas vistos em 2 ou mais participantes entram no texto como achados; problemas vistos em 1 entram como observações.
 4. **Por perfil.** Se houver participante da área agrícola, relatar suas observações separadamente, em especial sobre o vocabulário dos indicadores e sobre o que faltou. Não comparar médias entre grupos de 1 ou 2 pessoas.
 5. **Correções.** As correções feitas na semana 5 com base nos achados devem ser listadas com o achado que as motivou. Não refazer a avaliação após as correções (prazo); registrar como trabalho futuro.
 
-## 9. Limitações a declarar na monografia
+## 9. Limitações a declarar no artigo
 
 - **Amostra pequena e de conveniência.** 5 a 8 pessoas recrutadas no círculo do autor. A pontuação SUS é um indicativo e não suporta generalização estatística; os achados qualitativos são o resultado principal.
 - **Participantes não são o usuário final.** A maioria são estudantes e professores de computação. Produtores e agrônomos, se presentes, são 1 ou 2 e seus resultados são relatados como casos, não como estatística.
-- **Dados de demonstração.** Os talhões de café e o reservatório usam adaptadores simulados com resultado sintético determinístico; só a contagem de eucalipto vem de um modelo real. O participante avalia a interface e o fluxo, não a qualidade das análises. Isso deve estar claro no texto para não sugerir validação agronômica.
+- **Dados de demonstração.** O histórico das 6 áreas é gerado pelo seed; os reservatórios usam um adaptador simulado com resultado sintético determinístico e a contagem de eucalipto da T4 vem do contador baseline próprio (ou do modelo do colega, se integrado até 12/11). O participante avalia a interface e o fluxo, não a qualidade das análises. Isso deve estar claro no texto para não sugerir validação agronômica.
 - **Imagem de demonstração.** Os tiles vêm do Esri World Imagery, com data e resolução não controladas; a imagem CBERS-4A é a fonte científica do trabalho, mas não é a usada na sessão.
 - **Moderador é o autor.** Há risco de viés de cortesia (participante avalia melhor para não desagradar) e de viés na observação. Mitigação: o SUS é respondido em papel, sem o moderador olhar, e as regras da seção 6 limitam intervenção.
 - **Sessão única e curta.** Mede primeira impressão e aprendizado inicial, não uso continuado.

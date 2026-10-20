@@ -1,5 +1,7 @@
 # Protocolo de medição do erro do contador de eucalipto
 
+> **Nota (20/10/2026):** este protocolo é trabalho do TCC do colega responsável pelo modelo de contagem de eucalipto, não do TCC do painel (Talhão Vista). Foi escrito quando o painel ainda previa medir o erro do contador e ficou aqui como material de apoio para o colega. Onde o texto diz "capítulo de avaliação" ou "monografia", leia-se o trabalho do colega. Os rótulos da interface citados na seção 4 são os atuais do painel.
+
 Objetivo: medir o erro do adaptador baseline de contagem de árvores (OpenCV: índice ExG, limiar de Otsu e transformada de distância) contra uma contagem manual de referência em 3 a 5 talhões reais, usando a mesma imagem que o sistema usa. O resultado entra no capítulo de avaliação como "erro do modelo de eucalipto". Independe das sessões com participantes.
 
 Tempo estimado: 1 a 2 horas por talhão (seleção, contagem manual, análise, registro). Reservar uma tarde para 3 talhões; 5 talhões se sobrar tempo.
@@ -59,9 +61,9 @@ Preferir o método A sempre que o tempo permitir. O método B introduz erro de e
 
 ## 4. Rodar a análise no sistema
 
-1. Na vista Mapa, "Novo talhão", desenhar o polígono seguindo exatamente o limite usado na contagem manual (aceiros). Dar nome identificável, por exemplo "ERRO-01 Buritizeiro".
+1. Na vista "Mapa e áreas", "Desenhar área", desenhar o polígono seguindo exatamente o limite usado na contagem manual (aceiros). Dar nome identificável, por exemplo "ERRO-01 Buritizeiro".
 2. Anotar a área em hectares mostrada pelo sistema.
-3. Clicar "Analisar talhão pela imagem de satélite" com o tipo eucalipto. Esperar o status concluído.
+3. Com a área selecionada, clicar "Analisar pela imagem de satélite" (o tipo eucalipto vem do tipo da área). Esperar o status concluído.
 4. Registrar: contagem de árvores, árvores por hectare, e o tempo total da análise.
 5. Abrir o detalhe da análise e inspecionar o overlay das detecções. Anotar qualitativamente onde o algoritmo erra: copas encostadas contadas como uma, sombra contada como copa, aceiro ou vegetação de borda contados, área de solo exposto sem detecção.
 6. Repetir a análise mais duas vezes no mesmo talhão para confirmar que o resultado é determinístico (mesma imagem, mesmo número). Se variar, relatar a variação; a causa provável é mudança nos tiles baixados.
