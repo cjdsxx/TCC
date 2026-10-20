@@ -1,0 +1,412 @@
+openapi: 3.1.0
+info:
+  title: API da Plataforma
+  version: 1.0.0
+paths:
+  /analysis-types:
+    get:
+      summary: Lista os tipos de análise disponíveis (descobertos nos adaptadores)
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "./adapter.openapi.yaml#/components/schemas/AdapterInfo"
+  /analyses:
+    post:
+      summary: Envia uma imagem para análise. Retorna imediatamente com o id do job.
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [type, image]
+              properties:
+                type: { type: string }
+                image: { type: string, format: binary }
+                plotId: { type: string, format: uuid }
+                params: { type: string }
+      responses:
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Analysis"
+    get:
+      summary: Lista análises
+      parameters:
+        - in: query
+          name: type
+          schema: { type: string }
+        - in: query
+          name: plotId
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Analysis"
+  /analyses/{id}:
+    get:
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Analysis"
+        "404":
+          description: Não encontrada
+    delete:
+      summary: Remove a análise e a imagem em disco
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "204":
+          description: Removida
+        "404":
+          description: Não encontrada
+  /plots:
+    get:
+      summary: Lista talhões
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Plot"
+    post:
+      summary: Cria uma área (talhão de eucalipto ou reservatório) a partir de um polígono GeoJSON
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, kind, geometry]
+              properties:
+                name: { type: string }
+                kind: { $ref: "#/components/schemas/PlotKind" }
+                geometry: { $ref: "#/components/schemas/Polygon" }
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Plot"
+        "400":
+          description: Corpo inválido (inclui kind ausente ou fora do enum)
+  /plots/{id}:
+    patch:
+      summary: Atualiza configurações do talhão (merge parcial com as existentes)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlotSettings"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Plot"
+        "404":
+          description: Talhão não encontrado
+    delete:
+      summary: Remove o talhão, suas análises (cascata) e as imagens em disco
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "204":
+          description: Removido
+        "404":
+          description: Talhão não encontrado
+  /plots/{id}/insights:
+    get:
+      summary: Série histórica, tendência, projeção e indicadores por tipo de análise do talhão
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlotInsights"
+        "404":
+          description: Talhão não encontrado
+  /plots/{id}/analyses:
+    post:
+      summary: Captura a imagem de satélite da área e enfileira a análise
+      description: "Tipo aceito por kind: eucalyptus → eucalyptus_count; reservoir → pool_capacity."
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [type]
+              properties:
+                type: { type: string }
+      responses:
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Analysis"
+        "400":
+          description: Tipo desconhecido, incompatível com o kind da área, ou área grande demais para captura
+        "404":
+          description: Talhão não encontrado
+  /plots/{id}/weather:
+    get:
+      summary: Chuva diária no centroide do reservatório (Open-Meteo) cruzada com as recargas
+      description: |
+        Últimos 90 dias e próximos 7 dias de previsão. Dias sem dado na fonte são omitidos.
+        Cache em memória por área por 6 h; timeout de 10 s na fonte.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Weather"
+        "400":
+          description: Área não é reservatório
+        "404":
+          description: Talhão não encontrado
+        "503":
+          description: Open-Meteo indisponível ou sem rede
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [error]
+                properties:
+                  error: { type: string }
+components:
+  schemas:
+    Polygon:
+      type: object
+      required: [type, coordinates]
+      properties:
+        type: { type: string, enum: [Polygon] }
+        coordinates:
+          type: array
+          items:
+            type: array
+            items:
+              type: array
+              items: { type: number }
+              minItems: 2
+              maxItems: 2
+    PlotKind:
+      type: string
+      enum: [eucalyptus, reservoir]
+    PlotSettings:
+      type: object
+      properties:
+        expectedTreesPerHa: { type: number, exclusiveMinimum: 0, description: "Eucalipto. Padrão 1667 (espaçamento 3×2 m)" }
+        woodVolumePerTreeM3:
+          type: number
+          exclusiveMinimum: 0
+          description: "Eucalipto. Padrão 0,17 m³ (IMA de 41 m³/ha/ano × 7 anos ÷ 1667 árvores/ha, Embrapa Florestas)"
+        irrigationM3PerDay: { type: number, exclusiveMinimum: 0 }
+        poolCapacityM3: { type: number, exclusiveMinimum: 0 }
+    Plot:
+      type: object
+      required: [id, name, kind, geometry, areaHa, settings, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        kind: { $ref: "#/components/schemas/PlotKind" }
+        geometry: { $ref: "#/components/schemas/Polygon" }
+        areaHa: { type: number }
+        settings: { $ref: "#/components/schemas/PlotSettings" }
+        createdAt: { type: string, format: date-time }
+    Indicator:
+      type: object
+      required: [key, label, value, unit, status, hint]
+      properties:
+        key: { type: string, examples: [treesPerHa, plantingGapPct, woodVolumeM3, woodVolumePerHa, fillPct, autonomyDays] }
+        label: { type: string }
+        value: { type: number }
+        unit: { type: string }
+        status: { type: string, enum: [ok, warn, bad, info] }
+        hint: { type: string, description: Uma frase explicando o que o número significa para o produtor }
+    TypeInsight:
+      type: object
+      required: [series, latest, trend, projection, indicators]
+      properties:
+        series:
+          type: array
+          items:
+            type: object
+            required: [analysisId, at, value, unit]
+            properties:
+              analysisId: { type: string, format: uuid }
+              at: { type: string, format: date-time }
+              value: { type: number }
+              unit: { type: string }
+        latest:
+          type: object
+          nullable: true
+          required: [value, unit, at]
+          properties:
+            value: { type: number }
+            unit: { type: string }
+            at: { type: string, format: date-time }
+        trend:
+          type: object
+          nullable: true
+          required: [perDay]
+          properties:
+            perDay: { type: number, description: Inclinação da regressão linear, na unidade da série por dia }
+        projection:
+          type: object
+          nullable: true
+          required: [targetValue, targetLabel, reachesAt]
+          properties:
+            targetValue: { type: number }
+            targetLabel: { type: string }
+            reachesAt: { type: string, format: date-time, nullable: true }
+        indicators:
+          type: array
+          items:
+            $ref: "#/components/schemas/Indicator"
+        events:
+          type: array
+          description: Só pool_capacity. Intervalos entre análises consecutivas em que o volume subiu (recarga).
+          items:
+            $ref: "#/components/schemas/RefillEvent"
+    RefillEvent:
+      type: object
+      required: [from, to, gainedM3]
+      properties:
+        from: { type: string, format: date-time }
+        to: { type: string, format: date-time }
+        gainedM3: { type: number }
+    Weather:
+      type: object
+      required: [daily, past30Mm, next7Mm, events, m3PerMm, expectedGainNext7M3]
+      properties:
+        daily:
+          type: array
+          items:
+            type: object
+            required: [date, precipitationMm, forecast]
+            properties:
+              date: { type: string, format: date, description: Dia no fuso local da área }
+              precipitationMm: { type: number }
+              forecast: { type: boolean, description: Dia posterior a hoje }
+        past30Mm: { type: number, description: Chuva acumulada nos últimos 30 dias, até hoje }
+        next7Mm: { type: number, description: Chuva prevista nos próximos 7 dias }
+        events:
+          type: array
+          description: Recargas cruzadas com a chuva dos dias (from, to]. Recargas anteriores ao primeiro dia com dado ficam de fora.
+          items:
+            allOf:
+              - $ref: "#/components/schemas/RefillEvent"
+              - type: object
+                required: [rainMm]
+                properties:
+                  rainMm: { type: number }
+        m3PerMm:
+          type: number
+          nullable: true
+          description: Soma de gainedM3 dividida pela soma de rainMm das recargas com chuva > 0; null se nenhuma
+        expectedGainNext7M3:
+          type: number
+          nullable: true
+          description: next7Mm × m3PerMm
+    PlotInsights:
+      type: object
+      required: [plotId, name, areaHa, settings, byType, alerts]
+      properties:
+        plotId: { type: string, format: uuid }
+        name: { type: string }
+        areaHa: { type: number }
+        settings: { $ref: "#/components/schemas/PlotSettings" }
+        byType:
+          type: object
+          description: Chave é o tipo de análise (eucalyptus_count, pool_capacity, ...)
+          additionalProperties:
+            $ref: "#/components/schemas/TypeInsight"
+        alerts:
+          type: array
+          items:
+            type: object
+            required: [level, type, message]
+            properties:
+              level: { type: string, enum: [warn, bad] }
+              type: { type: string }
+              message: { type: string }
+    AnalysisParams:
+      type: object
+      nullable: true
+      description: Gravado pela captura por tiles. Upload manual pode trazer chaves livres; params inválido vira null.
+      additionalProperties: true
+      properties:
+        metersPerPixel: { type: number }
+        width: { type: integer }
+        height: { type: integer }
+        areaHa: { type: number }
+        captureMs: { type: number, description: Tempo de download e montagem dos tiles, em ms }
+        bbox:
+          type: object
+          required: [west, south, east, north]
+          properties:
+            west: { type: number }
+            south: { type: number }
+            east: { type: number }
+            north: { type: number }
+    Analysis:
+      type: object
+      required: [id, type, status, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        type: { type: string }
+        status:
+          type: string
+          enum: [queued, running, done, failed]
+        plotId: { type: string, format: uuid, nullable: true }
+        imageUrl: { type: string }
+        params:
+          $ref: "#/components/schemas/AnalysisParams"
+        result:
+          $ref: "./adapter.openapi.yaml#/components/schemas/AnalysisResult"
+        error: { type: string }
+        createdAt: { type: string, format: date-time }
+        startedAt: { type: string, format: date-time }
+        finishedAt: { type: string, format: date-time }

@@ -1,0 +1,63 @@
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: tcc
+      POSTGRES_PASSWORD: tcc
+      POSTGRES_DB: tcc
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tcc -d tcc"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Eucalipto é real (baseline OpenCV). Reservatório é simulado.
+  adapter-eucalyptus:
+    build: ./adapters/eucalyptus
+    ports:
+      - "8001:8000"
+
+  adapter-pool:
+    build: ./adapters/stub
+    environment:
+      ADAPTER_TYPE: pool_capacity
+    ports:
+      - "8004:8000"
+
+  api:
+    build: ./apps/api
+    environment:
+      DATABASE_URL: postgres://tcc:tcc@db:5432/tcc
+      UPLOAD_DIR: /data/uploads
+      CBERS_TILES_DIR: /data/cbers/tiles
+      ADAPTER_URLS: http://adapter-eucalyptus:8000,http://adapter-pool:8000
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    command: npm run dev
+    volumes:
+      - ./data/uploads:/data/uploads
+      - ./data/cbers/tiles:/data/cbers/tiles:ro
+      - ./apps/api/src:/app/src
+      - ./apps/api/bench:/app/bench
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./apps/web
+    environment:
+      API_PROXY: http://api:3000
+    ports:
+      - "5174:5173"
+    volumes:
+      - ./apps/web/src:/app/src
+    depends_on:
+      - api
+
+volumes:
+  dbdata:

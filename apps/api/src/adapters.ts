@@ -1,0 +1,121 @@
+import { setTimeout as sleep } from "node:timers/promises";
+
+import { z } from "zod";
+
+const adapterInfoSchema = z.object({
+  type: z.string().min(1),
+  name: z.string(),
+  version: z.string(),
+});
+export type AdapterInfo = z.infer<typeof adapterInfoSchema>;
+
+const analysisResultSchema = z.object({
+  summary: z.object({
+    metric: z.string(),
+    value: z.number(),
+    unit: z.string(),
+    error: z.number().optional(),
+  }),
+  detections: z
+    .array(
+      z.object({
+        x: z.number(),
+        y: z.number(),
+        w: z.number().optional(),
+        h: z.number().optional(),
+        label: z.string().optional(),
+        score: z.number().optional(),
+      }),
+    )
+    .optional(),
+  overlay_png_base64: z.string().optional(),
+});
+export type AnalysisResult = z.infer<typeof analysisResultSchema>;
+
+export class AdapterError extends Error {
+  constructor(
+    message: string,
+    readonly adapterType: string,
+    readonly httpStatus?: number,
+  ) {
+    super(message);
+    this.name = "AdapterError";
+  }
+}
+
+interface RegisteredAdapter {
+  readonly url: string;
+  readonly info: AdapterInfo;
+}
+
+export interface AnalyzeInput {
+  readonly type: string;
+  readonly image: Buffer;
+  readonly filename: string;
+  readonly params: string | null;
+}
+
+export class AdapterRegistry {
+  private constructor(private readonly byType: ReadonlyMap<string, RegisteredAdapter>) {}
+
+  /** Chama /health de cada URL até responder. Falha no boot se algum adaptador não subir. */
+  static async discover(urls: readonly string[]): Promise<AdapterRegistry> {
+    const entries = await Promise.all(urls.map(fetchInfoWithRetry));
+    const byType = new Map<string, RegisteredAdapter>();
+    for (const entry of entries) {
+      if (byType.has(entry.info.type)) {
+        throw new Error(`Tipo de análise duplicado entre adaptadores: ${entry.info.type}`);
+      }
+      byType.set(entry.info.type, entry);
+    }
+    return new AdapterRegistry(byType);
+  }
+
+  list(): readonly AdapterInfo[] {
+    return [...this.byType.values()].map((entry) => entry.info);
+  }
+
+  has(type: string): boolean {
+    return this.byType.has(type);
+  }
+
+  async analyze(input: AnalyzeInput): Promise<AnalysisResult> {
+    const adapter = this.byType.get(input.type);
+    if (!adapter) throw new AdapterError("Tipo de análise desconhecido", input.type);
+
+    const form = new FormData();
+    form.append("image", new Blob([Uint8Array.from(input.image)]), input.filename);
+    if (input.params) form.append("params", input.params);
+
+    const response = await fetch(`${adapter.url}/analyze`, {
+      method: "POST",
+      body: form,
+      signal: AbortSignal.timeout(5 * 60_000),
+    });
+    if (!response.ok) {
+      throw new AdapterError(`Adaptador respondeu ${response.status}`, input.type, response.status);
+    }
+    const parsed = analysisResultSchema.safeParse(await response.json());
+    if (!parsed.success) {
+      throw new AdapterError(`Resposta fora do contrato: ${parsed.error.message}`, input.type);
+    }
+    return parsed.data;
+  }
+}
+
+async function fetchInfoWithRetry(url: string): Promise<RegisteredAdapter> {
+  const maxAttempts = 30;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const response = await fetch(`${url}/health`, { signal: AbortSignal.timeout(2_000) });
+      if (response.ok) {
+        const info = adapterInfoSchema.parse(await response.json());
+        return { url, info };
+      }
+    } catch {
+      // adaptador ainda subindo; tenta de novo
+    }
+    await sleep(1_000);
+  }
+  throw new Error(`Adaptador em ${url} não respondeu /health após ${maxAttempts} tentativas`);
+}

@@ -1,0 +1,90 @@
+openapi: 3.1.0
+info:
+  title: Contrato de Adaptador de Análise
+  version: 1.0.0
+  description: |
+    Todo modelo de análise de imagem plugado na plataforma implementa exatamente
+    estas duas rotas. O núcleo não conhece nada além disto.
+paths:
+  /health:
+    get:
+      summary: Identifica o adaptador
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdapterInfo"
+  /analyze:
+    post:
+      summary: Analisa uma imagem e devolve o resultado
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [image]
+              properties:
+                image:
+                  type: string
+                  format: binary
+                params:
+                  type: string
+                  description: JSON com parâmetros específicos do adaptador (ex. bbox, escala)
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisResult"
+        "422":
+          description: Imagem inválida para este adaptador
+components:
+  schemas:
+    AdapterInfo:
+      type: object
+      required: [type, name, version]
+      properties:
+        type:
+          type: string
+          description: Identificador único do tipo de análise
+          examples: [eucalyptus_count, pool_capacity]
+        name:
+          type: string
+        version:
+          type: string
+    AnalysisResult:
+      type: object
+      required: [summary]
+      properties:
+        summary:
+          type: object
+          required: [metric, value, unit]
+          properties:
+            metric:
+              type: string
+              examples: [tree_count, volume_m3]
+            value:
+              type: number
+            unit:
+              type: string
+            error:
+              type: number
+              description: Erro estimado na mesma unidade do valor, se o modelo souber
+        detections:
+          type: array
+          description: Objetos detectados, em pixels da imagem enviada
+          items:
+            type: object
+            required: [x, y]
+            properties:
+              x: { type: number }
+              y: { type: number }
+              w: { type: number }
+              h: { type: number }
+              label: { type: string }
+              score: { type: number }
+        overlay_png_base64:
+          type: string
+          description: Imagem de sobreposição com as detecções desenhadas, opcional

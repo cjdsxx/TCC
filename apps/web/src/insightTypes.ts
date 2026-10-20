@@ -1,0 +1,67 @@
+/** Shapes de /plots/:id/insights e /plots/:id/weather (contrato em docs/mudancas-orientador-2026-10-20.md). */
+import type { PlotSettings } from "./api";
+
+export type IndicatorStatus = "ok" | "warn" | "bad" | "info";
+
+export interface Indicator {
+  readonly key: string;
+  readonly label: string;
+  readonly value: number;
+  readonly unit: string;
+  readonly status: IndicatorStatus;
+  readonly hint: string;
+}
+
+export interface SeriesPoint {
+  readonly analysisId: string;
+  readonly at: string;
+  readonly value: number;
+  readonly unit: string;
+}
+
+export interface TypeInsights {
+  readonly series: readonly SeriesPoint[];
+  readonly latest: { readonly value: number; readonly unit: string; readonly at: string } | null;
+  readonly trend: { readonly perDay: number } | null;
+  readonly projection: { readonly targetValue: number; readonly targetLabel: string; readonly reachesAt: string | null } | null;
+  readonly indicators: readonly Indicator[];
+  /** Reservatório: intervalos entre análises consecutivas em que o volume subiu. */
+  readonly events?: readonly RechargeEvent[];
+}
+
+export interface RechargeEvent {
+  readonly from: string;
+  readonly to: string;
+  readonly gainedM3: number;
+}
+
+export interface RainDay {
+  /** YYYY-MM-DD */
+  readonly date: string;
+  readonly precipitationMm: number;
+  readonly forecast: boolean;
+}
+
+export interface PlotWeather {
+  readonly daily: readonly RainDay[];
+  readonly past30Mm: number;
+  readonly next7Mm: number;
+  readonly events: readonly (RechargeEvent & { readonly rainMm: number })[];
+  readonly m3PerMm: number | null;
+  readonly expectedGainNext7M3: number | null;
+}
+
+export interface PlotAlert {
+  readonly level: "warn" | "bad";
+  readonly type: string;
+  readonly message: string;
+}
+
+export interface PlotInsights {
+  readonly plotId: string;
+  readonly name: string;
+  readonly areaHa: number;
+  readonly settings: PlotSettings;
+  readonly byType: Record<string, TypeInsights>;
+  readonly alerts: readonly PlotAlert[];
+}

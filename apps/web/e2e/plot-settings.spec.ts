@@ -1,0 +1,37 @@
+import { expect, test } from "@playwright/test";
+
+import { createPlot, deletePlot, gotoView, listPlots, runPlotAnalysis, selectPlotChip, uniqueName, type PlotDto } from "./helpers";
+
+test.describe("Configurações da área", () => {
+  let plot: PlotDto;
+
+  test.beforeEach(async ({ request }) => {
+    plot = await createPlot(request, uniqueName("E2E Config"), "eucalyptus");
+  });
+
+  test.afterEach(async ({ request }) => {
+    await deletePlot(request, plot.id);
+  });
+
+  test("talhão mostra só os campos de eucalipto e salva a densidade planejada", async ({ page, request }) => {
+    await page.goto("/");
+    await gotoView(page, "Mapa e áreas");
+    const panel = await selectPlotChip(page, plot.name);
+    await runPlotAnalysis(panel, "Eucalipto", 90_000);
+
+    const toggle = panel.getByRole("button", { name: "Configurações da área" });
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(panel.getByLabel("Volume de madeira por árvore (m³)")).toBeVisible();
+    await expect(panel.getByLabel("Capacidade do reservatório (m³)")).toHaveCount(0);
+    await panel.getByLabel("Densidade planejada (árvores/ha)").fill("1000");
+    await panel.getByRole("button", { name: "Salvar configurações" }).click();
+
+    await expect
+      .poll(async () => (await listPlots(request)).find((p) => p.id === plot.id)?.settings?.expectedTreesPerHa)
+      .toBe(1000);
+    await expect(panel.getByText("Falhas de plantio", { exact: true })).toBeVisible();
+    await expect(panel.getByText("1.000 árvores/ha", { exact: true })).toBeVisible();
+  });
+});
