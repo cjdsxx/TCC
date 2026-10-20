@@ -77,16 +77,13 @@ export interface ReservoirTotals {
   readonly volumeM3: number;
   readonly capacityM3: number;
   readonly fillPct: number | null;
-  /** Percentual do conjunto no tempo: soma dos volumes / soma das capacidades. */
-  readonly history: readonly TimePoint[];
 }
 
 export function reservoirTotals(rows: readonly ReservoirRow[]): ReservoirTotals {
   const measured = rows.filter((r) => r.volumeM3 !== null && r.capacityM3 !== null && r.capacityM3 > 0);
   const volumeM3 = measured.reduce((sum, r) => sum + (r.volumeM3 ?? 0), 0);
   const capacityM3 = measured.reduce((sum, r) => sum + (r.capacityM3 ?? 0), 0);
-  const history = capacityM3 > 0 ? sumByDay(measured.map((r) => r.series)).map((p) => ({ t: p.t, value: (p.value / capacityM3) * 100 })) : [];
-  return { volumeM3, capacityM3, fillPct: capacityM3 > 0 ? (volumeM3 / capacityM3) * 100 : null, history };
+  return { volumeM3, capacityM3, fillPct: capacityM3 > 0 ? (volumeM3 / capacityM3) * 100 : null };
 }
 
 export interface EucalyptusRow {

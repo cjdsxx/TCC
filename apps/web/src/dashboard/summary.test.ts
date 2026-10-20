@@ -49,11 +49,9 @@ test("reservoirTotals: percentual total é soma dos volumes sobre soma das capac
   assert.equal(totals.volumeM3, 400);
   assert.equal(totals.capacityM3, 1200);
   assert.ok(Math.abs((totals.fillPct ?? 0) - 33.33) < 0.01);
-  assert.ok(Math.abs((totals.history[0]?.value ?? 0) - 33.33) < 0.01);
 });
 
 test("reservoirTotals sem nenhum medido", () => {
   const totals = reservoirTotals([row(null, null)]);
   assert.equal(totals.fillPct, null);
-  assert.deepEqual(totals.history, []);
 });

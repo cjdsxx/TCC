@@ -1,7 +1,7 @@
 import { EmptyState } from "../components/EmptyState";
 import { Sparkline } from "../components/Sparkline";
 import { StatusBadge } from "../components/StatusBadge";
-import { TimeChart } from "../components/TimeChart";
+import { MultiLineChart, type ChartSeries } from "../components/MultiLineChart";
 import { fmtDate, fmtNumber } from "../format";
 import { reservoirTotals, type ReservoirRow } from "./summary";
 
@@ -49,6 +49,10 @@ function ReservoirItem({ row, onOpen }: { readonly row: ReservoirRow; readonly o
 
 export function ReservoirsOverview({ rows, onOpenPlot }: ReservoirsOverviewProps) {
   const totals = reservoirTotals(rows);
+  // Uma linha por reservatório, em percentual da capacidade; sem capacidade não há percentual
+  const levelSeries: ChartSeries[] = rows
+    .filter((r) => r.capacityM3 !== null && r.series.length > 1)
+    .map((r) => ({ id: r.plotId, name: r.name, points: r.series.map((p) => ({ t: p.t, value: (p.value / (r.capacityM3 ?? 1)) * 100 })) }));
 
   return (
     <section className="overview" data-type="pool_capacity" aria-labelledby="reservoirs-title">
@@ -71,10 +75,10 @@ export function ReservoirsOverview({ rows, onOpenPlot }: ReservoirsOverviewProps
                 {fmtNumber(totals.volumeM3)} de {fmtNumber(totals.capacityM3)} m³ somando {rows.length} {rows.length === 1 ? "reservatório" : "reservatórios"}
               </dd>
             </dl>
-            {totals.history.length > 1 && (
+            {levelSeries.length > 0 && (
               <figure className="chart-figure">
-                <figcaption>Nível total ao longo do tempo</figcaption>
-                <TimeChart points={totals.history} unit="%" domain={[0, 100]} thresholds={THRESHOLDS} height={210} />
+                <figcaption>Nível de cada reservatório ao longo do tempo</figcaption>
+                <MultiLineChart series={levelSeries} unit="%" domain={[0, 100]} thresholds={THRESHOLDS} height={230} />
               </figure>
             )}
           </div>
