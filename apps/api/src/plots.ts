@@ -8,9 +8,12 @@ import { z } from "zod";
 import type { AdapterRegistry } from "./adapters.js";
 import { pool, toDto, type AnalysisRow } from "./db.js";
 import {
+  buildAlerts,
   buildTypeInsight,
+  compareAlerts,
   plotSettingsSchema,
   refillEvents,
+  type PlotAlert,
   type PlotSettings,
   type SeriesPoint,
   type TypeInsight,
@@ -25,10 +28,10 @@ const polygonSchema = z.object({
   type: z.literal("Polygon"),
   coordinates: z.array(z.array(positionSchema).min(3)).min(1),
 });
-const plotKindSchema = z.enum(["eucalyptus", "reservoir"]);
+export const plotKindSchema = z.enum(["eucalyptus", "reservoir"]);
 type PlotKind = z.infer<typeof plotKindSchema>;
 /** Único tipo de análise aceito por tipo de área. */
-const ANALYSIS_TYPE_BY_KIND: Readonly<Record<PlotKind, string>> = {
+export const ANALYSIS_TYPE_BY_KIND: Readonly<Record<PlotKind, string>> = {
   eucalyptus: "eucalyptus_count",
   reservoir: "pool_capacity",
 };
@@ -58,12 +61,6 @@ interface PlotDto {
   readonly areaHa: number;
   readonly settings: PlotSettings;
   readonly createdAt: string;
-}
-
-interface PlotAlert {
-  readonly level: "warn" | "bad";
-  readonly type: string;
-  readonly message: string;
 }
 
 interface PlotInsightsDto {
@@ -112,11 +109,9 @@ function buildPlotInsights(plot: PlotDto, rows: readonly DoneAnalysisRow[]): Plo
   for (const [type, series] of groupSeriesByType(rows)) {
     const insight = buildTypeInsight({ type, areaHa: plot.areaHa, settings: plot.settings, series });
     byType[type] = insight;
-    for (const ind of insight.indicators) {
-      if (ind.status !== "warn" && ind.status !== "bad") continue;
-      alerts.push({ level: ind.status, type, message: `${plot.name}: ${ind.label} em ${ind.value} ${ind.unit}` });
-    }
+    alerts.push(...buildAlerts({ name: plot.name, type, insight, settings: plot.settings }));
   }
+  alerts.sort(compareAlerts);
   return { plotId: plot.id, name: plot.name, areaHa: plot.areaHa, settings: plot.settings, byType, alerts };
 }
 

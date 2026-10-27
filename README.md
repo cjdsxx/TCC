@@ -24,7 +24,7 @@ docker compose up --build
 - API: http://localhost:3000/api/analysis-types
 - Adaptadores: http://localhost:8001/health (eucalipto), 8004 (reservatório)
 
-Dados de demonstração (2 talhões de eucalipto e 4 reservatórios ao norte de Itamarandiba, MG, ao longo da MG-214, com 10 semanas de histórico e datas relativas a hoje):
+Dados de demonstração (2 talhões de eucalipto e 4 reservatórios ao norte de Itamarandiba, MG, ao longo da MG-214, com 8 leituras mensais: os 8 meses até o mês atual, cada leitura no último dia útil do mês às 10h locais, e o mês atual em "hoje" se o último dia útil ainda não chegou; hoje isso dá março a outubro de 2026). Os reservatórios caem de abril a setembro (seca) e recarregam em outubro, terminando em dois ok, um em atenção e um crítico; o Talhão 7 perde 3% das árvores no último mês e gera alerta.
 
 ```bash
 docker compose exec -T api npm run seed             # idempotente: cria o que falta e restaura as configurações padrão
@@ -35,12 +35,16 @@ docker compose exec -T api npm run seed -- --reset  # apaga todas as análises, 
 
 ## Fluxo principal
 
-Há dois tipos de área: talhão de eucalipto (análise `eucalyptus_count`) e reservatório de irrigação (`pool_capacity`). A API recusa com 400 uma análise incompatível com o tipo da área.
+Há dois tipos de área: talhão de eucalipto (análise `eucalyptus_count`) e reservatório de irrigação (`pool_capacity`). A API recusa com 400 uma análise incompatível com o tipo da área, tanto na captura por satélite quanto no upload com `plotId`.
+
+As áreas são fixas e a cadência é mensal: uma leitura por área por mês, feita sobre a imagem mais recente (captura de satélite ou imagem enviada pelo colega). Se houver mais de uma análise no mês, vale a última. `GET /api/plots/:id/insights` devolve, por tipo de análise, `monthly` (última leitura de cada mês, chave `YYYY-MM` no fuso America/Sao_Paulo), `comparison` (mês atual contra o mês lido antes dele, com delta absoluto e em %), `forecast` (3 meses à frente por regressão linear sobre as leituras mensais, nunca negativo) e os indicadores, mais `alerts` com frase de ação ("Talhão 7: perdeu 3% das árvores desde set. Verificar em campo.") ordenados por gravidade.
 
 1. Desenhar uma área no mapa (cliques nos vértices, nome, tipo, salvar) ou importar um CSV `nome;tipo;latitude;longitude`, uma linha por vértice na ordem do contorno, mínimo 3 por área, separador `;` ou `,` e decimal com vírgula ou ponto (exemplo em `docs/exemplo-areas.csv`).
-2. Selecionar o talhão e clicar "Analisar talhão pela imagem de satélite".
-3. A API baixa os tiles da área (zoom 18, ~0,6 m/px), monta a imagem, enfileira e o worker chama o adaptador.
+2. Selecionar o talhão e clicar "Analisar talhão pela imagem de satélite", ou enviar a imagem do mês (`POST /api/analyses` multipart com `type`, `image` e `plotId`; a análise entra no histórico mensal da área).
+3. Na captura, a API baixa os tiles da área (zoom 18, ~0,6 m/px), monta a imagem, enfileira e o worker chama o adaptador.
 4. O histórico atualiza sozinho; o detalhe mostra o overlay das detecções.
+
+Reservatórios com `irrigationM3PerDay` configurado têm autonomia (dias), meses até esvaziar e data de esvaziamento calculados pelo consumo, todos na mesma base; sem consumo configurado, os dois últimos seguem a tendência de queda das leituras.
 
 Reservatórios mostram a chuva (`GET /api/plots/:id/weather`): precipitação diária da [Open-Meteo](https://open-meteo.com/en/docs) no centroide da área, 90 dias passados e 7 de previsão, cruzada com as recargas para estimar m³ ganhos por mm. Sem chave de API; a resposta fica 6 h em cache na memória da API. Sem internet a rota responde 503 e o resto do painel continua funcionando.
 
@@ -60,7 +64,7 @@ O script lê pela rede só o recorte da cena no catálogo aberto do INPE (STAC e
 ## Testes
 
 ```bash
-cd apps/api && npx tsx --test src/*.test.ts            # tiles, indicadores, recargas e chuva
+cd apps/api && npx tsx --test src/*.test.ts            # tiles, leituras mensais, comparação, projeção, indicadores, alertas, recargas e chuva
 docker compose run --rm adapter-eucalyptus python test_count.py   # contagem em imagem sintética
 cd apps/web && npx playwright test                     # E2E com a stack no ar; cada spec apaga o que cria (talhão ou análise avulsa)
 ```

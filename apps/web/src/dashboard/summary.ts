@@ -1,40 +1,15 @@
 /**
- * Agregações do painel geral. Puras e sem imports de runtime para os testes rodarem
+ * Agregações do painel mensal. Puras e sem imports de runtime para os testes rodarem
  * com `npx tsx --test src/dashboard/summary.test.ts`.
  */
-import type { IndicatorStatus, PlotInsights, TypeInsights } from "../insightTypes";
+import type { Comparison, IndicatorStatus, MonthValue, MonthlyPoint, PlotInsights, TypeInsights } from "../insightTypes";
 
-export interface TimePoint {
-  readonly t: number;
-  readonly value: number;
-}
+export type PlotStatus = "ok" | "warn" | "bad";
 
-const MS_PER_DAY = 86_400_000;
-
-/**
- * Soma várias séries no tempo, um ponto por dia. Cada série vale o último valor medido
- * até aquele dia (as análises de cada área não caem no mesmo horário). Começa no primeiro
- * dia em que todas as séries têm medida, para o total não "subir" só porque uma área entrou.
- */
-export function sumByDay(series: readonly (readonly TimePoint[])[]): TimePoint[] {
-  const nonEmpty = series.filter((s) => s.length > 0).map((s) => [...s].sort((a, b) => a.t - b.t));
-  if (nonEmpty.length === 0) return [];
-  const dayOf = (t: number) => Math.floor(t / MS_PER_DAY);
-  const start = Math.max(...nonEmpty.map((s) => dayOf(s[0]?.t ?? 0)));
-  const days = [...new Set(nonEmpty.flatMap((s) => s.map((p) => dayOf(p.t))))].filter((d) => d >= start).sort((a, b) => a - b);
-  const cursors = nonEmpty.map(() => -1);
-
-  return days.map((day) => {
-    let total = 0;
-    nonEmpty.forEach((s, i) => {
-      let cursor = cursors[i] ?? -1;
-      while (cursor + 1 < s.length && dayOf(s[cursor + 1]?.t ?? Infinity) <= day) cursor++;
-      cursors[i] = cursor;
-      total += s[cursor]?.value ?? 0;
-    });
-    // Meio-dia UTC do dia: o ponto cai no dia certo em qualquer fuso do Brasil
-    return { t: day * MS_PER_DAY + MS_PER_DAY / 2, value: total };
-  });
+/** Estado da área para o mapa e a legenda: o pior alerta vence; sem alerta é ok. */
+export function plotStatus(insights: PlotInsights): PlotStatus {
+  if (insights.alerts.some((a) => a.level === "bad")) return "bad";
+  return insights.alerts.some((a) => a.level === "warn") ? "warn" : "ok";
 }
 
 function indicator(insights: TypeInsights | undefined, key: string): number | null {
@@ -45,97 +20,102 @@ function statusOf(insights: TypeInsights | undefined, key: string): IndicatorSta
   return insights?.indicators.find((i) => i.key === key)?.status ?? null;
 }
 
-export interface ReservoirRow {
+export interface AreaRow {
   readonly plotId: string;
   readonly name: string;
-  readonly volumeM3: number | null;
-  readonly capacityM3: number | null;
-  readonly fillPct: number | null;
-  readonly status: IndicatorStatus | null;
-  readonly emptiesAt: string | null;
-  readonly series: readonly TimePoint[];
+  readonly monthly: readonly MonthlyPoint[];
+  readonly forecast: readonly MonthValue[];
+  readonly comparison: Comparison | null;
 }
 
-export function toReservoirRow(insights: PlotInsights): ReservoirRow {
-  const pool = insights.byType.pool_capacity;
-  const series = (pool?.series ?? []).map((p) => ({ t: Date.parse(p.at), value: p.value }));
-  // Mesma regra do servidor: sem capacidade configurada, o maior volume já medido
-  const capacity = insights.settings.poolCapacityM3 ?? (series.length > 0 ? Math.max(...series.map((p) => p.value)) : null);
-  return {
-    plotId: insights.plotId,
-    name: insights.name,
-    volumeM3: pool?.latest?.value ?? null,
-    capacityM3: capacity,
-    fillPct: indicator(pool, "fillPct"),
-    status: statusOf(pool, "fillPct"),
-    emptiesAt: pool?.projection?.reachesAt ?? null,
-    series,
-  };
+function areaRow(insights: PlotInsights, type: TypeInsights | undefined): AreaRow {
+  return { plotId: insights.plotId, name: insights.name, monthly: type?.monthly ?? [], forecast: type?.forecast ?? [], comparison: type?.comparison ?? null };
 }
 
-export interface ReservoirTotals {
-  readonly volumeM3: number;
-  readonly capacityM3: number;
-  readonly fillPct: number | null;
-}
-
-export function reservoirTotals(rows: readonly ReservoirRow[]): ReservoirTotals {
-  const measured = rows.filter((r) => r.volumeM3 !== null && r.capacityM3 !== null && r.capacityM3 > 0);
-  const volumeM3 = measured.reduce((sum, r) => sum + (r.volumeM3 ?? 0), 0);
-  const capacityM3 = measured.reduce((sum, r) => sum + (r.capacityM3 ?? 0), 0);
-  return { volumeM3, capacityM3, fillPct: capacityM3 > 0 ? (volumeM3 / capacityM3) * 100 : null };
-}
-
-export interface EucalyptusRow {
-  readonly plotId: string;
-  readonly name: string;
-  readonly areaHa: number;
-  readonly treesPerHa: number | null;
-  readonly expectedTreesPerHa: number | null;
+export interface EucalyptusRow extends AreaRow {
+  readonly changePct: number | null;
+  readonly changeStatus: IndicatorStatus | null;
   readonly gapPct: number | null;
   readonly gapStatus: IndicatorStatus | null;
   readonly woodM3: number | null;
-  /** Madeira estimada em cada análise: árvores contadas × volume por árvore do talhão. */
-  readonly woodSeries: readonly TimePoint[];
+  /** m³ por árvore contada: converte Δ de árvores em Δ de madeira. */
+  readonly woodPerTree: number | null;
 }
 
 export function toEucalyptusRow(insights: PlotInsights): EucalyptusRow {
   const euc = insights.byType.eucalyptus_count;
   const woodM3 = indicator(euc, "woodVolumeM3");
-  const latestTrees = euc?.latest?.value ?? 0;
-  const perTree = woodM3 !== null && latestTrees > 0 ? woodM3 / latestTrees : null;
+  const trees = euc?.comparison?.current.value ?? euc?.latest?.value ?? 0;
   return {
-    plotId: insights.plotId,
-    name: insights.name,
-    areaHa: insights.areaHa,
-    treesPerHa: indicator(euc, "treesPerHa"),
-    expectedTreesPerHa: indicator(euc, "expectedTreesPerHa"),
+    ...areaRow(insights, euc),
+    changePct: indicator(euc, "treeChangePct"),
+    changeStatus: statusOf(euc, "treeChangePct"),
     gapPct: indicator(euc, "plantingGapPct"),
     gapStatus: statusOf(euc, "plantingGapPct"),
     woodM3,
-    woodSeries: perTree === null ? [] : (euc?.series ?? []).map((p) => ({ t: Date.parse(p.at), value: p.value * perTree })),
+    woodPerTree: woodM3 !== null && trees > 0 ? woodM3 / trees : null,
   };
 }
 
-export interface EucalyptusTotals {
-  readonly woodM3: number | null;
-  /** Média ponderada pela área. */
-  readonly treesPerHa: number | null;
-  /** Covas vazias sobre o total planejado de todos os talhões medidos. */
-  readonly gapPct: number | null;
-  readonly woodHistory: readonly TimePoint[];
+export interface ReservoirRow extends AreaRow {
+  readonly capacityM3: number | null;
+  readonly fillPct: number | null;
+  readonly status: IndicatorStatus | null;
+  readonly monthsToEmpty: number | null;
+  readonly monthsStatus: IndicatorStatus | null;
 }
 
-export function eucalyptusTotals(rows: readonly EucalyptusRow[]): EucalyptusTotals {
-  const measured = rows.filter((r) => r.treesPerHa !== null && r.areaHa > 0);
-  const area = measured.reduce((sum, r) => sum + r.areaHa, 0);
-  const trees = measured.reduce((sum, r) => sum + (r.treesPerHa ?? 0) * r.areaHa, 0);
-  const planned = measured.reduce((sum, r) => sum + (r.expectedTreesPerHa ?? 0) * r.areaHa, 0);
-  const withWood = rows.filter((r) => r.woodM3 !== null);
+export function toReservoirRow(insights: PlotInsights): ReservoirRow {
+  const pool = insights.byType.pool_capacity;
+  const measured = (pool?.monthly ?? []).map((p) => p.value);
+  // Mesma regra do servidor: sem capacidade configurada, o maior volume já medido
+  const capacity = insights.settings.poolCapacityM3 ?? (measured.length > 0 ? Math.max(...measured) : null);
   return {
-    woodM3: withWood.length > 0 ? withWood.reduce((sum, r) => sum + (r.woodM3 ?? 0), 0) : null,
-    treesPerHa: area > 0 ? trees / area : null,
-    gapPct: planned > 0 ? ((planned - trees) / planned) * 100 : null,
-    woodHistory: sumByDay(withWood.map((r) => r.woodSeries)),
+    ...areaRow(insights, pool),
+    capacityM3: capacity,
+    fillPct: indicator(pool, "fillPct"),
+    status: statusOf(pool, "fillPct"),
+    monthsToEmpty: indicator(pool, "monthsToEmpty"),
+    monthsStatus: statusOf(pool, "monthsToEmpty"),
   };
+}
+
+export interface TotalDelta {
+  /** null quando nenhuma área tem leitura. */
+  readonly current: number | null;
+  readonly previous: number | null;
+  readonly delta: number | null;
+  readonly deltaPct: number | null;
+  readonly month: string | null;
+  readonly previousMonth: string | null;
+}
+
+/**
+ * Soma o mês atual e o anterior de várias áreas, cada uma multiplicada por um fator
+ * (1 para árvores e m³; m³ por árvore para a madeira). O Δ só considera áreas que têm
+ * os dois meses, para o total não "cair" só porque uma área ainda não tem mês anterior.
+ */
+export function sumComparisons(items: readonly { readonly comparison: Comparison | null; readonly factor: number }[]): TotalDelta {
+  const withCurrent = items.filter((i) => i.comparison !== null);
+  if (withCurrent.length === 0) return { current: null, previous: null, delta: null, deltaPct: null, month: null, previousMonth: null };
+  const current = withCurrent.reduce((sum, i) => sum + (i.comparison?.current.value ?? 0) * i.factor, 0);
+  const month = withCurrent.map((i) => i.comparison?.current.month ?? "").sort().at(-1) ?? null;
+  const paired = withCurrent.filter((i) => i.comparison?.previous !== null);
+  if (paired.length === 0) return { current, previous: null, delta: null, deltaPct: null, month, previousMonth: null };
+  const previous = paired.reduce((sum, i) => sum + (i.comparison?.previous?.value ?? 0) * i.factor, 0);
+  const delta = paired.reduce((sum, i) => sum + ((i.comparison?.current.value ?? 0) - (i.comparison?.previous?.value ?? 0)) * i.factor, 0);
+  const previousMonth = paired.map((i) => i.comparison?.previous?.month ?? "").sort().at(-1) ?? null;
+  return { current, previous, delta, deltaPct: previous > 0 ? (delta / previous) * 100 : null, month, previousMonth };
+}
+
+/** Média simples, ignorando áreas sem valor. */
+export function average(values: readonly (number | null)[]): number | null {
+  const known = values.filter((v): v is number => v !== null);
+  return known.length === 0 ? null : known.reduce((sum, v) => sum + v, 0) / known.length;
+}
+
+/** Mês da leitura mais recente entre todas as áreas, ou null sem leituras. */
+export function latestMonth(all: readonly PlotInsights[]): string | null {
+  const months = all.flatMap((i) => Object.values(i.byType).map((t) => t.comparison?.current.month ?? ""));
+  return months.filter((m) => m !== "").sort().at(-1) ?? null;
 }

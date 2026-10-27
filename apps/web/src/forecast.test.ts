@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import type { PlotWeather, TypeInsights } from "./api";
-import { buildRainForecast } from "./forecast";
+import { buildRainForecast, sumRainByMonth } from "./forecast";
 
 const weather = (m3PerMm: number | null): PlotWeather => ({
   daily: [
@@ -50,4 +50,17 @@ test("sem taxa m³/mm não há ganho nem adiamento", () => {
 test("sem projeção de esvaziamento, ou com volume subindo, não há adiamento", () => {
   assert.equal(buildRainForecast(weather(50), insights(-100, null)).emptiesAtWithRain, null);
   assert.equal(buildRainForecast(weather(50), insights(20, "2026-11-01T00:00:00.000Z")).extraDays, null);
+});
+
+test("sumRainByMonth soma só a chuva medida, por mês, em ordem", () => {
+  const months = sumRainByMonth([
+    { date: "2026-10-02", precipitationMm: 4, forecast: false },
+    { date: "2026-09-30", precipitationMm: 6, forecast: false },
+    { date: "2026-10-05", precipitationMm: 1.5, forecast: false },
+    { date: "2026-10-30", precipitationMm: 99, forecast: true },
+  ]);
+  assert.deepEqual(months, [
+    { month: "2026-09", mm: 6 },
+    { month: "2026-10", mm: 5.5 },
+  ]);
 });

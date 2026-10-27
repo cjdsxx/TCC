@@ -4,20 +4,44 @@ import { test } from "node:test";
 import {
   DEFAULT_TREES_PER_HA,
   DEFAULT_WOOD_VOLUME_PER_TREE_M3,
+  addMonths,
+  buildAlerts,
   buildTypeInsight,
+  compareAlerts,
+  compareMonths,
+  forecastMonths,
   linearTrend,
+  monthKey,
+  monthlySeries,
   projectWhen,
   refillEvents,
+  type Indicator,
+  type MonthlyPoint,
+  type PlotAlert,
   type SeriesPoint,
 } from "./insights.js";
 
 const DAY = 86_400_000;
-const t0 = new Date("2026-09-01T00:00:00Z");
+const t0 = new Date("2026-09-01T12:00:00Z");
 const daysAfter = (days: number): Date => new Date(t0.getTime() + days * DAY);
 
 function series(values: readonly number[], unit = "u"): SeriesPoint[] {
   return values.map((value, i) => ({ analysisId: `a${i}`, at: daysAfter(i * 7), value, unit }));
 }
+
+/** Uma leitura por mês a partir de março de 2026, no dia 28 às 10h locais. */
+function monthlySeriesOf(values: readonly number[], unit = "u"): SeriesPoint[] {
+  return values.map((value, i) => ({
+    analysisId: `m${i}`,
+    at: new Date(`${addMonths("2026-03", i)}-28T13:00:00Z`),
+    value,
+    unit,
+  }));
+}
+
+const monthlyOf = (values: readonly number[]): MonthlyPoint[] => monthlySeries(monthlySeriesOf(values));
+const byKey = (insight: { indicators: readonly Indicator[] }): Record<string, Indicator> =>
+  Object.fromEntries(insight.indicators.map((i) => [i.key, i]));
 
 test("linearTrend: pontos exatamente numa reta recuperam inclinação e intercepto", () => {
   // y = 10 + 2x (x em dias)
@@ -47,7 +71,16 @@ test("projectWhen: null quando a inclinação não leva ao alvo", () => {
 
 test("buildTypeInsight: série vazia devolve tudo nulo e sem indicadores", () => {
   const insight = buildTypeInsight({ type: "eucalyptus_count", areaHa: 4, settings: {}, series: [] });
-  assert.deepEqual(insight, { series: [], latest: null, trend: null, projection: null, indicators: [] });
+  assert.deepEqual(insight, {
+    series: [],
+    latest: null,
+    trend: null,
+    projection: null,
+    monthly: [],
+    comparison: null,
+    forecast: [],
+    indicators: [],
+  });
 });
 
 test("buildTypeInsight: série com 1 ponto tem latest e indicadores, mas sem tendência", () => {
@@ -126,28 +159,179 @@ test("eucalyptus_count: não tem events", () => {
   assert.equal(insight.events, undefined);
 });
 
-test("pool_capacity: nível, autonomia e projeção de esvaziamento", () => {
+test("pool_capacity: nível, autonomia e esvaziamento pelo consumo configurado (mesma base)", () => {
   const insight = buildTypeInsight({
     type: "pool_capacity",
     areaHa: 1,
     settings: { poolCapacityM3: 10000, irrigationM3PerDay: 100 },
     series: series([8000, 6000], "m³"),
   });
-  const byKey = Object.fromEntries(insight.indicators.map((i) => [i.key, i]));
-  assert.equal(byKey["fillPct"]?.value, 60);
-  assert.equal(byKey["fillPct"]?.status, "ok");
-  assert.equal(byKey["autonomyDays"]?.value, 60);
-  assert.equal(byKey["autonomyDays"]?.status, "ok");
-  // cai 2000 m³ em 7 dias; 6000 m³ restantes -> 21 dias
-  assert.equal(insight.projection?.reachesAt, daysAfter(7 + 21).toISOString());
+  const ind = byKey(insight);
+  assert.equal(ind["fillPct"]?.value, 60);
+  assert.equal(ind["fillPct"]?.status, "ok");
+  assert.equal(ind["autonomyDays"]?.value, 60);
+  assert.equal(ind["autonomyDays"]?.status, "ok");
+  // 6000 m³ / 100 m³ por dia = 60 dias ≈ 2,0 meses, independentemente da queda observada (2000 m³ em 7 dias)
+  assert.equal(ind["monthsToEmpty"]?.value, 2);
+  assert.equal(ind["monthsToEmpty"]?.status, "warn");
+  assert.equal(insight.projection?.reachesAt, daysAfter(7 + 60).toISOString());
   assert.deepEqual(insight.events, []);
 });
 
-test("pool_capacity: capacidade padrão é o maior valor da série; tendência positiva não projeta", () => {
+test("pool_capacity: sem consumo configurado, esvaziamento e monthsToEmpty seguem a tendência", () => {
+  const insight = buildTypeInsight({
+    type: "pool_capacity",
+    areaHa: 1,
+    settings: { poolCapacityM3: 10000 },
+    series: series([8000, 6000], "m³"),
+  });
+  const ind = byKey(insight);
+  assert.equal(ind["autonomyDays"], undefined);
+  // cai 2000 m³ em 7 dias; 6000 m³ restantes -> 21 dias = 0,7 mês
+  assert.equal(ind["monthsToEmpty"]?.value, 0.7);
+  assert.equal(ind["monthsToEmpty"]?.status, "bad");
+  assert.equal(insight.projection?.reachesAt, daysAfter(7 + 21).toISOString());
+});
+
+test("pool_capacity: capacidade padrão é o maior valor da série; tendência positiva não projeta nem estima esvaziamento", () => {
   const insight = buildTypeInsight({ type: "pool_capacity", areaHa: 1, settings: {}, series: series([2000, 8000], "m³") });
-  assert.equal(insight.indicators.length, 1);
-  assert.equal(insight.indicators[0]?.value, 100);
+  const ind = byKey(insight);
+  assert.equal(ind["fillPct"]?.value, 100);
+  assert.equal(ind["monthsToEmpty"], undefined);
   assert.equal(insight.projection?.reachesAt, null);
+});
+
+test("pool_capacity: levelChangePct é informativo e vem da comparação mensal", () => {
+  const insight = buildTypeInsight({
+    type: "pool_capacity",
+    areaHa: 1,
+    settings: { poolCapacityM3: 10000 },
+    series: monthlySeriesOf([8000, 6000], "m³"),
+  });
+  const change = byKey(insight)["levelChangePct"];
+  assert.equal(change?.value, -25);
+  assert.equal(change?.status, "info");
+});
+
+test("monthKey: mês civil em America/Sao_Paulo, não em UTC", () => {
+  assert.equal(monthKey(new Date("2026-10-01T01:00:00Z")), "2026-09"); // 22h do dia 30/09 em Minas
+  assert.equal(monthKey(new Date("2026-10-27T13:00:00Z")), "2026-10");
+});
+
+test("addMonths: vira o ano nos dois sentidos", () => {
+  assert.equal(addMonths("2026-10", 3), "2027-01");
+  assert.equal(addMonths("2026-03", -7), "2025-08");
+});
+
+test("monthlySeries: duas leituras no mesmo mês, a última vence; meses sem leitura não aparecem", () => {
+  const points: SeriesPoint[] = [
+    { analysisId: "a", at: new Date("2026-08-05T13:00:00Z"), value: 100, unit: "u" },
+    { analysisId: "b", at: new Date("2026-08-28T13:00:00Z"), value: 120, unit: "u" },
+    { analysisId: "c", at: new Date("2026-10-28T13:00:00Z"), value: 90, unit: "u" },
+  ];
+  assert.deepEqual(monthlySeries(points), [
+    { month: "2026-08", at: "2026-08-28T13:00:00.000Z", value: 120, analysisId: "b" },
+    { month: "2026-10", at: "2026-10-28T13:00:00.000Z", value: 90, analysisId: "c" },
+  ]);
+});
+
+test("compareMonths: com mês anterior traz delta e deltaPct com 1 decimal", () => {
+  assert.deepEqual(compareMonths(monthlyOf([15000, 15415, 14900])), {
+    current: { month: "2026-05", value: 14900 },
+    previous: { month: "2026-04", value: 15415 },
+    delta: -515,
+    deltaPct: -3.3,
+  });
+});
+
+test("compareMonths: sem mês anterior deltas são null; sem leituras é null", () => {
+  assert.deepEqual(compareMonths(monthlyOf([42])), { current: { month: "2026-03", value: 42 }, previous: null, delta: null, deltaPct: null });
+  assert.equal(compareMonths([]), null);
+});
+
+test("compareMonths: previous.value = 0 deixa deltaPct null", () => {
+  assert.equal(compareMonths(monthlyOf([0, 10]))?.deltaPct, null);
+});
+
+test("forecastMonths: reta conhecida projeta os 3 meses seguintes", () => {
+  // 100, 110, 120 (mar, abr, mai) -> jun 130, jul 140, ago 150
+  assert.deepEqual(forecastMonths(monthlyOf([100, 110, 120])), [
+    { month: "2026-06", value: 130 },
+    { month: "2026-07", value: 140 },
+    { month: "2026-08", value: 150 },
+  ]);
+});
+
+test("forecastMonths: nunca negativo e [] com menos de 2 meses", () => {
+  assert.deepEqual(
+    forecastMonths(monthlyOf([30, 10])).map((p) => p.value),
+    [0, 0, 0],
+  );
+  assert.deepEqual(forecastMonths(monthlyOf([7])), []);
+  assert.deepEqual(forecastMonths([]), []);
+});
+
+test("eucalyptus_count: treeChangePct nos três status e ausente sem mês anterior", () => {
+  const statusFor = (values: readonly number[]): string | undefined =>
+    byKey(buildTypeInsight({ type: "eucalyptus_count", areaHa: 10, settings: {}, series: monthlySeriesOf(values, "árvores") }))[
+      "treeChangePct"
+    ]?.status;
+  assert.equal(statusFor([10000, 9900]), "ok"); // −1%
+  assert.equal(statusFor([10000, 9700]), "warn"); // −3%
+  assert.equal(statusFor([10000, 9400]), "bad"); // −6%
+  assert.equal(statusFor([10000]), undefined);
+});
+
+test("buildTypeInsight: monthly tem um item por mês lido e forecast 3 meses após o último", () => {
+  const insight = buildTypeInsight({ type: "eucalyptus_count", areaHa: 10, settings: {}, series: monthlySeriesOf([1, 2, 3, 4], "árvores") });
+  assert.deepEqual(
+    insight.monthly.map((m) => m.month),
+    ["2026-03", "2026-04", "2026-05", "2026-06"],
+  );
+  assert.deepEqual(
+    insight.forecast.map((f) => f.month),
+    ["2026-07", "2026-08", "2026-09"],
+  );
+});
+
+test("buildAlerts: frase de ação para queda de árvores, nível crítico e esvaziamento", () => {
+  // 9 ha: 14783 árvores dão 1643/ha, falhas de 1,5% (ok); só a queda mensal vira alerta
+  const talhao = buildTypeInsight({ type: "eucalyptus_count", areaHa: 9, settings: {}, series: monthlySeriesOf([15415, 14783], "árvores") });
+  const talhaoAlerts = buildAlerts({ name: "Talhão 7", type: "eucalyptus_count", insight: talhao, settings: {} });
+  assert.deepEqual(
+    talhaoAlerts.map((a) => a.message),
+    ["Talhão 7: perdeu 4,1% das árvores desde mar. Verificar em campo."],
+  );
+
+  const settings = { poolCapacityM3: 6000, irrigationM3PerDay: 80 };
+  const reservoir = buildTypeInsight({ type: "pool_capacity", areaHa: 1, settings, series: monthlySeriesOf([3000, 960], "m³") });
+  const alerts = buildAlerts({ name: "Reservatório Córrego Fundo", type: "pool_capacity", insight: reservoir, settings });
+  assert.deepEqual(
+    alerts.map((a) => [a.level, a.message]),
+    [
+      // autonomia em dias não vira alerta quando o esvaziamento em meses já diz o mesmo
+      ["bad", "Reservatório Córrego Fundo: 16% da capacidade. Reduzir irrigação ou planejar captação."],
+      ["bad", "Reservatório Córrego Fundo: esvazia em 0,4 mês no consumo atual. Reduzir irrigação ou planejar captação."],
+    ],
+  );
+});
+
+test("buildAlerts: indicador info ou ok não gera alerta", () => {
+  const insight = buildTypeInsight({ type: "eucalyptus_count", areaHa: 10, settings: {}, series: monthlySeriesOf([16000, 16100], "árvores") });
+  assert.deepEqual(buildAlerts({ name: "Talhão 12", type: "eucalyptus_count", insight, settings: {} }), []);
+});
+
+test("compareAlerts: bad antes de warn, ordem original dentro do mesmo nível", () => {
+  const alerts: PlotAlert[] = [
+    { level: "warn", type: "t", message: "w1" },
+    { level: "bad", type: "t", message: "b1" },
+    { level: "warn", type: "t", message: "w2" },
+    { level: "bad", type: "t", message: "b2" },
+  ];
+  assert.deepEqual(
+    [...alerts].sort(compareAlerts).map((a) => a.message),
+    ["b1", "b2", "w1", "w2"],
+  );
 });
 
 test("tipo desconhecido: só série, latest e tendência", () => {

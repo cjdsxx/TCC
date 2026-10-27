@@ -1,5 +1,12 @@
 import * as L from "leaflet";
 
+import type { PlotKind } from "./kinds";
+
+// Mesmos tons de --series-eucalyptus e --series-pool, um passo mais claros para contrastar com o satélite
+export const KIND_STROKE: Readonly<Record<PlotKind, string>> = { eucalyptus: "#3ddc97", reservoir: "#4cc9f0" };
+// Atenção e crítico sobrepõem a cor do tipo: o mapa mostra onde agir (legenda em MapLegend)
+export const STATUS_STROKE: Readonly<Record<"warn" | "bad", string>> = { warn: "#ffb703", bad: "#ff5a5a" };
+
 const ESRI_TILES = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
 const ESRI_ATTRIBUTION = "Imagens © Esri, Maxar, Earthstar Geographics";
 

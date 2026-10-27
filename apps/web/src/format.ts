@@ -88,6 +88,39 @@ export function projectionSentence(insights: TypeInsights): string {
   return "Sem tendência calculada para esta série.";
 }
 
+const integer = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
+const DECIMAL_UNITS: ReadonlySet<string> = new Set(["%", "meses", "ha"]);
+
+/** Número do painel mensal: inteiro para árvores e m³, até 1 decimal só para % e meses. */
+export function fmtMetric(value: number, unit: string): string {
+  const text = DECIMAL_UNITS.has(unit) ? number.format(value) : integer.format(value);
+  return unit === "%" ? `${text}%` : unit === "" ? text : `${text} ${unit}`;
+}
+
+export interface Delta {
+  readonly value: number;
+  readonly unit: string;
+  /** Variação em %, mostrada entre parênteses quando o valor principal não é em %. */
+  readonly pct?: number | null;
+  /** Mês de referência já formatado ("set."). */
+  readonly vsMonth: string;
+}
+
+/** "▲ +2,1%", "▼ −310 m³", "sem mudança". Sinal de menos tipográfico (U+2212). */
+export function fmtDelta(value: number, unit: string): string {
+  const rounded = DECIMAL_UNITS.has(unit) ? Math.round(value * 10) / 10 : Math.round(value);
+  if (rounded === 0) return "sem mudança";
+  return `${rounded > 0 ? "▲ +" : "▼ −"}${fmtMetric(Math.abs(rounded), unit)}`;
+}
+
+/** "▼ −310 m³ (−5,2%) vs set." */
+export function fmtDeltaLine({ value, unit, pct, vsMonth }: Delta): string {
+  const main = fmtDelta(value, unit);
+  if (main === "sem mudança") return `${main} vs ${vsMonth}`;
+  const extra = unit !== "%" && typeof pct === "number" ? ` (${pct > 0 ? "+" : "−"}${fmtMetric(Math.abs(pct), "%")})` : "";
+  return `${main}${extra} vs ${vsMonth}`;
+}
+
 const dayMonth = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit" });
 
 /** "03/09": para períodos curtos dentro do mesmo ano. */

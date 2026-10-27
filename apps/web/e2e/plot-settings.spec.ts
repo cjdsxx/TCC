@@ -31,7 +31,7 @@ test.describe("Configurações da área", () => {
     await expect
       .poll(async () => (await listPlots(request)).find((p) => p.id === plot.id)?.settings?.expectedTreesPerHa)
       .toBe(1000);
-    await expect(panel.getByText("Falhas de plantio", { exact: true })).toBeVisible();
-    await expect(panel.getByText("1.000 árvores/ha", { exact: true })).toBeVisible();
+    await expect(panel.getByRole("group", { name: "Falhas de plantio" })).toBeVisible();
+    await expect(panel.getByRole("group", { name: "Densidade planejada" })).toContainText("1.000 árvores/ha");
   });
 });

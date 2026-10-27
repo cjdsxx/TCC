@@ -10,6 +10,7 @@ import { PlotChips } from "../PlotChips";
 import { PlotPanel } from "../PlotPanel";
 import { analysesQuery, insightsQuery, plotsQuery, typesQuery } from "../queries";
 import { UploadForm } from "../UploadForm";
+import { usePlotStatuses } from "../usePlotStatuses";
 
 interface MapPlotsViewProps {
   readonly selectedPlotId: string | null;
@@ -75,6 +76,7 @@ export function MapPlotsView({ selectedPlotId, onSelectPlot, onOpenAnalysis }: M
   });
 
   const plotList = plots.data ?? [];
+  const statusById = usePlotStatuses(plotList);
   const selectedPlot = plotList.find((p) => p.id === selectedPlotId) ?? null;
   // Derivado: se o id clicado não pertence ao talhão atual, cai na mais recente concluída
   const overlayAnalysis = pickOverlayAnalysis(analyses.data ?? [], overlayAnalysisId);
@@ -105,7 +107,7 @@ export function MapPlotsView({ selectedPlotId, onSelectPlot, onOpenAnalysis }: M
 
       <div className="map-layout">
         <div className="map-column">
-          <MapView plots={plotList} selectedId={selectedPlotId} onSelect={onSelectPlot} onCreate={createPlot.mutate} isCreating={createPlot.isPending} overlay={isOverlayVisible ? overlay : null} />
+          <MapView plots={plotList} selectedId={selectedPlotId} onSelect={onSelectPlot} onCreate={createPlot.mutate} isCreating={createPlot.isPending} overlay={isOverlayVisible ? overlay : null} statusById={statusById} />
           <PlotChips plots={plotList} selectedId={selectedPlotId} onToggle={(id) => onSelectPlot(id === selectedPlotId ? null : id)} />
         </div>
 

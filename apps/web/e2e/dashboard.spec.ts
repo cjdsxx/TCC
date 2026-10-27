@@ -16,32 +16,36 @@ test.describe("Painel", () => {
     await deletePlot(request, reservoir.id);
   });
 
-  test("separa reservatórios e eucalipto, com alertas no topo", async ({ page }) => {
+  test("alertas no topo, depois Eucalipto e Reservatórios com uma linha por área", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: "Painel" })).toBeVisible();
 
-    await expect(page.getByRole("heading", { level: 2 }).first()).toHaveText("Alertas");
-    await expect(page.getByRole("heading", { level: 2, name: "Reservatórios" })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2, name: "Eucalipto" })).toBeVisible();
+    const sections = page.getByRole("heading", { level: 2 });
+    await expect(sections.nth(0)).toHaveText("Alertas");
+    await expect(sections.nth(1)).toHaveText("Eucalipto");
+    await expect(sections.nth(2)).toHaveText("Reservatórios");
 
-    const reservoirs = page.getByRole("list", { name: "Nível de cada reservatório" });
-    const item = reservoirs.getByRole("listitem").filter({ has: page.getByRole("heading", { level: 3, name: reservoir.name }) });
-    await expect(item.getByText("Sem análises concluídas.")).toBeVisible();
-    await expect(reservoirs.getByRole("heading", { name: eucalyptus.name })).toHaveCount(0);
+    const talhoes = page.getByRole("table", { name: "Talhões de eucalipto" });
+    const talhaoRow = talhoes.getByRole("row").filter({ has: page.getByRole("rowheader", { name: eucalyptus.name }) });
+    await expect(talhaoRow.getByText("Sem leituras ainda.")).toBeVisible();
+    await expect(talhoes.getByRole("rowheader", { name: reservoir.name })).toHaveCount(0);
+    await expect(page.getByRole("group", { name: "Árvores nos talhões" })).toBeVisible();
+    await expect(page.getByRole("group", { name: "Madeira estimada" })).toBeVisible();
 
-    const table = page.getByRole("table", { name: "Talhões de eucalipto" });
-    const row = table.getByRole("row").filter({ has: page.getByRole("rowheader", { name: eucalyptus.name }) });
-    await expect(row.getByText("Sem análises concluídas.")).toBeVisible();
-    await expect(page.getByText("Produção estimada de madeira", { exact: true })).toBeVisible();
+    const reservatorios = page.getByRole("table", { name: "Reservatórios" });
+    const reservoirRow = reservatorios.getByRole("row").filter({ has: page.getByRole("rowheader", { name: reservoir.name }) });
+    await expect(reservoirRow.getByText("Sem leituras ainda.")).toBeVisible();
+    await expect(page.getByRole("group", { name: "Nível total dos reservatórios" })).toBeVisible();
   });
 
-  test("Ver no mapa abre a vista do mapa com a área selecionada", async ({ page }) => {
+  test("Ver área abre o mapa com a área selecionada", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: `Ver ${reservoir.name} no mapa` }).click();
+    await page.getByRole("button", { name: `Ver ${reservoir.name}`, exact: true }).first().click();
 
     await expect(page.getByRole("heading", { level: 1, name: "Mapa e áreas" })).toBeVisible();
     const panel = plotPanel(page, reservoir.name);
     await expect(panel.getByRole("heading", { level: 2, name: reservoir.name })).toBeVisible();
     await expect(panel.getByText("Reservatório", { exact: true })).toBeVisible();
+    await expect(page.getByRole("list", { name: "Legenda do mapa" })).toContainText("Crítico");
   });
 });

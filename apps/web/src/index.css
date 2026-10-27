@@ -1531,3 +1531,276 @@ td.num,
   padding-top: var(--space-4);
   border-top: 1px solid var(--line);
 }
+
+/* ---------- painel mensal (outubro de 2026) ---------- */
+
+/* Paleta categórica para várias áreas no mesmo gráfico: slots 2, 7 e 5 da paleta de
+   referência da skill dataviz, validados all-pairs junto com o azul e o verde das séries
+   (CVD ΔE >= 9 em claro e escuro). A primeira série é sempre a cor do tipo de área. */
+:root {
+  --cat-2: #eb6834;
+  --cat-3: #6250d6;
+  --cat-4: #e87ba4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cat-2: #d95926;
+    --cat-3: #9085e9;
+    --cat-4: #d55181;
+  }
+}
+
+.summary-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.summary-line strong {
+  font-weight: 600;
+}
+
+/* Número grande primeiro, contexto depois */
+.bignum {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  align-content: start;
+  min-width: 0;
+}
+
+.bignum dd {
+  margin: 0;
+}
+
+.bignum--tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  padding: var(--space-4) var(--space-5);
+}
+
+.bignum--card {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.bignum-label {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.bignum-value {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.bignum--hero .bignum-value {
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+.bignum--card .bignum-value {
+  font-size: 24px;
+}
+
+.bignum-unit {
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+
+.bignum-delta {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.bignum-status {
+  padding-top: 2px;
+}
+
+.bignum-note {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+/* Este mês vs mês anterior */
+.compare {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.compare-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.compare-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.compare-row .bignum--tile {
+  color: var(--ink-2);
+}
+
+.compare-row .bignum--hero {
+  flex: 1;
+  min-width: 220px;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-l);
+  background: var(--accent-soft);
+  border-left: 3px solid var(--series);
+}
+
+.compare-arrow {
+  font-size: 24px;
+  color: var(--ink-3);
+}
+
+.monthly-chart {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.legend-key--forecast {
+  border-top: 2px dashed var(--ink-3);
+}
+
+/* Alertas com frase de ação e botão */
+.alert {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+}
+
+
+.alert-body {
+  color: var(--ink);
+}
+
+.alert .btn {
+  color: inherit;
+}
+
+/* Ações da área: nova leitura por satélite ou imagem do mês */
+.panel-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3) var(--space-5);
+  align-items: start;
+}
+
+.panel-actions p {
+  margin-top: var(--space-1);
+}
+
+.upload-inline {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.upload-inline input[type="file"] {
+  max-width: 100%;
+  font-size: 12.5px;
+}
+
+/* Nível na tabela de reservatórios */
+.level-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.level-cell .level-bar {
+  width: 110px;
+  flex: none;
+}
+
+.overview td .gap-cell {
+  gap: 6px;
+}
+
+/* Legenda do mapa */
+.map-legend {
+  position: absolute;
+  right: var(--space-3);
+  bottom: 28px;
+  z-index: 1000;
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.map-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-legend-swatch {
+  width: 12px;
+  height: 12px;
+  border: 2px solid;
+  border-radius: 2px;
+}
+
+.legend-band {
+  width: 14px;
+  height: 10px;
+  margin-left: var(--space-2);
+  border-radius: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.monthly-table td:last-child {
+  white-space: normal;
+}
+
+/* No painel estreito da área os dois números ficam lado a lado com o hero menor */
+.compare-row .bignum--tile {
+  padding: var(--space-3) var(--space-4);
+}
+
+.compare-row .bignum--tile .bignum-value {
+  font-size: 20px;
+}
+
+.compare-row .bignum--hero {
+  min-width: 190px;
+}
+
+.compare-row .bignum--hero .bignum-value {
+  font-size: 32px;
+}
+
+.compare-arrow {
+  font-size: 20px;
+}
+
+.map-layout {
+  grid-template-columns: minmax(0, 3fr) minmax(360px, 2fr);
+}

@@ -8,6 +8,7 @@ import { ANALYSIS_TYPE_BY_KIND, KIND_LABEL } from "./kinds";
 import { PlotAnalysesList, type OverlayControl } from "./PlotAnalysesList";
 import { PlotSettingsForm } from "./PlotSettingsForm";
 import { PlotTypeSection } from "./PlotTypeSection";
+import { PlotUploadForm } from "./PlotUploadForm";
 import { ReservoirSection } from "./ReservoirSection";
 
 interface MutationState {
@@ -57,13 +58,17 @@ export function PlotPanel(props: PlotPanelProps) {
         </button>
       </div>
 
-      <div>
-        <button type="button" className="btn btn--primary" disabled={analyzeState.isPending} onClick={() => onAnalyze(analysisType)}>
-          {analyzeState.isPending ? "Capturando imagem..." : "Analisar pela imagem de satélite"}
-        </button>
+      <div className="panel-actions">
+        <div>
+          <button type="button" className="btn btn--primary" disabled={analyzeState.isPending} onClick={() => onAnalyze(analysisType)}>
+            {analyzeState.isPending ? "Capturando imagem..." : "Nova leitura"}
+          </button>
+          <p className="muted small">Captura a imagem de satélite de hoje e conta de novo.</p>
+        </div>
+        <PlotUploadForm plot={plot} />
         {analyzeState.error && (
           <p role="alert" className="error">
-            Não foi possível iniciar a análise: {analyzeState.error.message}
+            Não foi possível iniciar a leitura: {analyzeState.error.message}
           </p>
         )}
       </div>
@@ -73,11 +78,13 @@ export function PlotPanel(props: PlotPanelProps) {
       )}
 
       {insights && !hasData && (
-        <EmptyState title="Ainda sem resultados">Rode a primeira análise para começar a série histórica desta área.</EmptyState>
+        <EmptyState title="Ainda sem leituras">Faça a primeira leitura, por satélite ou enviando a imagem do mês, para começar o histórico desta área.</EmptyState>
       )}
 
-      {typeInsights && hasData && plot.kind === "reservoir" && <ReservoirSection plotId={plot.id} insights={typeInsights} />}
-      {typeInsights && hasData && plot.kind === "eucalyptus" && <PlotTypeSection type={analysisType} insights={typeInsights} />}
+      {typeInsights && hasData && plot.kind === "reservoir" && (
+        <ReservoirSection plotId={plot.id} name={plot.name} capacityM3={insights?.settings.poolCapacityM3 ?? null} insights={typeInsights} />
+      )}
+      {typeInsights && hasData && plot.kind === "eucalyptus" && <PlotTypeSection name={plot.name} type={analysisType} insights={typeInsights} />}
 
       <div className="panel-secondary">
         <PlotAnalysesList analyses={analyses.slice(0, 5)} overlay={overlay} onOpen={onOpenAnalysis} />

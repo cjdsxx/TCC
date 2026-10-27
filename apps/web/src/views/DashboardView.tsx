@@ -2,9 +2,11 @@ import { useQueries, useQuery } from "@tanstack/react-query";
 
 import type { Plot, PlotInsights } from "../api";
 import { EmptyState } from "../components/EmptyState";
+import { AlertList } from "../dashboard/AlertList";
 import { EucalyptusOverview } from "../dashboard/EucalyptusOverview";
 import { ReservoirsOverview } from "../dashboard/ReservoirsOverview";
-import { toEucalyptusRow, toReservoirRow } from "../dashboard/summary";
+import { latestMonth, toEucalyptusRow, toReservoirRow } from "../dashboard/summary";
+import { fmtMonthLong, monthName, nextMonth } from "../months";
 import { insightsQuery, plotsQuery } from "../queries";
 
 interface DashboardViewProps {
@@ -24,18 +26,24 @@ export function DashboardView({ onOpenPlot }: DashboardViewProps) {
   const byPlot = plotList.map((plot, i) => ({ plot, insights: insights[i]?.data ?? emptyInsights(plot) }));
   const reservoirs = byPlot.filter((p) => p.plot.kind === "reservoir").map((p) => toReservoirRow(p.insights));
   const eucalyptus = byPlot.filter((p) => p.plot.kind === "eucalyptus").map((p) => toEucalyptusRow(p.insights));
-  // O backend já prefixa a mensagem com o nome da área; aqui o nome vira a coluna própria.
-  const alerts = byPlot.flatMap(({ insights: i }) =>
-    i.alerts.map((a) => ({ ...a, plotName: i.name, plotId: i.plotId, message: a.message.replace(`${i.name}: `, "") })),
-  );
+  // O servidor já prefixa a mensagem com o nome da área; aqui o nome vira a coluna própria.
+  const alerts = byPlot.flatMap(({ insights: i }) => i.alerts.map((a) => ({ ...a, plotName: i.name, plotId: i.plotId, message: a.message.replace(`${i.name}: `, "") })));
   const insightsFailed = insights.some((q) => q.isError);
+  const month = latestMonth(byPlot.map((p) => p.insights));
 
   return (
     <>
       <header className="page-header">
         <div>
           <h1>Painel</h1>
-          <p>Talhões de eucalipto e reservatórios monitorados pela imagem de satélite.</p>
+          {month ? (
+            <p className="summary-line">
+              <strong>Resumo de {fmtMonthLong(month)}</strong>
+              <span className="muted">próxima leitura prevista: {monthName(nextMonth(month))}</span>
+            </p>
+          ) : (
+            <p>Uma leitura por área por mês: como está, o que mudou e para onde vai.</p>
+          )}
         </div>
       </header>
 
@@ -45,26 +53,7 @@ export function DashboardView({ onOpenPlot }: DashboardViewProps) {
         </p>
       )}
 
-      <section className="card" aria-labelledby="alerts-title">
-        <div className="card-head">
-          <h2 id="alerts-title">Alertas</h2>
-          <p>Indicadores fora do limite configurado em cada área.</p>
-        </div>
-        {alerts.length === 0 ? (
-          <EmptyState title={insightsFailed ? "Indicadores indisponíveis" : "Sem alertas"}>
-            {insightsFailed ? "O servidor de indicadores não respondeu. Tente novamente em instantes." : "Nenhuma área ultrapassou os limites configurados."}
-          </EmptyState>
-        ) : (
-          <ul className="alert-list">
-            {alerts.map((a) => (
-              <li key={`${a.plotId}-${a.type}-${a.message}`} className={`alert alert--${a.level}`}>
-                <span className="alert-plot">{a.plotName}</span>
-                <span>{a.message}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <AlertList alerts={alerts} unavailable={insightsFailed} onOpenPlot={onOpenPlot} />
 
       {plots.isSuccess && plotList.length === 0 ? (
         <EmptyState title="Nenhuma área ainda">Vá em “Mapa e áreas” e desenhe ou importe a primeira.</EmptyState>

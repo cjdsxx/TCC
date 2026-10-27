@@ -102,9 +102,11 @@ export const api = {
     request(plotId ? `/analyses?plotId=${encodeURIComponent(plotId)}` : "/analyses"),
   getAnalysis: (id: string): Promise<Analysis> => request(`/analyses/${id}`),
   deleteAnalysis: (id: string): Promise<void> => request(`/analyses/${id}`, { method: "DELETE" }),
-  createAnalysis: (input: { type: string; image: File }): Promise<Analysis> => {
+  /** Com `plotId`, a imagem vira a leitura mensal da área (o tipo deve ser o da área). */
+  createAnalysis: (input: { type: string; image: File; plotId?: string }): Promise<Analysis> => {
     const form = new FormData();
     form.append("type", input.type);
+    if (input.plotId) form.append("plotId", input.plotId);
     form.append("image", input.image);
     return request("/analyses", { method: "POST", body: form });
   },

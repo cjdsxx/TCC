@@ -1,0 +1,50 @@
+import { useId, type SubmitEvent } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+
+import { api, type Plot } from "./api";
+import { ANALYSIS_TYPE_BY_KIND } from "./kinds";
+
+interface PlotUploadFormProps {
+  readonly plot: Plot;
+}
+
+/** "Enviar imagem do mês": a foto do colega vira a leitura mensal desta área (o tipo é o da área). */
+export function PlotUploadForm({ plot }: PlotUploadFormProps) {
+  const queryClient = useQueryClient();
+  const inputId = useId();
+  const upload = useMutation({
+    mutationFn: api.createAnalysis,
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["analyses"] }),
+  });
+
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const image = new FormData(form).get("image");
+    if (!(image instanceof File) || image.size === 0) return;
+    upload.mutate({ type: ANALYSIS_TYPE_BY_KIND[plot.kind], image, plotId: plot.id });
+    form.reset();
+  };
+
+  return (
+    <form className="upload-inline" aria-label="Enviar imagem do mês" onSubmit={handleSubmit}>
+      <label className="field" htmlFor={inputId}>
+        Imagem do mês
+      </label>
+      <input id={inputId} name="image" type="file" accept="image/*" required />
+      <button type="submit" className="btn btn--small" disabled={upload.isPending}>
+        {upload.isPending ? "Enviando..." : "Enviar imagem do mês"}
+      </button>
+      {upload.isSuccess && (
+        <p className="muted small" role="status">
+          Imagem enviada. A leitura aparece em “Últimas análises” quando concluir.
+        </p>
+      )}
+      {upload.error && (
+        <p role="alert" className="error">
+          Não foi possível enviar a imagem: {upload.error.message}
+        </p>
+      )}
+    </form>
+  );
+}

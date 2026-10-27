@@ -11,7 +11,7 @@ import { z } from "zod";
 import { AdapterRegistry } from "./adapters.js";
 import { migrate, pool, toDto, type AnalysisRow } from "./db.js";
 import { adapterUrls, env } from "./env.js";
-import { registerPlotRoutes, removeImage } from "./plots.js";
+import { ANALYSIS_TYPE_BY_KIND, plotKindSchema, registerPlotRoutes, removeImage } from "./plots.js";
 import { makeHttpTileFetcher } from "./tiles.js";
 import { startWorker } from "./worker.js";
 
@@ -72,6 +72,18 @@ app.post("/api/analyses", async (req, reply) => {
   if (!image || image.buffer.length === 0) return reply.code(400).send({ error: "Imagem obrigatória" });
   if (!registry.has(parsed.data.type)) {
     return reply.code(400).send({ error: `Tipo de análise desconhecido: ${parsed.data.type}` });
+  }
+  if (parsed.data.plotId !== undefined) {
+    // Vinculada a uma área, a análise entra no histórico mensal dela: o tipo tem que bater com o kind
+    const plots = await pool.query<{ kind: string }>(`SELECT kind FROM plots WHERE id = $1`, [parsed.data.plotId]);
+    const plot = plots.rows[0];
+    if (!plot) return reply.code(404).send({ error: "Talhão não encontrado" });
+    const expectedType = ANALYSIS_TYPE_BY_KIND[plotKindSchema.parse(plot.kind)];
+    if (parsed.data.type !== expectedType) {
+      return reply
+        .code(400)
+        .send({ error: `Área do tipo ${plot.kind} só aceita análise ${expectedType}, recebido ${parsed.data.type}` });
+    }
   }
 
   const imagePath = join(uploadDir, `${randomUUID()}${extname(image.filename)}`);

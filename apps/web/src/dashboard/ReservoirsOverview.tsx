@@ -1,9 +1,10 @@
+import { BigNumber } from "../components/BigNumber";
 import { EmptyState } from "../components/EmptyState";
-import { Sparkline } from "../components/Sparkline";
-import { StatusBadge } from "../components/StatusBadge";
-import { MultiLineChart, type ChartSeries } from "../components/MultiLineChart";
-import { fmtDate, fmtNumber } from "../format";
-import { reservoirTotals, type ReservoirRow } from "./summary";
+import { MonthlyChart } from "../components/MonthlyChart";
+import { fmtNumber } from "../format";
+import { fmtMonthShort } from "../months";
+import { ReservoirTable } from "./ReservoirTable";
+import { sumComparisons, type ReservoirRow } from "./summary";
 
 interface ReservoirsOverviewProps {
   readonly rows: readonly ReservoirRow[];
@@ -16,43 +17,19 @@ const THRESHOLDS = [
   { value: 25, label: "25%: crítico abaixo" },
 ] as const;
 
-function ReservoirItem({ row, onOpen }: { readonly row: ReservoirRow; readonly onOpen: () => void }) {
-  const pct = row.fillPct;
-  const percentSeries = row.capacityM3 ? row.series.map((p) => (p.value / (row.capacityM3 ?? 1)) * 100) : [];
-  return (
-    <li className="level-row">
-      <div className="level-name">
-        <h3>{row.name}</h3>
-        {row.status && <StatusBadge kind="indicator" status={row.status} />}
-      </div>
-      {pct === null ? (
-        <p className="muted small level-bar-slot">Sem análises concluídas.</p>
-      ) : (
-        <div className="level-bar-slot">
-          <div className="level-bar" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)} aria-label={`Nível de ${row.name}`}>
-            <span className={`level-fill level-fill--${row.status ?? "info"}`} style={{ width: `${Math.min(pct, 100)}%` }} />
-          </div>
-          <span className="level-pct">{fmtNumber(pct)}%</span>
-        </div>
-      )}
-      <p className="small level-note">
-        {row.volumeM3 !== null && row.capacityM3 !== null && `${fmtNumber(row.volumeM3)} de ${fmtNumber(row.capacityM3)} m³. `}
-        {row.emptiesAt ? `Esvazia por volta de ${fmtDate(row.emptiesAt)}.` : pct !== null ? "Sem previsão de esvaziamento." : ""}
-      </p>
-      <Sparkline values={percentSeries} label={`Evolução do nível de ${row.name}`} />
-      <button type="button" className="btn btn--ghost btn--small" onClick={onOpen} aria-label={`Ver ${row.name} no mapa`}>
-        Ver no mapa
-      </button>
-    </li>
-  );
-}
-
 export function ReservoirsOverview({ rows, onOpenPlot }: ReservoirsOverviewProps) {
-  const totals = reservoirTotals(rows);
-  // Uma linha por reservatório, em percentual da capacidade; sem capacidade não há percentual
-  const levelSeries: ChartSeries[] = rows
-    .filter((r) => r.capacityM3 !== null && r.series.length > 1)
-    .map((r) => ({ id: r.plotId, name: r.name, points: r.series.map((p) => ({ t: p.t, value: (p.value / (r.capacityM3 ?? 1)) * 100 })) }));
+  const measured = rows.filter((r) => r.comparison !== null && r.capacityM3 !== null && r.capacityM3 > 0);
+  const volume = sumComparisons(measured.map((r) => ({ comparison: r.comparison, factor: 1 })));
+  const capacity = measured.reduce((sum, r) => sum + (r.capacityM3 ?? 0), 0);
+  const fillPct = volume.current !== null && capacity > 0 ? (volume.current / capacity) * 100 : null;
+  const low = measured.filter((r) => r.status === "warn" || r.status === "bad").length;
+  // Uma linha por reservatório, em percentual da capacidade, para caberem no mesmo eixo
+  const chartSeries = measured
+    .filter((r) => r.monthly.length > 0)
+    .map((r) => {
+      const pct = (v: number) => (v / (r.capacityM3 ?? 1)) * 100;
+      return { id: r.plotId, name: r.name, points: r.monthly.map((p) => ({ month: p.month, value: pct(p.value) })), forecast: r.forecast.map((p) => ({ month: p.month, value: pct(p.value) })) };
+    });
 
   return (
     <section className="overview" data-type="pool_capacity" aria-labelledby="reservoirs-title">
@@ -61,33 +38,30 @@ export function ReservoirsOverview({ rows, onOpenPlot }: ReservoirsOverviewProps
           <span className="type-dot" aria-hidden="true" />
           Reservatórios
         </h2>
-        <p className="muted small">Quanto de água há em cada reservatório e quando ele deve esvaziar no ritmo atual de irrigação.</p>
+        <p className="muted small">Quanto de água há em cada reservatório e em quantos meses ele esvazia no consumo configurado.</p>
       </div>
       {rows.length === 0 ? (
         <EmptyState title="Nenhum reservatório cadastrado">Desenhe ou importe um reservatório em “Mapa e áreas”.</EmptyState>
       ) : (
-        <div className="overview-grid">
-          <div className="card overview-total">
-            <dl className="hero-number">
-              <dt>Nível total dos reservatórios</dt>
-              <dd className="hero-value">{totals.fillPct === null ? "—" : `${fmtNumber(totals.fillPct)}%`}</dd>
-              <dd className="muted small">
-                {fmtNumber(totals.volumeM3)} de {fmtNumber(totals.capacityM3)} m³ somando {rows.length} {rows.length === 1 ? "reservatório" : "reservatórios"}
-              </dd>
-            </dl>
-            {levelSeries.length > 0 && (
-              <figure className="chart-figure">
-                <figcaption>Nível de cada reservatório ao longo do tempo</figcaption>
-                <MultiLineChart series={levelSeries} unit="%" domain={[0, 100]} thresholds={THRESHOLDS} height={230} />
-              </figure>
-            )}
+        <>
+          <div className="tiles">
+            <BigNumber
+              label="Nível total dos reservatórios"
+              value={fillPct}
+              unit="%"
+              delta={volume.delta !== null && volume.previousMonth !== null ? { value: volume.delta, unit: "m³", pct: volume.deltaPct, vsMonth: fmtMonthShort(volume.previousMonth) } : null}
+              note={volume.current === null ? undefined : `${fmtNumber(Math.round(volume.current))} de ${fmtNumber(capacity)} m³ somando ${measured.length} ${measured.length === 1 ? "reservatório" : "reservatórios"}`}
+            />
+            <BigNumber label="Abaixo de 50% da capacidade" value={measured.length === 0 ? null : low} unit={`de ${measured.length}`} status={low === 0 ? "ok" : measured.some((r) => r.status === "bad") ? "bad" : "warn"} note="reservatórios em atenção ou crítico neste mês" />
           </div>
-          <ul className="card level-list" aria-label="Nível de cada reservatório">
-            {rows.map((row) => (
-              <ReservoirItem key={row.plotId} row={row} onOpen={() => onOpenPlot(row.plotId)} />
-            ))}
-          </ul>
-        </div>
+          <ReservoirTable rows={rows} onOpenPlot={onOpenPlot} />
+          {chartSeries.length > 0 && (
+            <figure className="card chart-figure">
+              <figcaption>Nível de cada reservatório por mês (% da capacidade), com projeção dos próximos 3 meses</figcaption>
+              <MonthlyChart series={chartSeries} unit="%" domain={[0, 100]} thresholds={THRESHOLDS} height={240} />
+            </figure>
+          )}
+        </>
       )}
     </section>
   );

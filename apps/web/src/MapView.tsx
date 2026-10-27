@@ -4,15 +4,15 @@ import "leaflet/dist/leaflet.css";
 import type { FeatureCollection, Polygon } from "geojson";
 
 import type { Plot } from "./api";
+import type { PlotStatus } from "./dashboard/summary";
 import { DrawPlotForm } from "./DrawPlotForm";
 import type { PlotKind } from "./kinds";
-import { createBaseLayers } from "./mapLayers";
+import { createBaseLayers, KIND_STROKE, STATUS_STROKE } from "./mapLayers";
+import { MapLegend } from "./MapLegend";
 import type { MapOverlay } from "./overlay";
 
 const INITIAL_CENTER: L.LatLngTuple = [-17.79, -42.84]; // Norte de Itamarandiba, MG
-// Mesmos tons de --series-eucalyptus e --series-pool, um passo mais claros para contrastar com o satélite
-const KIND_STROKE: Readonly<Record<PlotKind, string>> = { eucalyptus: "#3ddc97", reservoir: "#4cc9f0" };
-const SELECTED_STROKE = "#ffd60a";
+const SELECTED_STROKE = "#ffffff";
 const INITIAL_ZOOM = 13;
 
 interface MapViewProps {
@@ -23,9 +23,11 @@ interface MapViewProps {
   readonly isCreating: boolean;
   /** PNG das detecções posicionado pelo bbox da captura; null esconde. */
   readonly overlay: MapOverlay | null;
+  /** Status por área; ausente enquanto os indicadores carregam (fica a cor do tipo). */
+  readonly statusById: ReadonlyMap<string, PlotStatus>;
 }
 
-export function MapView({ plots, selectedId, onSelect, onCreate, isCreating, overlay }: MapViewProps) {
+export function MapView({ plots, selectedId, onSelect, onCreate, isCreating, overlay, statusById }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const plotsLayerRef = useRef<L.GeoJSON | null>(null);
@@ -64,16 +66,21 @@ export function MapView({ plots, selectedId, onSelect, onCreate, isCreating, ove
     if (!map) return;
     plotsLayerRef.current?.remove();
     const kindById = new Map(plots.map((p) => [p.id, p.kind] as const));
+    const strokeOf = (id: string): string => {
+      const status = statusById.get(id);
+      return status === "warn" || status === "bad" ? STATUS_STROKE[status] : KIND_STROKE[kindById.get(id) ?? "eucalyptus"];
+    };
     const collection: FeatureCollection<Polygon, { id: string; name: string }> = {
       type: "FeatureCollection",
       features: plots.map((p) => ({ type: "Feature", id: p.id, properties: { id: p.id, name: p.name }, geometry: p.geometry })),
     };
     const layer = L.geoJSON(collection, {
-        style: (feature) => ({
-          color: feature?.properties.id === selectedId ? SELECTED_STROKE : KIND_STROKE[kindById.get(String(feature?.properties.id)) ?? "eucalyptus"],
-          weight: feature?.properties.id === selectedId ? 3 : 2,
-          fillOpacity: 0.15,
-        }),
+        // Selecionada: contorno branco grosso e preenchimento mais forte, a cor do status fica no preenchimento
+        style: (feature) => {
+          const id = String(feature?.properties.id);
+          const isSelected = id === selectedId;
+          return { color: isSelected ? SELECTED_STROKE : strokeOf(id), fillColor: strokeOf(id), weight: isSelected ? 4 : 2, fillOpacity: isSelected ? 0.35 : 0.15 };
+        },
         onEachFeature: (feature, featureLayer) => {
           featureLayer.bindTooltip(String(feature.properties.name));
           featureLayer.on("click", () => onSelect(String(feature.properties.id)));
@@ -90,7 +97,7 @@ export function MapView({ plots, selectedId, onSelect, onCreate, isCreating, ove
       map.fitBounds(layer.getBounds(), { padding: [40, 40], maxZoom: 15 });
     }
     fittedIdRef.current = selectedId;
-  }, [plots, selectedId, onSelect]);
+  }, [plots, selectedId, onSelect, statusById]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -121,6 +128,7 @@ export function MapView({ plots, selectedId, onSelect, onCreate, isCreating, ove
   return (
     <div className="map-wrapper">
       <div ref={containerRef} className="map" role="application" aria-label="Mapa das áreas" />
+      <MapLegend />
       {vertices === null && (
         <div className="map-controls">
           <button type="button" className="btn btn--primary" onClick={() => setVertices([])}>

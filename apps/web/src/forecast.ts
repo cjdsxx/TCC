@@ -1,6 +1,23 @@
-import type { PlotWeather, TypeInsights } from "./api";
+import type { PlotWeather, RainDay, TypeInsights } from "./api";
+import { monthOf } from "./months";
 
 const MS_PER_DAY = 86_400_000;
+
+export interface RainMonth {
+  readonly month: string;
+  readonly mm: number;
+}
+
+/** Chuva medida somada por mês (a previsão fica de fora). Meses em ordem crescente. */
+export function sumRainByMonth(daily: readonly RainDay[]): RainMonth[] {
+  const byMonth = new Map<string, number>();
+  for (const day of daily) {
+    if (day.forecast) continue;
+    const month = monthOf(day.date);
+    byMonth.set(month, (byMonth.get(month) ?? 0) + day.precipitationMm);
+  }
+  return [...byMonth].sort(([a], [b]) => a.localeCompare(b)).map(([month, mm]) => ({ month, mm }));
+}
 
 export interface ForecastDay {
   readonly date: string;

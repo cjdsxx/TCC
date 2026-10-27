@@ -19,6 +19,28 @@ export interface SeriesPoint {
   readonly unit: string;
 }
 
+/** Última leitura de cada mês (docs/design-painel-mensal.md). `month` é "YYYY-MM". */
+export interface MonthlyPoint {
+  readonly month: string;
+  readonly at: string;
+  readonly value: number;
+  readonly analysisId: string;
+}
+
+export interface MonthValue {
+  readonly month: string;
+  readonly value: number;
+}
+
+export interface Comparison {
+  readonly current: MonthValue;
+  /** Mês imediatamente anterior com leitura, ou null. */
+  readonly previous: MonthValue | null;
+  readonly delta: number | null;
+  /** Em %, null sem mês anterior ou com anterior = 0. */
+  readonly deltaPct: number | null;
+}
+
 export interface TypeInsights {
   readonly series: readonly SeriesPoint[];
   readonly latest: { readonly value: number; readonly unit: string; readonly at: string } | null;
@@ -27,6 +49,11 @@ export interface TypeInsights {
   readonly indicators: readonly Indicator[];
   /** Reservatório: intervalos entre análises consecutivas em que o volume subiu. */
   readonly events?: readonly RechargeEvent[];
+  /** Opcionais até o servidor publicar o contrato mensal. */
+  readonly monthly?: readonly MonthlyPoint[];
+  readonly comparison?: Comparison | null;
+  /** Próximos 3 meses por regressão linear sobre `monthly`; [] sem base. */
+  readonly forecast?: readonly MonthValue[];
 }
 
 export interface RechargeEvent {

@@ -70,9 +70,9 @@ export async function selectPlotChip(page: Page, plotName: string): Promise<Loca
   return panel;
 }
 
-/** Dispara a análise (o tipo vem do tipo da área) e espera a linha "Concluída" em "Últimas análises". */
+/** Dispara a leitura por satélite (o tipo vem do tipo da área) e espera a linha "Concluída" em "Últimas análises". */
 export async function runPlotAnalysis(panel: Locator, typeLabel: "Eucalipto" | "Reservatório", timeout: number): Promise<void> {
-  await panel.getByRole("button", { name: "Analisar pela imagem de satélite" }).click();
+  await panel.getByRole("button", { name: "Nova leitura" }).click();
   const recent = panel.getByRole("list", { name: "Últimas análises" });
   await expect(recent.getByRole("button", { name: new RegExp(`^${typeLabel}\\s+Status: Concluída`) })).toBeVisible({ timeout });
 }

@@ -2,56 +2,59 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { reservoirTotals, sumByDay, type ReservoirRow } from "./summary";
+import type { Comparison, PlotInsights } from "../insightTypes";
+import { average, latestMonth, plotStatus, sumComparisons, toReservoirRow } from "./summary";
 
-const day = (d: number, hour = 10) => Date.UTC(2026, 8, d, hour);
-
-test("sumByDay carrega o último valor de cada série e começa quando todas têm medida", () => {
-  const a = [
-    { t: day(1), value: 100 },
-    { t: day(8), value: 80 },
-  ];
-  const b = [
-    { t: day(3, 15), value: 50 },
-    { t: day(10), value: 70 },
-  ];
-  const total = sumByDay([a, b]);
-  assert.deepEqual(
-    total.map((p) => p.value),
-    [150, 130, 150], // dia 3: 100+50; dia 8: 80+50; dia 10: 80+70
-  );
-  assert.equal(new Date(total[0]?.t ?? 0).getUTCDate(), 3);
+const cmp = (current: number, previous: number | null, month = "2026-10"): Comparison => ({
+  current: { month, value: current },
+  previous: previous === null ? null : { month: "2026-09", value: previous },
+  delta: previous === null ? null : current - previous,
+  deltaPct: previous ? ((current - previous) / previous) * 100 : null,
 });
 
-test("sumByDay junta medidas do mesmo dia e ignora séries vazias", () => {
-  const total = sumByDay([[{ t: day(1, 8), value: 1 }, { t: day(1, 18), value: 2 }], []]);
-  assert.deepEqual(total.map((p) => p.value), [2]);
-  assert.deepEqual(sumByDay([]), []);
-});
-
-const row = (volume: number | null, capacity: number | null, series: ReservoirRow["series"] = []): ReservoirRow => ({
-  plotId: String(Math.random()),
-  name: "R",
-  volumeM3: volume,
-  capacityM3: capacity,
-  fillPct: null,
-  status: null,
-  emptiesAt: null,
-  series,
-});
-
-test("reservoirTotals: percentual total é soma dos volumes sobre soma das capacidades", () => {
-  const totals = reservoirTotals([
-    row(300, 1000, [{ t: day(1), value: 300 }]),
-    row(100, 200, [{ t: day(1), value: 100 }]),
-    row(null, null),
+test("sumComparisons soma o mês atual de todos e o Δ só de quem tem mês anterior", () => {
+  const total = sumComparisons([
+    { comparison: cmp(1000, 900), factor: 1 },
+    { comparison: cmp(500, null), factor: 1 },
+    { comparison: null, factor: 1 },
   ]);
-  assert.equal(totals.volumeM3, 400);
-  assert.equal(totals.capacityM3, 1200);
-  assert.ok(Math.abs((totals.fillPct ?? 0) - 33.33) < 0.01);
+  assert.equal(total.current, 1500);
+  assert.equal(total.previous, 900);
+  assert.equal(total.delta, 100);
+  assert.ok(Math.abs((total.deltaPct ?? 0) - 11.11) < 0.01);
+  assert.equal(total.month, "2026-10");
+  assert.equal(total.previousMonth, "2026-09");
 });
 
-test("reservoirTotals sem nenhum medido", () => {
-  const totals = reservoirTotals([row(null, null)]);
-  assert.equal(totals.fillPct, null);
+test("sumComparisons aplica o fator (madeira = árvores × m³ por árvore)", () => {
+  const total = sumComparisons([{ comparison: cmp(1000, 800), factor: 0.5 }]);
+  assert.equal(total.current, 500);
+  assert.equal(total.delta, 100);
+});
+
+test("sumComparisons sem leituras devolve tudo null", () => {
+  assert.deepEqual(sumComparisons([{ comparison: null, factor: 1 }]), { current: null, previous: null, delta: null, deltaPct: null, month: null, previousMonth: null });
+});
+
+const insights = (over: Partial<PlotInsights>): PlotInsights => ({ plotId: "p", name: "Área", areaHa: 1, settings: {}, byType: {}, alerts: [], ...over });
+
+test("plotStatus: pior alerta vence, sem alerta é ok", () => {
+  assert.equal(plotStatus(insights({})), "ok");
+  assert.equal(plotStatus(insights({ alerts: [{ level: "warn", type: "x", message: "" }] })), "warn");
+  assert.equal(plotStatus(insights({ alerts: [{ level: "warn", type: "x", message: "" }, { level: "bad", type: "x", message: "" }] })), "bad");
+});
+
+test("toReservoirRow usa a capacidade configurada ou o maior volume medido", () => {
+  const pool = { series: [], latest: null, trend: null, projection: null, indicators: [], monthly: [{ month: "2026-09", at: "", value: 800, analysisId: "a" }, { month: "2026-10", at: "", value: 600, analysisId: "b" }] };
+  assert.equal(toReservoirRow(insights({ byType: { pool_capacity: pool } })).capacityM3, 800);
+  assert.equal(toReservoirRow(insights({ settings: { poolCapacityM3: 5000 }, byType: { pool_capacity: pool } })).capacityM3, 5000);
+});
+
+test("average ignora null; latestMonth pega o mês mais recente entre as áreas", () => {
+  assert.equal(average([10, null, 20]), 15);
+  assert.equal(average([null]), null);
+  const a = insights({ byType: { eucalyptus_count: { series: [], latest: null, trend: null, projection: null, indicators: [], comparison: cmp(1, null, "2026-09") } } });
+  const b = insights({ byType: { pool_capacity: { series: [], latest: null, trend: null, projection: null, indicators: [], comparison: cmp(1, null, "2026-10") } } });
+  assert.equal(latestMonth([a, b]), "2026-10");
+  assert.equal(latestMonth([insights({})]), null);
 });

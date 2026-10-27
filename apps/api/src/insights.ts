@@ -19,6 +19,16 @@ export const DEFAULT_TREES_PER_HA = 1667;
  */
 export const DEFAULT_WOOD_VOLUME_PER_TREE_M3 = 0.14;
 const MS_PER_DAY = 86_400_000;
+/** Mês médio (365,25 / 12); converte dias de autonomia em meses até esvaziar. */
+const DAYS_PER_MONTH = 30.44;
+const FORECAST_MONTHS = 3;
+/**
+ * As leituras são mensais e a fazenda fica em Minas Gerais: o mês de uma leitura é o mês civil
+ * em America/Sao_Paulo, não em UTC. Uma análise às 23h do dia 31 (02h UTC do dia 1º) fica no mês certo.
+ */
+const MONTH_KEY_FORMAT = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit" });
+const MONTH_ABBR_FORMAT = new Intl.DateTimeFormat("pt-BR", { month: "short", timeZone: "UTC" });
+const NUMBER_FORMAT = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
 
 export interface TrendPoint {
   readonly at: Date;
@@ -46,11 +56,34 @@ export interface Indicator {
   readonly hint: string;
 }
 
+/** Última leitura de cada mês civil (fuso America/Sao_Paulo), em ordem crescente de mês. */
+export interface MonthlyPoint {
+  readonly month: string; // YYYY-MM
+  readonly at: string;
+  readonly value: number;
+  readonly analysisId: string;
+}
+
+export interface MonthComparison {
+  readonly current: { month: string; value: number };
+  readonly previous: { month: string; value: number } | null;
+  readonly delta: number | null;
+  readonly deltaPct: number | null;
+}
+
+export interface ForecastPoint {
+  readonly month: string;
+  readonly value: number;
+}
+
 export interface TypeInsight {
   readonly series: readonly { analysisId: string; at: string; value: number; unit: string }[];
   readonly latest: { value: number; unit: string; at: string } | null;
   readonly trend: { perDay: number } | null;
   readonly projection: { targetValue: number; targetLabel: string; reachesAt: string | null } | null;
+  readonly monthly: readonly MonthlyPoint[];
+  readonly comparison: MonthComparison | null;
+  readonly forecast: readonly ForecastPoint[];
   readonly indicators: readonly Indicator[];
   readonly events?: readonly RefillEvent[];
 }
@@ -69,27 +102,41 @@ export interface TypeInsightInput {
   readonly series: readonly SeriesPoint[];
 }
 
-/** Regressão linear simples; x em dias desde o primeiro ponto, intercept é o valor da reta em x = 0. */
-export function linearTrend(points: readonly TrendPoint[]): Trend | null {
-  const first = points[0];
-  if (!first || points.length < 2) return null;
+export interface PlotAlert {
+  readonly level: "warn" | "bad";
+  readonly type: string;
+  readonly message: string;
+}
 
-  const xs = points.map((p) => (p.at.getTime() - first.at.getTime()) / MS_PER_DAY);
-  const n = points.length;
+/** Mínimos quadrados sobre pares (x, y). `null` com menos de 2 pontos ou todos no mesmo x. */
+function fitLine(xs: readonly number[], ys: readonly number[]): { slope: number; intercept: number } | null {
+  const n = xs.length;
+  if (n < 2) return null;
   const meanX = xs.reduce((sum, x) => sum + x, 0) / n;
-  const meanY = points.reduce((sum, p) => sum + p.value, 0) / n;
+  const meanY = ys.reduce((sum, y) => sum + y, 0) / n;
 
   let sxx = 0;
   let sxy = 0;
   for (let i = 0; i < n; i++) {
     const dx = xs[i]! - meanX;
     sxx += dx * dx;
-    sxy += dx * (points[i]!.value - meanY);
+    sxy += dx * (ys[i]! - meanY);
   }
   if (sxx === 0) return null;
 
-  const perDay = sxy / sxx;
-  return { perDay, intercept: meanY - perDay * meanX };
+  const slope = sxy / sxx;
+  return { slope, intercept: meanY - slope * meanX };
+}
+
+/** Regressão linear simples; x em dias desde o primeiro ponto, intercept é o valor da reta em x = 0. */
+export function linearTrend(points: readonly TrendPoint[]): Trend | null {
+  const first = points[0];
+  if (!first) return null;
+  const line = fitLine(
+    points.map((p) => (p.at.getTime() - first.at.getTime()) / MS_PER_DAY),
+    points.map((p) => p.value),
+  );
+  return line ? { perDay: line.slope, intercept: line.intercept } : null;
 }
 
 /** Extrapola a inclinação a partir do último ponto observado. `null` se a reta não leva ao alvo no futuro. */
@@ -102,28 +149,89 @@ export function projectWhen(trend: Trend, lastPoint: TrendPoint, target: number)
 
 const round1 = (value: number): number => Math.round(value * 10) / 10;
 
+export const monthKey = (at: Date): string => MONTH_KEY_FORMAT.format(at);
+
+/** Soma `n` meses a uma chave YYYY-MM. */
+export function addMonths(month: string, n: number): string {
+  const [year, mon] = month.split("-").map(Number) as [number, number];
+  const total = year * 12 + (mon - 1) + n;
+  return `${Math.floor(total / 12)}-${String((total % 12) + 1).padStart(2, "0")}`;
+}
+
+/** "2026-09" → "set." */
+export const monthAbbr = (month: string): string => MONTH_ABBR_FORMAT.format(new Date(`${month}-15T12:00:00Z`));
+
+/** Última leitura de cada mês; a série já vem em ordem cronológica, então a última inserida vence. */
+export function monthlySeries(series: readonly SeriesPoint[]): MonthlyPoint[] {
+  const byMonth = new Map<string, MonthlyPoint>();
+  for (const p of series) {
+    const month = monthKey(p.at);
+    byMonth.set(month, { month, at: p.at.toISOString(), value: p.value, analysisId: p.analysisId });
+  }
+  return [...byMonth.values()].sort((a, b) => a.month.localeCompare(b.month));
+}
+
+const pick = (p: MonthlyPoint): { month: string; value: number } => ({ month: p.month, value: p.value });
+
+/**
+ * Mês mais recente contra o mês lido imediatamente antes dele. Se um mês foi pulado, compara com o
+ * último lido; `previous.month` diz qual foi.
+ */
+export function compareMonths(monthly: readonly MonthlyPoint[]): MonthComparison | null {
+  const current = monthly[monthly.length - 1];
+  if (!current) return null;
+  const previous = monthly[monthly.length - 2];
+  if (!previous) return { current: pick(current), previous: null, delta: null, deltaPct: null };
+  const delta = current.value - previous.value;
+  return {
+    current: pick(current),
+    previous: pick(previous),
+    delta,
+    deltaPct: previous.value === 0 ? null : round1((delta / previous.value) * 100),
+  };
+}
+
+/** Regressão linear com x = índice do mês lido; próximos 3 meses após o último, nunca negativo. */
+export function forecastMonths(monthly: readonly MonthlyPoint[]): ForecastPoint[] {
+  const last = monthly[monthly.length - 1];
+  const line = fitLine(
+    monthly.map((_, i) => i),
+    monthly.map((p) => p.value),
+  );
+  if (!last || !line) return [];
+  return Array.from({ length: FORECAST_MONTHS }, (_, k) => {
+    const x = monthly.length + k;
+    return { month: addMonths(last.month, k + 1), value: Math.max(0, round1(line.intercept + line.slope * x)) };
+  });
+}
+
 export function buildTypeInsight(input: TypeInsightInput): TypeInsight {
   const { series } = input;
   const last = series[series.length - 1];
   const trend = linearTrend(series);
+  const monthly = monthlySeries(series);
+  const comparison = compareMonths(monthly);
 
   const base: TypeInsight = {
     series: series.map((p) => ({ analysisId: p.analysisId, at: p.at.toISOString(), value: p.value, unit: p.unit })),
     latest: last ? { value: last.value, unit: last.unit, at: last.at.toISOString() } : null,
     trend: trend ? { perDay: trend.perDay } : null,
     projection: null,
+    monthly,
+    comparison,
+    forecast: forecastMonths(monthly),
     indicators: [],
   };
   if (!last) return base;
 
   switch (input.type) {
     case "eucalyptus_count":
-      return { ...base, indicators: eucalyptusIndicators(last.value, input.areaHa, input.settings) };
+      return { ...base, indicators: eucalyptusIndicators(last.value, input.areaHa, input.settings, comparison) };
     case "pool_capacity":
       return {
         ...base,
-        indicators: poolIndicators(last.value, series, input.settings),
-        projection: poolProjection(trend, last),
+        indicators: poolIndicators(last.value, series, input.settings, trend, comparison),
+        projection: poolProjection(trend, last, input.settings),
         events: refillEvents(series),
       };
     default:
@@ -131,14 +239,14 @@ export function buildTypeInsight(input: TypeInsightInput): TypeInsight {
   }
 }
 
-function eucalyptusIndicators(trees: number, areaHa: number, settings: PlotSettings): Indicator[] {
+function eucalyptusIndicators(trees: number, areaHa: number, settings: PlotSettings, comparison: MonthComparison | null): Indicator[] {
   if (areaHa <= 0) return [];
   const treesPerHa = trees / areaHa;
   const expected = settings.expectedTreesPerHa ?? DEFAULT_TREES_PER_HA;
   const gapPct = ((expected - treesPerHa) / expected) * 100;
   const perTree = settings.woodVolumePerTreeM3 ?? DEFAULT_WOOD_VOLUME_PER_TREE_M3;
   const woodM3 = trees * perTree;
-  return [
+  const indicators: Indicator[] = [
     {
       key: "treesPerHa",
       label: "Árvores por hectare",
@@ -180,9 +288,34 @@ function eucalyptusIndicators(trees: number, areaHa: number, settings: PlotSetti
       hint: "Produção estimada de madeira dividida pela área do talhão.",
     },
   ];
+  const changePct = comparison?.deltaPct;
+  if (changePct !== null && changePct !== undefined) {
+    indicators.push({
+      key: "treeChangePct",
+      label: "Variação de árvores",
+      value: changePct,
+      unit: "%",
+      status: changePct >= -2 ? "ok" : changePct >= -5 ? "warn" : "bad",
+      hint: "Variação de árvores detectadas em relação ao mês anterior; queda pode indicar mortalidade, corte ou falha de detecção.",
+    });
+  }
+  return indicators;
 }
 
-function poolIndicators(volume: number, series: readonly SeriesPoint[], settings: PlotSettings): Indicator[] {
+/** Dias até esvaziar: pelo consumo configurado quando existe, senão pela tendência (só se estiver caindo). */
+function daysToEmpty(volume: number, settings: PlotSettings, trend: Trend | null): number | null {
+  if (settings.irrigationM3PerDay !== undefined) return volume / settings.irrigationM3PerDay;
+  if (trend && trend.perDay < 0) return volume / -trend.perDay;
+  return null;
+}
+
+function poolIndicators(
+  volume: number,
+  series: readonly SeriesPoint[],
+  settings: PlotSettings,
+  trend: Trend | null,
+  comparison: MonthComparison | null,
+): Indicator[] {
   const capacity = settings.poolCapacityM3 ?? Math.max(...series.map((p) => p.value));
   const indicators: Indicator[] = [];
   if (capacity > 0) {
@@ -196,8 +329,20 @@ function poolIndicators(volume: number, series: readonly SeriesPoint[], settings
       hint: "Volume atual em relação à capacidade total do reservatório.",
     });
   }
-  if (settings.irrigationM3PerDay !== undefined) {
-    const autonomyDays = volume / settings.irrigationM3PerDay;
+  const changePct = comparison?.deltaPct;
+  if (changePct !== null && changePct !== undefined) {
+    indicators.push({
+      key: "levelChangePct",
+      label: "Variação do volume",
+      value: changePct,
+      unit: "%",
+      status: "info",
+      hint: "Variação do volume em relação ao mês anterior; alta indica recarga, queda indica consumo maior que a entrada.",
+    });
+  }
+  const irrigation = settings.irrigationM3PerDay;
+  if (irrigation !== undefined) {
+    const autonomyDays = volume / irrigation;
     indicators.push({
       key: "autonomyDays",
       label: "Autonomia de irrigação",
@@ -207,12 +352,27 @@ function poolIndicators(volume: number, series: readonly SeriesPoint[], settings
       hint: "Dias de irrigação que o volume atual sustenta no consumo diário configurado.",
     });
   }
+  const days = daysToEmpty(volume, settings, trend);
+  if (days !== null) {
+    const months = days / DAYS_PER_MONTH;
+    indicators.push({
+      key: "monthsToEmpty",
+      label: "Meses até esvaziar",
+      value: round1(months),
+      unit: "meses",
+      status: months >= 3 ? "ok" : months >= 1 ? "warn" : "bad",
+      hint:
+        irrigation !== undefined
+          ? "Meses que o volume atual sustenta no consumo diário configurado; mesma base da autonomia em dias."
+          : "Meses até o volume chegar a zero mantendo a queda observada nas leituras; configure o consumo diário para estimar pelo uso real.",
+    });
+  }
   return indicators;
 }
 
-function poolProjection(trend: Trend | null, last: TrendPoint): TypeInsight["projection"] {
-  const falling = trend !== null && trend.perDay < 0;
-  const reachesAt = falling ? projectWhen(trend, last, 0) : null;
+function poolProjection(trend: Trend | null, last: TrendPoint, settings: PlotSettings): TypeInsight["projection"] {
+  const days = daysToEmpty(last.value, settings, trend);
+  const reachesAt = days !== null && days > 0 ? new Date(last.at.getTime() + days * MS_PER_DAY) : null;
   return { targetValue: 0, targetLabel: "Reservatório vazio", reachesAt: reachesAt?.toISOString() ?? null };
 }
 
@@ -226,3 +386,66 @@ export function refillEvents(series: readonly SeriesPoint[]): RefillEvent[] {
   }
   return events;
 }
+
+// ---- Alertas: "<nome>: <fato>. <ação>." ----
+
+type AlertLevel = PlotAlert["level"];
+
+/** Uma ação por (indicador, status). Indicador sem entrada aqui não vira alerta. */
+const ALERT_ACTIONS: Readonly<Record<string, Readonly<Record<AlertLevel, string>>>> = {
+  plantingGapPct: { warn: "Avaliar replantio nas falhas", bad: "Planejar replantio do talhão" },
+  treeChangePct: { warn: "Verificar em campo", bad: "Verificar em campo com urgência" },
+  fillPct: { warn: "Acompanhar o nível e priorizar a irrigação", bad: "Reduzir irrigação ou planejar captação" },
+  autonomyDays: { warn: "Revisar o consumo diário", bad: "Reduzir irrigação imediatamente" },
+  monthsToEmpty: { warn: "Planejar captação antes do fim do período", bad: "Reduzir irrigação ou planejar captação" },
+};
+
+const fmt = (value: number): string => NUMBER_FORMAT.format(value);
+
+/** O fato em linguagem de produtor; `since` é o mês anterior abreviado ("set.") quando há comparação. */
+function alertFact(ind: Indicator, since: string | null, byConsumption: boolean): string {
+  switch (ind.key) {
+    case "plantingGapPct":
+      return `${fmt(ind.value)}% de falhas de plantio`;
+    case "treeChangePct":
+      return `perdeu ${fmt(Math.abs(ind.value))}% das árvores${since ? ` desde ${since}` : ""}`;
+    case "fillPct":
+      return `${fmt(ind.value)}% da capacidade`;
+    case "autonomyDays":
+      return `autonomia de ${fmt(ind.value)} dias no consumo atual`;
+    case "monthsToEmpty":
+      return `esvazia em ${fmt(ind.value)} ${ind.value <= 1 ? "mês" : "meses"} ${byConsumption ? "no consumo atual" : "na tendência atual"}`;
+    default:
+      return `${ind.label.toLowerCase()} em ${fmt(ind.value)} ${ind.unit}`;
+  }
+}
+
+export interface BuildAlertsInput {
+  readonly name: string;
+  readonly type: string;
+  readonly insight: TypeInsight;
+  readonly settings: PlotSettings;
+}
+
+export function buildAlerts({ name, type, insight, settings }: BuildAlertsInput): PlotAlert[] {
+  const since = insight.comparison?.previous ? monthAbbr(insight.comparison.previous.month) : null;
+  const byConsumption = settings.irrigationM3PerDay !== undefined;
+  const alerts: PlotAlert[] = [];
+  // Autonomia em dias e esvaziamento em meses são o mesmo fato em unidades diferentes: um alerta basta
+  const hasMonthsToEmpty = insight.indicators.some((ind) => ind.key === "monthsToEmpty");
+  for (const ind of insight.indicators) {
+    if (ind.status !== "warn" && ind.status !== "bad") continue;
+    if (ind.key === "autonomyDays" && hasMonthsToEmpty) continue;
+    const action = ALERT_ACTIONS[ind.key]?.[ind.status];
+    if (!action) continue;
+    const fact = alertFact(ind, since, byConsumption);
+    // "desde set." já termina em ponto
+    alerts.push({ level: ind.status, type, message: `${name}: ${fact}${fact.endsWith(".") ? "" : "."} ${action}.` });
+  }
+  return alerts;
+}
+
+const LEVEL_RANK: Readonly<Record<AlertLevel, number>> = { bad: 0, warn: 1 };
+
+/** Mais grave primeiro; `Array.prototype.sort` é estável, então a ordem original vale dentro do mesmo nível. */
+export const compareAlerts = (a: PlotAlert, b: PlotAlert): number => LEVEL_RANK[a.level] - LEVEL_RANK[b.level];

@@ -17,6 +17,10 @@ paths:
   /analyses:
     post:
       summary: Envia uma imagem para análise. Retorna imediatamente com o id do job.
+      description: |
+        Com `plotId`, a análise fica vinculada à área e entra no histórico mensal dela (a leitura do mês é a
+        última análise concluída no mês). Nesse caso `type` tem que ser o tipo aceito pelo kind da área
+        (eucalyptus → eucalyptus_count; reservoir → pool_capacity).
       requestBody:
         content:
           multipart/form-data:
@@ -26,7 +30,7 @@ paths:
               properties:
                 type: { type: string }
                 image: { type: string, format: binary }
-                plotId: { type: string, format: uuid }
+                plotId: { type: string, format: uuid, description: Área à qual a leitura pertence (opcional) }
                 params: { type: string }
       responses:
         "202":
@@ -34,6 +38,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Analysis"
+        "400":
+          description: Campos inválidos, imagem ausente, tipo desconhecido ou incompatível com o kind da área
+        "404":
+          description: plotId informado mas a área não existe
     get:
       summary: Lista análises
       parameters:
@@ -144,7 +152,11 @@ paths:
           description: Talhão não encontrado
   /plots/{id}/insights:
     get:
-      summary: Série histórica, tendência, projeção e indicadores por tipo de análise do talhão
+      summary: Série histórica, leituras mensais, comparação com o mês anterior, projeção, indicadores e alertas por tipo de análise do talhão
+      description: |
+        Cadência mensal: `monthly` tem a última análise concluída de cada mês civil (fuso America/Sao_Paulo),
+        `comparison` compara o mês mais recente com o mês lido imediatamente antes e `forecast` projeta os
+        3 meses seguintes por regressão linear sobre `monthly`.
       parameters:
         - in: path
           name: id
@@ -259,15 +271,52 @@ components:
       type: object
       required: [key, label, value, unit, status, hint]
       properties:
-        key: { type: string, examples: [treesPerHa, plantingGapPct, woodVolumeM3, woodVolumePerHa, fillPct, autonomyDays] }
+        key:
+          type: string
+          description: |
+            Eucalipto: treesPerHa, expectedTreesPerHa, plantingGapPct, woodVolumeM3, woodVolumePerHa e
+            treeChangePct (variação de árvores vs mês anterior em %; ok ≥ −2, warn < −2, bad < −5; ausente sem mês anterior).
+            Reservatório: fillPct, levelChangePct (variação do volume vs mês anterior em %, info),
+            autonomyDays (só com irrigationM3PerDay) e monthsToEmpty (meses, 1 decimal; ok ≥ 3, warn ≥ 1, bad < 1;
+            pelo consumo configurado quando existe, senão pela tendência de queda; ausente se o volume não cai).
+          examples: [treesPerHa, plantingGapPct, treeChangePct, woodVolumeM3, fillPct, levelChangePct, autonomyDays, monthsToEmpty]
         label: { type: string }
         value: { type: number }
         unit: { type: string }
         status: { type: string, enum: [ok, warn, bad, info] }
         hint: { type: string, description: Uma frase explicando o que o número significa para o produtor }
+    MonthlyPoint:
+      type: object
+      description: Última análise concluída do mês civil (America/Sao_Paulo)
+      required: [month, at, value, analysisId]
+      properties:
+        month: { type: string, pattern: "^\\d{4}-\\d{2}$", examples: ["2026-10"] }
+        at: { type: string, format: date-time }
+        value: { type: number }
+        analysisId: { type: string, format: uuid }
+    MonthComparison:
+      type: object
+      required: [current, previous, delta, deltaPct]
+      properties:
+        current:
+          type: object
+          required: [month, value]
+          properties:
+            month: { type: string }
+            value: { type: number }
+        previous:
+          type: object
+          nullable: true
+          description: Mês lido imediatamente antes do atual (se um mês foi pulado, é o último com leitura); null se só há um mês
+          required: [month, value]
+          properties:
+            month: { type: string }
+            value: { type: number }
+        delta: { type: number, nullable: true, description: current − previous, na unidade da série }
+        deltaPct: { type: number, nullable: true, description: Em %, 1 decimal; null sem previous ou com previous.value = 0 }
     TypeInsight:
       type: object
-      required: [series, latest, trend, projection, indicators]
+      required: [series, latest, trend, projection, monthly, comparison, forecast, indicators]
       properties:
         series:
           type: array
@@ -296,11 +345,33 @@ components:
         projection:
           type: object
           nullable: true
+          description: |
+            Só pool_capacity. reachesAt = latest.at + latest.value / irrigationM3PerDay dias quando o consumo está
+            configurado (mesma base de autonomyDays e monthsToEmpty); sem consumo, pela tendência de queda; null se não cai.
           required: [targetValue, targetLabel, reachesAt]
           properties:
             targetValue: { type: number }
             targetLabel: { type: string }
             reachesAt: { type: string, format: date-time, nullable: true }
+        monthly:
+          type: array
+          description: Última leitura de cada mês com análise, em ordem crescente de mês; meses sem leitura não aparecem
+          items:
+            $ref: "#/components/schemas/MonthlyPoint"
+        comparison:
+          allOf:
+            - $ref: "#/components/schemas/MonthComparison"
+          nullable: true
+          description: null sem leituras
+        forecast:
+          type: array
+          description: Próximos 3 meses após o último de `monthly`, por regressão linear com x = índice do mês; nunca negativo; [] com menos de 2 meses
+          items:
+            type: object
+            required: [month, value]
+            properties:
+              month: { type: string, examples: ["2026-11"] }
+              value: { type: number }
         indicators:
           type: array
           items:
@@ -365,13 +436,20 @@ components:
             $ref: "#/components/schemas/TypeInsight"
         alerts:
           type: array
+          description: Um por indicador warn/bad, ordenados por gravidade (bad antes de warn)
           items:
             type: object
             required: [level, type, message]
             properties:
               level: { type: string, enum: [warn, bad] }
               type: { type: string }
-              message: { type: string }
+              message:
+                type: string
+                description: |
+                  "<nome>: <fato>. <ação>." Valor com no máximo 1 decimal em pt-BR; quando há comparação, o mês anterior abreviado.
+                examples:
+                  - "Talhão 7: perdeu 3% das árvores desde set. Verificar em campo."
+                  - "Reservatório Córrego Fundo: esvazia em 0,9 mês no consumo atual. Reduzir irrigação ou planejar captação."
     AnalysisParams:
       type: object
       nullable: true

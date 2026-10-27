@@ -1,27 +1,30 @@
 import type { TypeInsights } from "./api";
-import { IndicatorList } from "./components/IndicatorList";
-import { SeriesChart } from "./components/SeriesChart";
-import { fmtDate, fmtValue, projectionSentence, typeLabel } from "./format";
+import { IndicatorGrid } from "./components/IndicatorGrid";
+import { fmtDate, fmtMetric, typeLabel } from "./format";
+import { MonthlySection } from "./MonthlySection";
 
 interface PlotTypeSectionProps {
+  readonly name: string;
   readonly type: string;
   readonly insights: TypeInsights;
 }
 
-const WOOD_KEYS: ReadonlySet<string> = new Set(["woodVolumeM3", "woodVolumePerHa"]);
+/** Madeira fica no destaque; a variação mensal fica no bloco de comparação. */
+const SHOWN_ELSEWHERE: ReadonlySet<string> = new Set(["woodVolumeM3", "woodVolumePerHa", "treeChangePct"]);
 
-export function PlotTypeSection({ type, insights }: PlotTypeSectionProps) {
+export function PlotTypeSection({ name, type, insights }: PlotTypeSectionProps) {
   const { latest, indicators } = insights;
   const wood = indicators.find((i) => i.key === "woodVolumeM3");
   const woodPerHa = indicators.find((i) => i.key === "woodVolumePerHa");
+  const change = indicators.find((i) => i.key === "treeChangePct");
 
   return (
     <section className="type-section" data-type={type} aria-label={typeLabel(type)}>
       {wood && (
         <div className="highlight" role="group" aria-label={wood.label}>
           <span className="highlight-label">{wood.label}</span>
-          <span className="highlight-value">{fmtValue(wood.value, wood.unit)}</span>
-          {woodPerHa && <span className="highlight-note">{fmtValue(woodPerHa.value, woodPerHa.unit)}</span>}
+          <span className="highlight-value">{fmtMetric(wood.value, wood.unit)}</span>
+          {woodPerHa && <span className="highlight-note">{fmtMetric(woodPerHa.value, woodPerHa.unit)}</span>}
           <p className="highlight-hint">{wood.hint}</p>
         </div>
       )}
@@ -29,17 +32,23 @@ export function PlotTypeSection({ type, insights }: PlotTypeSectionProps) {
       <div className="type-section-head">
         <h3>
           <span className="type-dot" aria-hidden="true" />
-          {typeLabel(type)}
+          Árvores contadas
         </h3>
-        {latest && <span className="muted small">última análise em {fmtDate(latest.at)}</span>}
-        {latest && <span className="type-latest">{fmtValue(latest.value, latest.unit)}</span>}
+        {latest && <span className="muted small">última leitura em {fmtDate(latest.at)}</span>}
       </div>
 
-      <p className="projection">{projectionSentence(insights)}</p>
+      <MonthlySection
+        name={name}
+        insights={insights}
+        unit="árvores"
+        status={change?.status ?? null}
+        caption="Árvores contadas por mês, com projeção dos próximos 3 meses"
+        labels={{ up: "Mais árvores", down: "Menos árvores" }}
+        fromZero={false}
+      />
+      {change && <p className="muted small">{change.hint}</p>}
 
-      {insights.series.length > 0 && <SeriesChart type={type} insights={insights} />}
-
-      <IndicatorList indicators={indicators.filter((i) => !WOOD_KEYS.has(i.key))} />
+      <IndicatorGrid indicators={indicators} exclude={SHOWN_ELSEWHERE} />
     </section>
   );
 }
