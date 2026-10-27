@@ -16,14 +16,16 @@ test.describe("Painel", () => {
     await deletePlot(request, reservoir.id);
   });
 
-  test("alertas no topo, depois Eucalipto e Reservatórios com uma linha por área", async ({ page }) => {
+  test("uma aba por tipo de área, cada uma com seus alertas e uma linha por área", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: "Painel" })).toBeVisible();
 
+    const tabs = page.getByRole("tablist", { name: "Tipo de área" });
+    await expect(tabs.getByRole("tab", { name: /Eucalipto/ })).toHaveAttribute("aria-selected", "true");
     const sections = page.getByRole("heading", { level: 2 });
     await expect(sections.nth(0)).toHaveText("Alertas");
     await expect(sections.nth(1)).toHaveText("Eucalipto");
-    await expect(sections.nth(2)).toHaveText("Reservatórios");
+    await expect(page.getByRole("table", { name: "Reservatórios" })).toHaveCount(0);
 
     const talhoes = page.getByRole("table", { name: "Talhões de eucalipto" });
     const talhaoRow = talhoes.getByRole("row").filter({ has: page.getByRole("rowheader", { name: eucalyptus.name }) });
@@ -32,6 +34,9 @@ test.describe("Painel", () => {
     await expect(page.getByRole("group", { name: "Árvores nos talhões" })).toBeVisible();
     await expect(page.getByRole("group", { name: "Madeira estimada" })).toBeVisible();
 
+    await tabs.getByRole("tab", { name: /Reservatórios/ }).click();
+    await expect(tabs.getByRole("tab", { name: /Reservatórios/ })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("table", { name: "Talhões de eucalipto" })).toHaveCount(0);
     const reservatorios = page.getByRole("table", { name: "Reservatórios" });
     const reservoirRow = reservatorios.getByRole("row").filter({ has: page.getByRole("rowheader", { name: reservoir.name }) });
     await expect(reservoirRow.getByText("Sem leituras ainda.")).toBeVisible();
@@ -40,6 +45,7 @@ test.describe("Painel", () => {
 
   test("Ver área abre o mapa com a área selecionada", async ({ page }) => {
     await page.goto("/");
+    await page.getByRole("tab", { name: /Reservatórios/ }).click();
     await page.getByRole("button", { name: `Ver ${reservoir.name}`, exact: true }).first().click();
 
     await expect(page.getByRole("heading", { level: 1, name: "Mapa e áreas" })).toBeVisible();

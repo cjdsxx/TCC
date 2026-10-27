@@ -72,7 +72,7 @@ export function ReservoirTable({ rows, onOpenPlot }: ReservoirTableProps) {
                     </td>
                     <td className="num">
                       {w?.data ? (
-                        <span className="gap-cell">
+                        <span className="stack-cell">
                           {fmtNumber(w.data.next7Mm)} mm
                           {w.data.expectedGainNext7M3 !== null && <span className="muted small">+{fmtNumber(Math.round(w.data.expectedGainNext7M3))} m³</span>}
                         </span>
