@@ -85,6 +85,9 @@ components:
               h: { type: number }
               label: { type: string }
               score: { type: number }
+        source:
+          type: string
+          description: De onde veio o número (ex. "modelo", "parcelas anotadas (n=12)", "densidade de plantio de referência"). O painel exibe junto do resultado.
         overlay_png_base64:
           type: string
           description: Imagem de sobreposição com as detecções desenhadas, opcional

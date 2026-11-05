@@ -34,6 +34,7 @@ export interface AnalysisResult {
   };
   readonly detections?: readonly Detection[];
   readonly overlay_png_base64?: string;
+  readonly source?: string;
 }
 
 export interface Bbox {

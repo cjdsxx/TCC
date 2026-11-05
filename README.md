@@ -9,8 +9,9 @@ contracts/   OpenAPI: contrato dos adaptadores e da plataforma
 apps/api/    BFF em Fastify + TypeScript. Fila, worker, histórico
 apps/web/    Frontend React + Vite
 adapters/    Modelos de análise. Cada um é um processo HTTP que implementa contracts/adapter.openapi.yaml
-  eucalyptus/  Real: baseline OpenCV (ExG + Otsu + transformada de distância)
-  stub/        Simulado: resultado sintético determinístico (reservatório)
+  eucalyptus-marcelo/  Em uso: modelo de contagem do colega (pacote contagem_eucalipto, repositório dele clonado em ../externos/marcelo-tcc)
+  eucalyptus/          Baseline OpenCV antigo (ExG + Otsu + transformada de distância), mantido como alternativa
+  stub/                Simulado: resultado sintético determinístico (reservatório)
 data/        Imagens enviadas (ignorado no git)
 ```
 
@@ -32,6 +33,10 @@ docker compose exec -T api npm run seed -- --reset  # apaga todas as análises, 
 ```
 
 `apps/api/src` e `apps/web/src` são montados nos containers. O Vite usa polling e recarrega sozinho; o `tsx watch` da API não detecta edição vinda do Windows, então após mudar a API rode `docker compose restart api`. Mudou `package.json` ou Dockerfile, rode `docker compose up -d --build`.
+
+## Modelo de eucalipto do colega
+
+O adaptador `adapters/eucalyptus-marcelo` instala o pacote `contagem_eucalipto` do repositório do Marcelo (`git clone https://github.com/Marcelo-Henrique-12/tcc.git ../externos/marcelo-tcc`, ao lado desta pasta; nunca commitar lá). O trabalho dele estima densidade (árvores/ha) por talhão a partir da textura da cena CBERS-4A de 2 m; o adaptador devolve densidade × área com a margem de erro. Fontes, em ordem: a função `aplicacao.estimar_talhoes` dele quando existir; a mediana das parcelas anotadas em `dados/anotacoes/contagens.csv` (montado em leitura); senão a densidade de plantio de referência (`expectedTreesPerHa`, padrão 1667) com erro de 25%. O campo `source` do resultado diz qual foi usada e aparece no detalhe da análise. Os 48 talhões propostos por ele estão em `docs/talhoes-marcelo.csv`, prontos para "Importar áreas (CSV)". Para atualizar o código dele: `git -C ../externos/marcelo-tcc pull && docker compose build adapter-eucalyptus && docker compose up -d adapter-eucalyptus && docker compose restart api`.
 
 ## Fluxo principal
 

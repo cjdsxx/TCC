@@ -245,9 +245,9 @@ export async function registerPlotRoutes(app: FastifyInstance, deps: PlotRoutesD
       return reply.code(400).send({ error: `Tipo de análise desconhecido: ${body.data.type}` });
     }
 
-    const { rows } = await pool.query<Bbox & { area_ha: number; kind: string }>(
+    const { rows } = await pool.query<Bbox & { area_ha: number; kind: string; settings: unknown }>(
       `SELECT ST_XMin(geom) AS west, ST_YMin(geom) AS south, ST_XMax(geom) AS east, ST_YMax(geom) AS north,
-              ST_Area(geom::geography) / 10000 AS area_ha, kind
+              ST_Area(geom::geography) / 10000 AS area_ha, kind, settings
        FROM plots WHERE id = $1`,
       [params.data.id],
     );
@@ -280,6 +280,8 @@ export async function registerPlotRoutes(app: FastifyInstance, deps: PlotRoutesD
       areaHa: Number(plot.area_ha),
       captureMs,
       bbox: { west: plot.west, south: plot.south, east: plot.east, north: plot.north },
+      // Referências da área, para adaptadores que estimam por hectare (ex. o do Marcelo)
+      ...plotSettingsSchema.parse(plot.settings ?? {}),
     };
     const inserted = await pool.query<AnalysisRow>(
       `INSERT INTO analyses (type, plot_id, image_path, params) VALUES ($1, $2, $3, $4) RETURNING *`,

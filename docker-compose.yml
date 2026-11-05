@@ -15,9 +15,16 @@ services:
       timeout: 3s
       retries: 20
 
-  # Eucalipto é real (baseline OpenCV). Reservatório é simulado.
+  # Eucalipto: modelo do Marcelo (repositório dele clonado em ../externos/marcelo-tcc, só leitura).
+  # Enquanto o módulo de aplicação dele não existe, o adaptador usa as parcelas anotadas ou a
+  # densidade de plantio de referência. O baseline OpenCV antigo fica em adapters/eucalyptus.
   adapter-eucalyptus:
-    build: ./adapters/eucalyptus
+    build:
+      context: ./adapters/eucalyptus-marcelo
+      additional_contexts:
+        marcelo: ../externos/marcelo-tcc
+    volumes:
+      - ../externos/marcelo-tcc/dados/anotacoes:/marcelo/dados/anotacoes:ro
     ports:
       - "8001:8000"
 

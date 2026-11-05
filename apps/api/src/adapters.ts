@@ -29,6 +29,8 @@ const analysisResultSchema = z.object({
     )
     .optional(),
   overlay_png_base64: z.string().optional(),
+  /** De onde veio o número (modelo, parcelas anotadas, referência). Texto livre do adaptador. */
+  source: z.string().max(200).optional(),
 });
 export type AnalysisResult = z.infer<typeof analysisResultSchema>;
 

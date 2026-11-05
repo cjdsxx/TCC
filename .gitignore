@@ -11,3 +11,5 @@ apps/api/bench/*.json
 .gstack/
 data/cbers/*
 !data/cbers/extrair.sh
+
+# clone do repositório do colega fica fora deste repo, em ../externos

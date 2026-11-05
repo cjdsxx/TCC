@@ -39,6 +39,7 @@ export function AnalysisDetail({ analysis, plot, onDelete, deleteState }: Analys
             <dd>
               {fmtValue(summary.value, summary.unit)}
               {summary.error !== undefined && <span className="muted small"> ± {fmtNumber(summary.error)}</span>}
+              {analysis.result?.source && <span className="muted small"> · fonte: {analysis.result.source}</span>}
             </dd>
           </div>
           <div>
