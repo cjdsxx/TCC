@@ -72,6 +72,22 @@ STAC. **STAC: SpatioTemporal Asset Catalogs**. STAC specification, 2026. (*) Dis
 
 TULLIS, T. S.; STETSON, J. N. A comparison of questionnaires for assessing website usability. In: USABILITY PROFESSIONALS ASSOCIATION CONFERENCE, 2004, Minneapolis. **Proceedings** [...]. Minneapolis: UPA, 2004. Disponível em: https://www.researchgate.net/publication/228609327_A_Comparison_of_Questionnaires_for_Assessing_Website_Usability. Acesso em: 16 out. 2026.
 
+## Acrescentadas em 17 de novembro de 2026
+
+Metadados conferidos no registro do DOI (Crossref) ou na página da editora. O conteúdo de cada uma ainda precisa ser lido pelo autor antes de citar.
+
+MONTGOMERY, D. C.; RUNGER, G. C. **Estatística aplicada e probabilidade para engenheiros**. 7. ed. Rio de Janeiro: LTC, 2021. ISBN 978-85-216-3733-2.
+
+PEKEL, J.-F.; COTTAM, A.; GORELICK, N.; BELWARD, A. S. High-resolution mapping of global surface water and its long-term changes. **Nature**, v. 540, n. 7633, p. 418-422, 2016. DOI: 10.1038/nature20584.
+
+ROSE, D. C.; SUTHERLAND, W. J.; PARKER, C.; LOBLEY, M.; WINTER, M.; MORRIS, C.; TWINING, S.; FFOULKES, C.; AMANO, T.; DICKS, L. V. Decision support tools for agriculture: towards effective design and delivery. **Agricultural Systems**, v. 149, p. 165-174, 2016. DOI: 10.1016/j.agsy.2016.09.009.
+
+SARIKAYA, A.; CORRELL, M.; BARTRAM, L.; TORY, M.; FISHER, D. What do we talk about when we talk about dashboards? **IEEE Transactions on Visualization and Computer Graphics**, v. 25, n. 1, p. 682-692, 2019. DOI: 10.1109/TVCG.2018.2864903.
+
+SOUZA JR., C. M.; SHIMBO, J. Z.; ROSA, M. R. *et al.* Reconstructing three decades of land use and land cover changes in Brazilian biomes with Landsat archive and Earth Engine. **Remote Sensing**, v. 12, n. 17, 2735, 2020. DOI: 10.3390/rs12172735. (33 autores)
+
+ZHAI, Z.; MARTÍNEZ, J. F.; BELTRAN, V.; MARTÍNEZ, N. L. Decision support systems for agriculture 4.0: survey and challenges. **Computers and Electronics in Agriculture**, v. 170, 105256, 2020. DOI: 10.1016/j.compag.2020.105256.
+
 ## Software citado sem entrada própria
 
 Citado no texto pela versão do `package.json` ou da imagem Docker: Fastify (https://fastify.dev), Zod (https://zod.dev), node-postgres (https://node-postgres.com), sharp (https://sharp.pixelplumbing.com), React (https://react.dev), Vite (https://vite.dev), TanStack Query (https://tanstack.com/query), Leaflet (https://leafletjs.com), Recharts (https://recharts.org), Playwright (https://playwright.dev), FastAPI (https://fastapi.tiangolo.com), OpenCV (https://opencv.org), PostGIS (https://postgis.net), Docker Compose (https://docs.docker.com/compose/). Se a instituição exigir, cada um pode receber entrada própria pela página oficial com data de acesso.
