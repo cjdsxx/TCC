@@ -22,6 +22,7 @@ const FIELDS: Readonly<Record<PlotKind, readonly Field[]>> = {
   eucalyptus: [
     { key: "expectedTreesPerHa", label: "Densidade planejada", unit: "árvores/ha" },
     { key: "woodVolumePerTreeM3", label: "Volume de madeira por árvore", unit: "m³" },
+    { key: "treeSpacingM", label: "Distância entre árvores na linha", unit: "m" },
   ],
   reservoir: [
     { key: "poolCapacityM3", label: "Capacidade do reservatório", unit: "m³" },

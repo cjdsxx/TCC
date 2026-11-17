@@ -39,7 +39,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/AnalysisResult"
         "422":
-          description: Imagem inválida para este adaptador
+          description: Imagem inválida para este adaptador. O corpo traz `detail` (texto) com o motivo, que o painel exibe na análise.
 components:
   schemas:
     AdapterInfo:
@@ -88,6 +88,11 @@ components:
         source:
           type: string
           description: De onde veio o número (ex. "modelo", "parcelas anotadas (n=12)", "densidade de plantio de referência"). O painel exibe junto do resultado.
+        warnings:
+          type: array
+          maxItems: 10
+          description: Avisos do modelo sobre o resultado (ex. "dossel fechado, falhas não avaliadas"). O painel exibe abaixo do número.
+          items: { type: string, maxLength: 500 }
         overlay_png_base64:
           type: string
           description: Imagem de sobreposição com as detecções desenhadas, opcional

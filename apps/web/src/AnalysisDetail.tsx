@@ -15,6 +15,9 @@ export function AnalysisDetail({ analysis, plot, onDelete, deleteState }: Analys
   const src = overlay ? `data:image/png;base64,${overlay}` : analysis.imageUrl;
   const detections = analysis.result?.detections ?? [];
   const summary = analysis.result?.summary;
+  const warnings = analysis.result?.warnings ?? [];
+  const scored = detections.filter((d) => d.score !== undefined);
+  const isGapList = detections.length > 0 && detections.every((d) => d.label === "falha");
 
   return (
     <section className="card" aria-label="Detalhe da análise">
@@ -43,16 +46,24 @@ export function AnalysisDetail({ analysis, plot, onDelete, deleteState }: Analys
             </dd>
           </div>
           <div>
-            <dt>Detecções contadas</dt>
+            <dt>{isGapList ? "Falhas de plantio" : "Detecções contadas"}</dt>
             <dd>{fmtNumber(detections.length)}</dd>
           </div>
-          {detections.length > 0 && (
+          {scored.length > 0 && (
             <div>
               <dt>Confiança média</dt>
-              <dd>{fmtNumber((detections.reduce((sum, d) => sum + (d.score ?? 1), 0) / detections.length) * 100)}%</dd>
+              <dd>{fmtNumber((scored.reduce((sum, d) => sum + (d.score ?? 0), 0) / scored.length) * 100)}%</dd>
             </div>
           )}
         </dl>
+      )}
+
+      {warnings.length > 0 && (
+        <ul className="muted small" aria-label="Avisos do modelo">
+          {warnings.map((w) => (
+            <li key={w}>{w}</li>
+          ))}
+        </ul>
       )}
 
       {analysis.error && (

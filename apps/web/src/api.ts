@@ -35,6 +35,7 @@ export interface AnalysisResult {
   readonly detections?: readonly Detection[];
   readonly overlay_png_base64?: string;
   readonly source?: string;
+  readonly warnings?: readonly string[];
 }
 
 export interface Bbox {
@@ -72,6 +73,7 @@ export interface PlotSettings {
   /** Eucalipto */
   readonly expectedTreesPerHa?: number;
   readonly woodVolumePerTreeM3?: number;
+  readonly treeSpacingM?: number;
   /** Reservatório */
   readonly irrigationM3PerDay?: number;
   readonly poolCapacityM3?: number;

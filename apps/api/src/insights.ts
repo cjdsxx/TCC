@@ -3,6 +3,8 @@ import { z } from "zod";
 export const plotSettingsSchema = z.object({
   expectedTreesPerHa: z.number().positive().optional(),
   woodVolumePerTreeM3: z.number().positive().optional(),
+  /** Distância entre árvores na linha de plantio, em metros; repassada ao adaptador de contagem. */
+  treeSpacingM: z.number().positive().optional(),
   irrigationM3PerDay: z.number().positive().optional(),
   poolCapacityM3: z.number().positive().optional(),
 });

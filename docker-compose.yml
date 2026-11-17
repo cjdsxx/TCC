@@ -23,8 +23,6 @@ services:
       context: ./adapters/eucalyptus-marcelo
       additional_contexts:
         marcelo: ../externos/marcelo-tcc
-    volumes:
-      - ../externos/marcelo-tcc/dados/anotacoes:/marcelo/dados/anotacoes:ro
     ports:
       - "8001:8000"
 

@@ -31,8 +31,12 @@ const analysisResultSchema = z.object({
   overlay_png_base64: z.string().optional(),
   /** De onde veio o número (modelo, parcelas anotadas, referência). Texto livre do adaptador. */
   source: z.string().max(200).optional(),
+  /** Avisos do modelo sobre o resultado (ex. imagem sem resolução para achar falhas). */
+  warnings: z.array(z.string().max(500)).max(10).optional(),
 });
 export type AnalysisResult = z.infer<typeof analysisResultSchema>;
+
+const adapterRefusalSchema = z.object({ detail: z.string().min(1).max(1000) });
 
 export class AdapterError extends Error {
   constructor(
@@ -95,7 +99,10 @@ export class AdapterRegistry {
       signal: AbortSignal.timeout(5 * 60_000),
     });
     if (!response.ok) {
-      throw new AdapterError(`Adaptador respondeu ${response.status}`, input.type, response.status);
+      // 422 traz em `detail` o motivo da recusa (ex. imagem sem resolução); é o que o painel mostra
+      const body = adapterRefusalSchema.safeParse(await response.json().catch(() => null));
+      const message = body.success ? body.data.detail : `Adaptador respondeu ${response.status}`;
+      throw new AdapterError(message, input.type, response.status);
     }
     const parsed = analysisResultSchema.safeParse(await response.json());
     if (!parsed.success) {
