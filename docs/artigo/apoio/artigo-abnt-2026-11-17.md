@@ -81,7 +81,7 @@ O servidor conhece apenas duas coisas sobre os modelos: o endereço de cada adap
 
 <figure>
 <p class="titulo-ilustracao">Figura 1 – Componentes do sistema</p>
-<img src="img/arquitetura.svg" style="width: 80%">
+<img src="../img/arquitetura.svg" style="width: 80%">
 <p class="fonte">Fonte: elaborada pelo autor (2026).</p>
 </figure>
 
@@ -126,7 +126,7 @@ Durante os três primeiros ciclos, os dois tipos de análise foram atendidos por
 
 <figure>
 <p class="titulo-ilustracao">Figura 2 – Painel, aba dos talhões de eucalipto, com dados de demonstração</p>
-<img src="img/painel-eucalipto.png" style="width: 82%">
+<img src="../img/painel-eucalipto.png" style="width: 82%">
 <p class="fonte">Fonte: elaborada pelo autor (2026).</p>
 </figure>
 
@@ -138,7 +138,7 @@ O sistema tem 76 testes unitários, que cobrem o cálculo dos indicadores, da pr
 
 <figure>
 <p class="titulo-ilustracao">Figura 3 – Área de um reservatório: comparação mensal, série com projeção e previsão de chuva e enchimento</p>
-<img src="img/area-reservatorio.png" style="width: 78%">
+<img src="../img/area-reservatorio.png" style="width: 78%">
 <p class="fonte">Fonte: elaborada pelo autor (2026).</p>
 </figure>
 

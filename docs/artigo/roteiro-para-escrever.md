@@ -1,6 +1,6 @@
 # Roteiro para escrever o seu artigo a partir do artigo-modelo
 
-Este roteiro acompanha o arquivo `artigo.pdf` desta pasta. O artigo-modelo mostra o tamanho, a estrutura e o nível de detalhe esperados. O seu artigo é outro texto: aquele que você escreve, com as suas frases, depois de entender cada parte do sistema e de conferir cada número.
+Este roteiro acompanha o arquivo `artigo.pdf` desta pasta, gerado de `artigo.tex` e `referencias.bib`. Ele está no modelo do IEEE, em duas colunas, o mesmo do artigo do colega do eucalipto. O artigo-modelo mostra o tamanho, a estrutura e o nível de detalhe esperados. O seu artigo é outro texto: aquele que você escreve, com as suas frases, depois de entender cada parte do sistema e de conferir cada número.
 
 ## 0 A regra que sustenta tudo
 
@@ -19,8 +19,8 @@ Há um ponto que depende da sua faculdade e não de mim: a regra sobre o uso de 
 Leve estas perguntas ao seu orientador e à coordenação do curso. As respostas mudam o que você vai produzir.
 
 1. A faculdade tem modelo próprio de artigo? Se tiver, ele vale mais que a formatação do artigo-modelo.
-2. O limite é de 10 ou de 12 páginas? As referências contam?
-3. A norma é a ABNT ou a de um evento, como a da SBC ou a do IEEE? O artigo do colega do eucalipto está no formato do IEEE, em duas colunas e com citações numeradas, e o artigo-modelo está no da ABNT. Se o orientador quiser os dois iguais, a estrutura do seu texto não muda: mudam a diagramação e o estilo de citação.
+2. O limite é de 10 ou de 12 páginas? As referências contam? O artigo-modelo tem 8 páginas em duas colunas.
+3. O curso aceita o modelo do IEEE, em duas colunas e com citações numeradas, que é o do artigo-modelo e o do artigo do colega do eucalipto? Ou exige a ABNT? Se exigir, a estrutura do seu texto não muda: mudam a diagramação e o estilo de citação. A versão anterior do artigo-modelo, no formato da ABNT, está em `apoio/artigo-abnt-2026-11-17.pdf`.
 4. Qual é a regra do curso sobre o uso de IA? Onde e como se declara?
 5. O artigo do colega do eucalipto, do mesmo grupo, declara o uso de IA nos agradecimentos. O orientador quer o mesmo padrão nos dois trabalhos?
 6. Posso citar os números do modelo do colega, que ainda não foram publicados? Como?
@@ -33,13 +33,13 @@ Reserve duas sessões só para isto. Não escreva nada do artigo ainda.
 
 **Primeira leitura.** Leia o artigo-modelo inteiro, de uma vez, sem anotar.
 
-**Segunda leitura, com o sistema aberto.** Suba o sistema e confira no painel cada afirmação das seções 4 e 5.
+**Segunda leitura, com o sistema aberto.** Suba o sistema e confira no painel cada afirmação das seções IV e V.
 
 ```
 docker compose up -d
 ```
 
-O painel abre em `http://localhost:5174`. Para cada figura do artigo, ache a tela correspondente. Para cada linha do Quadro 2, ache o indicador no painel e mude uma configuração da área para ver o alerta aparecer e sumir.
+O painel abre em `http://localhost:5174`. Para cada figura do artigo, ache a tela correspondente. Para cada linha da Tabela II, ache o indicador no painel e mude uma configuração da área para ver o alerta aparecer e sumir.
 
 **Refaça as medições.** Os números do artigo-modelo foram medidos em 17/11/2026. Meça de novo e use os seus.
 
@@ -55,14 +55,14 @@ docker compose exec api npm run seed -- --reset
 docker compose run --rm --no-deps adapter-eucalyptus python test_adapter.py
 ```
 
-Os três primeiros comandos dão o número de testes. O quarto dá a Tabela 1. O quinto limpa as análises que a medição criou. O sexto dá os números da seção 5.2.
+Os três primeiros comandos dão o número de testes. O quarto dá a Tabela III. O quinto limpa as análises que a medição criou. O sexto dá os números da seção V-B.
 
 **Leia cinco arquivos do código.** Você não precisa decorar, precisa saber o que cada um faz.
 
 | Arquivo | O que procurar |
 |---|---|
 | `contracts/adapter.openapi.yaml` | As duas rotas e os campos do resultado |
-| `apps/api/src/insights.ts` | Os limiares do Quadro 2 e as frases dos alertas |
+| `apps/api/src/insights.ts` | Os limiares da Tabela II e as frases dos alertas |
 | `apps/api/src/worker.ts` | Como a análise sai da fila |
 | `adapters/eucalyptus-marcelo/main.py` | A regra de recusar o número do modelo |
 | `apps/web/src/dashboard/` | Como o painel monta as abas |
@@ -87,8 +87,8 @@ python docs/avaliacao/calcular_sus.py docs/avaliacao/sus-respostas.csv
 
 Dois avisos sobre a avaliação.
 
-- As seções 3 e 5.4 do artigo-modelo descrevem a avaliação como está no protocolo. Escreva o que de fato aconteceu: quantas pessoas, quem eram, quais tarefas, o que saiu diferente do planejado.
-- Os campos marcados em amarelo no artigo-modelo estão vazios porque eu não tenho os seus dados. Nunca preencha uma tabela com número que não foi medido. Se a avaliação não acontecer, o artigo precisa dizer isso.
+- As seções III e V-D do artigo-modelo descrevem a avaliação como está no protocolo. Escreva o que de fato aconteceu: quantas pessoas, quem eram, quais tarefas, o que saiu diferente do planejado.
+- Os campos em vermelho no artigo-modelo, marcados com [PENDENTE] ou [?], estão vazios porque eu não tenho os seus dados. Nunca preencha uma tabela com número que não foi medido. Se a avaliação não acontecer, o artigo precisa dizer isso.
 
 ## 4 Monte o esqueleto de memória
 
@@ -101,7 +101,7 @@ Com o artigo-modelo fechado, escreva o seu esqueleto: uma frase por parágrafo, 
 | Método | Por que essa abordagem de pesquisa? Quais foram os ciclos? Como cada objetivo foi avaliado? |
 | Desenvolvimento | Quais são as partes do sistema? O que o contrato exige? O que o painel calcula todo mês? Como a chuva entra? Como é a tela? Como o modelo do colega foi ligado? |
 | Resultados | Os testes passam? O que a integração mostrou? Quanto tempo leva uma análise? O que os participantes conseguiram fazer? O que o trabalho não cobre? |
-| Considerações finais | A pergunta foi respondida? Qual foi o achado? O que vem depois? |
+| Conclusão | A pergunta foi respondida? Qual foi o achado? O que vem depois? |
 
 Compare o seu esqueleto com o artigo-modelo. Se faltou um assunto, acrescente uma frase sua. Se você incluiu algo que o modelo não tem, ótimo: provavelmente veio do passo 3.
 
@@ -112,7 +112,7 @@ Compare o seu esqueleto com o artigo-modelo. Se faltou um assunto, acrescente um
 - Uma seção por sessão de escrita. Antes de começar, releia só o seu esqueleto e as suas anotações.
 - O artigo-modelo fica fechado enquanto você escreve. Se precisar de um fato, procure no sistema ou nas suas anotações.
 - Diga a frase em voz alta, como explicaria a um colega, e escreva o que disse. Depois ajuste para a linguagem formal.
-- Escreva no editor em que vai entregar, com o histórico de versões ligado, ou faça um commit ao fim de cada sessão.
+- Escreva no seu arquivo `meu-artigo.tex`, criado como explica o passo 8, e faça um commit ao fim de cada sessão. No Overleaf, o histórico de versões cumpre o mesmo papel.
 - Não cole trechos do artigo-modelo para editar depois. Texto colado continua sendo texto de outra origem.
 
 **Ordem sugerida.** Comece pelo que você conhece melhor e deixe por último o que resume o resto.
@@ -122,8 +122,8 @@ Compare o seu esqueleto com o artigo-modelo. Se faltou um assunto, acrescente um
 3. **Resultados.** Um resultado por subseção: o número, como foi medido e o que ele significa. Erro comum: repetir a tabela em prosa. Diga só o que o leitor deve concluir dela.
 4. **Fundamentação.** Só depois de ler as fontes, no passo 7. Cada parágrafo liga uma fonte a uma escolha do seu projeto. Erro comum: resumir autores sem dizer para que servem no trabalho.
 5. **Introdução.** Agora você sabe o que o artigo entrega, então consegue prometer exatamente isso.
-6. **Considerações finais.** Responda à pergunta da introdução. Não traga informação nova.
-7. **Resumo e abstract.** Por último, em um parágrafo, de 100 a 250 palavras: problema, o que foi feito, como foi avaliado, resultado principal.
+6. **Conclusão.** Responda à pergunta da introdução. Não traga informação nova.
+7. **Resumo e abstract.** Por último, em um parágrafo de até 250 palavras: problema, o que foi feito, como foi avaliado, resultado principal.
 
 **Depois de cada seção, e só depois,** abra o artigo-modelo e compare os fatos: números, nomes, ordem dos passos. Corrija fato errado. Não troque a sua frase pela do modelo.
 
@@ -134,18 +134,18 @@ Cada número do seu artigo precisa ter origem que você saiba mostrar. Preencha 
 | Número no artigo | De onde vem |
 |---|---|
 | Quantidade de testes | Saída dos comandos de teste do passo 2 |
-| Latências da Tabela 1 | Saída do comando de medição e o arquivo gerado em `apps/api/bench/` |
+| Latências da Tabela III | Saída do comando de medição e o arquivo gerado em `apps/api/bench/` |
 | Árvores contadas no plantio simulado | Saída do teste do adaptador |
 | Resolução da imagem e confiança do modelo | Avisos mostrados no detalhe de uma análise de talhão |
 | Árvores, madeira e falhas das figuras | Painel com os dados de demonstração |
 | Pontuação SUS e desempenho por tarefa | Saída do cálculo do passo 3 |
 | Área de eucalipto e produtividade | Página da IBÁ citada nas referências |
 
-Faça as suas próprias capturas de tela, no dia em que fechar o texto, para que as datas e os valores das figuras batam com o que você descreve. Toda figura e toda tabela precisa ser citada no texto, ter o título em cima e a fonte embaixo.
+Faça as suas próprias capturas de tela, no dia em que fechar o texto, para que as datas e os valores das figuras batam com o que você descreve. Toda figura e toda tabela precisa ser citada no texto. No modelo do IEEE, a legenda da figura fica embaixo e o título da tabela fica em cima. As capturas vão em `img/`, em PNG, com o mesmo nome das atuais ou com o nome novo trocado no `\includegraphics`.
 
 ## 7 Referências: só cite o que você abriu
 
-O arquivo `apoio/referencias-verificadas.md` e a lista do artigo-modelo trazem referências que foram conferidas na fonte, com endereço ou DOI. Isso garante que elas existem. Não garante que você leu.
+O arquivo `referencias.bib`, que gera a lista do artigo-modelo, e o `apoio/referencias-verificadas.md` trazem referências que foram conferidas na fonte, com endereço ou DOI. Isso garante que elas existem. Não garante que você leu.
 
 Para cada referência que for usar:
 
@@ -156,28 +156,54 @@ Para cada referência que for usar:
 
 Referência que você não conseguiu abrir ou não entendeu fica de fora. Um artigo com vinte referências lidas vale mais que um com trinta de enfeite. Se achar uma fonte melhor em português, use.
 
-Atenção ao modelo do colega. Os números de erro citados na seção 5.2 vêm da documentação do repositório dele e não foram publicados. Combine com ele e com o orientador a forma de citar, conforme a pergunta 6 do passo 1.
+Atenção ao modelo do colega. Os números de erro citados na seção V-B vêm da documentação do repositório dele e não foram publicados. Combine com ele e com o orientador a forma de citar, conforme a pergunta 6 do passo 1.
 
-## 8 Formatação: conferência pela norma
+## 8 Formatação: o modelo do IEEE
 
-Se a faculdade tiver modelo próprio, siga o modelo. Se não tiver, a referência é a ABNT NBR 6022:2018, que eu conferi no texto da própria norma. As regras de resumo, citação e referências, das normas NBR 6028:2021, NBR 10520:2023 e NBR 6023:2018, vêm de fontes secundárias: confirme com a biblioteca da faculdade.
+O artigo-modelo usa a classe IEEEtran do LaTeX, no modo de conferência: papel A4, duas colunas, seções em algarismos romanos e citações numeradas entre colchetes. É o mesmo modelo do artigo do colega do eucalipto. A classe cuida de quase toda a diagramação, e você cuida do conteúdo. Se o curso exigir outra norma, vale a do curso, conforme o passo 1.
 
-- **Ordem dos elementos.** Título; título em outro idioma, opcional; autor, com nota de vínculo e contato; resumo; resumo em outro idioma, opcional; datas de submissão e aprovação; introdução; desenvolvimento; considerações finais; referências. Agradecimentos são opcionais e ficam por último.
-- **Fonte e espaçamento.** A norma recomenda tamanho 12 e espaçamento simples em todo o artigo, com tamanho menor e uniforme em citações longas, notas, paginação, legendas e fontes de figuras e tabelas. Muitos cursos pedem espaçamento de 1,5: vale a regra do curso.
-- **Resumo.** De 100 a 250 palavras, em parágrafo único, seguido das palavras-chave separadas por ponto e vírgula.
-- **Seções.** Numeradas, com os títulos dos elementos textuais à sua escolha.
-- **Figuras e quadros.** Em cima, o tipo, o número e o título. Embaixo, a fonte, obrigatória mesmo quando a figura é sua. Devem ser citados no texto e ficar perto do trecho que os menciona.
-- **Tabelas.** Para dados numéricos, no padrão do IBGE: sem linhas verticais nas laterais, com a fonte embaixo. Conteúdo em texto vai em quadro.
-- **Siglas.** Na primeira vez, o nome completo seguido da sigla entre parênteses.
-- **Citações.** Desde 2023, o sobrenome dentro dos parênteses vai só com a inicial maiúscula: (Brooke, 1996). Com quatro autores ou mais, pode-se usar o primeiro seguido de *et al.*, sempre do mesmo jeito no texto inteiro.
-- **Referências.** Em ordem alfabética, alinhadas à esquerda, em espaço simples, separadas por uma linha em branco. Só entra na lista o que foi citado no texto, e tudo o que foi citado entra na lista.
+**Crie o seu arquivo.** Copie `artigo.tex` para `meu-artigo.tex`. Mantenha o preâmbulo, que vai até `\maketitle`, os títulos das seções e os moldes das tabelas e das figuras. Apague o texto corrido de cada seção e escreva o seu, pelo método do passo 5. As referências continuam em `referencias.bib`.
 
-Para gerar o PDF do seu texto com a mesma formatação do artigo-modelo, se você escrever em markdown nesta pasta:
+**Gere o PDF.** Há dois caminhos.
+
+- No Overleaf, sem instalar nada: envie a pasta `docs/artigo` compactada, escolha o compilador pdfLaTeX e o seu arquivo como documento principal.
+- Nesta máquina, com o Docker ligado e o PDF fechado no leitor:
 
 ```
-cd apps/web
-node ../../docs/artigo/gerar-pdf.mjs ../../docs/artigo/meu-artigo.md
+cd docs/artigo
+sh compilar.sh meu-artigo.tex
 ```
+
+Na primeira vez o comando monta o compilador, o que leva alguns minutos. Se houver erro, ele mostra a linha do `.tex` em que parou.
+
+**O pouco de LaTeX de que você precisa.**
+
+| Para fazer | Escreva |
+|---|---|
+| Parágrafo novo | Uma linha em branco |
+| Itálico, para termo estrangeiro | `\emph{Design Science Research}` |
+| Citar uma fonte | `~\cite{brooke1996}`, com a chave que está em `referencias.bib` |
+| Apontar figura, tabela ou seção | `Figura~\ref{fig:painel}`, nunca o número digitado |
+| Porcentagem, e comercial e cifrão | `\%`, `\&` e `\$` |
+| Número com unidade | `0,57~m`, em que o til impede a quebra de linha |
+| Aspas | Duas crases para abrir e dois apóstrofos para fechar |
+| Anotação que não sai no PDF | Tudo o que vem depois de `%` na linha |
+
+**Conferência antes de entregar.**
+
+- **Título e autores.** Título específico e curto, sem fórmulas. Bloco de autores com nome, curso, instituição, cidade e e-mail. Confirme com o orientador se ele entra como segundo autor, como está no modelo.
+- **Resumo e abstract.** Um parágrafo de até 250 palavras, que se entenda sozinho: sem citações, sem fórmulas, sem notas e sem siglas. Depois dele, as palavras-chave, separadas por vírgula. O abstract em inglês diz o mesmo que o resumo.
+- **Seções.** A classe numera sozinha: I, II, III para as seções e A, B, C para as subseções. Agradecimentos e referências não levam número.
+- **Citações.** O número entra na frase, como em "Brooke [17] propõe", ou fecha a afirmação, antes do ponto. A lista sai na ordem em que as fontes aparecem no texto.
+- **Referências.** Só entra na lista o que foi citado. Para acrescentar uma fonte, copie em `referencias.bib` uma entrada do mesmo tipo e troque os campos. Nome próprio ou sigla no título vai entre chaves, como em `{SUS}`, para não virar minúscula. Página da web leva a data de acesso.
+- **Figuras.** Legenda embaixo, escrita como frase. A tela inteira do sistema ocupa as duas colunas, com o ambiente `figure*`. Confira, no PDF em tamanho real, se o texto dentro da figura dá para ler.
+- **Tabelas.** Título em cima. Sem linhas verticais. Tabela larga usa `table*`. Nota de tabela fica logo abaixo dela, em letra menor.
+- **Números.** Vírgula decimal e ponto de milhar, como em 1.168 e 0,57. Unidade separada do número por espaço.
+- **Siglas.** Na primeira vez no corpo do texto, o nome completo seguido da sigla entre parênteses.
+- **Agradecimentos.** Ficam antes das referências. A declaração de uso de IA fica neles, conforme o passo 10.
+- **Avisos do compilador.** O comando não pode mostrar `undefined` nem `Overfull`. O primeiro indica citação ou referência cruzada sem destino. O segundo, texto ou figura que passou da margem.
+
+As regras do resumo e da declaração de IA foram conferidas nas páginas do IEEE para autores, em 17/11/2026. O restante vem do próprio modelo IEEEtran.
 
 ## 9 Revisão
 
@@ -186,17 +212,21 @@ Faça em dias diferentes da escrita.
 1. **Fatos.** Com o sistema aberto, confira cada afirmação das seções de desenvolvimento e resultados.
 2. **Voz alta.** Leia o texto inteiro em voz alta. Frase em que você tropeça precisa ser reescrita.
 3. **Promessa e entrega.** Cada objetivo da introdução tem um resultado correspondente? A conclusão responde à pergunta?
-4. **Marcas pendentes.** Procure por colchetes e por texto em amarelo. Nenhum pode sobrar.
+4. **Marcas pendentes.** Procure no PDF por texto em vermelho e em azul, e no `.tex` por `\pendente`, `\preencher` e `\vazio`. Nenhum pode sobrar.
 5. **Tamanho.** Confira o limite de páginas com as figuras no tamanho final.
 6. **Orientador.** Envie com antecedência e registre o que ele pediu para mudar.
 
 ## 10 Declaração de uso de IA
 
-Siga a regra do curso, levantada no passo 1. Se a regra pedir declaração, ou se não houver regra e o orientador concordar, declare de forma específica: qual ferramenta, em quais partes e para quê. Um exemplo de redação para adaptar ao que de fato ocorreu:
+Siga a regra do curso, levantada no passo 1. O modelo do IEEE tem regra própria: o uso de conteúdo gerado por IA é declarado nos agradecimentos, com o nome do sistema, as seções em que foi usado e uma explicação breve do grau de uso. O artigo do colega do eucalipto segue essa regra, e o artigo-modelo também.
 
-> O autor utilizou um assistente de inteligência artificial como apoio no desenvolvimento do código, na organização da documentação técnica e na elaboração de um texto de referência usado para estudo da estrutura do artigo. A redação deste artigo, a conferência dos dados e as conclusões são de responsabilidade do autor.
+O parágrafo que está nos agradecimentos do artigo-modelo diz o que vale para aquela versão: o assistente escreveu grande parte do código sob a sua direção, buscou as referências e executou as medições. Na sua versão, ajuste cada frase ao que de fato ocorreu.
 
-Só assine uma declaração que seja verdadeira. Se o seu texto final tiver trechos que não foram escritos por você, a declaração precisa dizer isso, ou os trechos precisam ser reescritos.
+- Complete as versões do modelo e o período de uso. Estão nas linhas `Co-Authored-By` do histórico do repositório, que o comando `git log` mostra.
+- Mantenha a frase sobre as referências só se você tiver lido cada uma, como pede o passo 7.
+- Diga como o texto foi escrito. Se você o redigiu pelo método deste roteiro, uma redação possível é: "O texto deste artigo foi redigido pelo autor, que usou como material de estudo um texto de referência elaborado com o assistente."
+
+Só assine uma declaração que seja verdadeira, e não diga menos do que aconteceu. Se o seu texto final tiver trechos que não foram escritos por você, a declaração precisa identificar a seção, ou os trechos precisam ser reescritos.
 
 Guarde as evidências do seu processo: as anotações do passo 3, o esqueleto do passo 4, os rascunhos de cada seção, o histórico de versões e as gravações da prova dos cinco minutos. Se alguém questionar a autoria, é isso que você mostra.
 
@@ -233,7 +263,7 @@ Perguntas prováveis. Responda a cada uma por escrito, com as suas palavras, e e
 ## 13 O que só você pode resolver
 
 - Os dados da avaliação de usabilidade e a descrição do que de fato ocorreu.
-- O nome da instituição, do orientador e o seu contato, na nota de autor.
+- O nome da instituição, do orientador e o seu contato, no bloco de autores.
 - O modelo de artigo e a regra de IA do curso.
 - A forma de citar os números do modelo do colega.
 - A decisão sobre as figuras: quais telas representam melhor o trabalho.

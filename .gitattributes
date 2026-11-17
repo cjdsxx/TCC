@@ -1,0 +1,2 @@
+# Script de shell com fim de linha do Windows não roda
+*.sh text eol=lf

@@ -1,10 +1,10 @@
-// Gera o PDF de um arquivo markdown desta pasta no formato de artigo da ABNT NBR 6022:2018:
-// A4, fonte tamanho 12, espaçamento simples, tamanho menor em legendas, fontes e notas.
-// Margens de 3 cm (superior e esquerda) e 2 cm (inferior e direita), convenção da NBR 14724;
-// a NBR 6022 deixa o projeto gráfico a critério de quem publica.
+// Gera o PDF de um arquivo markdown desta pasta: hoje, o roteiro e a versão ABNT guardada em apoio/.
+// O artigo em si é LaTeX (artigo.tex, modelo IEEEtran) e se compila com compilar.sh.
+// Formato: A4, fonte tamanho 12, espaçamento simples, margens de 3 cm (superior e esquerda)
+// e 2 cm (inferior e direita), como pede a ABNT NBR 6022:2018 com a convenção da NBR 14724.
 //
 // Uso, a partir de apps/web (onde o Playwright está instalado):
-//   node ../../docs/artigo/gerar-pdf.mjs ../../docs/artigo/artigo.md
+//   node ../../docs/artigo/gerar-pdf.mjs ../../docs/artigo/roteiro-para-escrever.md
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";

@@ -1,0 +1,691 @@
+% =========================================================================
+%  Artigo — versão modelo (17/11/2026), para o autor reescrever
+%  ESTA VERSÃO FOI REDIGIDA COM AUXÍLIO DE IA. Reescreva com as suas
+%  palavras antes de submeter: roteiro-para-escrever.md (PDF ao lado).
+%
+%  Talhão Vista: painel web de apoio à decisão para talhões de eucalipto e
+%  reservatórios de irrigação.
+%
+%  Modelo: IEEEtran (conference), A4, duas colunas, adaptado ao português.
+%  É o mesmo modelo do artigo do colega do modelo de contagem.
+%
+%  Compilação (pdflatex -> bibtex -> pdflatex -> pdflatex):
+%    - Overleaf: envie esta pasta zipada, Compiler: pdfLaTeX, Main
+%      document: artigo.tex. Não precisa instalar nada.
+%    - Nesta máquina, com Docker, a partir de docs/artigo:
+%        sh compilar.sh              (ou: sh compilar.sh meu-artigo.tex)
+%  img/arquitetura.pdf é o arquitetura.svg exportado para PDF, porque o
+%  pdflatex não lê SVG.
+%
+%  Todo número do texto vem do sistema (roteiro, passo 2). Marcações:
+%    \pendente{...}   [PENDENTE: ...]   falta um número ou uma decisão
+%    \preencher{...}  [PREENCHER: ...]  dado do autor ou da instituição
+%    \vazio           [?]               célula de tabela ainda sem dado
+% =========================================================================
+\documentclass[conference,a4paper]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,brazilian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+% Deixa o endereço das referências quebrar também nos hifens
+\makeatletter\g@addto@macro{\UrlBreaks}{\do\-}\makeatother
+
+\graphicspath{{img/}}
+
+\renewcommand{\IEEEkeywordsname}{Palavras-chave}
+
+\newcommand{\pendente}[1]{\textcolor{red}{\textbf{[PENDENTE: #1]}}}
+\newcommand{\preencher}[1]{\textcolor{blue}{\textbf{[PREENCHER: #1]}}}
+\newcommand{\vazio}{\textcolor{red}{\textbf{[?]}}}
+
+\newcommand{\mcub}{m\textsuperscript{3}}
+
+\begin{document}
+
+\title{Talhão Vista: painel web de apoio à decisão para o monitoramento
+  mensal de talhões de eucalipto e reservatórios de irrigação}
+
+\author{%
+  \IEEEauthorblockN{Joabe Soares}
+  \IEEEauthorblockA{Engenharia de Sistemas\\
+    \preencher{Instituição}\\
+    \preencher{Cidade}, Brasil\\
+    \preencher{e-mail}}
+  \and
+  \IEEEauthorblockN{\preencher{Nome do orientador}}
+  \IEEEauthorblockA{\preencher{Departamento}\\
+    \preencher{Instituição}\\
+    \preencher{Cidade}, Brasil\\
+    \preencher{e-mail}}
+}
+
+\maketitle
+
+% -------------------------------------------------------------------------
+\begin{abstract}
+Modelos de análise de imagens de satélite devolvem números, como a
+quantidade de árvores de um talhão ou o volume de água de um reservatório,
+mas um número isolado não diz a quem administra a propriedade se é preciso
+agir. Este artigo apresenta o Talhão Vista, um painel web de apoio à
+decisão que reúne os resultados de modelos de análise de imagem
+desenvolvidos por outros integrantes de um grupo de pesquisa. O painel foi
+construído segundo a \emph{Design Science Research}, em quatro ciclos. O
+sistema acompanha talhões de eucalipto e reservatórios de irrigação, com
+uma leitura por mês, e transforma a série de leituras em comparação com o
+mês anterior, projeção linear de três meses, indicadores com limiares e
+alertas com a ação recomendada. Os modelos se ligam ao painel por um
+contrato de duas rotas HTTP descrito em OpenAPI, o que permitiu construir e
+testar o painel com simuladores e, depois, ligar o modelo de contagem de
+árvores de um colega sem alterar o fluxo de análise. A verificação combinou
+76 testes unitários, oito testes de ponta a ponta e medição de latência,
+com mediana de 1,2~s por análise de talhão. A imagem gratuita disponível,
+com 0,57~m por pixel, não permite ao modelo contar árvore por árvore,
+situação que o painel informa ao usuário em vez de exibir um número sem
+validade. A usabilidade foi avaliada com o questionário \emph{System
+Usability Scale} \pendente{número de participantes e pontuação média}.
+\end{abstract}
+
+\begin{IEEEkeywords}
+apoio à decisão, painel de monitoramento, sensoriamento remoto, integração
+de sistemas, usabilidade
+\end{IEEEkeywords}
+
+\begin{otherlanguage}{english}
+\renewcommand{\IEEEkeywordsname}{Keywords}
+\begin{abstract}
+Satellite image analysis models return numbers, such as the number of trees
+in a stand or the water volume of a reservoir, but an isolated number does
+not tell whoever manages the property whether action is needed. This paper
+presents Talhão Vista, a web decision-support dashboard that brings
+together the results of image analysis models developed by other members of
+a research group. The dashboard was built following Design Science
+Research, in four cycles. The system tracks eucalyptus stands and
+irrigation reservoirs, with one reading per month, and turns the series of
+readings into a comparison with the previous month, a three-month linear
+projection, indicators with thresholds and alerts with a recommended
+action. Models are attached to the dashboard through a contract of two HTTP
+routes described in OpenAPI, which made it possible to build and test the
+dashboard with simulators and later attach a colleague's tree-counting
+model without changing the analysis flow. Verification combined 76 unit
+tests, eight end-to-end tests and latency measurement, with a median of
+1.2~s per stand analysis. The freely available imagery, at 0.57~m per
+pixel, does not allow the model to count individual trees, a situation the
+dashboard reports to the user instead of showing a number with no validity.
+Usability was assessed with the System Usability Scale questionnaire
+\pendente{number of participants and mean score}.
+\end{abstract}
+
+\begin{IEEEkeywords}
+decision support, monitoring dashboard, remote sensing, systems
+integration, usability
+\end{IEEEkeywords}
+\end{otherlanguage}
+
+% =========================================================================
+\section{Introdução}
+\label{sec:introducao}
+
+A silvicultura de eucalipto ocupa 8,1 milhões de hectares no Brasil, com
+produtividade média de 34,4~\mcub{} por hectare ao ano~\cite{iba2026}. O
+acompanhamento dessas áreas por imagem de satélite tornou-se acessível com
+a distribuição aberta de imagens orbitais, como as do satélite CBERS-4A,
+cuja câmera WPM produz imagens de 2~m na banda
+pancromática~\cite{inpe_cameras}, e com os mosaicos de alta resolução
+oferecidos por serviços de mapas na web.
+
+A extração de informação dessas imagens depende de modelos de visão
+computacional. No grupo em que este trabalho se insere, cada modelo é
+desenvolvido por uma pessoa diferente: um conta as árvores de talhões de
+eucalipto, outro estima o volume de água de reservatórios de irrigação.
+Esses modelos recebem uma imagem e devolvem um número. A este trabalho
+coube o painel no qual esses números se tornam informação para quem decide.
+
+Dois problemas motivam o trabalho. O primeiro é de comunicação. Saber que
+um talhão tem 18.415 árvores não diz se o plantio está dentro do planejado,
+se perdeu árvores desde o mês anterior, nem quanta madeira deve render.
+Saber que um reservatório tem 960~\mcub{} não diz por quanto tempo ainda é
+possível irrigar, nem se a chuva prevista repõe o que foi consumido. O
+segundo problema é de integração. Os modelos são escritos por pessoas
+diferentes, em prazos diferentes, e podem não ficar prontos ao mesmo tempo.
+Se o painel dependesse dos detalhes de cada modelo, não poderia ser
+construído nem avaliado antes de os modelos existirem.
+
+A pergunta que orienta o trabalho é:
+
+\begin{quote}
+\emph{Como apresentar, numa única interface, os resultados de análises de
+imagem feitas por modelos diferentes, de forma que um usuário não técnico
+entenda a situação de cada área e saiba quando agir, sem que o painel
+precise ser refeito para cada modelo novo?}
+\end{quote}
+
+O objetivo geral é projetar, implementar e avaliar um painel web de apoio à
+decisão que exiba, interprete e acompanhe no tempo os resultados de modelos
+de análise de imagem de satélite para talhões de eucalipto e reservatórios
+de irrigação. Os objetivos específicos são:
+\begin{enumerate}
+  \item definir um contrato de integração que qualquer modelo implemente
+    (Seção~\ref{sec:arquitetura});
+  \item implementar o fluxo de análise, da captura da imagem ao histórico
+    (Seção~\ref{sec:arquitetura});
+  \item construir a interface com comparação mensal, projeção, indicadores
+    e alertas (Seções~\ref{sec:indicadores} a~\ref{sec:interface});
+  \item demonstrar a integração com um modelo desenvolvido por outra pessoa
+    (Seções~\ref{sec:integracao} e~\ref{sec:res-integracao});
+  \item avaliar a usabilidade do painel (Seção~\ref{sec:res-usabilidade}).
+\end{enumerate}
+
+A precisão dos modelos, isto é, se a contagem de árvores ou o volume
+estimado estão corretos, é objeto dos trabalhos dos demais integrantes e
+não é avaliada aqui. Este trabalho avalia se o painel comunica bem o que os
+modelos devolvem e se a integração por contrato funciona.
+
+% =========================================================================
+\section{Fundamentação e trabalhos relacionados}
+\label{sec:fundamentacao}
+
+\subsection{Imagens orbitais e resolução espacial}
+
+A câmera WPM do CBERS-4A produz imagens pancromáticas de 2~m e
+multiespectrais de 8~m~\cite{inpe_cameras}, distribuídas sem custo por um
+catálogo que pode ser consultado por área e data~\cite{inpe_stac}. Serviços
+de mapas na web distribuem mosaicos de satélite por níveis de aproximação;
+no nível 18, a resolução é de cerca de 0,6~m por pixel no
+equador~\cite{osm_zoom}. O serviço Esri World Imagery, usado neste trabalho
+como fonte de imagem, exige atribuição e restringe o uso
+comercial~\cite{esri_imagery}.
+
+A resolução define o que um modelo consegue extrair. Ke e
+Quackenbush~\cite{ke2011}, ao revisarem os métodos de detecção de copas
+individuais, mostram que o resultado depende da relação entre o tamanho da
+copa e o tamanho do pixel. Em plantios de eucalipto com espaçamento de
+\mbox{$3 \times 2$~m}, o mais adotado no país~\cite{embrapa_eucalipto}, árvores
+vizinhas ficam a dois ou três metros uma da outra, de modo que a separação
+das copas exige pixel bem menor que essa distância.
+
+\subsection{Painéis de apoio à decisão}
+
+Sarikaya \emph{et al.}~\cite{sarikaya2019} mostram que o termo painel cobre
+práticas diversas, do monitoramento operacional ao apoio à decisão, e que o
+projeto de um painel depende de quem o lê e da decisão que ele deve
+sustentar. Na agricultura, Zhai \emph{et al.}~\cite{zhai2020} revisam os
+sistemas de apoio à decisão e os desafios para sua adoção. Rose \emph{et
+al.}~\cite{rose2016}, em estudo com produtores e consultores, identificam
+quinze fatores que influenciam o uso dessas ferramentas, entre eles a
+facilidade de uso e a relevância para o usuário. Esses trabalhos sustentam
+duas escolhas deste projeto: mostrar poucos números, cada um acompanhado de
+sua interpretação, e avaliar o painel pela usabilidade.
+
+Plataformas públicas de monitoramento por satélite transformam séries de
+imagens em mapas e indicadores consultáveis na web, como o mapeamento
+global da água de superfície~\cite{pekel2016} e o do uso e cobertura da
+terra no Brasil~\cite{souza2020}. Nelas, a interface é construída sobre os
+modelos da própria equipe. Este trabalho separa o painel dos modelos, por
+contrato, de modo que o painel exista e seja avaliado antes de os modelos
+ficarem prontos e aceite modelos de terceiros.
+
+\subsection{Integração por contrato}
+
+Parnas~\cite{parnas1972} propôs que um sistema seja dividido em módulos que
+escondem uns dos outros as decisões de projeto com maior probabilidade de
+mudar. No painel, a decisão escondida é o funcionamento interno de cada
+modelo de análise. A OpenAPI Specification~\cite{openapi2021} é um formato
+aberto para descrever interfaces HTTP de forma legível por pessoas e por
+ferramentas, o que permite que equipes independentes implementem e consumam
+a mesma interface sem compartilhar código. Para a fila de análises, o
+PostgreSQL oferece a cláusula \texttt{SKIP LOCKED}, indicada pela
+documentação para tabelas usadas como fila com vários
+consumidores~\cite{postgres_select}.
+
+\subsection{Avaliação de usabilidade}
+
+A norma ISO 9241-11 define usabilidade como a medida em que um sistema pode
+ser usado por usuários específicos para atingir objetivos específicos com
+eficácia, eficiência e satisfação num contexto de uso~\cite{iso9241}. O
+\emph{System Usability Scale} (SUS), proposto por Brooke~\cite{brooke1996},
+é um questionário de dez itens que produz uma pontuação de 0 a 100.
+Sauro~\cite{sauro2011} situa a média de referência em 68 pontos, e Bangor,
+Kortum e Miller~\cite{bangor2008,bangor2009} propõem faixas de
+aceitabilidade e uma escala de adjetivos para interpretar a pontuação.
+Lourenço, Carmona e Lopes~\cite{lourenco2022} traduziram e adaptaram o SUS
+para o português do Brasil, versão adotada neste trabalho. Quanto à
+amostra, Nielsen~\cite{nielsen2000} estima que cinco participantes revelem
+a maior parte dos problemas de usabilidade de uma interface. Com amostras
+pequenas, os problemas observados são o resultado mais sólido, e a
+pontuação, um indicativo.
+
+% =========================================================================
+\section{Método}
+\label{sec:metodo}
+
+O trabalho adota a \emph{Design Science Research} (DSR), abordagem voltada
+à criação e à avaliação de artefatos que resolvem problemas
+relevantes~\cite{hevner2004}, porque o resultado é um artefato, o painel,
+cuja utilidade precisa ser demonstrada. Seguiu-se o processo de Peffers
+\emph{et al.}~\cite{peffers2007}: identificação do problema, definição dos
+objetivos, projeto e desenvolvimento, demonstração, avaliação e
+comunicação, com retorno da avaliação ao projeto. A
+Tabela~\ref{tab:ciclos} resume os quatro ciclos realizados entre outubro e
+novembro de 2026.
+
+\begin{table*}[!t]
+  \caption{Ciclos de projeto e avaliação}
+  \label{tab:ciclos}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}c>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+    \toprule
+    Ciclo & O que foi construído & O que motivou o ciclo seguinte \\
+    \midrule
+    1 & Contrato de integração e simuladores no lugar dos modelos
+      & Necessidade de um fluxo completo para demonstrar \\
+    2 & Captura da imagem, fila de análises, mapa e primeiros indicadores
+      & Reunião com o orientador: dois tipos de área, cadastro por
+        planilha, madeira estimada e chuva \\
+    3 & Talhões e reservatórios, importação de áreas por CSV, estimativa de
+        madeira, cruzamento com a chuva
+      & Revisão da interface: gráficos e números de difícil leitura \\
+    4 & Leitura mensal, comparação com o mês anterior, projeção, alertas
+        com ação, painel em abas e integração do modelo de contagem
+      & Avaliação de usabilidade \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Os requisitos vieram de reuniões com o orientador, que representa o grupo
+de pesquisa. O sistema foi implementado com TypeScript, Fastify e
+PostgreSQL com PostGIS no servidor, React, Leaflet e Recharts na interface,
+e Python com FastAPI nos adaptadores dos modelos, todos executados em
+contêineres Docker.
+
+A avaliação teve três partes. A verificação funcional usou testes
+automatizados unitários e de ponta a ponta. O desempenho foi medido por um
+roteiro que dispara dez análises de cada tipo e registra o tempo de cada
+etapa. A usabilidade foi avaliada em sessões individuais nas quais
+participantes sem contato prévio com o sistema cumpriram seis tarefas
+pensando em voz alta, sem ajuda do moderador, e depois responderam à versão
+brasileira do SUS~\cite{lourenco2022}. Registraram-se, por tarefa, a
+conclusão sem ajuda, o tempo e os erros.
+
+% =========================================================================
+\section{Desenvolvimento do sistema}
+\label{sec:desenvolvimento}
+
+\subsection{Arquitetura e contrato de integração}
+\label{sec:arquitetura}
+
+O sistema tem quatro partes, mostradas na Figura~\ref{fig:arquitetura}: a
+interface web, o servidor do painel, o banco de dados e os adaptadores, um
+para cada modelo de análise.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.8\textwidth]{arquitetura}
+  \caption{Componentes do sistema. O servidor do painel fala com cada
+    modelo de análise apenas pelo contrato, por meio de um adaptador.}
+  \label{fig:arquitetura}
+\end{figure*}
+
+O servidor conhece apenas duas coisas sobre os modelos: o endereço de cada
+adaptador e o contrato. O contrato tem duas rotas. A primeira identifica o
+adaptador e o tipo de análise que ele faz. A segunda recebe a imagem e um
+conjunto de parâmetros que o painel conhece, como o contorno da área, a
+área em hectares e a resolução da imagem, e devolve um resultado com a
+métrica, o valor, a unidade e, opcionalmente, a margem de erro, os pontos
+detectados, uma imagem com as marcações, a origem do número e avisos do
+modelo. Como todo resultado tem a mesma forma, o servidor trata qualquer
+modelo da mesma maneira: a série histórica de uma área é a sequência de
+valores no tempo.
+
+Quando o usuário pede uma nova leitura de uma área, o servidor baixa a
+imagem que cobre a área, monta o recorte e registra a análise na fila, que
+é uma tabela do próprio banco. Um trabalhador retira a análise mais antiga
+da fila, envia a imagem ao adaptador correspondente, valida a resposta
+contra o contrato e grava o resultado no histórico da área. A interface
+consulta o estado da análise até a conclusão. Usar uma tabela como fila
+dispensa um serviço adicional de mensagens, ao custo de não haver nova
+tentativa automática em caso de falha.
+
+\subsection{Leitura mensal, indicadores e alertas}
+\label{sec:indicadores}
+
+O painel foi projetado para o modo como as áreas são de fato acompanhadas:
+as áreas são fixas e cada uma recebe uma leitura por mês, feita sobre a
+imagem mais recente. Se houver mais de uma análise no mês, vale a última. A
+partir da série mensal, o servidor calcula, para cada área, a comparação
+com o mês anterior, em valor e em percentual, a projeção dos três meses
+seguintes e os indicadores da Tabela~\ref{tab:indicadores}. A projeção
+prolonga a reta ajustada às leituras por regressão linear
+simples~\cite{montgomery2021} e nunca é negativa. É uma extrapolação,
+válida enquanto o ritmo recente se mantém, e por isso é apresentada como
+projeção, e não como previsão.
+
+\begin{table*}[!t]
+  \caption{Indicadores calculados e limiares de alerta}
+  \label{tab:indicadores}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lllll@{}}
+    \toprule
+    Área & Indicador & Cálculo & Atenção & Crítico \\
+    \midrule
+    Talhão & Falhas de plantio & (planejado $-$ contado) $\div$ planejado
+      & 10\% ou mais & 25\% ou mais \\
+    Talhão & Variação no mês & contagem atual $\div$ contagem anterior
+      & queda acima de 2\% & queda acima de 5\% \\
+    Talhão & Madeira estimada & árvores $\times$ volume por árvore
+      & --- & --- \\
+    \midrule
+    Reservatório & Nível & volume $\div$ capacidade
+      & abaixo de 50\% & abaixo de 25\% \\
+    Reservatório & Autonomia & volume $\div$ consumo diário
+      & menos de 30 dias & menos de 10 dias \\
+    Reservatório & Meses até esvaziar & autonomia em meses
+      & menos de 3 & menos de 1 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+A densidade planejada, o volume de madeira por árvore, a capacidade do
+reservatório e o consumo diário de irrigação são configurados por área. O
+volume padrão de 0,14~\mcub{} por árvore deriva da produtividade média de
+34,4~\mcub{} por hectare ao ano~\cite{iba2026}, num ciclo de sete anos e
+com 1.667 árvores por hectare, e é apresentado como estimativa ajustável.
+Os limiares da Tabela~\ref{tab:indicadores} são escolhas de projeto, a
+calibrar com um profissional da área.
+
+Todo indicador em atenção ou crítico gera um alerta, escrito como uma frase
+com o nome da área, o fato e a ação recomendada, por exemplo: ``Talhão 7
+perdeu 3\% das árvores desde outubro. Verificar em campo.'' Os alertas são
+ordenados pela gravidade.
+
+\subsection{Reservatórios e chuva}
+
+Para os reservatórios, o painel cruza as leituras com a chuva da região,
+obtida de um serviço público de dados meteorológicos~\cite{openmeteo} para
+o ponto central de cada área. Cada aumento de volume entre duas leituras é
+tratado como uma recarga e comparado com a chuva acumulada no mesmo
+intervalo, o que produz uma razão de metros cúbicos ganhos por milímetro de
+chuva, própria de cada reservatório. Com essa razão e a previsão de chuva
+dos sete dias seguintes, o painel estima quanto cada dia de chuva deve
+repor e em quantos dias a data prevista de esvaziamento é adiada. Sem
+acesso à internet, essa seção informa a indisponibilidade e o restante do
+painel continua funcionando.
+
+\subsection{Interface}
+\label{sec:interface}
+
+A interface tem três telas: o painel, o mapa com as áreas e o histórico de
+análises. O painel, mostrado na Figura~\ref{fig:painel}, é dividido em duas
+abas, uma para os talhões e outra para os reservatórios, cada uma com seus
+alertas, três números principais com a variação em relação ao mês anterior,
+uma tabela por área e um gráfico com uma linha por área e a projeção
+tracejada dos três meses seguintes.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.72\textwidth]{painel-eucalipto}
+  \caption{Painel, aba dos talhões de eucalipto, com dados de demonstração:
+    alertas com a ação recomendada, números principais com a variação
+    desde o mês anterior e tabela com a situação de cada talhão.}
+  \label{fig:painel}
+\end{figure*}
+
+Três decisões de projeto orientaram a interface. A primeira é que todo
+número vem acompanhado de sua leitura: a variação desde o mês anterior, a
+situação em texto e não apenas em cor, e uma frase que explica o que o
+valor representa. A segunda é a ordem de leitura, do geral ao particular:
+primeiro o que exige ação, depois o conjunto, depois cada área. A terceira
+é que o usuário nunca escolhe o tipo de análise: cada tipo de área aceita
+uma única análise, e a tela oferece apenas o botão de nova leitura.
+
+Na tela do mapa, as áreas podem ser desenhadas ou importadas de uma
+planilha CSV com as coordenadas dos vértices, no formato que os programas
+de planilha exportam no Brasil, com pré-visualização e indicação de erros
+antes do cadastro. Ao selecionar uma área, a tela mostra a comparação do
+mês, o gráfico da série com a projeção, a tabela mensal, os indicadores e
+as últimas análises. A Figura~\ref{fig:reservatorio} mostra essa tela para
+um reservatório, com a previsão de chuva e de enchimento.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.78\textwidth]{area-reservatorio}
+  \caption{Área de um reservatório, com dados de demonstração: comparação
+    mensal, série com projeção e previsão de chuva e de enchimento.}
+  \label{fig:reservatorio}
+\end{figure*}
+
+\subsection{Integração do modelo de contagem de eucalipto}
+\label{sec:integracao}
+
+Durante os três primeiros ciclos, os dois tipos de análise foram atendidos
+por simuladores que seguem o contrato, o que permitiu desenvolver e testar
+o painel sem depender dos modelos. No quarto ciclo, outro integrante do
+grupo disponibilizou o seu modelo de contagem, um pacote em Python que
+localiza cada copa numa imagem de alta resolução, mede a direção e o
+espaçamento das linhas de plantio e marca as falhas \pendente{citar o
+trabalho do colega, da forma combinada com ele e com o orientador}. Para
+ligá-lo ao painel foi escrito um adaptador de cerca de duzentas linhas, que
+recebe a imagem e o contorno do talhão, chama a função de contagem do
+pacote e converte a resposta para o formato do contrato. A troca do
+simulador pelo adaptador exigiu apenas a alteração do endereço na
+configuração. Para aproveitar o que o modelo oferece, o contrato ganhou
+três campos opcionais: o contorno da área, entre os parâmetros, e a origem
+do número e os avisos do modelo, no resultado. O simulador de reservatório
+continuou funcionando sem alteração.
+
+% =========================================================================
+\section{Resultados e discussão}
+\label{sec:resultados}
+
+\subsection{Verificação funcional}
+
+O sistema tem 76 testes unitários, que cobrem o cálculo dos indicadores, da
+projeção, das recargas, do cruzamento com a chuva e a leitura das
+planilhas, e oito testes de ponta a ponta, executados no navegador contra o
+sistema completo, que cobrem os fluxos principais, do desenho de uma área à
+nova leitura. Todos são aprovados na versão descrita neste artigo. O
+adaptador do modelo de contagem tem um teste próprio, que usa plantios
+simulados fornecidos pelo autor do modelo, nos quais o número de árvores é
+conhecido.
+
+\subsection{Integração com o modelo de contagem}
+\label{sec:res-integracao}
+
+Num plantio simulado de 1,44~ha com espaçamento de \mbox{$3 \times 2$~m} e imagem
+de 0,3~m por pixel, o modelo, chamado pelo adaptador, contou 2.248 das
+2.280 árvores existentes, diferença de 1,4\%, e mediu o espaçamento em
+$3{,}01 \times 2{,}01$~m. O resultado chegou ao painel com a contagem, a
+margem de erro, as falhas localizadas e a imagem com as marcações.
+
+Na imagem real que o painel captura, o resultado foi outro. A imagem
+gratuita disponível para a região de demonstração tem 0,57~m por pixel e
+não há nível de aproximação maior. Segundo a documentação do modelo, a
+contagem exige pixel de 0,5~m ou menos, e o erro médio medido pelo seu
+autor em simulação sobe de 12\% com 0,3~m para 20\% com 0,5~m. Num talhão
+de 9,9~ha, o modelo não encontrou as linhas de plantio, com índice de
+confiança de 0,06 para um mínimo de 0,15, e marcou 2.181 pontos onde a
+densidade planejada indica cerca de 16,5 mil árvores. Esse comportamento é
+coerente com a relação entre o tamanho da copa e o do pixel descrita por Ke
+e Quackenbush~\cite{ke2011}.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.86\columnwidth]{detalhe-analise}
+  \caption{Detalhe de uma análise de talhão sobre a imagem gratuita, de
+    0,57~m por pixel. O painel mostra a densidade planejada vezes a área,
+    identificada como referência, e os avisos do modelo com o motivo.}
+  \label{fig:detalhe}
+\end{figure}
+
+Diante disso, o adaptador aplica uma regra: quando o pixel está acima do
+limite do modelo e as linhas de plantio não são encontradas, o número do
+modelo não é exibido. O painel mostra a densidade planejada multiplicada
+pela área, identificada como referência, e exibe logo abaixo o motivo
+informado pelo modelo (Figura~\ref{fig:detalhe}). A decisão segue o
+princípio de que um painel de apoio à decisão não deve apresentar como
+leitura um número que o próprio modelo desautoriza.
+
+A integração confirmou a utilidade do contrato em dois sentidos. O painel
+pôde ser construído e testado antes de o modelo existir, e o modelo foi
+ligado sem que o fluxo de análise mudasse. Mostrou também o seu limite: o
+contrato transporta números, mas a interpretação de quando um número merece
+confiança precisou ser tratada no adaptador e exposta na interface. O
+modelo de volume de reservatórios não foi entregue até a conclusão deste
+trabalho, e esse tipo de análise permanece atendido pelo simulador.
+
+\subsection{Desempenho}
+
+A Tabela~\ref{tab:latencia} traz a latência de cada etapa, medida em 17 de
+novembro de 2026 num computador portátil com processador Intel Core
+i5-13420H e 32~GB de memória, com todo o sistema em contêineres na mesma
+máquina.
+
+\begin{table}[!t]
+  \caption{Latência por etapa de uma análise, em milissegundos ($n = 10$
+    por tipo de área)}
+  \label{tab:latencia}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{Talhão} & \multicolumn{2}{c}{Reservatório} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Etapa & mediana & P95 & mediana & P95 \\
+    \midrule
+    Captura da imagem         & 174   & 410   & 78  & 340 \\
+    Espera na fila            & 580   & 765   & 647 & 877 \\
+    Processamento pelo modelo & 396   & 472   & 19  & 55 \\
+    \midrule
+    Total                     & 1.168 & 1.647 & 735 & 967 \\
+    \bottomrule
+  \end{tabular}
+  \\[2pt]
+  \scriptsize P95: percentil 95. O total é medido por análise; por isso não
+  é a soma das medianas das etapas.
+\end{table}
+
+A espera na fila, de cerca de 0,6~s, decorre do intervalo de um segundo com
+que o trabalhador consulta a fila, e não da carga. A captura depende da
+rede e do serviço de imagens. O processamento do talhão é o do modelo real,
+e o do reservatório, o do simulador. Pelos limites de tempo de resposta de
+Nielsen~\cite{nielsen1993}, operações entre um e dez segundos pedem
+indicação de andamento, o que a interface faz ao mostrar o estado de cada
+análise.
+
+\subsection{Usabilidade}
+\label{sec:res-usabilidade}
+
+\pendente{número de participantes, perfil e período das sessões} As tarefas
+foram: identificar no painel o talhão que exige atenção (T1); ler a madeira
+estimada e as falhas de um talhão (T2); alterar a densidade planejada de um
+talhão (T3); importar um talhão por planilha e pedir uma leitura (T4);
+localizar a análise mais antiga de um talhão (T5); e excluir o talhão
+importado (T6). A Tabela~\ref{tab:usabilidade} resume o desempenho por
+tarefa.
+
+\begin{table}[!t]
+  \caption{Desempenho dos participantes por tarefa}
+  \label{tab:usabilidade}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Tarefa & Concluíram sem ajuda & Tempo mediano (s) \\
+    \midrule
+    T1 Talhão em atenção    & \vazio & \vazio \\
+    T2 Madeira e falhas     & \vazio & \vazio \\
+    T3 Densidade planejada  & \vazio & \vazio \\
+    T4 Importar e analisar  & \vazio & \vazio \\
+    T5 Análise mais antiga  & \vazio & \vazio \\
+    T6 Excluir o talhão     & \vazio & \vazio \\
+    \bottomrule
+  \end{tabular}
+  \\[2pt]
+  \scriptsize \vazio{} a preencher com os dados das sessões de avaliação.
+\end{table}
+
+\pendente{pontuação SUS média, desvio padrão, mínima e máxima; comparação
+com a referência de 68 pontos~\cite{sauro2011} e com as faixas de Bangor,
+Kortum e Miller~\cite{bangor2008,bangor2009}; principais problemas
+observados, com o número de participantes em que cada um apareceu;
+correções feitas a partir deles}
+
+\subsection{Limitações}
+
+Os dados de demonstração são simulados: as séries mensais foram geradas
+para produzir casos dentro do esperado, em atenção e críticos, e servem
+para avaliar a interface, não a situação de uma propriedade real. A
+contagem de árvores sobre imagem real não pôde ser demonstrada com a imagem
+gratuita, e o modelo de reservatórios não foi integrado. A projeção é uma
+extrapolação linear e os limiares não foram calibrados por um especialista.
+A amostra da avaliação de usabilidade é pequena e de conveniência, e o
+moderador foi o próprio autor. O sistema atende a um único usuário, sem
+autenticação.
+
+% =========================================================================
+\section{Conclusão}
+\label{sec:conclusao}
+
+Este trabalho respondeu à pergunta proposta com um painel web que recebe,
+por um contrato de duas rotas, os números devolvidos por modelos de análise
+de imagem feitos por pessoas diferentes e os transforma em comparação
+mensal, projeção de três meses, indicadores e alertas acompanhados da ação
+recomendada. O contrato permitiu desenvolver e testar o painel antes de os
+modelos existirem e, depois, ligar o modelo de contagem de árvores de outro
+integrante do grupo sem alteração do fluxo de análise.
+
+A integração trouxe o achado menos esperado do trabalho. O obstáculo para
+exibir uma contagem real não esteve no painel nem no modelo, mas na imagem:
+com 0,57~m por pixel, o modelo não separa as copas, e o painel passou a
+informar essa condição ao usuário em vez de exibir um número sem validade.
+O acompanhamento mensal por contagem direta depende, portanto, de imagens
+com pixel de 0,5~m ou menos. \pendente{uma ou duas frases com a conclusão
+da avaliação de usabilidade}
+
+Trabalhos futuros: (i) o envio, por área, de imagens de maior resolução,
+com a escala informada, para que o modelo de contagem opere em condições
+adequadas; (ii) a integração do modelo de reservatórios; (iii) a calibração
+dos limiares com um profissional da área; (iv) o controle de acesso por
+usuário; e (v) a repetição da avaliação de usabilidade com produtores
+rurais.
+
+% =========================================================================
+\section*{Agradecimentos}
+A \preencher{nome do colega}, autor do modelo de contagem de eucalipto
+ligado ao painel. \preencher{demais agradecimentos}.
+
+% Declaração de uso de IA. O IEEE pede que fique nos agradecimentos e diga
+% três coisas: qual sistema, em que seções e em que grau (roteiro, passo
+% 10). O texto abaixo é o que vale para ESTA versão modelo. Ajuste ao que
+% for verdade na versão final; não diga menos do que aconteceu.
+\emph{Uso de inteligência artificial.} Este trabalho usou o assistente de
+inteligência artificial generativa Claude, da Anthropic, pela ferramenta
+Claude Code \preencher{versões do modelo e período de uso; estão nas linhas
+Co-Authored-By do histórico do repositório}. O assistente foi usado em três
+frentes. (i) No código do sistema descrito na
+Seção~\ref{sec:desenvolvimento}, escrito em grande parte por ele sob a
+direção do autor, que definiu os requisitos, acompanhou cada etapa e o
+verificou pelos testes automatizados e pelo uso do sistema. (ii) Na busca
+das referências da Seção~\ref{sec:fundamentacao} \pendente{confirmar, depois
+de ler cada uma, que toda referência citada foi conferida na fonte}. (iii)
+Na execução das medições da Seção~\ref{sec:resultados}, cujos números são
+reproduzíveis pelos comandos do repositório. \pendente{dizer como o texto
+foi escrito na versão final: se redigido pelo autor, dizer isso; se algum
+trecho gerado por IA permanecer, identificar a seção} O autor responde
+integralmente pelo conteúdo.
+
+% =========================================================================
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\end{document}
