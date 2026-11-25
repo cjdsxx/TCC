@@ -21,7 +21,7 @@ Há um ponto que depende da sua faculdade e não de mim: a regra sobre o uso de 
 Leve estas perguntas ao seu orientador e à coordenação do curso. As respostas mudam o que você vai produzir.
 
 1. A faculdade tem modelo próprio de artigo? Se tiver, ele vale mais que a formatação do artigo-modelo.
-2. O limite é de 10 ou de 12 páginas? As referências contam? O artigo-modelo tem 9 páginas em duas colunas.
+2. O artigo precisa ter no mínimo 10 páginas sem contar as referências. Confirme duas coisas: se há um máximo e se os agradecimentos entram na conta. O artigo-modelo tem 12 páginas em duas colunas: o texto ocupa dez páginas inteiras, a conclusão começa na página 11 e as referências vêm depois dela. O passo 9 mostra como chegar às dez páginas com conteúdo.
 3. O curso aceita o modelo do IEEE, em duas colunas e com citações numeradas? Ou exige a ABNT? A versão antiga no formato da ABNT está em `apoio/artigo-abnt-2026-11-17.pdf`.
 4. O texto pode usar a primeira pessoa do plural, como em "medimos" e "adotamos"? O artigo-modelo usa. Se o orientador preferir a forma impessoal, troque o sujeito por "este trabalho" ou pelo nome da parte do sistema que faz a ação.
 5. Os títulos das subseções podem ser afirmações, como "A imagem de 0,57 m por pixel impede a contagem"? O artigo-modelo faz assim. Os títulos das seções continuam convencionais.
@@ -56,7 +56,7 @@ Reserve uma sessão só para isto. Não escreva nada do artigo ainda.
 docker compose up -d
 ```
 
-O painel abre em `http://localhost:5174`. Se a página não responder e o Docker mostrar os contêineres em pausa, rode `docker compose unpause`. Para cada figura do artigo, ache a tela correspondente. Para cada linha da Tabela II, ache o indicador no painel e mude uma configuração da área para ver o alerta aparecer e sumir.
+O painel abre em `http://localhost:5174`. Se a página não responder e o Docker mostrar os contêineres em pausa, rode `docker compose unpause`. Para cada figura do artigo, ache a tela correspondente. Para cada linha da tabela dos indicadores (Tabela III), ache o indicador no painel e mude uma configuração da área para ver o alerta aparecer e sumir. Confira se a ação do alerta é a da Tabela IV.
 
 **Refaça as medições.** Os números do artigo-modelo foram medidos em 17/11/2026. Meça de novo e use os seus.
 
@@ -75,17 +75,23 @@ python docs/artigo/apoio/caminho-completo.py
 git show --numstat 6749ef8 577c248 -- apps contracts docker-compose.yml
 ```
 
-Os três primeiros comandos dão o número de testes. O quarto dá a Tabela IV e grava um arquivo em `apps/api/bench/`. O quinto limpa as análises que a medição criou. O sexto confere o adaptador. O sétimo dá a Tabela III, com o mesmo plantio sintético em sete tamanhos de pixel e cinco sementes de ruído, e grava o plantio de 0,3 m em `apoio/`. O oitavo envia esse plantio ao painel pelo caminho completo e apaga a análise no fim. O nono mostra o que a integração do modelo do colega alterou no painel e no contrato. O oitavo e o nono são a evidência da seção V-A. Os comandos são para o Git Bash, a partir da raiz do repositório.
+Os três primeiros comandos dão o número de testes. Conte os testes por arquivo para montar a tabela dos testes por módulo (Tabela VI). O quarto dá a tabela da latência (Tabela VII) e grava um arquivo em `apps/api/bench/`. O quinto limpa as análises que a medição criou. O sexto confere o adaptador. O sétimo dá a tabela do tamanho do pixel (Tabela V), com o mesmo plantio sintético em sete tamanhos de pixel e cinco sementes de ruído, e grava o plantio de 0,3 m em `apoio/`. O oitavo envia esse plantio ao painel pelo caminho completo e apaga a análise no fim. O nono mostra o que a integração do modelo do colega alterou no painel e no contrato. O oitavo e o nono são a evidência da seção V-A. Os comandos são para o Git Bash, a partir da raiz do repositório.
 
-**Leia cinco arquivos do código.** Você não precisa decorar, precisa saber o que cada um faz.
+**Leia nove arquivos do código.** Você não precisa decorar, precisa saber o que cada um faz. São arquivos curtos: o maior tem 453 linhas.
 
 | Arquivo | O que procurar |
 |---|---|
-| `contracts/adapter.openapi.yaml` | As duas rotas e os campos do resultado. Repare que os parâmetros do pedido não estão descritos |
-| `apps/api/src/insights.ts` | Os dez indicadores, os cinco limiares da Tabela II e as frases dos alertas |
-| `apps/api/src/worker.ts` | Como a análise sai da fila e o que acontece quando dá erro |
+| `contracts/adapter.openapi.yaml` | As duas rotas e os campos do resultado, que viraram a Tabela II. Repare que os parâmetros do pedido não estão descritos |
+| `apps/api/src/adapters.ts` | Os dois momentos em que o servidor confere o contrato: ao iniciar e a cada resposta da rota de análise, seja resultado ou recusa |
+| `apps/api/src/tiles.ts` | Como a captura junta os ladrilhos e a conta do tamanho do pixel, que é a Equação 1. Ache o limite de 120 ladrilhos |
+| `apps/api/src/db.ts` | As duas tabelas do banco e os quatro estados de uma análise |
+| `apps/api/src/worker.ts` | O comando que retira a análise da fila, que é a Figura 2, e o que acontece quando dá erro |
+| `apps/api/src/insights.ts` | Os dez indicadores, os cinco limiares da Tabela III, a conta da projeção (Equação 2) e as ações dos alertas da Tabela IV |
+| `apps/api/src/weather.ts` | A razão entre recarga e chuva, que é a Equação 3, e os 90 dias de chuva |
 | `adapters/eucalyptus-marcelo/main.py` | Quando o adaptador devolve a referência no lugar da contagem, e quem escreve o aviso |
-| `apps/api/src/plots.ts` | Como a série mensal é montada. Repare que a referência entra nela como qualquer análise |
+| `apps/api/src/plots.ts` | Como a série mensal é montada e quais parâmetros a captura grava. Repare que a referência entra na série como qualquer análise |
+
+Refaça à mão a conta da Equação 1 com o nível 18 e a latitude do seu talhão. Se você não chegar a 0,57 m, não escreva a equação no seu artigo antes de entender por quê.
 
 **Prova dos cinco minutos.** Para cada seção do artigo-modelo, feche o arquivo e explique em voz alta, em cinco minutos, o que ela diz e por quê. Grave no celular. Onde você travar, volte ao sistema, não ao texto. Só passe ao passo 4 quando conseguir explicar todas.
 
@@ -148,10 +154,11 @@ Junte os dados da avaliação de usabilidade. Preencha `docs/avaliacao/sus-respo
 python docs/avaliacao/calcular_sus.py docs/avaliacao/sus-respostas.csv
 ```
 
-Três avisos sobre a avaliação.
+Quatro avisos sobre a avaliação.
 
 - O roteiro das sessões está desatualizado. O arquivo `docs/avaliacao/02-roteiro-tarefas.md` manda clicar em "Analisar pela imagem de satélite", e o botão hoje se chama "Nova leitura". A tarefa 1 espera "falhas em 19%", e o painel mostra 20,7% e dois alertas. Se ainda houver sessão a fazer, corrija o roteiro antes. Se as sessões já ocorreram com ele assim, conte isso no artigo.
-- A seção V-E do artigo-modelo descreve a avaliação como está no protocolo. Escreva o que de fato aconteceu: quantas pessoas, quem eram, quais tarefas, o que saiu diferente do planejado.
+- O protocolo também tem um trecho desatualizado. O arquivo `docs/avaliacao/01-protocolo-avaliacao-usabilidade.md` fala em "10 semanas de histórico", e os dados de demonstração hoje têm oito leituras mensais por área.
+- A seção V-E do artigo-modelo descreve a avaliação como está no protocolo: de cinco a oito participantes, sessões de 25 minutos, a ordem da sessão e o que o moderador pode fazer. Escreva o que de fato aconteceu: quantas pessoas, quem eram, quais tarefas, o que saiu diferente do planejado.
 - Os campos em vermelho no artigo-modelo, marcados com [PENDENTE] ou [?], estão vazios porque eu não tenho os seus dados. Nunca preencha uma tabela com número que não foi medido. Se a avaliação não aconteceu, o artigo precisa dizer isso, e a quarta contribuição sai da lista.
 
 Feche o seu contexto com um **mapa de termos**: uma tabela com cada conceito do artigo e o único nome que ele vai ter. No artigo-modelo, por exemplo, "leitura" só aparece como "leitura mensal", e o que acompanha o número na tela se chama "interpretação". Trocar de nome no meio do texto é o defeito mais comum depois de várias revisões.
@@ -180,8 +187,8 @@ O que cada seção precisa entregar:
 | Introdução | Importância, com quem decide. Lacuna de estrutura, numerada. Os conceitos com nome. O desenho geral. Contribuições como afirmações com número e seção. O que fica de fora |
 | Fundamentação | Só o que o leitor precisa para acompanhar. Trabalhos próximos em duas a quatro categorias, o limite de cada uma e uma frase de posição: "Diferentemente de X, este trabalho..." |
 | Método | A abordagem de pesquisa e o porquê. Os ciclos. A frente de avaliação de cada contribuição |
-| Projeto | O conceito antes do detalhe. O porquê de cada decisão, diante da alternativa. As partes com nome. O que o usuário ajusta. O que ocorre quando algo falha |
-| Avaliação | Ambiente, dados e métricas em um parágrafo. Uma subseção por afirmação. Cada subseção fecha com uma síntese |
+| Projeto | O conceito antes do detalhe. O porquê de cada decisão, diante da alternativa. As partes com nome. Cada conta que o painel faz, em equação, com os símbolos definidos. O que o usuário ajusta. O que ocorre quando algo falha |
+| Avaliação | Ambiente, dados e métricas em um parágrafo. Uma subseção por afirmação. Cada subseção fecha com uma síntese. Uma discussão do que os resultados ensinam sobre a ideia central, antes das limitações |
 | Conclusão | A resposta à pergunta. O limite encontrado. O que vem depois |
 
 ## 6 Escreva na ordem da skill, com o modelo fechado
@@ -228,9 +235,13 @@ Cada número do seu artigo precisa ter origem que você saiba mostrar. Preencha,
 
 | Número no artigo | De onde vem |
 |---|---|
-| Quantidade de testes | Saída dos comandos de teste do passo 3 |
-| Latências da Tabela IV | Arquivo gerado em `apps/api/bench/`. O do modelo está em `apoio/medicao-latencia-2026-11-17.json` |
-| Contagem por tamanho de pixel, Tabela III | Saída do sétimo comando do passo 3. A do modelo está em `apoio/experimento-pixel-2026-11-24.txt` |
+| Quantidade de testes, no total e por módulo (Tabela VI) | Saída dos comandos de teste do passo 3, contada por arquivo |
+| Latências da Tabela VII | Arquivo gerado em `apps/api/bench/`. O do modelo está em `apoio/medicao-latencia-2026-11-17.json` |
+| Contagem por tamanho de pixel, Tabela V | Saída do sétimo comando do passo 3. A do modelo está em `apoio/experimento-pixel-2026-11-24.txt` |
+| Tamanho do pixel da captura, limite de ladrilhos e área máxima | Equação 1 e as constantes de `apps/api/src/tiles.ts` e `apps/api/src/plots.ts` |
+| Campos do contrato (Tabela II) e ações dos alertas (Tabela IV) | `contracts/adapter.openapi.yaml` e `apps/api/src/insights.ts` |
+| Dias de chuva, previsão e tempo de reaproveitamento | Constantes no começo de `apps/api/src/weather.ts` |
+| Participantes, duração e ordem das sessões | O que de fato ocorreu. O planejado está em `docs/avaliacao/01-protocolo-avaliacao-usabilidade.md` |
 | Contagem pelo caminho completo | Saída do oitavo comando do passo 3 |
 | Confiança e referência na imagem real | Aviso mostrado no detalhe de uma análise de talhão |
 | Linhas do adaptador | `wc -l adapters/eucalyptus-marcelo/main.py` |
@@ -266,7 +277,7 @@ cd docs/artigo
 python checar_estilo.py meu-artigo.tex
 ```
 
-Ela aponta travessões, voz passiva, negações de efeito, adjetivos que elogiam sem medir, aberturas que adiam a afirmação, hesitações, frases acima de quarenta palavras e sinônimos fora do seu mapa de termos. Edite a lista `TERMOS_A_EVITAR`, no começo do arquivo, com os termos do seu mapa. A conferência erra para mais de propósito: você lê cada ocorrência e decide se corrige ou se mantém, sabendo dizer por quê. No artigo-modelo ficou uma, na síntese dos testes, que é uma negação de fato.
+Ela aponta travessões, voz passiva, negações de efeito, adjetivos que elogiam sem medir, aberturas que adiam a afirmação, hesitações, frases acima de quarenta palavras e sinônimos fora do seu mapa de termos. Edite a lista `TERMOS_A_EVITAR`, no começo do arquivo, com os termos do seu mapa. A conferência erra para mais de propósito: você lê cada ocorrência e decide se corrige ou se mantém, sabendo dizer por quê. No artigo-modelo ela termina sem ocorrências.
 
 Essa conferência melhora a clareza do texto. Ela não muda quem escreveu, e passar por ela não é o objetivo.
 
@@ -291,16 +302,44 @@ Esta etapa não é enfeite. No artigo-modelo, dois revisores independentes confe
 
 - o texto dizia que o modelo do colega entrou "com a troca de um endereço". O histórico mostra 47 linhas alteradas no painel e 10 no contrato;
 - o texto dizia "seis indicadores". O servidor calcula dez, cinco com limiar;
-- a Tabela II trazia a fórmula errada da variação mensal;
+- a tabela dos indicadores, hoje a Tabela III, trazia a fórmula errada da variação mensal;
 - o texto dizia que a tela só oferece o botão "Nova leitura". A interface web também tem o envio de imagem, e dois dos oito testes de ponta a ponta cobrem esse envio;
-- o texto comparava um plantio sintético de 0,3 m por pixel com a imagem real de 0,57 m e concluía que o pixel era a causa. Mudavam duas coisas ao mesmo tempo. O experimento da Tabela III nasceu dessa crítica;
+- o texto comparava um plantio sintético de 0,3 m por pixel com a imagem real de 0,57 m e concluía que o pixel era a causa. Mudavam duas coisas ao mesmo tempo. O experimento da Tabela V nasceu dessa crítica;
 - a latência do talhão foi medida num caso em que o modelo não conta, e o texto não dizia.
+
+Na ampliação para dez páginas, em 25/11, um terceiro revisor conferiu cerca de 115 afirmações novas e achou mais dois erros de fato:
+
+- o texto dizia que os tempos por etapa vêm dos três instantes gravados na tabela de análises. Só a espera na fila e o processamento vêm deles. O tempo de captura vem dos parâmetros, porque a captura termina antes de a análise entrar na tabela;
+- o texto dizia que a recusa de uma imagem só apareceu na integração do modelo. O contrato já previa a recusa no primeiro registro do repositório, e os dois adaptadores anteriores já recusavam arquivo vazio ou ilegível. O que a integração trouxe foi a recusa de uma imagem legível, por falta de parâmetro.
 
 A conferência também achou defeitos do próprio sistema, que estão listados em `apoio/contexto-do-modelo.md`. Um deles só apareceu quando repeti o experimento com cinco sementes de ruído: com pixel de 0,8 m, o adaptador deixa passar contagens com erro de até 33%.
 
 A lição vale para o seu texto: peça ao revisor, humano ou não, que confira os fatos na fonte, e não só o estilo. E repita cada medição mais de uma vez antes de escrever o que ela mostra.
 
-**Compressão.** Para cada parágrafo, pergunte: ele serve a uma das contribuições? Se não serve, saia com ele. Apague explicações que a banca já conhece. Não encha o texto para chegar ao limite de páginas.
+**Compressão.** Para cada parágrafo, pergunte: ele serve a uma das contribuições? Se não serve, saia com ele. Apague explicações que a banca já conhece.
+
+**O mínimo de dez páginas.** O artigo precisa de dez páginas antes das referências. Confira no PDF: a palavra "Referências" tem de aparecer depois de dez páginas inteiras de texto. No artigo-modelo ela aparece na página 11, depois da conclusão e dos agradecimentos, e o PDF tem 12 páginas.
+
+Se o seu texto ficar curto, o que falta é conteúdo, e o sistema tem conteúdo de sobra. O artigo-modelo tinha 8 páginas e meia de texto e chegou às dez com estas partes, todas tiradas do código e dos documentos do projeto:
+
+| Parte | Onde está no artigo-modelo | De onde tirar |
+|---|---|---|
+| Campos do contrato, um por linha | Tabela II | `contracts/adapter.openapi.yaml` |
+| Quando o servidor confere o contrato | Seção IV-A | `apps/api/src/adapters.ts` |
+| Como a captura monta a imagem, com a conta do tamanho do pixel | Seção IV-B, Equação 1 | `apps/api/src/tiles.ts` |
+| O que o banco guarda e os estados de uma análise | Seção IV-B, Figura 2 | `apps/api/src/db.ts` e `worker.ts` |
+| A conta da projeção e o limite dela | Seção IV-C, Equação 2 | `apps/api/src/insights.ts` |
+| A ação de cada alerta | Tabela IV | `apps/api/src/insights.ts` |
+| A conta da razão entre recarga e chuva | Seção IV-D, Equação 3 | `apps/api/src/weather.ts` |
+| O formato da planilha e os erros que a tela aponta | Seção IV-E | `apps/web/src/csv.ts` |
+| A imagem com as marcações da contagem | Figura 5 | oitavo comando do passo 3 |
+| Os testes por módulo e os fluxos de ponta a ponta | Tabela VI | comandos de teste do passo 3 |
+| O protocolo das sessões: quem participa, a ordem, o que se mede | Seção V-E | o que de fato ocorreu nas suas sessões |
+| A discussão: o que a integração ensinou sobre o contrato | Seção V-F | os seus resultados e as suas limitações |
+
+Depois das sessões de usabilidade, os resultados ocupam mais um terço de página: a pontuação, o desempenho por tarefa, os problemas observados e as correções.
+
+O que não fazer para ganhar página: aumentar a fonte, a margem ou o espaço entre linhas, que o modelo do IEEE fixa; esticar figura; repetir em prosa o que a tabela já mostra; explicar o que a banca conhece; citar referência que você não leu. Uma banca percebe enchimento na primeira página. Cada parte da tabela acima responde a uma pergunta que a banca faria sobre o sistema, e é por isso que ela cabe.
 
 ## 10 Formatação: o modelo do IEEE
 
@@ -343,7 +382,8 @@ sh compilar.sh meu-artigo.tex
 - **Números.** Vírgula decimal e ponto de milhar, como em 1.168 e 0,57.
 - **Siglas.** Na primeira vez no corpo do texto, o nome completo seguido da sigla entre parênteses.
 - **Avisos do compilador.** O comando não pode mostrar `undefined` nem `Overfull`.
-- **Páginas.** Dentro do limite do passo 1, com as figuras no tamanho final.
+- **Páginas.** No mínimo dez páginas antes das referências, como mostra o passo 9, com as figuras no tamanho final.
+- **Equações.** Numeradas, citadas no texto como `Equação~\eqref{eq:pixel}`, com cada símbolo definido na frase que a apresenta.
 
 As regras do resumo e da declaração de IA foram conferidas nas páginas do IEEE para autores, em 17/11/2026.
 
@@ -391,19 +431,24 @@ Perguntas prováveis. Responda a cada uma por escrito, com as suas palavras, e e
 17. Como a IA foi usada no trabalho? E no texto?
 18. O que você faria diferente se começasse hoje?
 19. Mostre no sistema, ao vivo, um alerta sendo gerado.
+20. De onde vem o 0,57 m por pixel? Refaça a conta da Equação 1 no quadro.
+21. A projeção usa a ordem das leituras, e não as datas. O que acontece se o usuário pular um mês?
+22. Por que a razão entre recarga e chuva divide a soma dos ganhos pela soma das chuvas, em vez de tirar a média das razões?
+23. O que impede dois trabalhadores de pegar a mesma análise da fila?
+24. Se o contrato escondeu o código do modelo, por que o envio de imagem de um talhão termina em erro?
 
 ## 14 Cronograma até a entrega em 1º de dezembro
 
-Hoje é 24/11. São sete dias, e o prazo está apertado. O caminho abaixo cabe se as sessões de avaliação já aconteceram.
+Hoje é 25/11. São seis dias, e o prazo está apertado. O caminho abaixo cabe se as sessões de avaliação já aconteceram.
 
 | Dia | O que fazer |
 |---|---|
-| 24/11 | Passo 1, com o orientador. Passos 2 e 3: skill, estudo e medições |
-| 25/11 | Passo 4, contexto e dados de usabilidade. Passo 5, esqueleto. Leitura das referências do passo 8 |
-| 26/11 | Passo 6: introdução versão zero, avaliação e projeto |
-| 27/11 | Passo 6: fundamentação, método, introdução final, conclusão e resumo |
-| 28/11 | Passos 7, 9 e 10: figuras, conferências e formatação. Envio ao orientador |
-| 29 e 30/11 | Correções do orientador. Passos 11 e 12. Passo 13, ensaio |
+| 25/11 | Passo 1, com o orientador. Passos 2 e 3: skill, estudo e medições |
+| 26/11 | Passo 4, contexto e dados de usabilidade. Passo 5, esqueleto. Leitura das referências do passo 8 |
+| 27/11 | Passo 6: introdução versão zero, avaliação e projeto |
+| 28/11 | Passo 6: fundamentação, método, introdução final, conclusão e resumo. Conferência das dez páginas do passo 9 |
+| 29/11 | Passos 7, 9 e 10: figuras, conferências e formatação. Envio ao orientador |
+| 30/11 | Correções do orientador. Passos 11 e 12. Passo 13, ensaio |
 | 1º/12 | Conferência final e entrega |
 
 ## 15 O que só você pode resolver
@@ -413,4 +458,4 @@ Hoje é 24/11. São sete dias, e o prazo está apertado. O caminho abaixo cabe s
 - O modelo de artigo e a regra de IA do curso.
 - A forma de citar o trabalho do colega.
 - A decisão sobre as figuras: quais telas representam melhor o trabalho.
-- A decisão sobre os seis defeitos do sistema que o artigo-modelo declara como limitação, listados em `apoio/contexto-do-modelo.md`. Os três que uma banca nota primeiro: o resumo trata o número de referência como contagem, o envio da imagem do mês de um talhão termina em erro, e o adaptador deixa passar contagens ruins com pixel de 0,8 m. Você pode corrigir o sistema antes da banca, e então o artigo descreve o sistema corrigido, ou manter a limitação escrita.
+- A decisão sobre os sete defeitos do sistema que o artigo-modelo declara como limitação, listados em `apoio/contexto-do-modelo.md`. Os três que uma banca nota primeiro: o resumo trata o número de referência como contagem, o envio da imagem do mês de um talhão termina em erro, e o adaptador deixa passar contagens ruins com pixel de 0,8 m. Você pode corrigir o sistema antes da banca, e então o artigo descreve o sistema corrigido, ou manter a limitação escrita.

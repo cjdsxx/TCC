@@ -97,8 +97,11 @@ const css = `
   .titulo-ilustracao, .fonte { font-size: 10pt; text-indent: 0; text-align: center; }
   .titulo-ilustracao { margin: 10pt 0 3pt; break-after: avoid; }
   .fonte { margin: 3pt 0 10pt; }
-  table { width: 100%; border-collapse: collapse; font-size: 10pt; text-align: left; break-inside: avoid;
+  /* A tabela pode quebrar entre linhas (tabela longa não empurra meia página em branco); a linha, não. */
+  table { width: 100%; border-collapse: collapse; font-size: 10pt; text-align: left;
           border-top: 1pt solid #000; border-bottom: 1pt solid #000; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
   th { border-bottom: 0.5pt solid #000; }
   th, td { padding: 2.5pt 5pt; vertical-align: top; }
   code { font-family: "Courier New", monospace; font-size: 11pt; }

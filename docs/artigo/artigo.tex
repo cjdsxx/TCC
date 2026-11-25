@@ -234,7 +234,8 @@ contagem e situa o trabalho diante de plataformas e de um padrão
 existentes. A Seção~\ref{sec:metodo} resume os quatro ciclos do método. A
 Seção~\ref{sec:projeto} descreve o contrato, a fila e a leitura mensal. A
 Seção~\ref{sec:avaliacao} mede o custo da integração, o limite do pixel e a
-latência, e a Seção~\ref{sec:conclusao} conclui.
+latência e discute o que o modelo exigiu além do contrato. A
+Seção~\ref{sec:conclusao} conclui.
 
 % =========================================================================
 \section{Fundamentação e trabalhos relacionados}
@@ -420,11 +421,57 @@ segunda recebe a imagem e um conjunto de parâmetros, como o contorno da
 área, a medida em hectares e o tamanho do pixel. Ela devolve um resultado
 com a métrica, o valor e a unidade, que pode trazer também a margem de
 erro, os pontos detectados, uma imagem com as marcações, a origem do número
-e avisos. Todo resultado tem a mesma forma, e o servidor grava e lê o
-resultado de qualquer modelo da mesma maneira. A descrição em
-OpenAPI~\cite{openapi2021} cobre as duas rotas e a forma do resultado. Os
-parâmetros do pedido viajam como um objeto de formato livre, que essa
-descrição ainda não detalha campo a campo.
+e avisos (Tabela~\ref{tab:contrato}). Todo resultado tem a mesma forma, e
+o servidor grava e lê o resultado de qualquer modelo da mesma maneira. A
+descrição em OpenAPI~\cite{openapi2021} cobre as duas rotas e a forma do
+resultado. Os parâmetros do pedido viajam como um texto de formato livre em
+JSON (\emph{JavaScript Object Notation}), que essa descrição ainda não
+detalha campo a campo.
+
+\begin{table}[!t]
+  \caption{Campos do contrato de duas rotas}
+  \label{tab:contrato}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.58\columnwidth}@{}}
+    \toprule
+    Campo & Conteúdo \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{Rota de identificação, resposta}} \\
+    \texttt{type}* & tipo de análise que o adaptador atende \\
+    \texttt{name}*, \texttt{version}* & nome e versão do adaptador \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{Rota de análise, pedido}} \\
+    \texttt{image}* & arquivo da imagem \\
+    \texttt{params} & parâmetros, em texto JSON de formato livre \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{Rota de análise, resultado}} \\
+    \texttt{summary.metric}* & nome da métrica, como \texttt{tree\_count} \\
+    \texttt{summary.value}* & o número \\
+    \texttt{summary.unit}* & unidade do número \\
+    \texttt{summary.error} & margem de erro, na unidade do número \\
+    \texttt{detections} & pontos detectados, em pixels da imagem \\
+    \texttt{overlay\_png\_base64} & imagem com as marcações \\
+    \texttt{source} & origem do número, em texto \\
+    \texttt{warnings} & até dez avisos, em texto \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{Rota de análise, recusa}} \\
+    \texttt{detail} & motivo da recusa, em texto \\
+    \bottomrule
+  \end{tabular}
+  \\[2pt]
+  \scriptsize * Campo obrigatório.
+\end{table}
+
+% Função: quando o servidor confere o contrato e o que ocorre se ele falha.
+O servidor confere o contrato em dois momentos. Ao iniciar, ele chama a
+rota de identificação de cada endereço configurado e registra o adaptador
+pelo tipo de análise que ele declara. A inicialização para se um adaptador
+não responde ou se dois declaram o mesmo tipo. A cada resposta da rota de
+análise, o servidor compara o resultado com a forma da
+Tabela~\ref{tab:contrato} e encerra a análise com erro quando o resultado
+foge dessa forma. Numa recusa, o servidor lê o motivo e o grava como erro
+da análise. Nenhum resultado fora da forma entra no histórico.
 
 % Função: justificar o contrato diante da alternativa direta.
 Escolhemos o contrato porque os modelos vêm de pessoas diferentes, em
@@ -446,8 +493,66 @@ envia a própria imagem, a API pula a captura. O trabalhador consulta a fila
 a cada segundo e retira a análise mais antiga. Ele envia a imagem ao
 adaptador, confere a resposta contra o contrato e grava o resultado no
 histórico da área. A interface web consulta o estado da análise até a
-conclusão. A consulta à fila usa a cláusula \texttt{SKIP LOCKED} do
-PostgreSQL, que a documentação indica para tabelas usadas como
+conclusão.
+
+% Função: como a captura monta o recorte e de onde vem o tamanho do pixel.
+A captura parte do retângulo envolvente da área, o menor retângulo de lados
+norte-sul e leste-oeste que contém o contorno. O serviço de imagens divide
+o mosaico em ladrilhos de 256 por 256 pixels, e cada nível de aproximação
+$z$ dobra o número de ladrilhos por lado~\cite{osm_zoom}. A API baixa os
+ladrilhos que tocam o retângulo, junta todos e recorta o retângulo. O
+tamanho do pixel $p$ do recorte, em metros, depende do nível e
+da latitude $\varphi$ do centro da área:
+\begin{equation}
+  p = \frac{C \cos\varphi}{256 \cdot 2^{z}},
+  \label{eq:pixel}
+\end{equation}
+em que $C = 40.075.017$~m é a circunferência da Terra no equador. No nível
+18 e na latitude de $-17{,}8^\circ$ da região de demonstração, a
+Equação~\eqref{eq:pixel} dá 0,57~m. A API limita o recorte a 120 ladrilhos,
+que cobrem cerca de 250~ha nessa latitude. Ela recusa a área cujo retângulo
+envolvente toca mais ladrilhos, com a orientação de dividir o talhão. A API
+grava com a análise o tamanho do pixel, o retângulo envolvente, as
+dimensões do recorte, a medida e o contorno da área, as configurações dela
+e o tempo que a captura levou. O trabalhador repassa esses parâmetros ao
+adaptador.
+
+% Função: o que o banco guarda e os estados de uma análise.
+O banco tem duas tabelas. A de áreas guarda o nome, o tipo, o contorno como
+polígono geográfico e as configurações da área, e o servidor calcula a
+medida em hectares a partir do contorno, com a função de área do PostGIS. A
+de análises guarda o tipo, a área da análise, quando há uma, o caminho do
+arquivo da imagem, os parâmetros, o resultado na forma do contrato, o
+motivo do erro e o estado. Uma análise nasce na fila, passa a em
+processamento quando o trabalhador a retira e termina concluída ou com
+erro. A tabela registra o instante de cada passagem. Desses instantes vêm a
+espera na fila e o tempo de processamento da
+Seção~\ref{sec:res-latencia}, e o tempo de captura vem dos parâmetros. A
+exclusão de uma área remove as análises e as imagens dela.
+
+\begin{figure}[!t]
+\footnotesize
+\begin{verbatim}
+UPDATE analyses
+   SET status = 'running', started_at = now()
+ WHERE id = (SELECT id FROM analyses
+              WHERE status = 'queued'
+              ORDER BY created_at LIMIT 1
+                FOR UPDATE SKIP LOCKED)
+RETURNING *
+\end{verbatim}
+  \caption{Comando com que o trabalhador retira da fila a análise mais
+    antiga: a escolha, a mudança de estado e o registro do início ocorrem
+    numa só operação.}
+  \label{fig:fila}
+\end{figure}
+
+% Função: o comando que faz da tabela uma fila.
+O trabalhador retira a análise da fila com um único comando
+(Figura~\ref{fig:fila}), que escolhe a mais antiga, muda o estado dela para
+em processamento e registra o instante de início. A cláusula \texttt{SKIP
+LOCKED} faz um segundo trabalhador pular a linha que o primeiro já
+escolheu, e a documentação do PostgreSQL a indica para tabelas usadas como
 fila~\cite{postgres_select}. O painel tem um trabalhador, e a cláusula
 mantém a fila correta se ele passar a ter mais de um.
 
@@ -464,12 +569,25 @@ web mostra o motivo ao usuário.
 % Função: definir a leitura mensal e o que o servidor calcula dela.
 A leitura mensal de uma área é a última análise concluída no mês. Se o
 usuário pedir outra análise no mesmo mês, ela passa a ser a leitura mensal.
-Da série de leituras mensais, o servidor calcula a comparação com o mês
-anterior que tem leitura, em valor e em percentual, e a projeção dos três
-meses seguintes. A projeção prolonga a reta ajustada às leituras mensais
-por regressão linear simples~\cite{montgomery2021} e nunca é negativa. Ela
-vale enquanto o ritmo da série se mantém, e por isso a interface web a
-rotula como projeção.
+O mês é o mês civil no fuso horário de Brasília, e uma análise feita na
+noite do último dia pertence ao mês que termina. Da série de leituras
+mensais, o servidor calcula a comparação com o mês anterior que tem
+leitura, em valor e em percentual, e a projeção dos três meses seguintes.
+
+% Função: a conta da projeção e o limite dela.
+A projeção prolonga a reta ajustada às leituras mensais por regressão
+linear simples~\cite{montgomery2021}. Com $n$ leituras mensais
+$y_0, \ldots, y_{n-1}$, o servidor ajusta por mínimos quadrados a reta
+$a + bx$ aos pares $(i, y_i)$ e calcula, para os três meses seguintes,
+\begin{equation}
+  \hat{y}_{n+k} = \max\bigl(0,\; a + b\,(n+k)\bigr), \qquad k = 0, 1, 2.
+  \label{eq:projecao}
+\end{equation}
+O máximo da Equação~\eqref{eq:projecao} impede a projeção de uma contagem
+ou de um volume negativos. A conta exige duas leituras mensais ou mais. O eixo $x$ é a ordem das
+leituras, e por isso a reta trata como consecutivas duas leituras separadas
+por um mês sem leitura. A projeção vale enquanto o ritmo da série se
+mantém, e a interface web a rotula como projeção.
 
 \begin{table*}[!t]
   \caption{Indicadores com limiar}
@@ -509,12 +627,37 @@ da tendência de todas as análises, quando o volume cai.
 % Função: o alerta, com exemplo, e a exceção da autonomia.
 Um indicador em atenção ou crítico gera um alerta, que é uma frase com o
 nome da área, o fato e a ação recomendada. Um exemplo é ``Talhão 7: perdeu
-3\% das árvores desde out. Verificar em campo.'' O painel ordena os alertas
-pela gravidade. A autonomia é a exceção. Com o consumo diário configurado,
-ela e os meses até esvaziar medem o mesmo fato em unidades diferentes, e o
-painel emite só o alerta de meses. Os limiares dos dois não coincidem, pois
-25 dias de autonomia ficam em atenção num e em crítico no outro. O limiar
-da autonomia define apenas a situação mostrada na tela da área.
+3\% das árvores desde out. Verificar em campo.'' A ação depende do
+indicador e da situação (Tabela~\ref{tab:acoes}). O painel ordena os
+alertas pela gravidade, com os críticos primeiro.
+
+\begin{table}[!t]
+  \caption{Ação recomendada em cada alerta}
+  \label{tab:acoes}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\columnwidth}>{\raggedright\arraybackslash}p{0.33\columnwidth}>{\raggedright\arraybackslash}p{0.33\columnwidth}@{}}
+    \toprule
+    Indicador & Em atenção & Crítico \\
+    \midrule
+    Falhas de plantio & Avaliar replantio nas falhas
+      & Planejar replantio do talhão \\
+    Variação no mês & Verificar em campo
+      & Verificar em campo com urgência \\
+    Nível & Acompanhar o nível e priorizar a irrigação
+      & Reduzir irrigação ou planejar captação \\
+    Meses até esvaziar & Planejar captação antes do fim do período
+      & Reduzir irrigação ou planejar captação \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% Função: a exceção da autonomia, dita com franqueza.
+A autonomia é a exceção. Com o consumo diário configurado, ela e os meses
+até esvaziar medem o mesmo fato em unidades diferentes, e o painel emite só
+o alerta de meses. Os limiares dos dois não coincidem, pois 25 dias de
+autonomia ficam em atenção num e em crítico no outro. O limiar da autonomia
+define apenas a situação mostrada na tela da área.
 
 % Função: mostrar o que o usuário ajusta e de onde vem o valor padrão.
 O usuário configura, por área, a densidade planejada, a distância entre
@@ -523,8 +666,8 @@ reservatório e o consumo diário de irrigação. O volume padrão de
 0,14~\mcub{} por árvore deriva da produtividade média de 34,4~\mcub{} por
 hectare ao ano~\cite{iba2026}, num ciclo de corte de sete anos e com 1.667
 árvores por hectare~\cite{embrapa_eucalipto}. A interface web o apresenta
-como estimativa ajustável. Os limiares da Tabela~\ref{tab:indicadores} são
-escolhas de projeto.
+como estimativa ajustável. Os limiares da Tabela~\ref{tab:indicadores} e
+as ações da Tabela~\ref{tab:acoes} são escolhas de projeto.
 
 \subsection{O painel relaciona a recarga à chuva}
 \label{sec:chuva}
@@ -532,15 +675,30 @@ escolhas de projeto.
 % Função: explicar o cruzamento com a chuva e o que ocorre sem o serviço.
 Para os reservatórios, o painel cruza o histórico de análises com a chuva
 da região, obtida de um serviço público de dados
-meteorológicos~\cite{openmeteo} para o ponto central de cada área. O painel
-trata cada aumento de volume entre duas análises consecutivas como uma
-recarga e o compara com a chuva acumulada no mesmo intervalo. A comparação
-produz uma razão de metros cúbicos ganhos por milímetro de chuva, própria
-de cada reservatório. Com essa razão e a previsão de chuva dos sete dias
-seguintes, o painel estima quanto cada dia de chuva deve repor e em quantos
-dias a chuva adia a data prevista de esvaziamento. Quando o serviço de
-chuva não responde, a tela informa a falta desses dados e mantém o volume e
-a projeção.
+meteorológicos~\cite{openmeteo} para o ponto central de cada área. O
+serviço fornece a chuva diária dos 90 dias anteriores e a previsão dos sete
+dias seguintes, e o servidor reaproveita a resposta por seis horas. O
+painel trata cada aumento de volume entre duas análises consecutivas como
+uma recarga e o compara com a chuva acumulada no mesmo intervalo. A
+comparação produz uma razão de metros cúbicos ganhos por milímetro de
+chuva, própria de cada reservatório.
+
+% Função: a conta da razão e o uso dela na previsão.
+Com as recargas $i$ em que choveu, de ganho $g_i$ em metros cúbicos e chuva
+acumulada $h_i$ em milímetros, a razão é
+\begin{equation}
+  r = \frac{\sum_i g_i}{\sum_i h_i}.
+  \label{eq:razao}
+\end{equation}
+A Equação~\eqref{eq:razao} divide a soma dos ganhos pela soma das chuvas e
+dá pouco peso a uma recarga de pouca chuva, que dominaria a média das
+razões de cada recarga. Uma
+recarga iniciada antes dos 90 dias fica fora da conta, pois o painel
+desconhece a chuva dela. O painel multiplica $r$ pela chuva prevista de
+cada dia e estima a reposição. Ele divide a reposição total pela queda
+diária da tendência do volume e obtém em quantos dias a chuva adia a data
+prevista de esvaziamento. Quando o serviço de chuva não responde, a tela
+informa a falta desses dados e mantém o volume e a projeção.
 
 \subsection{Os números do resumo vêm com interpretação}
 \label{sec:interface}
@@ -576,11 +734,25 @@ análise avulsa, de uma imagem sem área, pede o tipo ao usuário.
 
 % Função: o mapa, o cadastro por planilha e a tela de uma área.
 No mapa, o usuário desenha as áreas ou as importa de uma planilha no
-formato CSV (valores separados por vírgula), com as coordenadas dos
-vértices. A tela mostra a pré-visualização e os erros antes do cadastro.
-Quando o usuário seleciona uma área, o mapa mostra ao lado a comparação do
-mês, o gráfico da série com a projeção, a tabela mensal, os indicadores e
-as últimas análises (Figura~\ref{fig:reservatorio}).
+formato CSV (valores separados por vírgula). Quando o usuário seleciona uma
+área, o mapa mostra ao lado a comparação do mês, o gráfico da série com a
+projeção, a tabela mensal, os indicadores e as últimas análises
+(Figura~\ref{fig:reservatorio}). O histórico lista as 200 análises mais
+recentes, de áreas ou avulsas, com a data, a área, o tipo, o estado e o
+resultado. Ele filtra a lista por área e por tipo e abre o detalhe de cada
+análise.
+
+% Função: o formato da planilha e a conferência antes do cadastro.
+A planilha tem uma linha por vértice, com o nome da área, o tipo, a
+latitude e a longitude, e as linhas de mesmo nome formam uma área. A
+importação aceita o arquivo como o Excel em português o exporta, com ponto
+e vírgula entre as colunas e vírgula decimal, e também o arquivo com
+vírgula entre as colunas e ponto decimal. Antes do cadastro, a tela mostra
+cada área com a medida estimada em hectares e aponta os erros, da linha ou
+da área, como tipo desconhecido, coordenada fora dos limites e contorno com
+menos de três vértices. O botão de cadastro envia só as áreas sem erro. O
+cadastro por planilha atende a um pedido que o orientador fez ao fim do
+segundo ciclo e entrou no terceiro (Tabela~\ref{tab:ciclos}).
 
 \begin{figure*}[!t]
   \centering
@@ -659,7 +831,7 @@ repositório. Fora o adaptador, eles alteraram 47 linhas em seis arquivos do
 painel, dez linhas do contrato e 13 linhas do arquivo que declara os
 contêineres, onde o serviço do adaptador passou a apontar para o adaptador
 novo. O contrato ganhou dois campos opcionais no resultado, a origem do
-número e os avisos, e a descrição da resposta de recusa. O servidor passou
+número e os avisos, e a descrição do motivo na resposta de recusa. O servidor passou
 a enviar ao adaptador o contorno da área e as configurações dela, entre
 elas a distância entre árvores na linha, que virou um campo novo na tela de
 configuração. Ele passou também a repassar ao usuário o motivo de uma
@@ -676,14 +848,27 @@ funcionando sem alteração.
 
 % Função: evidência de que uma contagem atravessa o painel.
 Para verificar o caminho completo, um roteiro enviou à API do servidor o
-plantio sintético com pixel de 0,3~m e os parâmetros dele (área, contorno e
-tamanho do pixel), como análise avulsa. A interface web não envia esses
-parâmetros (Seção~\ref{sec:limitacoes}). A análise percorreu a API, a fila,
+plantio sintético com pixel de 0,3~m, como análise avulsa, com os
+parâmetros de que o adaptador precisa para contar
+(Seção~\ref{sec:discussao}). A interface web não envia esses parâmetros
+(Seção~\ref{sec:limitacoes}). A análise percorreu a API, a fila,
 o trabalhador e o adaptador, sem a etapa de captura, e o roteiro recebeu o
 resultado em 2,6~s. O resultado trouxe a contagem de 2.249 das 2.280
 árvores, diferença de 1,4\%, o espaçamento medido de
-$3{,}01 \times 2{,}01$~m, a margem de erro e a imagem com as marcações. O
-modelo marcou 135 pontos como cova vazia, para 123 covas vazias do plantio.
+$3{,}01 \times 2{,}01$~m, a margem de erro e a imagem com as marcações
+(Figura~\ref{fig:marcacoes}). O modelo marcou 135 pontos como cova vazia,
+para 123 covas vazias do plantio.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.62\columnwidth]{contagem-marcacoes}
+  \caption{Recorte de 45 por 45~m da imagem com as marcações que o
+    adaptador devolveu para o plantio sintético com pixel de 0,3~m: anéis
+    amarelos nas árvores detectadas, anéis laranja nos lugares cobertos por
+    copa em que o modelo presume uma árvore e discos vermelhos nos pontos
+    marcados como cova vazia.}
+  \label{fig:marcacoes}
+\end{figure}
 
 \rotulo{Síntese.} Ligar o modelo custou um adaptador e 47 linhas no painel,
 num tipo de análise que o painel já atendia. O contrato original não tinha
@@ -767,13 +952,52 @@ imagens com pixel de 0,5~m ou menos.
 \label{sec:res-testes}
 
 % Função: evidência da verificação funcional.
-O painel tem 76 testes unitários, 47 no servidor e 29 na interface web.
-Eles cobrem o cálculo dos indicadores, da projeção, das recargas, do
-cruzamento com a chuva e a importação das planilhas. Oito testes de ponta a
-ponta rodam no navegador contra o sistema completo e cobrem os fluxos
-principais, do desenho de uma área ao pedido de análise. Todos passam na
-versão descrita neste artigo. O adaptador do modelo de contagem tem um
-teste próprio, com o plantio sintético.
+O painel tem 76 testes unitários, 47 no servidor e 29 na interface web
+(Tabela~\ref{tab:testes}). O maior grupo, de 31 testes, verifica o módulo
+do servidor que calcula a leitura mensal, a comparação, a projeção, os
+indicadores e os alertas. Esses testes incluem os casos de borda: série
+vazia, uma única leitura, mês sem leitura, valor anterior igual a zero e
+área de medida zero. Os dez testes da importação por planilha cobrem os
+dois formatos de arquivo e cada erro que a tela aponta.
+
+\begin{table}[!t]
+  \caption{Testes automatizados por módulo}
+  \label{tab:testes}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    O que os testes verificam & Testes \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{Servidor}} \\
+    Leitura mensal, projeção, indicadores e alertas & 31 \\
+    Recargas cruzadas com a chuva                   & 6 \\
+    Captura da imagem e tamanho do pixel            & 5 \\
+    Estatísticas da medição de latência             & 5 \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{Interface web}} \\
+    Importação por planilha                         & 10 \\
+    Totais e situação do resumo                     & 6 \\
+    Previsão de recarga pela chuva                  & 5 \\
+    Tabela mensal e eixos do gráfico                & 4 \\
+    Formatação de números e meses                   & 4 \\
+    \midrule
+    Unitários, total                                & 76 \\
+    De ponta a ponta, no navegador                  & 8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% Função: os fluxos que os testes de ponta a ponta percorrem.
+Oito testes de ponta a ponta rodam no navegador contra o sistema completo,
+com o banco e os adaptadores, e cada um percorre um fluxo. Quatro tratam
+das telas e do cadastro: as duas abas do resumo, a passagem do resumo ao
+mapa, o desenho de uma área e a importação por planilha. Os outros quatro
+tratam das análises e das configurações: o pedido de leitura em cada tipo
+de área, a configuração de um talhão, o envio de imagem para um
+reservatório e a análise avulsa. Todos passam na versão descrita neste
+artigo. O adaptador do modelo de contagem
+tem um teste próprio, com o plantio sintético.
 
 \rotulo{Síntese.} Os testes fixam o comportamento dos cálculos e dos fluxos
 na versão avaliada. Não medimos a cobertura de código, e os testes não
@@ -835,20 +1059,44 @@ por vez e, no talhão, o caso em que o adaptador devolve a referência. A
 % O texto abaixo descreve o protocolo. Depois das sessões, reescreva no
 % passado e conte o que de fato ocorreu.
 
-% Função: protocolo das sessões e as seis tarefas.
-O protocolo prevê sessões individuais. Em cada sessão, um participante
-cumpre seis tarefas pensando em voz alta, sem ajuda do moderador, e depois
-responde à versão brasileira do SUS~\cite{lourenco2022}. O protocolo
-registra, por tarefa, a conclusão sem ajuda e o tempo, e anota os erros
-para a análise dos problemas. \pendente{número de participantes, perfil,
-período das sessões e quem moderou} As três primeiras tarefas pedem
-consulta e ajuste: identificar no resumo o talhão que exige atenção (T1),
-encontrar a madeira estimada e as falhas de plantio de um talhão (T2) e
-alterar a densidade planejada de um talhão (T3). As três últimas percorrem
-o cadastro e o histórico: importar um talhão por planilha e pedir uma
-análise (T4), localizar a análise mais antiga de um talhão (T5) e excluir o
-talhão importado (T6). A Tabela~\ref{tab:usabilidade} resume o desempenho
-por tarefa.
+% Função: quem participa e em que condições.
+O protocolo prevê de cinco a oito participantes, em sessões individuais de
+cerca de 25 minutos. Participa quem é maior de idade e ficou fora do
+desenvolvimento. O participante também vê o painel pela primeira vez, pois
+a primeira tarefa depende da primeira impressão do resumo. Todas as sessões
+usam a mesma máquina e o
+mesmo navegador. Antes de cada sessão, um comando apaga as áreas e as
+análises e recria as seis áreas de demonstração, e assim todo participante
+encontra o painel no mesmo estado. \pendente{número de participantes,
+perfil, período das sessões e quem moderou}
+
+% Função: a ordem da sessão e o que o moderador pode fazer.
+Cada sessão segue a mesma ordem: termo de consentimento, três perguntas de
+perfil, um texto padrão de contextualização, seis tarefas, o questionário e
+três perguntas abertas. O moderador lê o enunciado de cada tarefa e mede o
+tempo do fim da leitura até o participante dizer que terminou ou que
+desiste. O participante pensa em voz alta. O moderador pode reler o
+enunciado, mas não aponta a tela nem explica um indicador. Uma tarefa que
+recebe dica conta como não concluída sem ajuda. Depois das tarefas, o
+participante responde em papel, sem o moderador ver, à versão brasileira do
+SUS~\cite{lourenco2022}.
+
+% Função: as seis tarefas.
+As três primeiras tarefas pedem consulta e ajuste: identificar no resumo o
+talhão que exige atenção (T1), encontrar a madeira estimada e as falhas de
+plantio de um talhão (T2) e alterar a densidade planejada de um talhão
+(T3). As três últimas percorrem o cadastro e o histórico: importar um
+talhão por planilha e pedir uma análise (T4), localizar a análise mais
+antiga de um talhão (T5) e excluir o talhão importado (T6). A
+Tabela~\ref{tab:usabilidade} resume o desempenho por tarefa.
+
+% Função: o que o protocolo mede e como lê o que mede.
+As métricas do protocolo seguem as três dimensões da ISO
+9241-11~\cite{iso9241}. A conclusão sem ajuda mede a eficácia, o tempo e os
+erros observados medem a eficiência, e a pontuação do SUS mede a
+satisfação. Um problema observado em dois participantes ou mais entra no
+texto como achado, e o de um só participante, como observação. A
+interpretação da pontuação segue a Seção~\ref{sec:fund-usabilidade}.
 
 \begin{table}[!t]
   \caption{Desempenho dos participantes por tarefa}
@@ -880,6 +1128,48 @@ correções feitas a partir deles}
 \rotulo{Síntese.} \pendente{uma ou duas frases: o que as sessões permitem
 afirmar e o que mudou no painel por causa delas}
 
+\subsection{O modelo exige mais do que o contrato descreve}
+\label{sec:discussao}
+
+% Função: discussão. Onde o contrato deixou de esconder o modelo, na entrada.
+A integração mostrou em que ponto o contrato de duas rotas deixou de
+esconder o modelo. O contrato fixa a forma do resultado e deixa os
+parâmetros do pedido em formato livre (Tabela~\ref{tab:contrato}). Para
+contar, o adaptador do modelo de contagem precisa, além da imagem, da
+medida da área, do tamanho do pixel e do contorno, que ele localiza na
+imagem pelo retângulo envolvente e pelas dimensões do recorte. Ele usa
+ainda dois parâmetros opcionais, a densidade planejada e a distância entre
+árvores na linha. O servidor e o adaptador combinaram os nomes desses
+parâmetros fora do contrato. Na captura, o servidor os envia. No envio de
+imagem pela interface web, eles faltam, e a análise de um talhão termina em
+erro (Seção~\ref{sec:limitacoes}). O padrão OGC API -
+Processes~\cite{ogc_processes} descreve as entradas de cada processo, a
+parte que o contrato menor dispensou.
+
+% Função: o mesmo ponto na saída. Contagem ou referência.
+Na saída, o contrato também diz menos do que o painel precisa. Os campos da
+origem e dos avisos, que a
+integração acrescentou (Seção~\ref{sec:res-integracao}), são texto livre, e
+por eles o servidor não distingue uma contagem de uma referência. Por isso
+a leitura mensal trata as duas da mesma forma. Um campo de valores fixos,
+que diga se o número é contagem ou referência, permitiria ao servidor
+retirar a referência da série mensal.
+
+% Função: o que os adaptadores sem o modelo não anteciparam.
+O simulador e o adaptador de linha de base permitiram construir o painel
+antes do modelo, com um limite. O simulador só recusa um arquivo vazio, e o
+adaptador de linha de base, um arquivo que ele não consegue abrir. Para
+qualquer outra entrada, os dois devolvem um número. O modelo de contagem
+trouxe dois casos que eles não produziam: a recusa de uma imagem legível,
+por falta de um parâmetro, e a referência no lugar da contagem. O painel só
+ganhou tratamento para esses casos na integração, no quarto ciclo.
+
+\rotulo{Síntese.} O contrato de duas rotas isolou do painel o código do
+modelo. Ficaram fora da descrição do contrato as exigências de entrada do
+modelo e a distinção entre contagem e referência. As duas correções cabem
+no próprio contrato: descrever os parâmetros do pedido e dar ao resultado o
+campo de valores fixos que separa contagem de referência.
+
 \subsection{Limitações}
 \label{sec:limitacoes}
 
@@ -889,13 +1179,14 @@ contagem, e os indicadores calculados sobre ela não medem o talhão
 (Seção~\ref{sec:integracao}). Acima do limite de pixel do modelo, a regra
 do adaptador deixa passar contagens com erro alto quando a confiança supera
 o mínimo (Seção~\ref{sec:res-imagem}). A imagem que o usuário envia pela
-interface web chega
-ao adaptador sem a área, o contorno e o tamanho do pixel, e o adaptador do
-modelo de contagem recusa a análise por falta da área. O painel não obtém a
-data da imagem do
-mosaico, e duas leituras mensais sobre a mesma imagem dão o mesmo número. O
-contrato não descreve os parâmetros do pedido. O painel atende a um único
-usuário, sem autenticação.
+interface web chega ao adaptador sem a medida da área, o contorno e o
+tamanho do pixel, e o adaptador do modelo de contagem recusa a análise por
+falta da primeira. O painel não obtém a data da imagem do mosaico, e duas
+leituras mensais sobre a mesma imagem dão o mesmo número. Com o consumo
+diário configurado, a data de esvaziamento vem do consumo, e os dias que a
+chuva adia essa data vêm da tendência das análises. As duas contas podem
+divergir. O contrato não descreve os parâmetros do pedido. O painel atende
+a um único usuário, sem autenticação.
 
 % Função: os limites da avaliação.
 A avaliação também tem limites. Um único modelo real entrou no painel, o de
@@ -935,14 +1226,18 @@ da avaliação de usabilidade}
 
 % Função: o que vem depois, em ordem de prioridade.
 Os trabalhos futuros decorrem dos limites encontrados. O mais urgente é
-tratar a referência: retirá-la da série mensal, marcá-la no resumo e
-devolvê-la sempre que o pixel passar do limite do modelo. Em seguida vem a
-imagem. O painel precisa de uma fonte com data conhecida, pixel de 0,5~m ou
-menos e uma imagem nova por mês. Precisa também levar ao adaptador a área,
-o contorno e o tamanho do pixel das imagens que o usuário envia. Antes de ligar o modelo
-de reservatórios, o contrato deve descrever os parâmetros do pedido. Restam
-unificar os limiares da autonomia e dos meses até esvaziar, calibrar os
-limiares com um profissional da área e controlar o acesso por usuário.
+tratar a referência. O resultado do contrato precisa de um campo que diga
+se o número é contagem ou referência. Esse campo permite ao servidor
+retirar a referência da série mensal e marcá-la no resumo. O adaptador deve
+ainda
+devolver a referência sempre que o pixel passar do limite do modelo. Em
+seguida vem a imagem. O painel precisa de uma fonte com data conhecida,
+pixel de 0,5~m ou menos e uma imagem nova por mês. Precisa também levar ao
+adaptador a medida da área, o contorno e o tamanho do pixel das imagens que
+o usuário envia. Antes de ligar o modelo de reservatórios, o contrato deve
+descrever os parâmetros do pedido. Restam unificar os limiares da autonomia
+e dos meses até esvaziar, calibrar os limiares com um profissional da área
+e controlar o acesso por usuário.
 
 % =========================================================================
 \section*{Agradecimentos}
