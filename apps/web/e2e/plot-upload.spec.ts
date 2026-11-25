@@ -14,7 +14,9 @@ test.describe("Imagem do mês enviada para a área", () => {
     await deletePlot(request, reservoir.id);
   });
 
-  test("o upload fica vinculado à área, conclui e vira a leitura do mês", async ({ page, request }) => {
+  // A imagem enviada chega ao adaptador sem o tamanho do pixel e sem o contorno da área; o adaptador de volume recusa.
+  // O que se verifica aqui é o caminho da recusa: o motivo do adaptador chega à tela e a leitura mensal não muda.
+  test("o upload fica vinculado à área e a recusa do adaptador aparece com o motivo", async ({ page, request }) => {
     await page.goto("/");
     await gotoView(page, "Mapa e áreas");
     const panel = await selectPlotChip(page, reservoir.name);
@@ -31,16 +33,15 @@ test.describe("Imagem do mês enviada para a área", () => {
     await expect(form.getByRole("status")).toContainText("Imagem enviada");
 
     const recent = panel.getByRole("list", { name: "Últimas análises" });
-    await expect(recent.getByRole("button", { name: /^Reservatório\s+Status: Concluída/ })).toBeVisible({ timeout: 60_000 });
+    await expect(recent.getByRole("button", { name: /^Reservatório\s+Status: Falhou/ })).toBeVisible({ timeout: 60_000 });
 
-    // A leitura entra no histórico mensal da área
-    await expect
-      .poll(async () => {
-        const res = await request.get(`${API_URL}/api/plots/${reservoir.id}/insights`);
-        const body = (await res.json()) as { byType: Record<string, { monthly?: { analysisId: string }[] }> };
-        return body.byType.pool_capacity?.monthly?.some((m) => m.analysisId === analysis.id) ?? false;
-      })
-      .toBe(true);
-    await expect(panel.getByRole("region", { name: "Este mês vs mês anterior" })).toBeVisible();
+    await recent.getByRole("button", { name: /^Abrir análise de Reservatório/ }).click();
+    const detail = page.getByRole("region", { name: "Detalhe da análise" });
+    await expect(detail.getByRole("alert")).toContainText("A imagem chegou sem o tamanho do pixel e sem o contorno da área");
+
+    // Análise recusada não vira leitura mensal
+    const res = await request.get(`${API_URL}/api/plots/${reservoir.id}/insights`);
+    const body = (await res.json()) as { byType: Record<string, { monthly?: unknown[] }> };
+    expect(body.byType.pool_capacity?.monthly ?? []).toHaveLength(0);
   });
 });

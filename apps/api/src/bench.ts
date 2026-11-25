@@ -10,7 +10,9 @@ import { z } from "zod";
 const envSchema = z.object({
   BENCH_API_URL: z.url().default("http://localhost:3000"),
   BENCH_RUNS: z.coerce.number().int().positive().default(5),
-  BENCH_PLOT_NAME: z.string().min(1).default("Talhão 12"),
+  // Uma área por tipo, separadas por vírgula. O reservatório precisa ser um sobre lâmina d'água de verdade:
+  // nos retângulos de demonstração desenhados sobre terra o algoritmo de volume recusa a análise.
+  BENCH_PLOT_NAME: z.string().min(1).default("Talhão 12,Reservatório Sede"),
 });
 
 const POLL_MS = 500;
@@ -137,6 +139,7 @@ async function runOnce(apiUrl: string, plotId: string, type: string): Promise<Ru
 
 async function main(): Promise<void> {
   const env = envSchema.parse(process.env);
+  const plotNames = env.BENCH_PLOT_NAME.split(",").map((name) => name.trim());
   const plots = await request(env.BENCH_API_URL, "/api/plots", z.array(plotSchema));
   const types = await request(env.BENCH_API_URL, "/api/analysis-types", z.array(analysisTypeSchema));
 
@@ -144,8 +147,11 @@ async function main(): Promise<void> {
   const byType: Record<string, { plot: BenchPlot; runs: Run[]; summary: Summary }> = {};
   for (const { type } of types) {
     const candidates = plots.filter((p) => p.kind === KIND_BY_TYPE[type]);
-    const plot = candidates.find((p) => p.name === env.BENCH_PLOT_NAME) ?? candidates[0];
-    if (!plot) throw new Error(`Nenhuma área compatível com ${type}. Rode npm run seed.`);
+    const plot = candidates.find((p) => plotNames.includes(p.name));
+    if (!plot) {
+      const available = candidates.map((p) => p.name).join(", ") || "nenhuma; rode npm run seed";
+      throw new Error(`Nenhuma área de BENCH_PLOT_NAME serve a ${type}. Áreas desse tipo: ${available}.`);
+    }
     console.log(`[${type}] área: ${plot.name} (${plot.id})`);
     const runs: Run[] = [];
     for (let i = 1; i <= env.BENCH_RUNS; i++) {

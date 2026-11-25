@@ -31,8 +31,40 @@ const RURAL_SQUARE = {
   ],
 } as const;
 
+/**
+ * Borda de um reservatório escavado que existe na região de demonstração (o do "Reservatório Sede" do seed).
+ * O algoritmo de volume só conclui onde há lâmina d'água; num quadrado qualquer ele recusa a análise.
+ */
+const REAL_RESERVOIR = {
+  type: "Polygon",
+  coordinates: [
+    [
+      [-42.866528, -17.799998],
+      [-42.866498, -17.799913],
+      [-42.86639, -17.799842],
+      [-42.866006, -17.799835],
+      [-42.865291, -17.799845],
+      [-42.865183, -17.799876],
+      [-42.86509, -17.799927],
+      [-42.865031, -17.800015],
+      [-42.865026, -17.800237],
+      [-42.865055, -17.800313],
+      [-42.865115, -17.800363],
+      [-42.865648, -17.800426],
+      [-42.866185, -17.800485],
+      [-42.866313, -17.800477],
+      [-42.866414, -17.800431],
+      [-42.866465, -17.800359],
+      [-42.866524, -17.800109],
+      [-42.866528, -17.799998],
+    ],
+  ],
+} as const;
+
+const GEOMETRY_BY_KIND = { eucalyptus: RURAL_SQUARE, reservoir: REAL_RESERVOIR } as const;
+
 export async function createPlot(request: APIRequestContext, name: string, kind: PlotKind = "eucalyptus"): Promise<PlotDto> {
-  const res = await request.post(`${API_URL}/api/plots`, { data: { name, kind, geometry: RURAL_SQUARE } });
+  const res = await request.post(`${API_URL}/api/plots`, { data: { name, kind, geometry: GEOMETRY_BY_KIND[kind] } });
   expect(res.status(), await res.text()).toBe(201);
   return (await res.json()) as PlotDto;
 }

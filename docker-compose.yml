@@ -26,10 +26,13 @@ services:
     ports:
       - "8001:8000"
 
+  # Reservatório: AçudeVisão do Gabriel (repositório dele clonado em ../externos/gabriel-acudevisao, só leitura).
+  # O serviço manteve o nome e o endereço do simulador que ele substituiu (adapters/stub).
   adapter-pool:
-    build: ./adapters/stub
-    environment:
-      ADAPTER_TYPE: pool_capacity
+    build:
+      context: ./adapters/reservoir-gabriel
+      additional_contexts:
+        gabriel: ../externos/gabriel-acudevisao
     ports:
       - "8004:8000"
 

@@ -77,6 +77,8 @@ export interface PlotSettings {
   /** Reservatório */
   readonly irrigationM3PerDay?: number;
   readonly poolCapacityM3?: number;
+  readonly poolMaxDepthM?: number;
+  readonly poolSlopeHV?: number;
 }
 
 export interface Plot {

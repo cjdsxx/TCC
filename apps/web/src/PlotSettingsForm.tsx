@@ -27,6 +27,8 @@ const FIELDS: Readonly<Record<PlotKind, readonly Field[]>> = {
   reservoir: [
     { key: "poolCapacityM3", label: "Capacidade do reservatório", unit: "m³" },
     { key: "irrigationM3PerDay", label: "Consumo diário de irrigação", unit: "m³/dia" },
+    { key: "poolMaxDepthM", label: "Profundidade máxima", unit: "m" },
+    { key: "poolSlopeHV", label: "Talude", unit: "H:V" },
   ],
 };
 

@@ -11,7 +11,8 @@ apps/web/    Frontend React + Vite
 adapters/    Modelos de análise. Cada um é um processo HTTP que implementa contracts/adapter.openapi.yaml
   eucalyptus-marcelo/  Em uso: modelo de contagem do colega (pacote contagem_eucalipto, repositório dele clonado em ../externos/marcelo-tcc)
   eucalyptus/          Baseline OpenCV antigo (ExG + Otsu + transformada de distância), mantido como alternativa
-  stub/                Simulado: resultado sintético determinístico (reservatório)
+  reservoir-gabriel/   Em uso: algoritmo de volume do colega (AçudeVisão, repositório dele clonado em ../externos/gabriel-acudevisao)
+  stub/                Simulador que ocupou o lugar de cada algoritmo antes de ele existir; fora do compose desde 25/11/2026
 data/        Imagens enviadas (ignorado no git)
 ```
 
@@ -25,18 +26,34 @@ docker compose up --build
 - API: http://localhost:3000/api/analysis-types
 - Adaptadores: http://localhost:8001/health (eucalipto), 8004 (reservatório)
 
-Dados de demonstração (2 talhões de eucalipto e 4 reservatórios ao norte de Itamarandiba, MG, ao longo da MG-214, com 8 leituras mensais: os 8 meses até o mês atual, cada leitura no último dia útil do mês às 10h locais, e o mês atual em "hoje" se o último dia útil ainda não chegou; hoje isso dá março a outubro de 2026). Os reservatórios caem de abril a setembro (seca) e recarregam em outubro, terminando em dois ok, um em atenção e um crítico; o Talhão 7 perde 3% das árvores no último mês e gera alerta.
+Dados de demonstração (2 talhões de eucalipto e 4 reservatórios ao norte de Itamarandiba, MG, ao longo da MG-214, com 8 leituras mensais: os 8 meses até o mês atual, cada leitura no último dia útil do mês às 10h locais, e o mês atual em "hoje" se o último dia útil ainda não chegou; hoje isso dá março a outubro de 2026). Os reservatórios caem de abril a setembro (seca) e recarregam em outubro, terminando em dois ok, um em atenção e um crítico; o Talhão 7 perde 3% das árvores no último mês e gera alerta. O Reservatório Sede fica sobre um reservatório escavado que existe (17,8000° S, 42,8658° W), com o contorno traçado na borda: uma "Nova leitura" nele roda o algoritmo de volume numa lâmina d'água de verdade. Os outros três reservatórios são retângulos sobre terra, e uma leitura real neles termina recusada ou com um número sem sentido.
 
 ```bash
 docker compose exec -T api npm run seed             # idempotente: cria o que falta e restaura as configurações padrão
 docker compose exec -T api npm run seed -- --reset  # apaga todas as análises, áreas e imagens e recria (use antes de cada sessão de avaliação)
 ```
 
+O seed sem `--reset` restaura as configurações, mas não o contorno nem as leituras. Depois de atualizar o repositório para uma versão que mudou os dados de demonstração (como a de 25/11/2026, que pôs o Reservatório Sede sobre um reservatório real), rode com `--reset`.
+
 `apps/api/src` e `apps/web/src` são montados nos containers. O Vite usa polling e recarrega sozinho; o `tsx watch` da API não detecta edição vinda do Windows, então após mudar a API rode `docker compose restart api`. Mudou `package.json` ou Dockerfile, rode `docker compose up -d --build`.
 
 ## Modelo de eucalipto do colega
 
 O adaptador `adapters/eucalyptus-marcelo` instala o pacote `contagem_eucalipto` do repositório do Marcelo (`git clone https://github.com/Marcelo-Henrique-12/tcc.git ../externos/marcelo-tcc`, ao lado desta pasta; nunca commitar lá). Desde 15/11/2026 o foco do trabalho dele é a contagem direta: achar cada copa numa imagem de alta resolução, medir o plantio e localizar as falhas. O adaptador chama `contagem_direta.contar.contar_zona` na captura que o painel já faz (Esri, zoom 18, ~0,6 m/px), dentro do contorno do talhão (`params.polygon`), e devolve: árvores contadas, margem de erro (a que ele mediu em simulação para o tamanho do pixel), as falhas como detecções, a captura com as marcas desenhadas, a fonte (`source`, com o espaçamento medido) e os avisos do modelo (`warnings`). Com a "Distância entre árvores na linha" configurada na área (`treeSpacingM`), o valor é repassado ao modelo, o que reduz o erro. Se a imagem não deixar contar (pixel acima de 0,5 m e linhas de plantio não encontradas), o número do modelo não é usado: sai a densidade de plantio de referência (`expectedTreesPerHa`, padrão 1667) com erro de 25%, e o motivo aparece nos avisos. É o que acontece hoje com a imagem gratuita da Esri sobre Itamarandiba (~0,57 m/px; não há zoom 19 na região): a contagem de fato exige imagem de 0,5 m/px ou menos, e ele mediu ~12% de erro por talhão a 0,3 m/px em simulação. A estimativa a 2 m sobre a cena CBERS, linha de base do artigo dele, não é usada: depende do MySQL e do modelo treinado na máquina dele. Para atualizar o código dele: `git -C ../externos/marcelo-tcc pull && docker compose build adapter-eucalyptus && docker compose up -d adapter-eucalyptus && docker compose restart api`.
+
+## Algoritmo de reservatório do colega
+
+O adaptador `adapters/reservoir-gabriel` copia para a imagem o módulo `reservoir_cv.py` do repositório do Gabriel (`git clone https://github.com/gabrielborem-source/TCC-acudeVis-o.git ../externos/gabriel-acudevisao`, ao lado desta pasta; nunca commitar lá) e chama só o cálculo dele; a tela Streamlit (`app.py`) fica de fora. O algoritmo separa a lâmina d'água pela cor, mede a área e estima profundidade e volume por tronco de pirâmide. Ele pede quatro dados além da imagem, e a plataforma tem todos: o tamanho do pixel vem da captura; o contorno desenhado vira a região de interesse dele; a área na borda é a área desse contorno medida nos pixels da captura, a mesma base em que ele mede a lâmina; e a profundidade máxima e o talude são dois campos na configuração do reservatório (`poolMaxDepthM`, `poolSlopeHV`; sem eles valem 3,5 m e 1,0, com aviso). O adaptador devolve o volume, a imagem com a máscara e a origem (`source`), com a área da lâmina, a fração do contorno que ela ocupa, a profundidade estimada e o índice de confiabilidade dele. Quando o algoritmo não chega a um volume (sem lâmina no contorno, geometria incompatível) ou a imagem chega sem tamanho de pixel ou sem contorno, a análise é recusada com o motivo; não há número substituto. Para atualizar o código dele: `git -C ../externos/gabriel-acudevisao pull && docker compose build adapter-pool && docker compose up -d adapter-pool && docker compose restart api` (e atualize `ACUDEVISAO_COMMIT` em `main.py`).
+
+Três cuidados com o resultado:
+
+- **O contorno precisa seguir a borda do reservatório.** Grama ou mata dentro do contorno entram na lâmina e o algoritmo recusa o cálculo. Contorno traçado por dentro da água dá sempre "cheio": quando a lâmina ocupa 98% do contorno ou mais, o resultado leva um aviso.
+- **A medida de nível é grossa.** Na conta dele, a profundidade sai da diferença entre a borda e a lâmina. Com pixel de 0,57 m e talude 1, um pixel de recuo da linha d'água equivale a cerca de 0,6 m de nível. No Reservatório Sede, a leitura real dá 28.416 m³ para uma capacidade de 32.900 m³, e a diferença é menos de um pixel de margem.
+- **O talude só entra em metade da conta.** `frustum_volume`, no código dele, calcula o fundo sempre com talude 1; o talude configurado afeta só a folga até a borda. Com talude diferente de 1 o volume sai errado. É assunto para o autor do algoritmo.
+
+Não ligado: a leitura da barra de escala do Google Earth, que depende do Tesseract.
+
+A imagem enviada pelo usuário ("Enviar imagem do mês" e "Enviar imagem própria") chega aos adaptadores sem área, contorno e tamanho de pixel. Com os dois algoritmos reais, esse envio termina recusado com o motivo na tela; a leitura que funciona é a captura por satélite.
 
 ## Fluxo principal
 
@@ -71,10 +88,11 @@ O script lê pela rede só o recorte da cena no catálogo aberto do INPE (STAC e
 ```bash
 cd apps/api && npx tsx --test src/*.test.ts            # tiles, leituras mensais, comparação, projeção, indicadores, alertas, recargas e chuva
 docker compose run --rm adapter-eucalyptus python test_count.py   # contagem em imagem sintética
+docker compose run --rm adapter-pool python test_adapter.py      # volume em imagem sintética, conferido à mão, e as recusas
 cd apps/web && npx playwright test                     # E2E com a stack no ar; cada spec apaga o que cria (talhão ou análise avulsa)
 ```
 
-Desempenho (latência por etapa, para o capítulo de avaliação): `docker compose exec -T api npm run bench` dispara `BENCH_RUNS` análises (padrão 5) de cada tipo numa área compatível (a de nome `BENCH_PLOT_NAME`, padrão "Talhão 12", se for do tipo certo; senão a primeira do tipo) e mede captura, fila, processamento e tempo total. A tabela markdown sai no stdout e os dados brutos em `apps/api/bench/<timestamp>.json` (dentro do container o JSON fica em `/app/bench`; rode `cd apps/api && npm run bench` no host para gravar na pasta do repositório).
+Desempenho (latência por etapa, para o capítulo de avaliação): `docker compose exec -T api npm run bench` dispara `BENCH_RUNS` análises (padrão 5) de cada tipo numa área de cada tipo (`BENCH_PLOT_NAME`, uma por tipo separadas por vírgula, padrão "Talhão 12,Reservatório Sede"; se nenhuma servir a um tipo, a medição para com erro) e mede captura, fila, processamento e tempo total. A tabela markdown sai no stdout e os dados brutos em `apps/api/bench/<timestamp>.json` (dentro do container o JSON fica em `/app/bench`; rode `cd apps/api && npm run bench` no host para gravar na pasta do repositório).
 
 ## Desenvolver a API ou o frontend fora do Docker
 

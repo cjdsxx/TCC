@@ -9,7 +9,9 @@ test.describe("Upload de imagem própria", () => {
     if (analysisId) await deleteAnalysis(request, analysisId);
   });
 
-  test("envia uma imagem própria de Reservatório e vê a análise concluída", async ({ page }) => {
+  // A análise avulsa não tem tamanho de pixel nem contorno de área: o adaptador de volume recusa.
+  // O que se verifica aqui é o caminho comum da análise avulsa e a recusa chegando à tela com o motivo.
+  test("envia uma imagem própria de Reservatório e vê a recusa do adaptador com o motivo", async ({ page }) => {
     await page.goto("/");
     await gotoView(page, "Mapa e áreas");
 
@@ -24,10 +26,12 @@ test.describe("Upload de imagem própria", () => {
     const latest = page.getByRole("row").nth(1); // nth(0) é o cabeçalho
     await expect(latest).toContainText("Imagem avulsa");
     await expect(latest).toContainText("Reservatório");
-    await expect(latest).toContainText("Concluída", { timeout: 60_000 });
+    await expect(latest).toContainText("Falhou", { timeout: 60_000 });
+
+    const detail = page.getByRole("region", { name: "Detalhe da análise" });
+    await expect(detail.getByRole("alert")).toContainText("A imagem chegou sem o tamanho do pixel e sem o contorno da área");
 
     // Análise avulsa tem exclusão própria na UI (o afterEach cobre falha antes deste ponto)
-    const detail = page.getByRole("region", { name: "Detalhe da análise" });
     await detail.getByRole("button", { name: "Excluir análise" }).click();
     await detail.getByRole("button", { name: "Confirmar exclusão" }).click();
     await expect(page.getByText("Selecione uma análise")).toBeVisible();

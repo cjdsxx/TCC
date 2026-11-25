@@ -7,6 +7,9 @@ export const plotSettingsSchema = z.object({
   treeSpacingM: z.number().positive().optional(),
   irrigationM3PerDay: z.number().positive().optional(),
   poolCapacityM3: z.number().positive().optional(),
+  /** Profundidade máxima (m) e talude (H:V) do reservatório; repassados ao adaptador de volume. */
+  poolMaxDepthM: z.number().positive().optional(),
+  poolSlopeHV: z.number().positive().optional(),
 });
 export type PlotSettings = z.infer<typeof plotSettingsSchema>;
 

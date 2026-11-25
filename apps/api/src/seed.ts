@@ -24,6 +24,8 @@ interface SeedPlot {
   readonly kind: PlotKind;
   readonly center: readonly [number, number]; // [lng, lat]
   readonly halfSizeM: readonly [number, number]; // meia largura leste-oeste e norte-sul, em metros
+  /** Contorno traçado sobre a imagem ([lng, lat], anel fechado); quando existe, vale no lugar do retângulo. */
+  readonly ring?: readonly (readonly [number, number])[];
   readonly settings: PlotSettings;
   readonly color: string;
   /** Um valor por mês, do mais antigo ao mais recente (`MONTHS` itens). */
@@ -44,6 +46,15 @@ function eucalyptusValues(treesPerHa: number, factors: readonly number[]): (area
 function reservoirValues(capacityM3: number, pctByMonth: readonly number[]): () => readonly number[] {
   return () => pctByMonth.map((pct) => Math.round((capacityM3 * pct) / 100));
 }
+
+/** Borda do reservatório real, traçada sobre o mosaico cerca de um metro para fora da linha d'água. */
+const SEDE_RING: readonly (readonly [number, number])[] = [
+  [-42.866528, -17.799998], [-42.866498, -17.799913], [-42.86639, -17.799842], [-42.866006, -17.799835],
+  [-42.865291, -17.799845], [-42.865183, -17.799876], [-42.86509, -17.799927], [-42.865031, -17.800015],
+  [-42.865026, -17.800237], [-42.865055, -17.800313], [-42.865115, -17.800363], [-42.865648, -17.800426],
+  [-42.866185, -17.800485], [-42.866313, -17.800477], [-42.866414, -17.800431], [-42.866465, -17.800359],
+  [-42.866524, -17.800109], [-42.866528, -17.799998],
+];
 
 // Fazenda ao norte de Itamarandiba (MG), ao longo da MG-214, perto de [-17.79, -42.84].
 // Reservatórios: seca de abril a setembro, recarga em outubro. Consumo diário ≈ queda mensal / 30, para
@@ -68,13 +79,18 @@ const SEED_PLOTS: readonly SeedPlot[] = [
     values: eucalyptusValues(1350, [1.0, 1.0, 1.005, 1.005, 1.01, 1.01, 1.01, 0.9797]), // falhas ~19%: atenção; −3% no último mês: alerta
   },
   {
+    // Único reservatório de demonstração sobre um reservatório que existe (17,8000° S, 42,8658° W): uma
+    // "Nova leitura" nele roda o algoritmo de volume numa lâmina d'água de verdade. Os outros três são
+    // retângulos sobre terra. Capacidade = volume do tronco de pirâmide do algoritmo com a lâmina na borda
+    // (10.090 m² nos pixels da captura), 3,5 m de profundidade e talude 1: cerca de 32.900 m³.
     name: "Reservatório Sede",
     kind: "reservoir",
-    center: [-42.843, -17.793],
-    halfSizeM: [60, 50], // 1,2 ha
-    settings: { poolCapacityM3: 12000, irrigationM3PerDay: 25 },
+    center: [-42.865777, -17.80016],
+    halfSizeM: [80, 36],
+    ring: SEDE_RING,
+    settings: { poolCapacityM3: 32900, irrigationM3PerDay: 65, poolMaxDepthM: 3.5, poolSlopeHV: 1 },
     color: "#2f5f8b",
-    values: reservoirValues(12000, [88, 90, 84, 78, 72, 66, 60, 70]), // ok
+    values: reservoirValues(32900, [88, 90, 84, 78, 72, 66, 60, 70]), // ok
   },
   {
     name: "Reservatório Pivô 2",
@@ -148,6 +164,10 @@ function rectanglePolygon([lng, lat]: readonly [number, number], [halfEastM, hal
   return JSON.stringify({ type: "Polygon", coordinates: [ring] });
 }
 
+function seedGeometry(seed: SeedPlot): string {
+  return seed.ring ? JSON.stringify({ type: "Polygon", coordinates: [seed.ring] }) : rectanglePolygon(seed.center, seed.halfSizeM);
+}
+
 async function seedPlot(seed: SeedPlot, uploadDir: string, dates: readonly Date[]): Promise<void> {
   const existing = await pool.query(`SELECT 1 FROM plots WHERE name = $1`, [seed.name]);
   if (existing.rows.length > 0) {
@@ -175,7 +195,7 @@ async function insertPlotWithAnalyses(client: pg.PoolClient, seed: SeedPlot, upl
     `INSERT INTO plots (name, kind, geom, settings)
      VALUES ($1, $2, ST_SetSRID(ST_GeomFromGeoJSON($3), 4326), $4)
      RETURNING id, ST_Area(geom::geography) / 10000 AS area_ha`,
-    [seed.name, seed.kind, rectanglePolygon(seed.center, seed.halfSizeM), JSON.stringify(seed.settings)],
+    [seed.name, seed.kind, seedGeometry(seed), JSON.stringify(seed.settings)],
   );
   const plot = inserted.rows[0]!;
   const areaHa = Number(plot.area_ha);
