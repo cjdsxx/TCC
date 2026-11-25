@@ -46,7 +46,7 @@
   <!-- Serviços externos -->
   <rect class="caixa" x="800" y="40" width="380" height="80" rx="6"/>
   <text class="titulo" x="990" y="72" text-anchor="middle">Serviços externos</text>
-  <text class="menor" x="990" y="96" text-anchor="middle">imagens em tiles (Esri), chuva (Open-Meteo)</text>
+  <text class="menor" x="990" y="96" text-anchor="middle">mosaico de imagens (Esri), chuva (Open-Meteo)</text>
 
   <!-- Ligações -->
   <path class="linha" d="M230,205 L345,140"/>
@@ -58,5 +58,6 @@
   <text class="rotulo" x="520" y="306">SQL</text>
   <path class="linha" d="M675,240 L825,245"/>
   <path class="linha" d="M675,255 L825,355"/>
-  <text class="rotulo" x="690" y="216">POST /analyze</text>
+  <text class="rotulo" x="690" y="202">GET /health</text>
+  <text class="rotulo" x="690" y="218">POST /analyze</text>
 </svg>

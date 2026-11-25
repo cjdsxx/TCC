@@ -1,6 +1,8 @@
 # Roteiro para escrever o seu artigo a partir do artigo-modelo
 
-Este roteiro acompanha o arquivo `artigo.pdf` desta pasta, gerado de `artigo.tex` e `referencias.bib`. Ele está no modelo do IEEE, em duas colunas, o mesmo do artigo do colega do eucalipto. O artigo-modelo mostra o tamanho, a estrutura e o nível de detalhe esperados. O seu artigo é outro texto: aquele que você escreve, com as suas frases, depois de entender cada parte do sistema e de conferir cada número.
+Este roteiro acompanha o `artigo.pdf` desta pasta, gerado de `artigo.tex` e `referencias.bib`. O artigo-modelo foi reescrito em 24/11/2026 pelo método da skill `paper-writing`, do laboratório SNL da Universidade da Califórnia em Santa Barbara. A skill está instalada em `~/.claude/skills/paper-writing`. O artigo-modelo é material de estudo. O seu artigo é outro texto: aquele que você escreve, com as suas frases, depois de entender cada parte do sistema e de conferir cada número.
+
+Uma mudança em relação ao roteiro anterior: o artigo do colega do eucalipto deixou de ser a referência de qualidade. Dele ficou só a diagramação, que é a classe oficial do IEEE e não depende de quem escreveu o texto. A qualidade passa a vir de um método que você consegue conferir: cada afirmação presa a uma evidência, cada número com origem, e conferências que você mesmo roda.
 
 ## 0 A regra que sustenta tudo
 
@@ -8,9 +10,9 @@ O roteiro não ensina a disfarçar texto, e não precisa. O que sustenta a autor
 
 - você consegue explicar, sem ler, qualquer frase do texto;
 - cada número do texto foi medido por você e você sabe refazer a medição;
-- existe o histórico do processo: rascunhos, anotações, versões e commits.
+- existe o histórico do processo: respostas, rascunhos, versões e commits.
 
-Trocar palavras do artigo-modelo por sinônimos não cumpre nenhuma das três. Por isso o método abaixo é outro: estudar, fechar o modelo, escrever do zero e só então comparar os fatos.
+A skill tem um modo que redige seções. Você não usa esse modo. Se a skill escrever, você fica no mesmo lugar de hoje: com um texto que não é seu. Neste roteiro ela faz três coisas: pergunta, critica e confere. Quem escreve é você.
 
 Há um ponto que depende da sua faculdade e não de mim: a regra sobre o uso de inteligência artificial. Trate disso antes de escrever, no passo 1.
 
@@ -19,17 +21,32 @@ Há um ponto que depende da sua faculdade e não de mim: a regra sobre o uso de 
 Leve estas perguntas ao seu orientador e à coordenação do curso. As respostas mudam o que você vai produzir.
 
 1. A faculdade tem modelo próprio de artigo? Se tiver, ele vale mais que a formatação do artigo-modelo.
-2. O limite é de 10 ou de 12 páginas? As referências contam? O artigo-modelo tem 8 páginas em duas colunas.
-3. O curso aceita o modelo do IEEE, em duas colunas e com citações numeradas, que é o do artigo-modelo e o do artigo do colega do eucalipto? Ou exige a ABNT? Se exigir, a estrutura do seu texto não muda: mudam a diagramação e o estilo de citação. A versão anterior do artigo-modelo, no formato da ABNT, está em `apoio/artigo-abnt-2026-11-17.pdf`.
-4. Qual é a regra do curso sobre o uso de IA? Onde e como se declara?
-5. O artigo do colega do eucalipto, do mesmo grupo, declara o uso de IA nos agradecimentos. O orientador quer o mesmo padrão nos dois trabalhos?
-6. Posso citar os números do modelo do colega, que ainda não foram publicados? Como?
+2. O limite é de 10 ou de 12 páginas? As referências contam? O artigo-modelo tem 9 páginas em duas colunas.
+3. O curso aceita o modelo do IEEE, em duas colunas e com citações numeradas? Ou exige a ABNT? A versão antiga no formato da ABNT está em `apoio/artigo-abnt-2026-11-17.pdf`.
+4. O texto pode usar a primeira pessoa do plural, como em "medimos" e "adotamos"? O artigo-modelo usa. Se o orientador preferir a forma impessoal, troque o sujeito por "este trabalho" ou pelo nome da parte do sistema que faz a ação.
+5. Os títulos das subseções podem ser afirmações, como "A imagem de 0,57 m por pixel impede a contagem"? O artigo-modelo faz assim. Os títulos das seções continuam convencionais.
+6. Qual é a regra do curso sobre o uso de IA? Onde e como se declara?
+7. Posso citar os números do modelo do colega, que ainda não foram publicados? Como?
 
 Anote as respostas com a data. Elas entram no seu histórico.
 
-## 2 Estude o artigo-modelo até não precisar dele
+## 2 Como usar a skill sem que ela escreva por você
 
-Reserve duas sessões só para isto. Não escreva nada do artigo ainda.
+Abra o Claude Code na pasta `docs/artigo` e digite `/paper-writing`. A skill tem um fluxo de cinco etapas: contexto do projeto, arquitetura, rascunho das seções, integração e compressão. Este roteiro segue as mesmas etapas, com você no lugar de quem redige.
+
+| Uso | O que você pede | O que você faz com a resposta |
+|---|---|---|
+| Perguntas | "Faça as perguntas do brainstorming, uma por vez. Não sugira respostas." | Responde com as suas palavras, por escrito |
+| Crítica | "Revise a seção V de `meu-artigo.tex`. Quero só a lista de achados, com a regra, a gravidade e a linha. Não reescreva nenhuma frase." | Lê cada achado, decide se concorda e corrige você mesmo |
+| Conferência | "Rode a conferência mecânica de antes da entrega em `meu-artigo.tex`." | Corrige o que ela apontar |
+
+O que você não pede: "escreva a seção", "reescreva este parágrafo", "melhore este texto". Se a resposta vier com uma frase pronta, use o diagnóstico e descarte a frase.
+
+Tudo o que a skill fizer no seu texto entra na declaração do passo 12. Crítica e conferência são usos declaráveis sem problema. Redação é o uso que você evita.
+
+## 3 Estude o artigo-modelo e o sistema
+
+Reserve uma sessão só para isto. Não escreva nada do artigo ainda.
 
 **Primeira leitura.** Leia o artigo-modelo inteiro, de uma vez, sem anotar.
 
@@ -39,7 +56,7 @@ Reserve duas sessões só para isto. Não escreva nada do artigo ainda.
 docker compose up -d
 ```
 
-O painel abre em `http://localhost:5174`. Para cada figura do artigo, ache a tela correspondente. Para cada linha da Tabela II, ache o indicador no painel e mude uma configuração da área para ver o alerta aparecer e sumir.
+O painel abre em `http://localhost:5174`. Se a página não responder e o Docker mostrar os contêineres em pausa, rode `docker compose unpause`. Para cada figura do artigo, ache a tela correspondente. Para cada linha da Tabela II, ache o indicador no painel e mude uma configuração da área para ver o alerta aparecer e sumir.
 
 **Refaça as medições.** Os números do artigo-modelo foram medidos em 17/11/2026. Meça de novo e use os seus.
 
@@ -53,33 +70,78 @@ cd ../..
 docker compose exec -e BENCH_RUNS=10 api npm run bench
 docker compose exec api npm run seed -- --reset
 docker compose run --rm --no-deps adapter-eucalyptus python test_adapter.py
+MSYS_NO_PATHCONV=1 docker compose run --rm --no-deps -v "$(pwd -W)/docs/artigo/apoio:/exp" adapter-eucalyptus python /exp/experimento-pixel.py
+git show --numstat 6749ef8 577c248 -- apps contracts
 ```
 
-Os três primeiros comandos dão o número de testes. O quarto dá a Tabela III. O quinto limpa as análises que a medição criou. O sexto dá os números da seção V-B.
+Os três primeiros comandos dão o número de testes. O quarto dá a Tabela IV e grava um arquivo em `apps/api/bench/`. O quinto limpa as análises que a medição criou. O sexto confere o adaptador. O sétimo dá a Tabela III, com o mesmo plantio sintético em sete tamanhos de pixel. O oitavo mostra o que a integração do modelo do colega alterou no painel e no contrato, que é a evidência da seção V-A. Os comandos são para o Git Bash, a partir da raiz do repositório.
 
 **Leia cinco arquivos do código.** Você não precisa decorar, precisa saber o que cada um faz.
 
 | Arquivo | O que procurar |
 |---|---|
-| `contracts/adapter.openapi.yaml` | As duas rotas e os campos do resultado |
-| `apps/api/src/insights.ts` | Os limiares da Tabela II e as frases dos alertas |
-| `apps/api/src/worker.ts` | Como a análise sai da fila |
-| `adapters/eucalyptus-marcelo/main.py` | A regra de recusar o número do modelo |
-| `apps/web/src/dashboard/` | Como o painel monta as abas |
+| `contracts/adapter.openapi.yaml` | As duas rotas e os campos do resultado. Repare que os parâmetros do pedido não estão descritos |
+| `apps/api/src/insights.ts` | Os dez indicadores, os cinco limiares da Tabela II e as frases dos alertas |
+| `apps/api/src/worker.ts` | Como a análise sai da fila e o que acontece quando dá erro |
+| `adapters/eucalyptus-marcelo/main.py` | Quando o adaptador devolve a referência no lugar da contagem, e quem escreve o aviso |
+| `apps/api/src/plots.ts` | Como a série mensal é montada. Repare que a referência entra nela como qualquer análise |
 
-**Prova dos cinco minutos.** Para cada seção do artigo-modelo, feche o arquivo e explique em voz alta, em cinco minutos, o que ela diz e por quê. Grave no celular. Onde você travar, volte ao sistema, não ao texto. Só passe ao passo 3 quando conseguir explicar todas.
+**Prova dos cinco minutos.** Para cada seção do artigo-modelo, feche o arquivo e explique em voz alta, em cinco minutos, o que ela diz e por quê. Grave no celular. Onde você travar, volte ao sistema, não ao texto. Só passe ao passo 4 quando conseguir explicar todas.
 
-## 3 Junte o material que só você tem
+## 4 Responda às perguntas do contexto do projeto
 
-O artigo-modelo não tem, e não pode ter, o que só você viveu. É isso que torna o seu texto diferente. Escreva, em tópicos soltos, num arquivo seu:
+Esta é a etapa mais importante do método, e é a que mais prova autoria. Antes de qualquer seção, você fixa por escrito o que o artigo afirma, com que evidência e com que palavras. O resultado é um arquivo seu, `project_context.md`, nesta pasta. A skill lê esse arquivo toda vez que é chamada e cobra de você o que está nele.
+
+O contexto que eu escrevi para o artigo-modelo está em `apoio/contexto-do-modelo.md`. Não leia antes de escrever o seu.
+
+Peça à skill as perguntas, como mostra o passo 2, ou responda direto às que seguem. "Não sei" é resposta válida: anote como pergunta em aberto.
+
+**Problema.**
+
+1. Quem sofre com o problema? Dê o nome do tipo de pessoa, não "o usuário".
+2. O que dá errado para essa pessoa hoje? Descreva uma situação concreta.
+3. Por que dá errado? Procure a causa de estrutura, aquela que não se resolve só com mais esforço.
+4. O que os sistemas existentes supõem que não vale no seu caso?
+
+**Contribuição.**
+
+5. Complete: "Este artigo mostra que ______." O verbo é mostrar, não propor.
+6. O que o leitor deve lembrar depois de um minuto? Uma frase.
+7. Qual é o nome da sua ideia, em duas a quatro palavras?
+8. Para cada afirmação, qual é a evidência e qual é a situação dela: tenho, falta, incompleta? Afirmação sem evidência sai da lista.
+9. Qual é o seu número principal?
+10. O que o sistema não faz?
+
+**Avaliação.**
+
+11. Com o que você compara? Se não há comparação, diga isso no artigo.
+12. O que cada medição prova? E se ela desse errado, o que você escreveria?
+13. Onde o sistema funciona melhor e onde funciona pior?
+
+**Posição.**
+
+14. Quais são os dois ou três trabalhos mais próximos? Qual é a diferença de estrutura entre cada um e o seu?
+15. Se a banca perguntar "em que isso difere de X?", qual é a sua resposta em uma frase?
+
+**Projeto.**
+
+16. Descreva o sistema como um caminho: entrada, etapas com nome, saída.
+17. Para cada decisão de projeto, por que essa e não a alternativa óbvia?
+18. O que o usuário ajusta no sistema?
+19. O que já está decidido e não se discute mais? O que ainda está em aberto?
+
+**História.**
+
+20. Conte o artigo em três ou quatro frases: o problema, por que o que existe não basta, a sua ideia, o resultado.
+
+Acrescente o que só você tem, porque é isso que torna o seu texto diferente do modelo:
 
 - o que o orientador pediu em cada reunião e o que mudou no sistema por causa disso;
 - a decisão mais difícil do projeto e as alternativas que você descartou;
 - o que deu errado e como você descobriu;
-- o que você faria diferente;
-- o que os participantes da avaliação disseram e fizeram, com as suas palavras.
+- o que os participantes da avaliação disseram e fizeram.
 
-Junte também os dados da avaliação de usabilidade. Preencha `docs/avaliacao/sus-respostas.csv` com as respostas reais e rode:
+Junte os dados da avaliação de usabilidade. Preencha `docs/avaliacao/sus-respostas.csv` com as respostas reais e rode:
 
 ```
 python docs/avaliacao/calcular_sus.py docs/avaliacao/sus-respostas.csv
@@ -87,65 +149,97 @@ python docs/avaliacao/calcular_sus.py docs/avaliacao/sus-respostas.csv
 
 Dois avisos sobre a avaliação.
 
-- As seções III e V-D do artigo-modelo descrevem a avaliação como está no protocolo. Escreva o que de fato aconteceu: quantas pessoas, quem eram, quais tarefas, o que saiu diferente do planejado.
-- Os campos em vermelho no artigo-modelo, marcados com [PENDENTE] ou [?], estão vazios porque eu não tenho os seus dados. Nunca preencha uma tabela com número que não foi medido. Se a avaliação não acontecer, o artigo precisa dizer isso.
+- A seção V-E do artigo-modelo descreve a avaliação como está no protocolo. Escreva o que de fato aconteceu: quantas pessoas, quem eram, quais tarefas, o que saiu diferente do planejado.
+- Os campos em vermelho no artigo-modelo, marcados com [PENDENTE] ou [?], estão vazios porque eu não tenho os seus dados. Nunca preencha uma tabela com número que não foi medido. Se a avaliação não aconteceu, o artigo precisa dizer isso, e a quarta contribuição sai da lista.
 
-## 4 Monte o esqueleto de memória
+Feche o seu contexto com um **mapa de termos**: uma tabela com cada conceito do artigo e o único nome que ele vai ter. No artigo-modelo, por exemplo, "leitura" só aparece como "leitura mensal", e o que acompanha o número na tela se chama "interpretação". Trocar de nome no meio do texto é o defeito mais comum depois de várias revisões.
 
-Com o artigo-modelo fechado, escreva o seu esqueleto: uma frase por parágrafo, dizendo o que aquele parágrafo precisa informar. Use o mapa abaixo como lista de conferência depois, não como ponto de partida. Ele descreve a função de cada parte, não as palavras.
+Só agora abra `apoio/contexto-do-modelo.md` e compare os fatos. Corrija fato errado no seu. Não troque a sua frase pela minha. Diferentemente do que a skill sugere, guarde o seu contexto no Git: ele é prova do seu processo.
 
-| Seção | O que cada parte precisa responder |
+## 5 Monte a arquitetura e o esqueleto
+
+**Arquitetura.** Preencha uma tabela com as seções, as páginas de cada uma, a afirmação central e as figuras e tabelas. Cada contribuição do passo 4 precisa de uma subseção na avaliação. Se uma subseção não sustenta nenhuma contribuição, ela não entra.
+
+**Esqueleto.** Com o artigo-modelo fechado, escreva uma frase por parágrafo, dizendo o que aquele parágrafo afirma. Escreva essas frases como comentários no seu `.tex`, antes de qualquer texto:
+
+```
+\section{Introdução}
+% Função: importância. Quem decide e o que está em jogo.
+% Função: lacuna. As duas limitações do que existe.
+% Função: os dois conceitos da solução.
+```
+
+Leia os comentários em sequência. Eles precisam contar o argumento inteiro sozinhos. Se não contam, os parágrafos também não vão contar. Só então compare com os comentários `% Função:` do `artigo.tex`. Se faltou um assunto, acrescente uma frase sua.
+
+O que cada seção precisa entregar:
+
+| Seção | Entregas, na ordem |
 |---|---|
-| Introdução | Qual é o contexto? Quais são os dois problemas? Qual é a pergunta? Qual é o objetivo? O que o trabalho não avalia? |
-| Fundamentação | O que a resolução da imagem permite contar? O que a literatura diz sobre painéis de apoio à decisão? Por que integrar por contrato? Como se mede usabilidade? |
-| Método | Por que essa abordagem de pesquisa? Quais foram os ciclos? Como cada objetivo foi avaliado? |
-| Desenvolvimento | Quais são as partes do sistema? O que o contrato exige? O que o painel calcula todo mês? Como a chuva entra? Como é a tela? Como o modelo do colega foi ligado? |
-| Resultados | Os testes passam? O que a integração mostrou? Quanto tempo leva uma análise? O que os participantes conseguiram fazer? O que o trabalho não cobre? |
-| Conclusão | A pergunta foi respondida? Qual foi o achado? O que vem depois? |
+| Introdução | Importância, com quem decide. Lacuna de estrutura, numerada. Os conceitos com nome. O desenho geral. Contribuições como afirmações com número e seção. O que fica de fora |
+| Fundamentação | Só o que o leitor precisa para acompanhar. Trabalhos próximos em duas a quatro categorias, o limite de cada uma e uma frase de posição: "Diferentemente de X, este trabalho..." |
+| Método | A abordagem de pesquisa e o porquê. Os ciclos. A frente de avaliação de cada contribuição |
+| Projeto | O conceito antes do detalhe. O porquê de cada decisão, diante da alternativa. As partes com nome. O que o usuário ajusta. O que ocorre quando algo falha |
+| Avaliação | Ambiente, dados e métricas em um parágrafo. Uma subseção por afirmação. Cada subseção fecha com uma síntese |
+| Conclusão | A resposta à pergunta. O limite encontrado. O que vem depois |
 
-Compare o seu esqueleto com o artigo-modelo. Se faltou um assunto, acrescente uma frase sua. Se você incluiu algo que o modelo não tem, ótimo: provavelmente veio do passo 3.
+## 6 Escreva na ordem da skill, com o modelo fechado
 
-## 5 Escreva seção por seção, com o modelo fechado
+**A introdução é escrita duas vezes.** A primeira versão sai em meia hora, antes de tudo, e serve para você decidir o que o artigo quer mostrar. Ela é descartável. A versão final é escrita do zero, depois da avaliação, e promete exatamente o que a avaliação entrega.
+
+**Ordem.**
+
+1. **Introdução, versão zero.** Importância, lacuna, conceitos e contribuições em rascunho. Sem números.
+2. **Avaliação.** É onde o artigo ganha o direito de afirmar. Erro comum: repetir a tabela em prosa. Diga o que o leitor deve concluir dela.
+3. **Projeto.** Erro comum: listar tecnologias em vez de explicar decisões. Para cada decisão, diga o que foi escolhido e o que se perdeu com a escolha.
+4. **Fundamentação e trabalhos relacionados.** Só depois de ler as fontes, no passo 8. Erro comum: resumir autores sem dizer para que servem no trabalho.
+5. **Método.** Conte os ciclos na ordem em que aconteceram. Erro comum: descrever um método ideal em vez do que foi feito.
+6. **Introdução final.** Do zero. A versão zero fica de consulta.
+7. **Conclusão.** Responda à pergunta da introdução. Não traga informação nova.
+8. **Resumo e abstract.** Por último, em um parágrafo de até 250 palavras.
 
 **Regras do método.**
 
-- Uma seção por sessão de escrita. Antes de começar, releia só o seu esqueleto e as suas anotações.
+- Uma seção por sessão de escrita. Antes de começar, releia só o seu contexto e o seu esqueleto.
 - O artigo-modelo fica fechado enquanto você escreve. Se precisar de um fato, procure no sistema ou nas suas anotações.
-- Diga a frase em voz alta, como explicaria a um colega, e escreva o que disse. Depois ajuste para a linguagem formal.
-- Escreva no seu arquivo `meu-artigo.tex`, criado como explica o passo 8, e faça um commit ao fim de cada sessão. No Overleaf, o histórico de versões cumpre o mesmo papel.
+- Diga a frase em voz alta, como explicaria a um colega, e escreva o que disse.
+- Escreva em `meu-artigo.tex`, criado como explica o passo 10, e faça um commit ao fim de cada sessão.
 - Não cole trechos do artigo-modelo para editar depois. Texto colado continua sendo texto de outra origem.
 
-**Ordem sugerida.** Comece pelo que você conhece melhor e deixe por último o que resume o resto.
+**Regras de frase.** São as da skill, adaptadas ao português.
 
-1. **Desenvolvimento.** É o que você construiu. Descreva o sistema como ele está hoje. Erro comum: listar tecnologias em vez de explicar decisões. Para cada decisão, diga o que foi escolhido e o que se perdeu com a escolha.
-2. **Método.** Conte os ciclos na ordem em que aconteceram, com as datas das reuniões. Erro comum: descrever um método ideal em vez do que foi feito.
-3. **Resultados.** Um resultado por subseção: o número, como foi medido e o que ele significa. Erro comum: repetir a tabela em prosa. Diga só o que o leitor deve concluir dela.
-4. **Fundamentação.** Só depois de ler as fontes, no passo 7. Cada parágrafo liga uma fonte a uma escolha do seu projeto. Erro comum: resumir autores sem dizer para que servem no trabalho.
-5. **Introdução.** Agora você sabe o que o artigo entrega, então consegue prometer exatamente isso.
-6. **Conclusão.** Responda à pergunta da introdução. Não traga informação nova.
-7. **Resumo e abstract.** Por último, em um parágrafo de até 250 palavras: problema, o que foi feito, como foi avaliado, resultado principal.
+- A primeira frase do parágrafo afirma. O contexto vem depois.
+- Voz ativa: diga quem faz. "O servidor baixa a imagem", e não "a imagem é baixada".
+- Número no lugar de adjetivo. "1,2 s na mediana", e não "desempenho satisfatório".
+- Um nome por conceito, o do seu mapa de termos.
+- Sem travessão. Use vírgula, dois-pontos ou ponto.
+- Frases de cerca de vinte palavras, e nenhuma acima de quarenta.
+- Parágrafos de quatro a seis frases, cada um com uma função: afirmar, mostrar a evidência ou sintetizar.
+- Toda subseção de resultado termina com um parágrafo de síntese, que diz o que o resultado significa.
+- Toda decisão vem com o motivo: "usamos X porque Y".
+- Toda figura é interpretada: "A Figura 4 mostra que...", e não "ver Figura 4".
 
 **Depois de cada seção, e só depois,** abra o artigo-modelo e compare os fatos: números, nomes, ordem dos passos. Corrija fato errado. Não troque a sua frase pela do modelo.
 
-## 6 Números, figuras e tabelas
+## 7 Números, figuras e tabelas
 
-Cada número do seu artigo precisa ter origem que você saiba mostrar. Preencha esta tabela para o seu texto.
+Cada número do seu artigo precisa ter origem que você saiba mostrar. Preencha, no seu `project_context.md`, uma tabela como a última de `apoio/contexto-do-modelo.md`: o número, o valor, o comando que o refaz e o arquivo bruto. Número sem origem sai do texto.
 
 | Número no artigo | De onde vem |
 |---|---|
-| Quantidade de testes | Saída dos comandos de teste do passo 2 |
-| Latências da Tabela III | Saída do comando de medição e o arquivo gerado em `apps/api/bench/` |
-| Árvores contadas no plantio simulado | Saída do teste do adaptador |
-| Resolução da imagem e confiança do modelo | Avisos mostrados no detalhe de uma análise de talhão |
-| Árvores, madeira e falhas das figuras | Painel com os dados de demonstração |
-| Pontuação SUS e desempenho por tarefa | Saída do cálculo do passo 3 |
+| Quantidade de testes | Saída dos comandos de teste do passo 3 |
+| Latências da Tabela IV | Arquivo gerado em `apps/api/bench/`. O do modelo está em `apoio/medicao-latencia-2026-11-17.json` |
+| Contagem por tamanho de pixel, Tabela III | Saída do sétimo comando do passo 3. A do modelo está em `apoio/experimento-pixel-2026-11-24.txt` |
+| Confiança e referência na imagem real | Aviso mostrado no detalhe de uma análise de talhão |
+| Linhas do adaptador | `wc -l adapters/eucalyptus-marcelo/main.py` |
+| Linhas alteradas na integração | Saída do oitavo comando do passo 3 |
+| Pontuação SUS e desempenho por tarefa | Saída do cálculo do passo 4 |
 | Área de eucalipto e produtividade | Página da IBÁ citada nas referências |
 
-Faça as suas próprias capturas de tela, no dia em que fechar o texto, para que as datas e os valores das figuras batam com o que você descreve. Toda figura e toda tabela precisa ser citada no texto. No modelo do IEEE, a legenda da figura fica embaixo e o título da tabela fica em cima. As capturas vão em `img/`, em PNG, com o mesmo nome das atuais ou com o nome novo trocado no `\includegraphics`.
+Faça as suas próprias capturas de tela, no dia em que fechar o texto, para que as datas e os valores das figuras batam com o que você descreve. Toda figura e toda tabela precisa ser citada no texto. No modelo do IEEE, a legenda da figura fica embaixo e o título da tabela fica em cima. Legenda curta: o que a figura mostra e, no máximo, uma oração a mais. As capturas vão em `img/`, em PNG.
 
-## 7 Referências: só cite o que você abriu
+## 8 Referências: só cite o que você abriu
 
-O arquivo `referencias.bib`, que gera a lista do artigo-modelo, e o `apoio/referencias-verificadas.md` trazem referências que foram conferidas na fonte, com endereço ou DOI. Isso garante que elas existem. Não garante que você leu.
+O arquivo `referencias.bib` e o `apoio/referencias-verificadas.md` trazem referências que foram conferidas na fonte, com endereço ou DOI. Isso garante que elas existem. Não garante que você leu.
 
 Para cada referência que for usar:
 
@@ -154,15 +248,59 @@ Para cada referência que for usar:
 3. escreva, com as suas palavras, uma linha: "uso esta fonte para sustentar que...";
 4. confira se a frase do seu artigo diz o mesmo que a fonte diz, e não mais.
 
-Referência que você não conseguiu abrir ou não entendeu fica de fora. Um artigo com vinte referências lidas vale mais que um com trinta de enfeite. Se achar uma fonte melhor em português, use.
+Referência que você não conseguiu abrir ou não entendeu fica de fora. Um artigo com vinte referências lidas vale mais que um com trinta de enfeite. Toda afirmação técnica leva a citação junto, mesmo quando repete algo dito em outra seção.
 
-Atenção ao modelo do colega. Os números de erro citados na seção V-B vêm da documentação do repositório dele e não foram publicados. Combine com ele e com o orientador a forma de citar, conforme a pergunta 6 do passo 1.
+Atenção ao modelo do colega. O artigo-modelo não cita os números de erro dele, que ainda não foram publicados. Usa só o limite de 0,5 m por pixel e o mínimo de confiança de 0,15, que aparecem no aviso mostrado ao usuário. O trabalho dele precisa de uma citação: combine com ele e com o orientador a forma, conforme a pergunta 7 do passo 1.
 
-## 8 Formatação: o modelo do IEEE
+## 9 Confira o seu texto
 
-O artigo-modelo usa a classe IEEEtran do LaTeX, no modo de conferência: papel A4, duas colunas, seções em algarismos romanos e citações numeradas entre colchetes. É o mesmo modelo do artigo do colega do eucalipto. A classe cuida de quase toda a diagramação, e você cuida do conteúdo. Se o curso exigir outra norma, vale a do curso, conforme o passo 1.
+Faça em dias diferentes da escrita. São quatro conferências, nesta ordem.
 
-**Crie o seu arquivo.** Copie `artigo.tex` para `meu-artigo.tex`. Mantenha o preâmbulo, que vai até `\maketitle`, os títulos das seções e os moldes das tabelas e das figuras. Apague o texto corrido de cada seção e escreva o seu, pelo método do passo 5. As referências continuam em `referencias.bib`.
+**Estilo, por máquina.** Rode a conferência mecânica no seu arquivo:
+
+```
+cd docs/artigo
+python checar_estilo.py meu-artigo.tex
+```
+
+Ela aponta travessões, voz passiva, negações de efeito, adjetivos que elogiam sem medir, aberturas que adiam a afirmação, hesitações, frases acima de quarenta palavras e sinônimos fora do seu mapa de termos. Edite a lista `TERMOS_A_EVITAR`, no começo do arquivo, com os termos do seu mapa. A conferência erra para mais de propósito: você lê cada ocorrência e decide se corrige ou se mantém, sabendo dizer por quê. No artigo-modelo ficou uma, na síntese dos testes, que é uma negação de fato.
+
+Essa conferência melhora a clareza do texto. Ela não muda quem escreveu, e passar por ela não é o objetivo.
+
+**Coerência, por você.**
+
+- Cada contribuição da introdução tem uma subseção na avaliação, com o mesmo número?
+- O resumo, a introdução, a avaliação e a conclusão dizem os mesmos números?
+- Cada conceito tem um só nome no texto inteiro? As contagens batem: quantas rotas, quantas partes, quantos indicadores?
+- Leia só a primeira frase de cada seção e de cada parágrafo. Elas contam a história?
+- Leia a última frase de um parágrafo e a primeira do seguinte. A passagem faz sentido?
+- Algum número ou argumento aparece em duas seções? Deixe em uma e aponte da outra.
+
+**Crítica independente.** Peça à skill a revisão sem reescrita, como mostra o passo 2, uma seção por vez. Depois vêm os leitores humanos, um de cada vez, porque uma pessoa só lê um texto pela primeira vez uma vez:
+
+1. alguém de fora da área, para saber se a introdução se entende;
+2. o colega do modelo de contagem, para conferir o que você diz sobre o modelo dele;
+3. o orientador, por último, com a versão mais forte.
+
+Diga a cada leitor o que você quer saber. "A introdução deixa claro qual é o problema?" rende mais que "o que achou?".
+
+Esta etapa não é enfeite. No artigo-modelo, um revisor independente conferiu o texto contra o código e o histórico do Git e achou erros de fato que eu tinha escrito, e que soavam bem:
+
+- o texto dizia que o modelo do colega entrou "com a troca de um endereço". O histórico mostra 47 linhas alteradas no painel e 10 no contrato;
+- o texto dizia "seis indicadores". O servidor calcula dez, cinco com limiar;
+- a Tabela II trazia a fórmula errada da variação mensal;
+- o texto comparava um plantio sintético de 0,3 m por pixel com a imagem real de 0,57 m e concluía que o pixel era a causa. Mudavam duas coisas ao mesmo tempo. O experimento da Tabela III nasceu dessa crítica;
+- a latência do talhão foi medida num caso em que o modelo não conta, e o texto não dizia.
+
+A lição vale para o seu texto: peça ao revisor, humano ou não, que confira os fatos na fonte, e não só o estilo.
+
+**Compressão.** Para cada parágrafo, pergunte: ele serve a uma das contribuições? Se não serve, saia com ele. Apague explicações que a banca já conhece. Não encha o texto para chegar ao limite de páginas.
+
+## 10 Formatação: o modelo do IEEE
+
+O artigo-modelo usa a classe IEEEtran do LaTeX, no modo de conferência: papel A4, duas colunas, seções em algarismos romanos e citações numeradas entre colchetes. A classe cuida de quase toda a diagramação. Se o curso exigir outra norma, vale a do curso, conforme o passo 1.
+
+**Crie o seu arquivo.** Copie `artigo.tex` para `meu-artigo.tex`. Mantenha o preâmbulo, que vai até `\maketitle`, e os moldes das tabelas e das figuras. Apague o texto corrido e os comentários `% Função:` de cada seção e escreva os seus, pelos passos 5 e 6. As referências continuam em `referencias.bib`.
 
 **Gere o PDF.** Há dois caminhos.
 
@@ -173,8 +311,6 @@ O artigo-modelo usa a classe IEEEtran do LaTeX, no modo de conferência: papel A
 cd docs/artigo
 sh compilar.sh meu-artigo.tex
 ```
-
-Na primeira vez o comando monta o compilador, o que leva alguns minutos. Se houver erro, ele mostra a linha do `.tex` em que parou.
 
 **O pouco de LaTeX de que você precisa.**
 
@@ -187,50 +323,46 @@ Na primeira vez o comando monta o compilador, o que leva alguns minutos. Se houv
 | Porcentagem, e comercial e cifrão | `\%`, `\&` e `\$` |
 | Número com unidade | `0,57~m`, em que o til impede a quebra de linha |
 | Aspas | Duas crases para abrir e dois apóstrofos para fechar |
+| Rótulo de parágrafo, como Síntese | `\rotulo{Síntese.}` |
 | Anotação que não sai no PDF | Tudo o que vem depois de `%` na linha |
 
 **Conferência antes de entregar.**
 
-- **Título e autores.** Título específico e curto, sem fórmulas. Bloco de autores com nome, curso, instituição, cidade e e-mail. Confirme com o orientador se ele entra como segundo autor, como está no modelo.
-- **Resumo e abstract.** Um parágrafo de até 250 palavras, que se entenda sozinho: sem citações, sem fórmulas, sem notas e sem siglas. Depois dele, as palavras-chave, separadas por vírgula. O abstract em inglês diz o mesmo que o resumo.
-- **Seções.** A classe numera sozinha: I, II, III para as seções e A, B, C para as subseções. Agradecimentos e referências não levam número.
-- **Citações.** O número entra na frase, como em "Brooke [17] propõe", ou fecha a afirmação, antes do ponto. A lista sai na ordem em que as fontes aparecem no texto.
-- **Referências.** Só entra na lista o que foi citado. Para acrescentar uma fonte, copie em `referencias.bib` uma entrada do mesmo tipo e troque os campos. Nome próprio ou sigla no título vai entre chaves, como em `{SUS}`, para não virar minúscula. Página da web leva a data de acesso.
-- **Figuras.** Legenda embaixo, escrita como frase. A tela inteira do sistema ocupa as duas colunas, com o ambiente `figure*`. Confira, no PDF em tamanho real, se o texto dentro da figura dá para ler.
-- **Tabelas.** Título em cima. Sem linhas verticais. Tabela larga usa `table*`. Nota de tabela fica logo abaixo dela, em letra menor.
-- **Números.** Vírgula decimal e ponto de milhar, como em 1.168 e 0,57. Unidade separada do número por espaço.
+- **Título e autores.** Título específico e curto. Bloco de autores com nome, curso, instituição, cidade e e-mail. Confirme com o orientador se ele entra como segundo autor.
+- **Resumo e abstract.** Um parágrafo de até 250 palavras, que se entenda sozinho: sem citações, sem fórmulas, sem notas e sem siglas. O abstract em inglês diz o mesmo que o resumo.
+- **Títulos.** Subseções com título de uma linha. Seções com o nome convencional.
+- **Citações.** O número entra na frase, como em "Brooke [17] propõe", ou fecha a afirmação, antes do ponto.
+- **Referências.** Só entra na lista o que foi citado. Nome próprio ou sigla no título vai entre chaves, como em `{SUS}`. Página da web leva a data de acesso.
+- **Figuras e tabelas.** Todas citadas no texto. Tela inteira do sistema em `figure*`. Tabela larga em `table*`. Confira no PDF em tamanho real se o texto dentro da figura dá para ler.
+- **Números.** Vírgula decimal e ponto de milhar, como em 1.168 e 0,57.
 - **Siglas.** Na primeira vez no corpo do texto, o nome completo seguido da sigla entre parênteses.
-- **Agradecimentos.** Ficam antes das referências. A declaração de uso de IA fica neles, conforme o passo 10.
-- **Avisos do compilador.** O comando não pode mostrar `undefined` nem `Overfull`. O primeiro indica citação ou referência cruzada sem destino. O segundo, texto ou figura que passou da margem.
+- **Avisos do compilador.** O comando não pode mostrar `undefined` nem `Overfull`.
+- **Páginas.** Dentro do limite do passo 1, com as figuras no tamanho final.
 
-As regras do resumo e da declaração de IA foram conferidas nas páginas do IEEE para autores, em 17/11/2026. O restante vem do próprio modelo IEEEtran.
+As regras do resumo e da declaração de IA foram conferidas nas páginas do IEEE para autores, em 17/11/2026.
 
-## 9 Revisão
+## 11 Revisão final
 
-Faça em dias diferentes da escrita.
-
-1. **Fatos.** Com o sistema aberto, confira cada afirmação das seções de desenvolvimento e resultados.
+1. **Fatos.** Com o sistema aberto e o código ao lado, confira cada afirmação das seções de projeto e avaliação. Confira contra o código e o histórico do Git, não contra a memória.
 2. **Voz alta.** Leia o texto inteiro em voz alta. Frase em que você tropeça precisa ser reescrita.
-3. **Promessa e entrega.** Cada objetivo da introdução tem um resultado correspondente? A conclusão responde à pergunta?
-4. **Marcas pendentes.** Procure no PDF por texto em vermelho e em azul, e no `.tex` por `\pendente`, `\preencher` e `\vazio`. Nenhum pode sobrar.
-5. **Tamanho.** Confira o limite de páginas com as figuras no tamanho final.
-6. **Orientador.** Envie com antecedência e registre o que ele pediu para mudar.
+3. **Marcas pendentes.** Procure no PDF por texto em vermelho e em azul, e no `.tex` por `\pendente`, `\preencher` e `\vazio`. Nenhum pode sobrar.
+4. **Orientador.** Envie com antecedência e registre o que ele pediu para mudar.
 
-## 10 Declaração de uso de IA
+## 12 Declaração de uso de IA
 
-Siga a regra do curso, levantada no passo 1. O modelo do IEEE tem regra própria: o uso de conteúdo gerado por IA é declarado nos agradecimentos, com o nome do sistema, as seções em que foi usado e uma explicação breve do grau de uso. O artigo do colega do eucalipto segue essa regra, e o artigo-modelo também.
+Siga a regra do curso, levantada no passo 1. O modelo do IEEE tem regra própria: o uso de conteúdo gerado por IA é declarado nos agradecimentos, com o nome do sistema, as seções em que foi usado e uma explicação breve do grau de uso.
 
 O parágrafo que está nos agradecimentos do artigo-modelo diz o que vale para aquela versão: o assistente escreveu grande parte do código sob a sua direção, buscou as referências e executou as medições. Na sua versão, ajuste cada frase ao que de fato ocorreu.
 
 - Complete as versões do modelo e o período de uso. Estão nas linhas `Co-Authored-By` do histórico do repositório, que o comando `git log` mostra.
-- Mantenha a frase sobre as referências só se você tiver lido cada uma, como pede o passo 7.
-- Diga como o texto foi escrito. Se você o redigiu pelo método deste roteiro, uma redação possível é: "O texto deste artigo foi redigido pelo autor, que usou como material de estudo um texto de referência elaborado com o assistente."
+- Mantenha a frase sobre as referências só se você tiver lido cada uma, como pede o passo 8.
+- Diga como o texto foi escrito. Se você seguiu este roteiro, uma redação possível é: "O autor redigiu o texto deste artigo. O assistente foi usado para criticar os rascunhos do autor e conferir o estilo, pela skill paper-writing, e para elaborar um texto de referência que serviu de material de estudo."
 
 Só assine uma declaração que seja verdadeira, e não diga menos do que aconteceu. Se o seu texto final tiver trechos que não foram escritos por você, a declaração precisa identificar a seção, ou os trechos precisam ser reescritos.
 
-Guarde as evidências do seu processo: as anotações do passo 3, o esqueleto do passo 4, os rascunhos de cada seção, o histórico de versões e as gravações da prova dos cinco minutos. Se alguém questionar a autoria, é isso que você mostra.
+Guarde as evidências do seu processo: o seu contexto do passo 4, o esqueleto do passo 5, a introdução versão zero, os rascunhos de cada seção, as listas de achados da crítica, o histórico de versões e as gravações da prova dos cinco minutos. Se alguém questionar a autoria, é isso que você mostra.
 
-## 11 Preparação para a banca
+## 13 Preparação para a banca
 
 Perguntas prováveis. Responda a cada uma por escrito, com as suas palavras, e ensaie em voz alta.
 
@@ -242,28 +374,35 @@ Perguntas prováveis. Responda a cada uma por escrito, com as suas palavras, e e
 6. A projeção de três meses é uma previsão? Qual é o limite dela?
 7. De onde vêm os limiares dos alertas? Quem deveria defini-los?
 8. Os dados de demonstração são reais? O que isso limita nas conclusões?
-9. Por que o SUS? O que a pontuação diz com tão poucos participantes?
-10. Como a IA foi usada no trabalho?
-11. O que você faria diferente se começasse hoje?
-12. Mostre no sistema, ao vivo, um alerta sendo gerado.
+9. Você comparou o painel com outro painel? Por que não?
+10. O que mudou no painel para receber o modelo do colega? O contrato bastou?
+11. Como você sabe que o limite é o tamanho do pixel, e não o fato de a imagem ser real?
+12. O resumo mostra zero falhas de plantio num talhão que o modelo não contou. Por quê? O que falta corrigir?
+13. A leitura mensal precisa de uma imagem nova por mês. O mosaico garante isso?
+14. Por que o SUS? O que a pontuação diz com tão poucos participantes?
+15. Como a IA foi usada no trabalho? E no texto?
+16. O que você faria diferente se começasse hoje?
+17. Mostre no sistema, ao vivo, um alerta sendo gerado.
 
-## 12 Cronograma sugerido até a entrega em 1º de dezembro
+## 14 Cronograma até a entrega em 1º de dezembro
 
-| Dias | O que fazer |
+Hoje é 24/11. São sete dias, e o prazo está apertado. O caminho abaixo cabe se as sessões de avaliação já aconteceram.
+
+| Dia | O que fazer |
 |---|---|
-| 17 e 18/11 | Passo 1, com o orientador. Passo 2, estudo e medições |
-| 19/11 | Fim das sessões de avaliação. Passo 3, material e cálculo do SUS |
-| 20/11 | Passo 4, esqueleto. Leitura das referências do passo 7 |
-| 21 a 24/11 | Passo 5, uma ou duas seções por dia |
-| 25/11 | Passos 6 e 8, figuras, tabelas e formatação |
-| 26/11 | Passo 9, revisão. Envio ao orientador |
-| 27 a 29/11 | Correções do orientador. Passo 10 |
-| 30/11 | Passo 11, ensaio. Conferência final e entrega |
+| 24/11 | Passo 1, com o orientador. Passos 2 e 3: skill, estudo e medições |
+| 25/11 | Passo 4, contexto e dados de usabilidade. Passo 5, esqueleto. Leitura das referências do passo 8 |
+| 26/11 | Passo 6: introdução versão zero, avaliação e projeto |
+| 27/11 | Passo 6: fundamentação, método, introdução final, conclusão e resumo |
+| 28/11 | Passos 7, 9 e 10: figuras, conferências e formatação. Envio ao orientador |
+| 29 e 30/11 | Correções do orientador. Passos 11 e 12. Passo 13, ensaio |
+| 1º/12 | Conferência final e entrega |
 
-## 13 O que só você pode resolver
+## 15 O que só você pode resolver
 
 - Os dados da avaliação de usabilidade e a descrição do que de fato ocorreu.
 - O nome da instituição, do orientador e o seu contato, no bloco de autores.
 - O modelo de artigo e a regra de IA do curso.
-- A forma de citar os números do modelo do colega.
+- A forma de citar o trabalho do colega.
 - A decisão sobre as figuras: quais telas representam melhor o trabalho.
+- A decisão sobre os defeitos do sistema que o artigo-modelo declara como limitação, listados em `apoio/contexto-do-modelo.md`. O principal: o resumo trata o número de referência como contagem. Você pode corrigir o sistema antes da banca, e então o artigo descreve o sistema corrigido, ou manter a limitação escrita.

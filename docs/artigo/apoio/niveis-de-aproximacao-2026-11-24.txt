@@ -1,0 +1,5 @@
+nível 17: 1.14 m/px, HTTP 200, 11018 bytes, image/jpeg, md5 2c2b84ff2b
+nível 18: 0.57 m/px, HTTP 200, 9235 bytes, image/jpeg, md5 dabc5c89bc
+nível 19: 0.28 m/px, HTTP 200, 2521 bytes, image/jpeg, md5 f27d9de7f8
+nível 20: 0.14 m/px, HTTP 200, 2521 bytes, image/jpeg, md5 f27d9de7f8
+nível 21: 0.07 m/px, HTTP 200, 2521 bytes, image/jpeg, md5 f27d9de7f8

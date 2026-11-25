@@ -1,0 +1,12 @@
+plantio sintético: 120 x 120 m, 2403 covas, 2280 árvores vivas
+pixel 0.30 m: contagem, valor 2249, diferença 1.4%, fonte: contagem direta na imagem de 0,30 m/px · plantio medido 3,01 × 2,01 m
+pixel 0.40 m: contagem, valor 2218, diferença 2.7%, fonte: contagem direta na imagem de 0,40 m/px · plantio medido 3,00 × 2,00 m
+pixel 0.50 m: contagem, valor 2223, diferença 2.5%, fonte: contagem direta na imagem de 0,50 m/px · plantio medido 3,00 × 2,12 m
+pixel 0.60 m: referência, valor 2400, diferença 5.3%, fonte: densidade de plantio de referência
+   motivo: A imagem não tem resolução para contar árvore por árvore: com 0,60 m por pixel as copas não se separam e as linhas de plantio não foram encontradas (confiança 0,06; mínimo 0,15). O modelo precisa de imagem com 0,5 m por pixel ou menos.
+pixel 0.70 m: referência, valor 2400, diferença 5.3%, fonte: densidade de plantio de referência
+   motivo: A imagem não tem resolução para contar árvore por árvore: com 0,70 m por pixel as copas não se separam e as linhas de plantio não foram encontradas (confiança 0,00; mínimo 0,15). O modelo precisa de imagem com 0,5 m por pixel ou menos.
+pixel 0.80 m: referência, valor 2400, diferença 5.3%, fonte: densidade de plantio de referência
+   motivo: A imagem não tem resolução para contar árvore por árvore: com 0,80 m por pixel as copas não se separam e as linhas de plantio não foram encontradas (confiança 0,14; mínimo 0,15). O modelo precisa de imagem com 0,5 m por pixel ou menos.
+pixel 1.00 m: referência, valor 2400, diferença 5.3%, fonte: densidade de plantio de referência
+   motivo: A imagem não tem resolução para contar árvore por árvore: com 1,00 m por pixel as copas não se separam e as linhas de plantio não foram encontradas (confiança 0,01; mínimo 0,15). O modelo precisa de imagem com 0,5 m por pixel ou menos.
