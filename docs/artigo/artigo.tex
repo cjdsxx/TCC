@@ -98,8 +98,9 @@ exigiu um adaptador de 190 linhas e 47 linhas alteradas no painel. Num
 plantio sintético, o modelo contou as árvores com diferença de até 3,6\%
 com pixel de até 0,5~m e deixou de encontrar as linhas de plantio com
 0,6~m. Na imagem de satélite gratuita que o painel captura, de 0,57~m por
-pixel, o modelo também não as encontrou, e o adaptador devolveu a densidade
-planejada no lugar da contagem. O painel passa em 76 testes unitários e
+pixel, o modelo também não as encontrou, e o adaptador devolveu, no lugar
+da contagem, a densidade planejada multiplicada pela área. O painel passa
+em 76 testes unitários e
 oito de ponta a ponta, e a análise de um talhão de 9,9~ha levou 1,2~s na
 mediana.
 \pendente{uma frase sobre a usabilidade: número de participantes e
@@ -128,7 +129,8 @@ adapter and 47 changed lines in the dashboard. On a synthetic plantation,
 the model counted the trees within 3.6\% at up to 0.5~m per pixel and
 stopped finding the planting rows at 0.6~m. On the free satellite imagery
 the dashboard captures, at 0.57~m per pixel, the model did not find them
-either, and the adapter returned the planned density in place of the count.
+either, and the adapter returned the planned density times the area in
+place of the count.
 The dashboard passes 76 unit tests and eight end-to-end tests, and the
 analysis of a 9.9~ha stand took 1.2~s at the median. \pendente{one
 sentence on usability: number of participants and mean System Usability
@@ -203,7 +205,7 @@ da avaliação:
     árvores de outro integrante do grupo com um adaptador de 190 linhas,
     dois campos opcionais novos no contrato e 47 linhas alteradas no
     painel. O caminho que uma análise percorre permaneceu igual, e uma
-    contagem do modelo o percorreu inteiro
+    contagem do modelo o percorreu da API ao histórico
     (Seção~\ref{sec:res-integracao}).
   \item \textbf{Limite do pixel.} Num plantio sintético, o modelo conta com
     pixel de até 0,5~m e deixa de encontrar as linhas de plantio com 0,6~m.
@@ -378,8 +380,9 @@ Docker.
 
 % Função: ligar cada contribuição a uma frente de avaliação.
 A avaliação tem quatro frentes, uma por contribuição. Contamos o que a
-integração do modelo de contagem alterou no painel e no contrato e enviamos
-uma contagem pelo caminho completo. Submetemos ao modelo um plantio
+integração do modelo de contagem alterou no painel e no contrato e fizemos
+uma contagem percorrer o servidor, da API ao adaptador. Submetemos ao
+modelo um plantio
 sintético com vários tamanhos de pixel e a imagem real. Verificamos os
 cálculos e os fluxos com testes automatizados e medimos a latência de cada
 etapa de uma análise. A quarta frente é a avaliação de usabilidade, com
@@ -612,8 +615,9 @@ limite e a confiança fica abaixo do mínimo, o adaptador descarta a
 contagem. No lugar dela, ele devolve a referência, grava ``densidade de
 plantio de referência'' no campo de origem e redige um aviso com o motivo.
 O adaptador faz o mesmo quando faltam o contorno do talhão ou o tamanho do
-pixel, quando o modelo não abre a imagem e quando ele recusa o talhão. A
-margem de erro também vem do adaptador. Nas contagens, ele usa os erros que
+pixel, quando o modelo não abre a imagem e quando ele recusa o talhão. Sem
+a medida da área, o adaptador recusa a análise, e o painel mostra o motivo.
+A margem de erro também vem do adaptador. Nas contagens, ele usa os erros que
 o autor do modelo mediu em simulação, e na referência, 25\% do valor.
 
 % Função: dizer com franqueza onde a marca aparece e onde ainda não.
@@ -671,13 +675,15 @@ custo que este trabalho não mediu. O simulador de reservatório seguiu
 funcionando sem alteração.
 
 % Função: evidência de que uma contagem atravessa o painel.
-Para verificar o caminho completo, enviamos ao painel o plantio sintético
-com pixel de 0,3~m, como análise avulsa. A análise percorreu a API, a fila,
-o trabalhador e o adaptador e voltou ao cliente em 2,6~s. O resultado
-trouxe a
-contagem de 2.249 das 2.280 árvores, diferença de 1,4\%, o espaçamento
-medido de $3{,}01 \times 2{,}01$~m, a margem de erro, 135 covas vazias
-localizadas e a imagem com as marcações.
+Para verificar o caminho completo, um roteiro enviou à API do servidor o
+plantio sintético com pixel de 0,3~m e os parâmetros dele (área, contorno e
+tamanho do pixel), como análise avulsa. A interface web não envia esses
+parâmetros (Seção~\ref{sec:limitacoes}). A análise percorreu a API, a fila,
+o trabalhador e o adaptador, sem a etapa de captura, e o roteiro recebeu o
+resultado em 2,6~s. O resultado trouxe a contagem de 2.249 das 2.280
+árvores, diferença de 1,4\%, o espaçamento medido de
+$3{,}01 \times 2{,}01$~m, a margem de erro e a imagem com as marcações. O
+modelo marcou 135 pontos como cova vazia, para 123 covas vazias do plantio.
 
 \rotulo{Síntese.} Ligar o modelo custou um adaptador e 47 linhas no painel,
 num tipo de análise que o painel já atendia. O contrato original não tinha
@@ -818,7 +824,9 @@ e do serviço de imagens. No reservatório, o processamento é o do simulador.
 análise passa do limite de um segundo que Nielsen~\cite{nielsen1993} aponta
 para o usuário manter o fluxo de raciocínio, e por isso a interface web
 mostra o estado de cada análise. A medição cobre uma máquina, uma análise
-por vez e, no talhão, o caso em que o adaptador devolve a referência.
+por vez e, no talhão, o caso em que o adaptador devolve a referência. A
+única análise com contagem e marcações, a do plantio sintético de 1,4~ha
+(Seção~\ref{sec:res-integracao}), levou 2,6~s até o resultado.
 
 \subsection{Avaliação de usabilidade}
 \label{sec:res-usabilidade}
@@ -880,9 +888,11 @@ O painel tem limites conhecidos. O resumo não distingue a referência de uma
 contagem, e os indicadores calculados sobre ela não medem o talhão
 (Seção~\ref{sec:integracao}). Acima do limite de pixel do modelo, a regra
 do adaptador deixa passar contagens com erro alto quando a confiança supera
-o mínimo (Seção~\ref{sec:res-imagem}). A imagem que o usuário envia chega
-ao adaptador sem o contorno e sem o tamanho do pixel, e o adaptador do
-modelo de contagem a recusa. O painel não obtém a data da imagem do
+o mínimo (Seção~\ref{sec:res-imagem}). A imagem que o usuário envia pela
+interface web chega
+ao adaptador sem a área, o contorno e o tamanho do pixel, e o adaptador do
+modelo de contagem recusa a análise por falta da área. O painel não obtém a
+data da imagem do
 mosaico, e duas leituras mensais sobre a mesma imagem dão o mesmo número. O
 contrato não descreve os parâmetros do pedido. O painel atende a um único
 usuário, sem autenticação.
@@ -910,7 +920,8 @@ O Talhão Vista recebe todo modelo pela mesma forma de resultado e acompanha
 cada área por uma leitura mensal. O contrato de duas rotas permitiu
 construir e testar o painel antes de o modelo de contagem existir. Ligar
 esse modelo, de outro integrante do grupo, custou um adaptador e 47 linhas
-no painel, sem mudança na fila nem no fluxo de análise. Da leitura mensal,
+no painel, num tipo de análise que o painel já atendia, sem mudança na fila
+nem no fluxo de análise. Da leitura mensal,
 o painel calcula a comparação com o mês anterior, a projeção de três meses,
 indicadores com limiares e alertas com a ação recomendada.
 
@@ -927,8 +938,8 @@ Os trabalhos futuros decorrem dos limites encontrados. O mais urgente é
 tratar a referência: retirá-la da série mensal, marcá-la no resumo e
 devolvê-la sempre que o pixel passar do limite do modelo. Em seguida vem a
 imagem. O painel precisa de uma fonte com data conhecida, pixel de 0,5~m ou
-menos e uma imagem nova por mês, e precisa levar ao adaptador o contorno e
-o tamanho do pixel das imagens que o usuário envia. Antes de ligar o modelo
+menos e uma imagem nova por mês. Precisa também levar ao adaptador a área,
+o contorno e o tamanho do pixel das imagens que o usuário envia. Antes de ligar o modelo
 de reservatórios, o contrato deve descrever os parâmetros do pedido. Restam
 unificar os limiares da autonomia e dos meses até esvaziar, calibrar os
 limiares com um profissional da área e controlar o acesso por usuário.

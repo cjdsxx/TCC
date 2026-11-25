@@ -55,9 +55,11 @@
   <text class="rotulo" x="705" y="80">HTTP</text>
   <!-- A API e o trabalhador falam com o banco; a API não chama o trabalhador -->
   <path class="linha" d="M345,130 L332,130 L332,360 L345,360"/>
+  <text class="rotulo" x="338" y="190">SQL</text>
   <path class="linha" d="M510,280 L510,320"/>
   <text class="rotulo" x="520" y="306">SQL</text>
   <path class="linha" d="M675,240 L825,245"/>
   <path class="linha" d="M675,255 L825,355"/>
-  <text class="rotulo" x="690" y="216">POST /analyze</text>
+  <text class="rotulo" x="712" y="214">POST</text>
+  <text class="rotulo" x="712" y="230">/analyze</text>
 </svg>

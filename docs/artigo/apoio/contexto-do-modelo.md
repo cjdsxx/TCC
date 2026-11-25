@@ -137,7 +137,7 @@ Fora do artigo, mas importante para as sessões de usabilidade: `docs/avaliacao/
 | Linhas do adaptador | 190 | `wc -l adapters/eucalyptus-marcelo/main.py` | o próprio arquivo |
 | Linhas alteradas na integração | 47 em seis arquivos do painel; 10 no contrato; 13 no arquivo dos contêineres | `git show --numstat 6749ef8 577c248 -- apps contracts docker-compose.yml` | histórico do Git |
 | Plantio sintético e contagem por tamanho de pixel | Tabela III | sétimo comando do passo 3 do roteiro, com `apoio/experimento-pixel.py` | `apoio/experimento-pixel-2026-11-24.txt` |
-| Contagem pelo caminho completo | 2.249 de 2.280; 135 covas vazias; 2,6 s | `python docs/artigo/apoio/caminho-completo.py` | `apoio/caminho-completo-2026-11-24.txt` e `apoio/caminho-completo-marcacoes.png` |
+| Contagem pelo caminho completo | 2.249 de 2.280; 135 pontos marcados como cova vazia, para 123 do plantio; 2,6 s | `python docs/artigo/apoio/caminho-completo.py` | `apoio/caminho-completo-2026-11-24.txt` e `apoio/caminho-completo-marcacoes.png` |
 | Níveis de aproximação do serviço de imagens | nível 18 com 0,57 m; 19 a 21 com o mesmo arquivo de 2.521 bytes | `python docs/artigo/apoio/niveis-de-aproximacao.py` | `apoio/niveis-de-aproximacao-2026-11-24.txt` |
 | Confiança e referência na imagem real | 0,06; 16.579 árvores; 9,9 ha | botão "Nova leitura" no Talhão 12 | `apoio/analise-real-talhao-12-2026-11-24.txt` e Figura 4 |
 | Limite de pixel e mínimo de confiança do modelo | 0,5 m; 0,15 | aviso mostrado no detalhe da análise | Figura 4 |
