@@ -44,7 +44,8 @@ export function buildRainForecast(weather: PlotWeather, insights: TypeInsights):
     .filter((d) => d.forecast)
     .map((d) => ({ date: d.date, mm: d.precipitationMm, gainM3: weather.m3PerMm === null ? null : d.precipitationMm * weather.m3PerMm }));
   const totalMm = days.reduce((sum, d) => sum + d.mm, 0);
-  const totalGainM3 = weather.m3PerMm === null ? null : totalMm * weather.m3PerMm;
+  // O total vem do servidor, para a seção da área e a tabela do resumo mostrarem o mesmo número
+  const totalGainM3 = weather.expectedGainNext7M3;
 
   const emptiesAt = insights.projection?.reachesAt ?? null;
   const perDay = insights.trend?.perDay ?? 0;

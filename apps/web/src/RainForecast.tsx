@@ -12,6 +12,10 @@ function emptyingWithRain(f: Forecast): string | null {
   if (f.emptiesAtWithRain === null || f.extraDays === null) {
     return `No ritmo atual de consumo, esvazia por volta de ${fmtDate(f.emptiesAt)}. A chuva prevista não muda essa data.`;
   }
+  // Ganho menor que um dia: a data não muda, e "ganha 1 dia e passa para" a mesma data confundiria
+  if (fmtDate(f.emptiesAtWithRain) === fmtDate(f.emptiesAt)) {
+    return `Sem chuva, esvazia por volta de ${fmtDate(f.emptiesAt)}. A chuva prevista adia essa data em menos de um dia.`;
+  }
   return `Sem chuva, esvazia por volta de ${fmtDate(f.emptiesAt)}. Com a chuva prevista, ganha cerca de ${fmtNumber(Math.round(f.extraDays))} ${Math.round(f.extraDays) === 1 ? "dia" : "dias"} e passa para ${fmtDate(f.emptiesAtWithRain)}.`;
 }
 
