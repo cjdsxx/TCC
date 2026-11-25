@@ -17,7 +17,8 @@ import sys
 # Edite a lista para o seu artigo.
 TERMOS_A_EVITAR = [
     "dashboard", "stub", "mock", "wrapper", "worker", "back-end", "front-end",
-    "resolução", "plantio simulado", "dados simulados", "plataforma Talhão", "o sistema Talhão",
+    "resolução", "plantio simulado", "dados simulados", "painel Talhão", "o sistema Talhão",
+    "modelo de contagem", "modelo de volume", "o modelo do colega",
 ]
 
 PARTICIPIO = (

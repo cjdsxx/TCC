@@ -1,0 +1,20 @@
+adaptador: AçudeVisão (Gabriel) versão ec1f24e
+
+== Reservatório real (experimento)
+área cadastrada: 9869 m² na borda (0.987 ha)
+captura: 280 x 128 px, 0.5686 m por pixel, 241 ms
+estado: done; até o resultado neste roteiro: 0.52 s
+resultado: 28416.2 m³ (volume_m3)
+origem: AçudeVisão: lâmina de 9.910 m² (98% do contorno), profundidade estimada de 3,05 m, índice de confiabilidade 85/100
+avisos: ['A lâmina ocupa 98% do contorno. Se o contorno foi traçado por dentro da água, o volume fica limitado pelo desenho, e não pelo nível.']
+detecções: [{"h": 128, "w": 280, "x": 140, "y": 64, "label": "lâmina d'água"}]
+imagem com a máscara: leitura-real-reservatorio-mascara.png
+leitura mensal: [('2026-11', 28416.2)]
+indicadores: [('fillPct', 100, '%', 'ok')]
+
+== Reservatório real, contorno largo (experimento)
+área cadastrada: 18935 m² na borda (1.893 ha)
+captura: 347 x 171 px, 0.5686 m por pixel, 97 ms
+estado: failed; até o resultado neste roteiro: 0.94 s
+motivo mostrado ao usuário: A área da lâmina, área de borda, talude e profundidade informados são incompatíveis. O volume não foi calculado: calibre este açude em campo.
+área apagada

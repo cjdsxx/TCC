@@ -1,8 +1,14 @@
 # Roteiro para escrever o seu artigo a partir do artigo-modelo
 
-Este roteiro acompanha o `artigo.pdf` desta pasta, gerado de `artigo.tex` e `referencias.bib`. O artigo-modelo foi reescrito em 24/11/2026 pelo método da skill `paper-writing`, do laboratório SNL da Universidade da Califórnia em Santa Barbara. A skill está instalada em `~/.claude/skills/paper-writing`. O artigo-modelo é material de estudo. O seu artigo é outro texto: aquele que você escreve, com as suas frases, depois de entender cada parte do sistema e de conferir cada número.
+Este roteiro acompanha o `artigo.pdf` desta pasta, gerado de `artigo.tex` e `referencias.bib`. O artigo-modelo segue o método da skill `paper-writing`, do laboratório SNL da Universidade da Califórnia em Santa Barbara. A skill está instalada em `~/.claude/skills/paper-writing`. O artigo-modelo é material de estudo. O seu artigo é outro texto: aquele que você escreve, com as suas frases, depois de entender cada parte do sistema e de conferir cada número.
 
-Uma mudança em relação ao roteiro anterior: o artigo do colega do eucalipto deixou de ser a referência de qualidade. Dele ficou só a diagramação, que é a classe oficial do IEEE e não depende de quem escreveu o texto. A qualidade passa a vir de um método que você consegue conferir: cada afirmação presa a uma evidência, cada número com origem, e conferências que você mesmo roda.
+**O que mudou em 25/11/2026.** Você leu a versão anterior e apontou três problemas: o texto falava demais do eucalipto e quase nada dos reservatórios, fugia do foco, que é a plataforma web, e as referências eram de floresta. No mesmo dia o colega do reservatório entregou o algoritmo dele. A versão atual foi reescrita com três mudanças:
+
+- o assunto é a plataforma: o que ela faz por qualquer algoritmo e o que ela define por tipo de área. Talhão e reservatório são os dois casos que a demonstram e aparecem na mesma medida;
+- os dois algoritmos dos colegas estão ligados, cada um por um adaptador. O simulador do reservatório saiu de cena;
+- saíram a seção sobre o tamanho do pixel, a tabela do plantio sintético e cinco referências de silvicultura e de imagem. Entraram cinco referências de painéis e de integração de software.
+
+O passo 9 tem um teste para você conferir, no seu texto, se o foco e o equilíbrio se mantêm.
 
 ## 0 A regra que sustenta tudo
 
@@ -21,12 +27,12 @@ Há um ponto que depende da sua faculdade e não de mim: a regra sobre o uso de 
 Leve estas perguntas ao seu orientador e à coordenação do curso. As respostas mudam o que você vai produzir.
 
 1. A faculdade tem modelo próprio de artigo? Se tiver, ele vale mais que a formatação do artigo-modelo.
-2. O artigo precisa ter no mínimo 10 páginas sem contar as referências. Confirme duas coisas: se há um máximo e se os agradecimentos entram na conta. O artigo-modelo tem 12 páginas em duas colunas: o texto ocupa dez páginas inteiras, a conclusão começa na página 11 e as referências vêm depois dela. O passo 9 mostra como chegar às dez páginas com conteúdo.
+2. O artigo precisa ter no mínimo 10 páginas sem contar as referências. Confirme duas coisas: se há um máximo e se os agradecimentos entram na conta. O artigo-modelo tem 14 páginas em duas colunas: o texto ocupa as doze primeiras, a conclusão fica na página 13 e os agradecimentos e as referências, na 14. Há folga de duas páginas e meia sobre o mínimo. Se houver máximo, o passo 9 diz o que encolher primeiro.
 3. O curso aceita o modelo do IEEE, em duas colunas e com citações numeradas? Ou exige a ABNT? A versão antiga no formato da ABNT está em `apoio/artigo-abnt-2026-11-17.pdf`.
 4. O texto pode usar a primeira pessoa do plural, como em "medimos" e "adotamos"? O artigo-modelo usa. Se o orientador preferir a forma impessoal, troque o sujeito por "este trabalho" ou pelo nome da parte do sistema que faz a ação.
-5. Os títulos das subseções podem ser afirmações, como "A imagem de 0,57 m por pixel impede a contagem"? O artigo-modelo faz assim. Os títulos das seções continuam convencionais.
+5. Os títulos das subseções podem ser afirmações, como "Um terceiro tipo percorre a plataforma sem alteração no código"? O artigo-modelo faz assim. Os títulos das seções continuam convencionais.
 6. Qual é a regra do curso sobre o uso de IA? Onde e como se declara?
-7. Posso citar os números do modelo do colega, que ainda não foram publicados? Como?
+7. Como citar os trabalhos dos dois colegas, o da contagem e o do volume, que ainda não foram publicados?
 
 Anote as respostas com a data. Elas entram no seu histórico.
 
@@ -50,15 +56,15 @@ Reserve uma sessão só para isto. Não escreva nada do artigo ainda.
 
 **Primeira leitura.** Leia o artigo-modelo inteiro, de uma vez, sem anotar.
 
-**Segunda leitura, com o sistema aberto.** Suba o sistema e confira no painel cada afirmação das seções IV e V.
+**Segunda leitura, com o sistema aberto.** Suba o sistema e confira na plataforma cada afirmação das seções IV e V.
 
 ```
 docker compose up -d
 ```
 
-O painel abre em `http://localhost:5174`. Se a página não responder e o Docker mostrar os contêineres em pausa, rode `docker compose unpause`. Para cada figura do artigo, ache a tela correspondente. Para cada linha da tabela dos indicadores (Tabela III), ache o indicador no painel e mude uma configuração da área para ver o alerta aparecer e sumir. Confira se a ação do alerta é a da Tabela IV.
+A plataforma abre em `http://localhost:5174`. Se a página não responder e o Docker mostrar os contêineres em pausa, rode `docker compose unpause`. Para cada figura do artigo, ache a tela correspondente. Abra as duas abas do resumo. Para cada linha da tabela dos indicadores (Tabela IV), ache o indicador na tela e mude uma configuração da área para ver o alerta aparecer e sumir, uma vez num talhão e uma vez num reservatório. Confira se a ação do alerta é a da Tabela V. Depois clique em "Nova leitura" no Reservatório Sede: é o único reservatório de demonstração desenhado sobre um reservatório que existe, e a análise mostra a lâmina d'água marcada.
 
-**Refaça as medições.** Os números do artigo-modelo foram medidos em 17/11/2026. Meça de novo e use os seus.
+**Refaça as medições.** Os números do artigo-modelo foram medidos em 25/11/2026. Meça de novo e use os seus.
 
 ```
 cd apps/api
@@ -70,28 +76,37 @@ cd ../..
 docker compose exec -e BENCH_RUNS=10 api npm run bench
 docker compose exec api npm run seed -- --reset
 docker compose run --rm --no-deps adapter-eucalyptus python test_adapter.py
-MSYS_NO_PATHCONV=1 docker compose run --rm --no-deps -v "$(pwd -W)/docs/artigo/apoio:/exp" adapter-eucalyptus python /exp/experimento-pixel.py
+docker compose run --rm --no-deps adapter-pool python test_adapter.py
+python docs/artigo/apoio/leitura-real-reservatorio.py
+python docs/artigo/apoio/reservatorios-de-demonstracao.py
 python docs/artigo/apoio/caminho-completo.py
 git show --numstat 6749ef8 577c248 -- apps contracts docker-compose.yml
+git show --numstat 09f586f -- apps/api/src/insights.ts apps/web/src contracts docker-compose.yml
 ```
 
-Os três primeiros comandos dão o número de testes. Conte os testes por arquivo para montar a tabela dos testes por módulo (Tabela VI). O quarto dá a tabela da latência (Tabela VII) e grava um arquivo em `apps/api/bench/`. O quinto limpa as análises que a medição criou. O sexto confere o adaptador. O sétimo dá a tabela do tamanho do pixel (Tabela V), com o mesmo plantio sintético em sete tamanhos de pixel e cinco sementes de ruído, e grava o plantio de 0,3 m em `apoio/`. O oitavo envia esse plantio ao painel pelo caminho completo e apaga a análise no fim. O nono mostra o que a integração do modelo do colega alterou no painel e no contrato. O oitavo e o nono são a evidência da seção V-A. Os comandos são para o Git Bash, a partir da raiz do repositório.
+Os três primeiros comandos dão o número de testes. Conte os testes por arquivo para montar a tabela dos testes por módulo (Tabela VIII). O quarto dá a tabela da latência (Tabela IX) e grava um arquivo em `apps/api/bench/`. O quinto limpa as análises que a medição criou. O sexto e o sétimo conferem os dois adaptadores. O oitavo pede a leitura real do reservatório, com o contorno justo e com o contorno largo, e é a evidência da seção V-C. O nono mostra o que uma leitura real devolve em cada reservatório de demonstração. O décimo envia uma imagem sintética ao servidor para a contagem. Os dois últimos mostram o que cada integração alterou na plataforma e no contrato, e são a evidência da seção V-A: some as inserções e as remoções. Os comandos são para o Git Bash, a partir da raiz do repositório.
 
-**Leia nove arquivos do código.** Você não precisa decorar, precisa saber o que cada um faz. São arquivos curtos: o maior tem 453 linhas.
+O experimento do terceiro tipo de análise (seção V-B) tem três comandos, que estão no começo de `docs/artigo/apoio/terceiro-tipo/compose.yml`: o primeiro sobe um terceiro adaptador sem alterar a plataforma, o segundo envia a análise e o terceiro volta aos dois adaptadores. Rode os três e veja na interface web o tipo novo aparecer no formulário de análise avulsa.
+
+**Leia onze arquivos do código.** Você não precisa decorar, precisa saber o que cada um faz. São arquivos curtos: o maior tem 456 linhas.
 
 | Arquivo | O que procurar |
 |---|---|
 | `contracts/adapter.openapi.yaml` | As duas rotas e os campos do resultado, que viraram a Tabela II. Repare que os parâmetros do pedido não estão descritos |
-| `apps/api/src/adapters.ts` | Os dois momentos em que o servidor confere o contrato: ao iniciar e a cada resposta da rota de análise, seja resultado ou recusa |
+| `apps/api/src/adapters.ts` | Os dois momentos em que o servidor confere o contrato. Repare que o adaptador entra no registro pelo tipo que ele declara, qualquer que seja |
+| `apps/api/src/plots.ts` | A lista dos tipos de área, o tipo de análise que cada um aceita e os parâmetros que a captura grava. É aqui que a plataforma deixa de ser geral |
+| `apps/web/src/kinds.ts` e `format.ts` | A mesma lista do lado da interface web e a tabela dos nomes em português |
 | `apps/api/src/tiles.ts` | Como a captura junta os ladrilhos e a conta do tamanho do pixel, que é a Equação 1. Ache o limite de 120 ladrilhos |
 | `apps/api/src/db.ts` | As duas tabelas do banco e os quatro estados de uma análise |
 | `apps/api/src/worker.ts` | O comando que retira a análise da fila, que é a Figura 2, e o que acontece quando dá erro |
-| `apps/api/src/insights.ts` | Os dez indicadores, os cinco limiares da Tabela III, a conta da projeção (Equação 2) e as ações dos alertas da Tabela IV |
+| `apps/api/src/insights.ts` | A parte geral (leitura mensal, comparação, projeção da Equação 2) e a parte de cada tipo: os seis indicadores do talhão, os quatro do reservatório e as ações dos alertas da Tabela V |
 | `apps/api/src/weather.ts` | A razão entre recarga e chuva, que é a Equação 3, e os 90 dias de chuva |
 | `adapters/eucalyptus-marcelo/main.py` | Quando o adaptador devolve a referência no lugar da contagem, e quem escreve o aviso |
-| `apps/api/src/plots.ts` | Como a série mensal é montada e quais parâmetros a captura grava. Repare que a referência entra na série como qualquer análise |
+| `adapters/reservoir-gabriel/main.py` | De onde vem cada um dos quatro dados que o algoritmo de volume pede, e quando o adaptador recusa a análise |
 
-Refaça à mão a conta da Equação 1 com o nível 18 e a latitude do seu talhão. Se você não chegar a 0,57 m, não escreva a equação no seu artigo antes de entender por quê.
+Com esses arquivos abertos, refaça a Tabela III do artigo-modelo: para cada linha, ache no código o trecho que a sustenta. Essa tabela é o centro do argumento, e a banca vai perguntar sobre ela.
+
+Refaça à mão a conta da Equação 1 com o nível 18 e a latitude das suas áreas. Se você não chegar a 0,57 m, não escreva a equação no seu artigo antes de entender por quê.
 
 **Prova dos cinco minutos.** Para cada seção do artigo-modelo, feche o arquivo e explique em voz alta, em cinco minutos, o que ela diz e por quê. Grave no celular. Onde você travar, volte ao sistema, não ao texto. Só passe ao passo 4 quando conseguir explicar todas.
 
@@ -106,7 +121,7 @@ Peça à skill as perguntas, como mostra o passo 2, ou responda direto às que s
 **Problema.**
 
 1. Quem sofre com o problema? Dê o nome do tipo de pessoa, não "o usuário".
-2. O que dá errado para essa pessoa hoje? Descreva uma situação concreta.
+2. O que dá errado para essa pessoa hoje? Descreva uma situação concreta, uma com talhão e uma com reservatório.
 3. Por que dá errado? Procure a causa de estrutura, aquela que não se resolve só com mais esforço.
 4. O que os sistemas existentes supõem que não vale no seu caso?
 
@@ -134,18 +149,20 @@ Peça à skill as perguntas, como mostra o passo 2, ou responda direto às que s
 
 16. Descreva o sistema como um caminho: entrada, etapas com nome, saída.
 17. Para cada decisão de projeto, por que essa e não a alternativa óbvia?
-18. O que o usuário ajusta no sistema?
-19. O que já está decidido e não se discute mais? O que ainda está em aberto?
+18. O que o usuário ajusta no sistema, em cada tipo de área?
+19. O que na plataforma vale para qualquer algoritmo, e o que depende do tipo de área?
+20. O que já está decidido e não se discute mais? O que ainda está em aberto?
 
 **História.**
 
-20. Conte o artigo em três ou quatro frases: o problema, por que o que existe não basta, a sua ideia, o resultado.
+21. Conte o artigo em três ou quatro frases: o problema, por que o que existe não basta, a sua ideia, o resultado.
 
 Acrescente o que só você tem, porque é isso que torna o seu texto diferente do modelo:
 
 - o que o orientador pediu em cada reunião e o que mudou no sistema por causa disso;
 - a decisão mais difícil do projeto e as alternativas que você descartou;
 - o que deu errado e como você descobriu;
+- como foi receber o algoritmo de cada colega: o que ele entregou, o que você precisou perguntar, o que não funcionou de primeira;
 - o que os participantes da avaliação disseram e fizeram.
 
 Junte os dados da avaliação de usabilidade. Preencha `docs/avaliacao/sus-respostas.csv` com as respostas reais e rode:
@@ -154,14 +171,15 @@ Junte os dados da avaliação de usabilidade. Preencha `docs/avaliacao/sus-respo
 python docs/avaliacao/calcular_sus.py docs/avaliacao/sus-respostas.csv
 ```
 
-Quatro avisos sobre a avaliação.
+Cinco avisos sobre a avaliação.
 
-- O roteiro das sessões está desatualizado. O arquivo `docs/avaliacao/02-roteiro-tarefas.md` manda clicar em "Analisar pela imagem de satélite", e o botão hoje se chama "Nova leitura". A tarefa 1 espera "falhas em 19%", e o painel mostra 20,7% e dois alertas. Se ainda houver sessão a fazer, corrija o roteiro antes. Se as sessões já ocorreram com ele assim, conte isso no artigo.
+- As seis tarefas usam só talhões. Nenhuma pede ao participante que abra a aba dos reservatórios. É o mesmo desequilíbrio que você apontou no artigo. Se ainda houver sessão a fazer, considere trocar duas tarefas, com a concordância do orientador. Duas sugestões: no lugar da T2, "Descubra em quanto tempo o Reservatório Córrego Fundo esvazia e o que a plataforma recomenda fazer"; no lugar da T5, "Veja quanta chuva está prevista para os próximos sete dias no Reservatório Baixada e quanto ele deve encher". Se as sessões já ocorreram, o artigo declara o limite, como o artigo-modelo faz na seção V-I.
+- O roteiro das sessões está desatualizado. O arquivo `docs/avaliacao/02-roteiro-tarefas.md` manda clicar em "Analisar pela imagem de satélite", e o botão hoje se chama "Nova leitura". A tarefa 1 espera "falhas em 19%", e a plataforma mostra 20,7% e dois alertas. Se ainda houver sessão a fazer, corrija o roteiro antes. Se as sessões já ocorreram com ele assim, conte isso no artigo.
 - O protocolo também tem um trecho desatualizado. O arquivo `docs/avaliacao/01-protocolo-avaliacao-usabilidade.md` fala em "10 semanas de histórico", e os dados de demonstração hoje têm oito leituras mensais por área.
-- A seção V-E do artigo-modelo descreve a avaliação como está no protocolo: de cinco a oito participantes, sessões de 25 minutos, a ordem da sessão e o que o moderador pode fazer. Escreva o que de fato aconteceu: quantas pessoas, quem eram, quais tarefas, o que saiu diferente do planejado.
-- Os campos em vermelho no artigo-modelo, marcados com [PENDENTE] ou [?], estão vazios porque eu não tenho os seus dados. Nunca preencha uma tabela com número que não foi medido. Se a avaliação não aconteceu, o artigo precisa dizer isso, e a quarta contribuição sai da lista.
+- A seção V-G do artigo-modelo descreve a avaliação como está no protocolo: de cinco a oito participantes, sessões de 25 minutos, a ordem da sessão e o que o moderador pode fazer. Escreva o que de fato aconteceu: quantas pessoas, quem eram, quais tarefas, o que saiu diferente do planejado.
+- Os campos em vermelho no artigo-modelo, marcados com [PENDENTE] ou [?], estão vazios porque eu não tenho os seus dados. Nunca preencha uma tabela com número que não foi medido. Se a avaliação não aconteceu, o artigo precisa dizer isso, e a quinta contribuição sai da lista.
 
-Feche o seu contexto com um **mapa de termos**: uma tabela com cada conceito do artigo e o único nome que ele vai ter. No artigo-modelo, por exemplo, "leitura" só aparece como "leitura mensal", e o que acompanha o número na tela se chama "interpretação". Trocar de nome no meio do texto é o defeito mais comum depois de várias revisões.
+Feche o seu contexto com um **mapa de termos**: uma tabela com cada conceito do artigo e o único nome que ele vai ter. No artigo-modelo, por exemplo, o sistema é sempre "a plataforma", o que os colegas entregam é sempre "o algoritmo", e "painel" só aparece no sentido da literatura. Trocar de nome no meio do texto é o defeito mais comum depois de várias revisões.
 
 Só agora abra `apoio/contexto-do-modelo.md` e compare os fatos. Corrija fato errado no seu. Não troque a sua frase pela minha. Diferentemente do que a skill sugere, guarde o seu contexto no Git: ele é prova do seu processo.
 
@@ -173,9 +191,9 @@ Só agora abra `apoio/contexto-do-modelo.md` e compare os fatos. Corrija fato er
 
 ```
 \section{Introdução}
-% Função: importância. Quem decide e o que está em jogo.
-% Função: lacuna. As duas limitações do que existe.
-% Função: os dois conceitos da solução.
+% Função: importância. O algoritmo é uma parte pequena; falta o caminho até quem decide.
+% Função: lacuna. As duas limitações, com um exemplo de cada tipo de área.
+% Função: os três conceitos da solução.
 ```
 
 Leia os comentários em sequência. Eles precisam contar o argumento inteiro sozinhos. Se não contam, os parágrafos também não vão contar. Só então compare com os comentários `% Função:` do `artigo.tex`. Se faltou um assunto, acrescente uma frase sua.
@@ -184,10 +202,10 @@ O que cada seção precisa entregar:
 
 | Seção | Entregas, na ordem |
 |---|---|
-| Introdução | Importância, com quem decide. Lacuna de estrutura, numerada. Os conceitos com nome. O desenho geral. Contribuições como afirmações com número e seção. O que fica de fora |
+| Introdução | Importância, com quem decide. Lacuna de estrutura, numerada, com um exemplo de cada tipo de área. Os conceitos com nome. O desenho geral. Contribuições como afirmações com número e seção. O que fica de fora |
 | Fundamentação | Só o que o leitor precisa para acompanhar. Trabalhos próximos em duas a quatro categorias, o limite de cada uma e uma frase de posição: "Diferentemente de X, este trabalho..." |
 | Método | A abordagem de pesquisa e o porquê. Os ciclos. A frente de avaliação de cada contribuição |
-| Projeto | O conceito antes do detalhe. O porquê de cada decisão, diante da alternativa. As partes com nome. Cada conta que o painel faz, em equação, com os símbolos definidos. O que o usuário ajusta. O que ocorre quando algo falha |
+| Projeto | O conceito antes do detalhe. O que é geral e o que é de cada tipo de área. O porquê de cada decisão, diante da alternativa. Cada conta que a plataforma faz, em equação, com os símbolos definidos. O que o usuário ajusta. O que ocorre quando algo falha |
 | Avaliação | Ambiente, dados e métricas em um parágrafo. Uma subseção por afirmação. Cada subseção fecha com uma síntese. Uma discussão do que os resultados ensinam sobre a ideia central, antes das limitações |
 | Conclusão | A resposta à pergunta. O limite encontrado. O que vem depois |
 
@@ -218,7 +236,7 @@ O que cada seção precisa entregar:
 
 - A primeira frase do parágrafo afirma. O contexto vem depois.
 - Voz ativa: diga quem faz. "O servidor baixa a imagem", e não "a imagem é baixada".
-- Número no lugar de adjetivo. "1,2 s na mediana", e não "desempenho satisfatório".
+- Número no lugar de adjetivo. "1,3 s na mediana", e não "desempenho satisfatório".
 - Um nome por conceito, o do seu mapa de termos.
 - Sem travessão. Use vírgula, dois-pontos ou ponto.
 - Frases de cerca de vinte palavras, e nenhuma acima de quarenta.
@@ -235,25 +253,28 @@ Cada número do seu artigo precisa ter origem que você saiba mostrar. Preencha,
 
 | Número no artigo | De onde vem |
 |---|---|
-| Quantidade de testes, no total e por módulo (Tabela VI) | Saída dos comandos de teste do passo 3, contada por arquivo |
-| Latências da Tabela VII | Arquivo gerado em `apps/api/bench/`. O do modelo está em `apoio/medicao-latencia-2026-11-17.json` |
-| Contagem por tamanho de pixel, Tabela V | Saída do sétimo comando do passo 3. A do modelo está em `apoio/experimento-pixel-2026-11-24.txt` |
+| Quantidade de testes, no total e por módulo (Tabela VIII) | Saída dos comandos de teste do passo 3, contada por arquivo. Guarde a saída: a do modelo está em `apoio/testes-2026-11-25.txt` |
+| Latências da Tabela IX | Arquivo gerado em `apps/api/bench/`. O do modelo está em `apoio/medicao-latencia-2026-11-25.json`. Rode mais de uma vez: no modelo, a mediana do talhão variou de 1,2 a 1,7 s entre rodadas |
+| Linhas de cada adaptador | `wc -l` no `main.py` de cada um |
+| Linhas alteradas em cada integração (Tabela VI) | Saída dos dois últimos comandos do passo 3. Diga no texto o que você chama de plataforma e conte à parte o resto: `git show --numstat 09f586f` mostra as 111 linhas de dados de demonstração, roteiro de medição e testes |
+| Terceiro tipo de análise | Saída do roteiro em `apoio/terceiro-tipo/`. A do modelo está em `saida-2026-11-25.txt` |
+| Leitura real do reservatório: volume, lâmina, índice e a recusa | Saída do oitavo comando do passo 3 |
+| Referência na imagem real do talhão | O detalhe de uma análise do Talhão 12 depois de "Nova leitura" |
+| As seis áreas de demonstração (Tabela VII) e os totais das abas | As duas abas do resumo, com os dados de demonstração recém-carregados |
+| O que é geral e o que é de cada tipo de área (Tabela III) | Os arquivos do passo 3, linha por linha |
 | Tamanho do pixel da captura, limite de ladrilhos e área máxima | Equação 1 e as constantes de `apps/api/src/tiles.ts` e `apps/api/src/plots.ts` |
-| Campos do contrato (Tabela II) e ações dos alertas (Tabela IV) | `contracts/adapter.openapi.yaml` e `apps/api/src/insights.ts` |
+| Campos do contrato (Tabela II) e ações dos alertas (Tabela V) | `contracts/adapter.openapi.yaml` e `apps/api/src/insights.ts` |
 | Dias de chuva, previsão e tempo de reaproveitamento | Constantes no começo de `apps/api/src/weather.ts` |
 | Participantes, duração e ordem das sessões | O que de fato ocorreu. O planejado está em `docs/avaliacao/01-protocolo-avaliacao-usabilidade.md` |
-| Contagem pelo caminho completo | Saída do oitavo comando do passo 3 |
-| Confiança e referência na imagem real | Aviso mostrado no detalhe de uma análise de talhão |
-| Linhas do adaptador | `wc -l adapters/eucalyptus-marcelo/main.py` |
-| Linhas alteradas na integração | Saída do nono comando do passo 3 |
 | Pontuação SUS e desempenho por tarefa | Saída do cálculo do passo 4 |
-| Área de eucalipto e produtividade | Página da IBÁ citada nas referências |
 
-Faça as suas próprias capturas de tela, no dia em que fechar o texto, para que as datas e os valores das figuras batam com o que você descreve. Toda figura e toda tabela precisa ser citada no texto. No modelo do IEEE, a legenda da figura fica embaixo e o título da tabela fica em cima. Legenda curta: o que a figura mostra e, no máximo, uma oração a mais. As capturas vão em `img/`, em PNG.
+Faça as suas próprias capturas de tela, no dia em que fechar o texto, para que as datas e os valores das figuras batam com o que você descreve. Para cada tela de talhão, uma de reservatório: o artigo-modelo tem as duas abas do resumo (Figuras 3 e 4) e o detalhe de uma análise de cada tipo (Figura 6). Toda figura e toda tabela precisa ser citada no texto. No modelo do IEEE, a legenda da figura fica embaixo e o título da tabela fica em cima. Legenda curta: o que a figura mostra e, no máximo, uma oração a mais. As capturas vão em `img/`, em PNG.
 
 ## 8 Referências: só cite o que você abriu
 
 O arquivo `referencias.bib` e o `apoio/referencias-verificadas.md` trazem referências que foram conferidas na fonte, com endereço ou DOI. Isso garante que elas existem. Não garante que você leu.
+
+As cinco que entraram em 25/11 são as que sustentam o foco na plataforma: Few (a definição de painel), Shneiderman (a ordem da visão geral ao detalhe), Sculley e outros (o algoritmo é uma parte pequena do sistema; envolver o pacote numa interface comum), Gamma e outros (o padrão Adaptador) e o Open Inference Protocol (uma interface padronizada que termina na saída do algoritmo). O arquivo `referencias-verificadas.md` diz, para cada uma, o que foi conferido e onde. Uma delas eu não li por inteiro: o capítulo do padrão Adaptador. Leia num exemplar do livro antes de citar.
 
 Para cada referência que for usar:
 
@@ -264,11 +285,13 @@ Para cada referência que for usar:
 
 Referência que você não conseguiu abrir ou não entendeu fica de fora. Um artigo com vinte referências lidas vale mais que um com trinta de enfeite. Toda afirmação técnica leva a citação junto, mesmo quando repete algo dito em outra seção.
 
-Atenção ao modelo do colega. O artigo-modelo não cita os números de erro dele, que ainda não foram publicados. Usa só o limite de 0,5 m por pixel e o mínimo de confiança de 0,15, que aparecem no aviso mostrado ao usuário. O trabalho dele precisa de uma citação: combine com ele e com o orientador a forma, conforme a pergunta 7 do passo 1.
+Faça o teste que você mesmo aplicou ao artigo-modelo: leia só a lista de referências e pergunte de que assunto é o artigo. A resposta tem de ser "uma plataforma web", e não "eucalipto".
+
+Atenção aos algoritmos dos colegas. O artigo-modelo não cita números de erro deles, que ainda não foram publicados. Usa só o que a plataforma mostra ao usuário. Os dois trabalhos precisam de citação: combine com eles e com o orientador a forma, conforme a pergunta 7 do passo 1.
 
 ## 9 Confira o seu texto
 
-Faça em dias diferentes da escrita. São quatro conferências, nesta ordem.
+Faça em dias diferentes da escrita. São cinco conferências, nesta ordem.
 
 **Estilo, por máquina.** Rode a conferência mecânica no seu arquivo:
 
@@ -281,11 +304,19 @@ Ela aponta travessões, voz passiva, negações de efeito, adjetivos que elogiam
 
 Essa conferência melhora a clareza do texto. Ela não muda quem escreveu, e passar por ela não é o objetivo.
 
+**Foco e equilíbrio, por você.** Foi o defeito que você encontrou na versão anterior, e nenhuma ferramenta o aponta.
+
+- Para cada parágrafo, pergunte: o sujeito das frases é a plataforma, ou é o eucalipto, o reservatório, o algoritmo de um colega? Parágrafo cujo sujeito não é a plataforma precisa de um motivo para existir.
+- Conte os exemplos. Para cada exemplo com talhão, há um com reservatório? O artigo-modelo faz isso na lacuna da introdução, no exemplo de alerta, nas figuras e na tabela das seis áreas.
+- Olhe o resumo e as contribuições. Algum tipo de área aparece sozinho?
+- Releia a lista de referências, como pede o passo 8.
+- Procure no texto as palavras "copa", "espaçamento", "pixel" e "plantio". Cada ocorrência explica a plataforma, ou explica silvicultura?
+
 **Coerência, por você.**
 
 - Cada contribuição da introdução tem uma subseção na avaliação, com o mesmo número?
 - O resumo, a introdução, a avaliação e a conclusão dizem os mesmos números?
-- Cada conceito tem um só nome no texto inteiro? As contagens batem: quantas rotas, quantas partes, quantos indicadores?
+- Cada conceito tem um só nome no texto inteiro? As contagens batem: quantas rotas, quantos tipos de área, quantos indicadores?
 - Leia só a primeira frase de cada seção e de cada parágrafo. Elas contam a história?
 - Leia a última frase de um parágrafo e a primeira do seguinte. A passagem faz sentido?
 - Algum número ou argumento aparece em duas seções? Deixe em uma e aponte da outra.
@@ -293,53 +324,70 @@ Essa conferência melhora a clareza do texto. Ela não muda quem escreveu, e pas
 **Crítica independente.** Peça à skill a revisão sem reescrita, como mostra o passo 2, uma seção por vez. Depois vêm os leitores humanos, um de cada vez, porque uma pessoa só lê um texto pela primeira vez uma vez:
 
 1. alguém de fora da área, para saber se a introdução se entende;
-2. o colega do modelo de contagem, para conferir o que você diz sobre o modelo dele;
+2. os dois colegas, cada um para conferir o que você diz sobre o algoritmo dele;
 3. o orientador, por último, com a versão mais forte.
 
 Diga a cada leitor o que você quer saber. "A introdução deixa claro qual é o problema?" rende mais que "o que achou?".
 
-Esta etapa não é enfeite. No artigo-modelo, dois revisores independentes conferiram o texto contra o código e o histórico do Git e acharam erros de fato que eu tinha escrito, e que soavam bem:
+Esta etapa não é enfeite. No artigo-modelo, revisores independentes conferiram o texto contra o código e o histórico do Git e acharam erros de fato que eu tinha escrito, e que soavam bem. Alguns deles:
 
-- o texto dizia que o modelo do colega entrou "com a troca de um endereço". O histórico mostra 47 linhas alteradas no painel e 10 no contrato;
+- o texto dizia que o algoritmo do colega entrou "com a troca de um endereço". O histórico mostra 47 linhas alteradas na plataforma e 10 no contrato;
 - o texto dizia "seis indicadores". O servidor calcula dez, cinco com limiar;
-- a tabela dos indicadores, hoje a Tabela III, trazia a fórmula errada da variação mensal;
-- o texto dizia que a tela só oferece o botão "Nova leitura". A interface web também tem o envio de imagem, e dois dos oito testes de ponta a ponta cobrem esse envio;
-- o texto comparava um plantio sintético de 0,3 m por pixel com a imagem real de 0,57 m e concluía que o pixel era a causa. Mudavam duas coisas ao mesmo tempo. O experimento da Tabela V nasceu dessa crítica;
-- a latência do talhão foi medida num caso em que o modelo não conta, e o texto não dizia.
+- a tabela dos indicadores trazia a fórmula errada da variação mensal;
+- o texto dizia que os tempos por etapa vêm dos três instantes gravados na tabela de análises. Só a espera na fila e o processamento vêm deles. O tempo de captura vem dos parâmetros;
+- o texto dizia que a recusa de uma imagem só apareceu na integração. O contrato já previa a recusa, e os adaptadores anteriores já recusavam arquivo vazio ou ilegível.
 
-Na ampliação para dez páginas, em 25/11, um terceiro revisor conferiu cerca de 115 afirmações novas e achou mais dois erros de fato:
+Na reescrita de 25/11, com o foco na plataforma, dois revisores conferiram o trabalho de novo: um leu o código do adaptador de volume, e o outro conferiu cerca de 200 afirmações do texto contra o código, os registros de experimento e as fontes. Nenhum achou erro que derrubasse uma contribuição, e os dois acharam erros que uma banca pegaria:
 
-- o texto dizia que os tempos por etapa vêm dos três instantes gravados na tabela de análises. Só a espera na fila e o processamento vêm deles. O tempo de captura vem dos parâmetros, porque a captura termina antes de a análise entrar na tabela;
-- o texto dizia que a recusa de uma imagem só apareceu na integração do modelo. O contrato já previa a recusa no primeiro registro do repositório, e os dois adaptadores anteriores já recusavam arquivo vazio ou ilegível. O que a integração trouxe foi a recusa de uma imagem legível, por falta de parâmetro.
+- o adaptador de volume comparava a área geográfica do contorno com a lâmina contada em pixels. A diferença de 2% fazia o algoritmo responder sempre "cheio", e o texto relatava 32.303 m³. Com as duas áreas na mesma base, a leitura real passou a 28.416 m³;
+- o texto dizia que a reta de projeção do Talhão 7 "ainda sobe". Ela desce 16 árvores por mês. A projeção fica acima de novembro porque a última leitura caiu abaixo da reta;
+- o texto dizia que o terceiro algoritmo entrou "sem alteração alguma". A configuração ganhou um serviço e um endereço, e o servidor reiniciou. O certo é "sem alteração no código da plataforma";
+- o texto contava "7 linhas alteradas na plataforma" sem dizer que deixava de fora 111 linhas de dados de demonstração, roteiro de medição e testes;
+- a conclusão dizia "recebe qualquer algoritmo", sem as ressalvas que a avaliação tem: que cumpra o contrato e dispense parâmetros;
+- a tabela do que é geral punha a captura da imagem como válida para qualquer algoritmo. O código dela não consulta o tipo, mas um algoritmo de tipo novo não a alcança;
+- o texto dizia que os dois padrões citados não trazem métrica nem unidade. Um deles comporta as duas; o que nenhum faz é fixar onde elas ficam;
+- o texto citava o índice de confiabilidade de 85 em 100 sem dizer que 85 é o valor máximo do algoritmo;
+- a latência de 1,3 s era uma rodada de dez. Em três rodadas a mediana do talhão foi de 1,2, 1,7 e 1,3 s.
 
-A conferência também achou defeitos do próprio sistema, que estão listados em `apoio/contexto-do-modelo.md`. Um deles só apareceu quando repeti o experimento com cinco sementes de ruído: com pixel de 0,8 m, o adaptador deixa passar contagens com erro de até 33%.
+O revisor de fatos apontou também textos da própria plataforma que ainda falavam só em talhão, como "Talhão não encontrado" para qualquer área. Foram corrigidos no código.
+
+Depois das correções, o mesmo revisor fez a rodada de fechamento: zero erros críticos, zero maiores e sete menores, que também entraram. Um deles só apareceu ao refazer uma figura: a seção do reservatório mostrava +20 m³ de recarga prevista, e o resumo, +21 m³, para a mesma chuva. Era arredondamento em dois lugares, e foi corrigido no código.
+
+A conferência também achou defeitos do próprio sistema, que estão listados em `apoio/contexto-do-modelo.md`. Dois deles só apareceram quando um algoritmo real entrou no lugar de um simulador: o envio de imagem termina recusado nos dois tipos de área, e dois testes de ponta a ponta passavam só porque o simulador respondia a qualquer arquivo.
 
 A lição vale para o seu texto: peça ao revisor, humano ou não, que confira os fatos na fonte, e não só o estilo. E repita cada medição mais de uma vez antes de escrever o que ela mostra.
 
 **Compressão.** Para cada parágrafo, pergunte: ele serve a uma das contribuições? Se não serve, saia com ele. Apague explicações que a banca já conhece.
 
-**O mínimo de dez páginas.** O artigo precisa de dez páginas antes das referências. Confira no PDF: a palavra "Referências" tem de aparecer depois de dez páginas inteiras de texto. No artigo-modelo ela aparece na página 11, depois da conclusão e dos agradecimentos, e o PDF tem 12 páginas.
+**O mínimo de dez páginas.** O artigo precisa de dez páginas antes das referências. Confira no PDF: a palavra "Referências" tem de aparecer depois de dez páginas inteiras de texto. No artigo-modelo ela aparece na página 14, depois de doze páginas de texto, da conclusão e dos agradecimentos, e o PDF tem 14 páginas.
 
-Se o seu texto ficar curto, o que falta é conteúdo, e o sistema tem conteúdo de sobra. O artigo-modelo tinha 8 páginas e meia de texto e chegou às dez com estas partes, todas tiradas do código e dos documentos do projeto:
+Se o seu texto ficar curto, o que falta é conteúdo, e a plataforma tem conteúdo de sobra. Estas são as partes do artigo-modelo, todas tiradas do código e dos experimentos:
 
 | Parte | Onde está no artigo-modelo | De onde tirar |
 |---|---|---|
 | Campos do contrato, um por linha | Tabela II | `contracts/adapter.openapi.yaml` |
 | Quando o servidor confere o contrato | Seção IV-A | `apps/api/src/adapters.ts` |
-| Como a captura monta a imagem, com a conta do tamanho do pixel | Seção IV-B, Equação 1 | `apps/api/src/tiles.ts` |
-| O que o banco guarda e os estados de uma análise | Seção IV-B, Figura 2 | `apps/api/src/db.ts` e `worker.ts` |
-| A conta da projeção e o limite dela | Seção IV-C, Equação 2 | `apps/api/src/insights.ts` |
-| A ação de cada alerta | Tabela IV | `apps/api/src/insights.ts` |
-| A conta da razão entre recarga e chuva | Seção IV-D, Equação 3 | `apps/api/src/weather.ts` |
-| O formato da planilha e os erros que a tela aponta | Seção IV-E | `apps/web/src/csv.ts` |
-| A imagem com as marcações da contagem | Figura 5 | oitavo comando do passo 3 |
-| Os testes por módulo e os fluxos de ponta a ponta | Tabela VI | comandos de teste do passo 3 |
-| O protocolo das sessões: quem participa, a ordem, o que se mede | Seção V-E | o que de fato ocorreu nas suas sessões |
-| A discussão: o que a integração ensinou sobre o contrato | Seção V-F | os seus resultados e as suas limitações |
+| O que vale para qualquer algoritmo e o que é de cada tipo de área | Seção IV-B, Tabela III | `plots.ts`, `insights.ts`, `kinds.ts` |
+| Como a captura monta a imagem, com a conta do tamanho do pixel | Seção IV-C, Equação 1 | `apps/api/src/tiles.ts` |
+| O que o banco guarda e os estados de uma análise | Seção IV-C, Figura 2 | `apps/api/src/db.ts` e `worker.ts` |
+| A conta da projeção e o limite dela | Seção IV-D, Equação 2 | `apps/api/src/insights.ts` |
+| Os indicadores e a ação de cada alerta, dos dois tipos de área | Tabelas IV e V | `apps/api/src/insights.ts` |
+| A conta da razão entre recarga e chuva | Seção IV-E, Equação 3 | `apps/api/src/weather.ts` |
+| As duas abas do resumo e a seção de cada tipo de área | Seção IV-F, Figuras 3 a 5 | as suas capturas de tela |
+| O formato da planilha e os erros que a tela aponta | Seção IV-F | `apps/web/src/csv.ts` |
+| O que cada algoritmo pede e o que cada adaptador devolve | Seção IV-G, Tabela VI | os dois `main.py` e o histórico do Git |
+| O terceiro tipo de análise | Seção V-B | `apoio/terceiro-tipo/` |
+| A leitura real em cada tipo de área | Seção V-C, Figura 6 | oitavo comando do passo 3 |
+| As seis áreas de demonstração e os alertas | Seção V-D, Tabela VII | as duas abas do resumo |
+| Os testes por módulo e os fluxos de ponta a ponta | Tabela VIII | comandos de teste do passo 3 |
+| O protocolo das sessões: quem participa, a ordem, o que se mede | Seção V-G | o que de fato ocorreu nas suas sessões |
+| A discussão: o que as integrações ensinaram sobre o contrato | Seção V-H | os seus resultados e as suas limitações |
 
 Depois das sessões de usabilidade, os resultados ocupam mais um terço de página: a pontuação, o desempenho por tarefa, os problemas observados e as correções.
 
-O que não fazer para ganhar página: aumentar a fonte, a margem ou o espaço entre linhas, que o modelo do IEEE fixa; esticar figura; repetir em prosa o que a tabela já mostra; explicar o que a banca conhece; citar referência que você não leu. Uma banca percebe enchimento na primeira página. Cada parte da tabela acima responde a uma pergunta que a banca faria sobre o sistema, e é por isso que ela cabe.
+Se o curso tiver um máximo e você precisar encolher, comece pelas figuras, nesta ordem: junte as duas abas do resumo numa só figura, reduza a Figura 5 e, se ainda faltar, passe a tabela dos testes por módulo para uma frase. Não corte a Tabela III nem a Tabela VI, que sustentam o argumento.
+
+O que não fazer para ganhar página: aumentar a fonte, a margem ou o espaço entre linhas, que o modelo do IEEE fixa; esticar figura; repetir em prosa o que a tabela já mostra; explicar o que a banca conhece; citar referência que você não leu; voltar a explicar silvicultura. Uma banca percebe enchimento na primeira página.
 
 ## 10 Formatação: o modelo do IEEE
 
@@ -364,22 +412,23 @@ sh compilar.sh meu-artigo.tex
 | Parágrafo novo | Uma linha em branco |
 | Itálico, para termo estrangeiro | `\emph{Design Science Research}` |
 | Citar uma fonte | `~\cite{brooke1996}`, com a chave que está em `referencias.bib` |
-| Apontar figura, tabela ou seção | `Figura~\ref{fig:painel}`, nunca o número digitado |
+| Apontar figura, tabela ou seção | `Figura~\ref{fig:painel-talhoes}`, nunca o número digitado |
 | Porcentagem, e comercial e cifrão | `\%`, `\&` e `\$` |
 | Número com unidade | `0,57~m`, em que o til impede a quebra de linha |
+| Metro cúbico e metro quadrado | `\mcub{}` e `\mquad{}`, definidos no preâmbulo |
 | Aspas | Duas crases para abrir e dois apóstrofos para fechar |
 | Rótulo de parágrafo, como Síntese | `\rotulo{Síntese.}` |
 | Anotação que não sai no PDF | Tudo o que vem depois de `%` na linha |
 
 **Conferência antes de entregar.**
 
-- **Título e autores.** Título específico e curto. Bloco de autores com nome, curso, instituição, cidade e e-mail. Confirme com o orientador se ele entra como segundo autor.
+- **Título e autores.** Título específico e curto, que diga "plataforma". Bloco de autores com nome, curso, instituição, cidade e e-mail. Confirme com o orientador se ele entra como segundo autor.
 - **Resumo e abstract.** Um parágrafo de até 250 palavras, que se entenda sozinho: sem citações, sem fórmulas, sem notas e sem siglas. O abstract em inglês diz o mesmo que o resumo.
 - **Títulos.** Subseções com título de uma linha. Seções com o nome convencional.
-- **Citações.** O número entra na frase, como em "Brooke [17] propõe", ou fecha a afirmação, antes do ponto.
+- **Citações.** O número entra na frase, como em "Brooke [15] propõe", ou fecha a afirmação, antes do ponto.
 - **Referências.** Só entra na lista o que foi citado. Nome próprio ou sigla no título vai entre chaves, como em `{SUS}`. Página da web leva a data de acesso.
 - **Figuras e tabelas.** Todas citadas no texto. Tela inteira do sistema em `figure*`. Tabela larga em `table*`. Confira no PDF em tamanho real se o texto dentro da figura dá para ler.
-- **Números.** Vírgula decimal e ponto de milhar, como em 1.168 e 0,57.
+- **Números.** Vírgula decimal e ponto de milhar, como em 1.316 e 0,57.
 - **Siglas.** Na primeira vez no corpo do texto, o nome completo seguido da sigla entre parênteses.
 - **Avisos do compilador.** O comando não pode mostrar `undefined` nem `Overfull`.
 - **Páginas.** No mínimo dez páginas antes das referências, como mostra o passo 9, com as figuras no tamanho final.
@@ -412,30 +461,32 @@ Guarde as evidências do seu processo: o seu contexto do passo 4, o esqueleto do
 
 Perguntas prováveis. Responda a cada uma por escrito, com as suas palavras, e ensaie em voz alta.
 
-1. Qual é a contribuição do seu trabalho, se os modelos são dos colegas?
-2. Por que um contrato de duas rotas, e não uma integração direta com o código de cada modelo?
-3. O que acontece no painel quando um modelo falha ou demora?
-4. Por que a contagem de árvores não funcionou na imagem gratuita? O que seria preciso para funcionar?
-5. Por que o painel mostra a densidade planejada nesse caso, em vez de mostrar erro?
-6. A projeção de três meses é uma previsão? Qual é o limite dela?
-7. De onde vêm os limiares dos alertas? Quem deveria defini-los?
-8. Os dados de demonstração são reais? O que isso limita nas conclusões?
-9. Você comparou o painel com outro painel? Por que não?
-10. O que mudou no painel para receber o modelo do colega? O contrato bastou?
-11. Como você sabe que o limite é o tamanho do pixel, e não o fato de a imagem ser real?
-12. O resumo mostra zero falhas de plantio num talhão que o modelo não contou. Por quê? O que falta corrigir?
-13. A leitura mensal precisa de uma imagem nova por mês. O mosaico garante isso?
-14. O que acontece quando o usuário envia a imagem do mês de um talhão?
-15. Com pixel de 0,8 m o adaptador devolveu contagens com erro de até 33%. A regra dele está certa?
-16. Por que o SUS? O que a pontuação diz com tão poucos participantes?
-17. Como a IA foi usada no trabalho? E no texto?
-18. O que você faria diferente se começasse hoje?
-19. Mostre no sistema, ao vivo, um alerta sendo gerado.
-20. De onde vem o 0,57 m por pixel? Refaça a conta da Equação 1 no quadro.
-21. A projeção usa a ordem das leituras, e não as datas. O que acontece se o usuário pular um mês?
-22. Por que a razão entre recarga e chuva divide a soma dos ganhos pela soma das chuvas, em vez de tirar a média das razões?
-23. O que impede dois trabalhadores de pegar a mesma análise da fila?
-24. Se o contrato escondeu o código do modelo, por que o envio de imagem de um talhão termina em erro?
+1. Qual é a contribuição do seu trabalho, se os algoritmos são dos colegas?
+2. Por que um contrato de duas rotas, e não uma integração direta com o código de cada algoritmo?
+3. A plataforma recebe mesmo qualquer algoritmo? Até onde, e com que ressalvas? Mostre na Tabela III.
+4. O que eu preciso fazer para ligar um terceiro algoritmo, por exemplo um que avalie café? E para ele ter indicadores e alertas?
+5. O segundo algoritmo custou 7 linhas na plataforma, e o primeiro, 47. Por quê? O que ficou fora dessa conta?
+6. O que acontece na plataforma quando um algoritmo falha, recusa ou demora?
+7. Por que o adaptador de contagem devolve a densidade planejada, e o de volume recusa? Qual dos dois está certo?
+8. O resumo mostra zero falhas de plantio num talhão que o algoritmo não contou. Por quê? O que falta corrigir?
+9. O volume de 28.416 m³ do reservatório está certo? De onde vêm a profundidade e o talude? Quanto muda se a linha d'água recuar um pixel?
+10. O que acontece se o usuário desenhar o contorno do reservatório mais largo que a borda?
+11. Três dos quatro reservatórios de demonstração não são reservatórios. O que isso limita?
+12. O que acontece quando o usuário envia a imagem do mês? Se o contrato escondeu o código do algoritmo, por que o envio termina recusado?
+13. A projeção de três meses é uma previsão? Qual é o limite dela? Por que a do Talhão 7 fica acima da leitura de novembro?
+14. De onde vêm os limiares dos alertas? Quem deveria defini-los?
+15. Os dados de demonstração são reais? O que isso limita nas conclusões?
+16. Você comparou a plataforma com outra? Por que não?
+17. A leitura mensal precisa de uma imagem nova por mês. O mosaico garante isso?
+18. Por que o SUS? O que a pontuação diz com tão poucos participantes? Por que nenhuma tarefa usa reservatório?
+19. Como a IA foi usada no trabalho? E no texto?
+20. O que você faria diferente se começasse hoje?
+21. Mostre no sistema, ao vivo, um alerta sendo gerado num talhão e outro num reservatório.
+22. De onde vem o 0,57 m por pixel? Refaça a conta da Equação 1 no quadro.
+23. A projeção usa a ordem das leituras, e não as datas. O que acontece se o usuário pular um mês?
+24. Por que a razão entre recarga e chuva divide a soma dos ganhos pela soma das chuvas, em vez de tirar a média das razões?
+25. O que impede dois trabalhadores de pegar a mesma análise da fila?
+26. Dois testes de ponta a ponta mudaram quando o algoritmo de volume entrou. O que eles testavam antes, e o que testam agora?
 
 ## 14 Cronograma até a entrega em 1º de dezembro
 
@@ -453,9 +504,10 @@ Hoje é 25/11. São seis dias, e o prazo está apertado. O caminho abaixo cabe s
 
 ## 15 O que só você pode resolver
 
-- Os dados da avaliação de usabilidade e a descrição do que de fato ocorreu.
+- Os dados da avaliação de usabilidade e a descrição do que de fato ocorreu. E a decisão sobre trocar duas tarefas por tarefas de reservatório, se ainda houver sessão.
 - O nome da instituição, do orientador e o seu contato, no bloco de autores.
 - O modelo de artigo e a regra de IA do curso.
-- A forma de citar o trabalho do colega.
+- A forma de citar os trabalhos dos dois colegas.
 - A decisão sobre as figuras: quais telas representam melhor o trabalho.
-- A decisão sobre os sete defeitos do sistema que o artigo-modelo declara como limitação, listados em `apoio/contexto-do-modelo.md`. Os três que uma banca nota primeiro: o resumo trata o número de referência como contagem, o envio da imagem do mês de um talhão termina em erro, e o adaptador deixa passar contagens ruins com pixel de 0,8 m. Você pode corrigir o sistema antes da banca, e então o artigo descreve o sistema corrigido, ou manter a limitação escrita.
+- A profundidade e o talude do reservatório real, se alguém puder medir em campo. Sem isso, o volume continua servindo só para conferir o caminho da análise.
+- A decisão sobre os nove defeitos do sistema que o artigo-modelo declara como limitação, listados em `apoio/contexto-do-modelo.md`. Os três que uma banca nota primeiro: o envio de imagem termina recusado nos dois tipos de área; o resumo trata o número de referência como contagem; e três dos quatro reservatórios de demonstração estão desenhados sobre terra, onde uma leitura real falha. Você pode corrigir o sistema antes da banca, e então o artigo descreve o sistema corrigido, ou manter a limitação escrita.

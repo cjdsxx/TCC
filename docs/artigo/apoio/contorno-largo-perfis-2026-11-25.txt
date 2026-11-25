@@ -1,0 +1,4 @@
+imagem de 347 x 170 px; borda = o retângulo inteiro = 19072 m²
+perfil verde: lâmina 14681 m² (77% do retângulo); volume None; avisos ['A área da lâmina, área de borda, talude e profundidade informados são incompatíveis. O volume não foi calculado: calibre este açude em campo.']
+perfil escura: lâmina 17122 m² (90% do retângulo); volume None; avisos ['A área da lâmina, área de borda, talude e profundidade informados são incompatíveis. O volume não foi calculado: calibre este açude em campo.']
+perfil barrosa: lâmina 303 m² (2% do retângulo); volume None; avisos ['A área da lâmina, área de borda, talude e profundidade informados são incompatíveis. O volume não foi calculado: calibre este açude em campo.']

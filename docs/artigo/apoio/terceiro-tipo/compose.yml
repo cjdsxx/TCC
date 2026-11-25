@@ -1,0 +1,21 @@
+# Experimento do artigo: um terceiro adaptador, de um tipo de análise que a plataforma não conhece.
+# Reaproveita a imagem do adaptador de reservatório, que já tem FastAPI e OpenCV
+# (construa antes com: docker compose build adapter-pool).
+#
+# Uso, da raiz do repositório:
+#   docker compose -f docker-compose.yml -f docs/artigo/apoio/terceiro-tipo/compose.yml up -d adapter-terceiro api
+#   python docs/artigo/apoio/terceiro-tipo/rodar.py
+#   docker compose up -d --remove-orphans api     (volta aos dois adaptadores)
+#
+# Nenhum arquivo da plataforma muda: só a lista de endereços dos adaptadores ganha um item.
+services:
+  adapter-terceiro:
+    image: tcc-adapter-pool
+    working_dir: /terceiro
+    volumes:
+      - ./docs/artigo/apoio/terceiro-tipo:/terceiro:ro
+    command: uvicorn adaptador:app --host 0.0.0.0 --port 8000
+
+  api:
+    environment:
+      ADAPTER_URLS: http://adapter-eucalyptus:8000,http://adapter-pool:8000,http://adapter-terceiro:8000

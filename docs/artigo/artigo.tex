@@ -1,10 +1,12 @@
 % =========================================================================
-%  Artigo, versão modelo (24/11/2026), para o autor reescrever
+%  Artigo, versão modelo (25/11/2026), para o autor reescrever
 %  ESTA VERSÃO FOI REDIGIDA COM AUXÍLIO DE IA. Reescreva com as suas
 %  palavras antes de submeter: roteiro-para-escrever.md (PDF ao lado).
 %
-%  Talhão Vista: painel web de apoio à decisão para talhões de eucalipto e
-%  reservatórios de irrigação.
+%  Talhão Vista: plataforma web que recebe o resultado de algoritmos de
+%  análise de imagem e o transforma em indicadores de apoio à decisão.
+%  Talhão de eucalipto e reservatório de irrigação são os dois tipos de
+%  área que demonstram a plataforma, e aparecem lado a lado.
 %
 %  Modelo: IEEEtran (conference), A4, duas colunas, adaptado ao português.
 %  Método de escrita: skill paper-writing (SNL-UCSB), com as regras
@@ -56,13 +58,14 @@
 \newcommand{\vazio}{\textcolor{red}{\textbf{[?]}}}
 
 \newcommand{\mcub}{m\textsuperscript{3}}
+\newcommand{\mquad}{m\textsuperscript{2}}
 % Rótulo de parágrafo: Ambiente, Dados, Métricas, Síntese
 \newcommand{\rotulo}[1]{\textit{#1}}
 
 \begin{document}
 
-\title{Talhão Vista: painel web de apoio à decisão para o monitoramento
-  mensal de talhões de eucalipto e reservatórios de irrigação}
+\title{Talhão Vista: plataforma web que transforma resultados de algoritmos
+  de análise de imagem em indicadores de apoio à decisão}
 
 \author{%
   \IEEEauthorblockN{Joabe Soares}
@@ -81,65 +84,65 @@
 \maketitle
 
 % -------------------------------------------------------------------------
-% Resumo: problema, o que o painel é, os dois conceitos, o método, os
+% Resumo: problema, o que a plataforma é, os conceitos, o método, os
 % resultados com número. Um parágrafo, até 250 palavras, sem siglas.
 \begin{abstract}
-Um modelo de análise de imagens de satélite devolve um número, como a
-quantidade de árvores de um talhão de eucalipto, e esse número sozinho não
-diz a quem administra a propriedade se é preciso agir. O Talhão Vista é um
-painel web de apoio à decisão que recebe os resultados de modelos de outros
-integrantes de um grupo de pesquisa. Ele recebe todo modelo por um contrato
-de duas rotas, com a mesma forma de resultado, e o funcionamento interno do
-modelo fica em um adaptador. De uma leitura mensal de cada área, o painel
-calcula a comparação com o mês anterior, a projeção de três meses e alertas
-com a ação recomendada. Construímos o painel em quatro ciclos de
-\emph{Design Science Research}. Ligar o modelo de contagem de árvores
-exigiu um adaptador de 190 linhas e 47 linhas alteradas no painel. Num
-plantio sintético, o modelo contou as árvores com diferença de até 3,6\%
-com pixel de até 0,5~m e deixou de encontrar as linhas de plantio com
-0,6~m. Na imagem de satélite gratuita que o painel captura, de 0,57~m por
-pixel, o modelo também não as encontrou, e o adaptador devolveu, no lugar
-da contagem, a densidade planejada multiplicada pela área. O painel passa
-em 76 testes unitários e
-oito de ponta a ponta, e a análise de um talhão de 9,9~ha levou 1,2~s na
-mediana.
+Um algoritmo de análise de imagens de satélite devolve um número, como a
+quantidade de árvores de um plantio ou o volume de água de um reservatório.
+Esse número sozinho não diz a quem administra a propriedade se é preciso
+agir. O Talhão Vista é uma plataforma web de apoio à decisão que recebe
+resultados de algoritmos de integrantes diferentes de um grupo de pesquisa
+e os transforma em indicadores. A plataforma recebe todo algoritmo por um
+contrato de duas rotas, com a mesma forma de resultado, e o funcionamento
+interno do algoritmo fica em um adaptador. De uma leitura mensal de cada
+área, ela calcula a comparação com o mês anterior, a projeção de três meses
+e alertas com a ação recomendada. Construímos a plataforma em quatro ciclos
+de \emph{Design Science Research} e a demonstramos com dois tipos de área,
+talhões de eucalipto e reservatórios de irrigação. Dois algoritmos, de dois
+autores, entraram por adaptadores de 190 e de 181 linhas, com 47 e 7 linhas
+alteradas na plataforma. Um terceiro adaptador, de demonstração e de um
+tipo que a plataforma desconhecia, percorreu a fila e chegou ao histórico
+sem alteração no código da plataforma, e ficou sem indicadores, que a
+plataforma define por tipo de área. Os testes automatizados, 76 unitários e
+oito de ponta a ponta, passam, e uma análise levou, na mediana, 1,3~s num
+talhão e 0,7~s num reservatório.
 \pendente{uma frase sobre a usabilidade: número de participantes e
 pontuação média no questionário System Usability Scale}
 \end{abstract}
 
 \begin{IEEEkeywords}
-apoio à decisão, painel de monitoramento, sensoriamento remoto, integração
-de sistemas, usabilidade
+apoio à decisão, painel de monitoramento, integração de sistemas,
+visualização de dados, usabilidade
 \end{IEEEkeywords}
 
 \begin{otherlanguage}{english}
 \renewcommand{\IEEEkeywordsname}{Keywords}
 \begin{abstract}
-A satellite image analysis model returns a number, such as the number of
-trees in a eucalyptus stand, and that number alone does not tell whoever
-manages the property whether action is needed. Talhão Vista is a web
-decision-support dashboard that receives the results of models from other
-members of a research group. It receives every model through a two-route
-contract, with the same result shape, and the inner workings of the model
-stay in an adapter. From a monthly reading of each area, the dashboard
+A satellite image analysis algorithm returns a number, such as the number
+of trees in a plantation or the volume of water in a reservoir. That number
+alone does not tell whoever manages the property whether action is needed.
+Talhão Vista is a web decision-support platform that receives results from
+algorithms written by different members of a research group and turns them
+into indicators. The platform receives every algorithm through a two-route
+contract, with the same result shape, and the inner workings of the
+algorithm stay in an adapter. From a monthly reading of each area, it
 computes the comparison with the previous month, a three-month projection
-and alerts with a recommended action. We built the dashboard in four Design
-Science Research cycles. Attaching the tree-counting model took a 190-line
-adapter and 47 changed lines in the dashboard. On a synthetic plantation,
-the model counted the trees within 3.6\% at up to 0.5~m per pixel and
-stopped finding the planting rows at 0.6~m. On the free satellite imagery
-the dashboard captures, at 0.57~m per pixel, the model did not find them
-either, and the adapter returned the planned density times the area in
-place of the count.
-The dashboard passes 76 unit tests and eight end-to-end tests, and the
-analysis of a 9.9~ha stand took 1.2~s at the median. \pendente{one
-sentence on usability: number of participants and mean System Usability
-Scale score}
+and alerts with a recommended action. We built the platform in four Design
+Science Research cycles and demonstrate it with two types of area,
+eucalyptus stands and irrigation reservoirs. Two algorithms, by two
+authors, came in through adapters of 190 and 181 lines, with 47 and 7
+changed lines in the platform. A third adapter, a demonstration one of a
+type the platform did not know, went through the queue and reached the
+history with no change to the platform code, and got no indicators, which
+the platform defines per type of area. The automated tests, 76 unit and
+eight end-to-end, pass, and an analysis took, at the median, 1.3~s on a
+stand and 0.7~s on a reservoir. \pendente{one sentence
+on usability: number of participants and mean System Usability Scale score}
 \end{abstract}
 
 \begin{IEEEkeywords}
-decision support, monitoring dashboard, remote sensing, systems
-integration, usability
+decision support, monitoring dashboard, systems integration, data
+visualization, usability
 \end{IEEEkeywords}
 \end{otherlanguage}
 
@@ -147,172 +150,191 @@ integration, usability
 \section{Introdução}
 \label{sec:introducao}
 
-% Função: importância. Quem decide e o que está em jogo.
-A silvicultura de eucalipto ocupa 8,1 milhões de hectares no Brasil, com
-produtividade média de 34,4~\mcub{} por hectare ao ano~\cite{iba2026}. Quem
-administra uma propriedade acompanha talhões, as parcelas contínuas de
-plantio que a propriedade maneja como unidades, e reservatórios de
-irrigação. Essa pessoa precisa saber onde o plantio falhou, quanta madeira
-esperar e por quanto tempo a água de um reservatório sustenta a irrigação.
-A distribuição aberta de imagens orbitais e os mosaicos dos serviços de
-mapas na web tornaram acessível o acompanhamento dessas áreas por imagem.
+% Função: importância. O algoritmo é uma parte pequena; falta o caminho até
+% quem decide.
+Algoritmos de análise de imagem extraem números de imagens de satélite,
+como a quantidade de árvores de um plantio e a área da lâmina d'água de um
+reservatório. Num grupo de pesquisa, cada trabalho entrega um algoritmo, e
+o caminho do número até quem decide fica por fazer. Sculley \emph{et
+al.}~\cite{sculley2015} observam que, num sistema de aprendizado de máquina
+em uso, o código do algoritmo é uma fração pequena do sistema, e a
+infraestrutura em volta dele é maior e mais complexa. Quem administra uma
+propriedade rural depende dessa parte. Essa pessoa precisa saber onde o
+plantio perdeu árvores desde o mês passado e por quanto tempo a água de um
+reservatório sustenta a irrigação.
 
-% Função: lacuna. Duas limitações de estrutura, numeradas.
-O que chega a quem decide, porém, é um número. Um modelo de análise de
-imagem recebe uma imagem e devolve a quantidade de árvores de um talhão ou
-o volume de água de um reservatório. Duas limitações dificultam levar esse
-número a uma decisão. (i)~O número chega sem interpretação. Saber que um
-talhão tem 18.415 árvores não informa se o plantio perdeu árvores desde o
-mês anterior. (ii)~Um painel que dê essa interpretação depende de modelos
-que ainda não existem. No grupo de pesquisa deste trabalho, cada modelo
-pertence a uma pessoa e fica pronto em um prazo diferente, e um painel
-preso ao código desses modelos só existiria depois de todos prontos.
+% Função: lacuna. Duas limitações de estrutura, numeradas, com um exemplo
+% de cada tipo de área.
+O que chega a quem decide, porém, é um número. Duas limitações dificultam
+levar esse número a uma decisão. (i)~O número chega sem interpretação.
+Saber que um talhão tem 18.415 árvores não informa se o plantio perdeu
+árvores desde o mês anterior, e saber que um reservatório guarda
+960~\mcub{} não informa em quantos dias ele esvazia. (ii)~Uma plataforma
+que dê essa interpretação depende de algoritmos que ainda não existem. No
+grupo de pesquisa deste trabalho, cada algoritmo pertence a uma pessoa e
+fica pronto em um prazo diferente, e uma plataforma presa ao código desses
+algoritmos só existiria depois de todos prontos.
 
-% Função: os dois conceitos que dão nome à ideia e o desenho geral.
-O Talhão Vista, o painel web de apoio à decisão descrito neste artigo,
-trata as duas limitações com dois conceitos. O \emph{contrato de duas
-rotas} define o que o painel recebe de um modelo. Uma rota identifica o
-modelo, e a outra recebe uma imagem e devolve um resultado de forma fixa.
-Cada modelo fica atrás de um adaptador, um serviço pequeno que traduz o
-modelo para o contrato. A \emph{leitura mensal} é a última análise
-concluída de uma área em um mês, em que uma área é um talhão ou um
-reservatório e uma análise é uma execução do modelo sobre a imagem da área.
-Da série de leituras mensais, o painel calcula a comparação com o mês
-anterior, a projeção de três meses, indicadores com limiares e alertas com
-a ação recomendada. A Figura~\ref{fig:arquitetura} mostra os blocos do
-sistema.
+% Função: os três conceitos que dão nome à ideia e o desenho geral.
+O Talhão Vista, a plataforma web de apoio à decisão descrita neste artigo,
+trata as duas limitações com três conceitos. O \emph{contrato de duas
+rotas} define o que a plataforma recebe de um algoritmo. Uma rota
+identifica o algoritmo, e a outra recebe uma imagem e devolve um resultado
+de forma fixa. Cada algoritmo fica atrás de um adaptador, um serviço
+pequeno que traduz o algoritmo para o contrato. A \emph{leitura mensal} é a
+última análise concluída de uma área em um mês, em que uma área é uma
+porção de terra de contorno cadastrado e uma análise é uma execução do
+algoritmo sobre a imagem da área. O \emph{tipo de área} liga os dois: ele
+diz qual algoritmo analisa a área e quais indicadores a plataforma calcula
+da série de leituras. Dois tipos de área demonstram a plataforma. O talhão
+de eucalipto, uma parcela de plantio que a propriedade maneja como unidade,
+tem um algoritmo que conta árvores. O reservatório de irrigação tem um
+algoritmo que estima o volume de água. Da série de leituras mensais, a
+plataforma calcula a comparação com o mês anterior, a projeção de três
+meses, indicadores com limiares e alertas com a ação recomendada. A
+Figura~\ref{fig:arquitetura} mostra os blocos do sistema.
 
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=0.8\textwidth]{arquitetura}
-  \caption{Blocos do sistema. A interface web e o servidor formam o painel,
-    o Talhão Vista, e cada modelo fica atrás de um adaptador. O servidor
-    chama a rota de identificação ao iniciar e a de análise a cada
-    análise.}
+  \caption{Blocos do sistema. A interface web e o servidor formam a
+    plataforma, o Talhão Vista, e cada algoritmo fica atrás de um
+    adaptador. O servidor chama a rota de identificação ao iniciar e a de
+    análise a cada análise.}
   \label{fig:arquitetura}
 \end{figure*}
 
 % Função: a pergunta que a conclusão responde.
 A pergunta que orienta o trabalho é como apresentar, numa única tela, os
-resultados de modelos diferentes, de forma que um usuário não técnico saiba
-quando agir, e como receber um modelo novo sem refazer o painel.
+resultados de algoritmos diferentes, de forma que um usuário não técnico
+saiba quando agir, e como receber um algoritmo novo sem refazer a
+plataforma.
 
 % Função: contribuições como afirmações, cada uma com número e seção.
-As contribuições são quatro afirmações, cada uma sustentada por uma parte
-da avaliação:
+As contribuições são cinco afirmações, cada uma sustentada por uma parte da
+avaliação:
 \begin{enumerate}
-  \item \textbf{Integração.} Ligamos ao painel o modelo de contagem de
-    árvores de outro integrante do grupo com um adaptador de 190 linhas,
-    dois campos opcionais novos no contrato e 47 linhas alteradas no
-    painel. O caminho que uma análise percorre permaneceu igual, e uma
-    contagem do modelo o percorreu da API ao histórico
+  \item \textbf{Integração por contrato.} Ligamos à plataforma dois
+    algoritmos de dois integrantes do grupo, um de contagem de árvores e um
+    de volume de reservatório. Cada um entrou por um adaptador, de 190 e de
+    181 linhas, com 47 e 7 linhas alteradas na plataforma, e a sequência
+    de etapas de uma análise permaneceu a mesma
     (Seção~\ref{sec:res-integracao}).
-  \item \textbf{Limite do pixel.} Num plantio sintético, o modelo conta com
-    pixel de até 0,5~m e deixa de encontrar as linhas de plantio com 0,6~m.
-    Na imagem real, a imagem de satélite gratuita que o painel captura, de
-    0,57~m por pixel, o modelo também não as encontra. O adaptador devolve
-    então, no lugar da contagem, a densidade planejada multiplicada pela
-    área, que chamamos de referência (Seção~\ref{sec:res-imagem}).
-  \item \textbf{Verificação e custo.} Os cálculos e os fluxos do painel
-    passam em 76 testes unitários e oito de ponta a ponta, e a análise de
-    um talhão de 9,9~ha levou 1,2~s na mediana de dez medições
-    (Seções~\ref{sec:res-testes} e~\ref{sec:res-latencia}).
+  \item \textbf{Alcance do contrato.} Um terceiro adaptador, de
+    demonstração e de um tipo de análise que a plataforma desconhecia,
+    percorreu a fila e chegou ao histórico sem alteração no código da
+    plataforma. Ele ficou fora do acompanhamento
+    mensal, porque a plataforma define os indicadores por tipo de área
+    (Seção~\ref{sec:res-terceiro}).
+  \item \textbf{Indicadores.} De uma leitura mensal por área, a plataforma
+    calcula dez indicadores, cinco deles com limiar, e alertas com a ação
+    recomendada. Nas seis áreas de demonstração, ela emitiu cinco alertas,
+    dois num talhão e três em dois reservatórios
+    (Seção~\ref{sec:res-demonstracao}).
+  \item \textbf{Verificação e custo.} Os testes automatizados, 76
+    unitários e oito de ponta a ponta, passam. Uma análise
+    levou, na mediana de dez medições, 1,3~s num talhão e 0,7~s num
+    reservatório (Seções~\ref{sec:res-testes} e~\ref{sec:res-latencia}).
   \item \textbf{Usabilidade.} \pendente{afirmação com o número de
     participantes e a pontuação média, depois das sessões}
     (Seção~\ref{sec:res-usabilidade}).
 \end{enumerate}
 
 % Função: o que o artigo deixa de fora, dito de uma vez.
-A precisão dos modelos, isto é, se a contagem de árvores ou o volume
+A precisão dos algoritmos, isto é, se a contagem de árvores ou o volume
 estimado estão corretos, é objeto dos trabalhos dos demais integrantes do
 grupo. Este artigo avalia a integração por contrato e a comunicação dos
 resultados ao usuário.
 
 % Função: mapa do artigo, com o que cada seção conclui.
-A Seção~\ref{sec:fundamentacao} mostra que o tamanho do pixel limita a
-contagem e situa o trabalho diante de plataformas e de um padrão
-existentes. A Seção~\ref{sec:metodo} resume os quatro ciclos do método. A
-Seção~\ref{sec:projeto} descreve o contrato, a fila e a leitura mensal. A
-Seção~\ref{sec:avaliacao} mede o custo da integração, o limite do pixel e a
-latência e discute o que o modelo exigiu além do contrato. A
-Seção~\ref{sec:conclusao} conclui.
+A Seção~\ref{sec:fundamentacao} situa o trabalho diante da literatura de
+painéis, de plataformas e de interfaces que ligam algoritmos. A
+Seção~\ref{sec:metodo} resume os quatro ciclos do método. A
+Seção~\ref{sec:projeto} descreve o contrato, o tipo de área, a fila e a
+leitura mensal. A Seção~\ref{sec:avaliacao} mede o custo das integrações, o
+alcance do contrato e a latência e discute o que os algoritmos exigiram
+além do contrato. A Seção~\ref{sec:conclusao} conclui.
 
 % =========================================================================
 \section{Fundamentação e trabalhos relacionados}
 \label{sec:fundamentacao}
 
-\subsection{O tamanho do pixel limita a contagem}
-\label{sec:fund-resolucao}
+\subsection{Um painel mostra primeiro o que exige atenção}
+\label{sec:fund-paineis}
 
-% Função: afirmar a relação entre copa e pixel, que sustenta a seção V-B.
-O tamanho do pixel define o que um modelo extrai de uma imagem. Ke e
-Quackenbush~\cite{ke2011}, ao revisarem os métodos de detecção de copas
-individuais, mostram que o resultado depende da relação entre o tamanho da
-copa e o tamanho do pixel. Em plantações extensivas de eucalipto, os
-espaçamentos mais adotados são \mbox{$3 \times 2$~m} e
-\mbox{$3 \times 3$~m}~\cite{embrapa_eucalipto}. No primeiro, árvores
-vizinhas ficam a dois ou três metros uma da outra.
+% Função: tirar da literatura de painéis o que um painel deve mostrar.
+Few~\cite{few2004} define painel como a apresentação visual das informações
+de que o usuário mais precisa para atingir um ou mais objetivos, reunidas
+numa única tela para que ele as acompanhe num relance. Para ele, um painel traz
+sobretudo resumos e exceções e pode servir de ponto de partida para a
+investigação do detalhe. Sarikaya \emph{et al.}~\cite{sarikaya2019} mostram
+que o termo cobre práticas diversas, do monitoramento operacional ao apoio
+à decisão, e que o projeto de um painel depende de quem o lê e da decisão
+que ele sustenta. Shneiderman~\cite{shneiderman1996} propõe, como ponto de
+partida para o projeto de interfaces gráficas, uma regra de ordem: a visão
+geral primeiro, a aproximação e o filtro em seguida, o detalhe sob demanda.
 
-% Função: as duas fontes gratuitas de imagem e o porquê da escolha.
-Duas fontes gratuitas de imagem estavam ao alcance do trabalho. O satélite
-CBERS-4A produz imagens pancromáticas de 2~m e multiespectrais de
-8~m~\cite{inpe_cameras}, distribuídas por um catálogo consultável por área
-e data~\cite{inpe_stac}. O pixel de 2~m tem o tamanho do espaçamento entre
-as árvores. Serviços de mapas na web distribuem mosaicos de satélite por
-níveis de aproximação, e no nível 18 o pixel tem cerca de 0,6~m no
-equador~\cite{osm_zoom}. Usamos o mosaico do serviço Esri World Imagery,
-que exige atribuição e restringe o uso comercial~\cite{esri_imagery}. O
-mosaico tem o pixel menor, mas o painel não obtém dele a data de cada
-imagem.
-
-\subsection{A facilidade de uso pesa na adoção}
-\label{sec:fund-adocao}
-
-% Função: tirar da literatura de painéis as duas escolhas de projeto.
-Sarikaya \emph{et al.}~\cite{sarikaya2019} mostram que o termo painel cobre
-práticas diversas, do monitoramento operacional ao apoio à decisão, e que o
-projeto de um painel depende de quem o lê e da decisão que ele sustenta. Na
-agricultura, Zhai \emph{et al.}~\cite{zhai2020} revisam os sistemas de
+% Função: adoção de ferramentas de apoio à decisão e as três escolhas.
+Na agricultura, Zhai \emph{et al.}~\cite{zhai2020} revisam os sistemas de
 apoio à decisão e os desafios para a adoção deles. Rose \emph{et
 al.}~\cite{rose2016}, em estudo com produtores e consultores, identificam
 quinze fatores que influenciam o uso dessas ferramentas, entre eles a
 facilidade de uso e a relevância para o usuário. Tiramos desses trabalhos
-duas escolhas de projeto. O painel mostra poucos números, cada um com sua
-interpretação, que reúne a variação, a situação e uma frase que explica o
-valor. E a avaliação do painel inclui a usabilidade.
+três escolhas de projeto. A tela inicial da plataforma é um resumo que
+começa pelo que exige ação e leva ao detalhe de cada área. O resumo mostra
+poucos números, cada um com sua interpretação, que reúne a variação, a
+situação e uma frase que explica o valor. E a avaliação da plataforma
+inclui a usabilidade.
 
-\subsection{Plataformas publicam os mapas do próprio projeto}
+\subsection{Plataformas publicam os resultados do próprio projeto}
 \label{sec:fund-plataformas}
 
-% Função: posicionar o trabalho diante do que há de mais próximo.
+% Função: posicionar o trabalho diante das plataformas mais próximas.
 Plataformas públicas de monitoramento por satélite transformam séries de
 imagens em mapas e indicadores consultáveis na web. O Global Surface Water
 Explorer mostra o mapeamento global da água de superfície de Pekel
 \emph{et al.}~\cite{pekel2016}, e a plataforma MapBiomas, o mapeamento do
 uso e cobertura da terra no Brasil de Souza \emph{et
 al.}~\cite{souza2020}. Nos dois casos, a tela de consulta acompanha os
-mapas do próprio projeto. O Talhão Vista parte de outro arranjo, em que os
-modelos pertencem a pessoas diferentes e chegam em prazos diferentes. Por
-isso ele recebe os modelos por um contrato de duas rotas e pôde existir e
-passar por testes antes deles. Em troca, o Talhão Vista não produz análise
-de imagem própria e depende da qualidade de cada modelo que recebe.
+resultados do próprio projeto. O Talhão Vista parte de outro arranjo, em
+que os algoritmos pertencem a pessoas diferentes e chegam em prazos
+diferentes. Por isso ele recebe os algoritmos por um contrato de duas rotas
+e pôde existir e passar por testes antes deles. Em troca, o Talhão Vista
+não produz análise de imagem própria e depende da qualidade de cada
+algoritmo que recebe.
 
-\subsection{Um contrato esconde o modelo do painel}
+\subsection{Interfaces padronizadas não fixam a métrica nem a unidade}
 \label{sec:fund-contrato}
 
-% Função: dar a base da separação por contrato e o padrão mais próximo.
+% Função: a base da separação por contrato e do adaptador.
 Parnas~\cite{parnas1972} propôs dividir um sistema em módulos que escondem
 uns dos outros as decisões de projeto com maior probabilidade de mudar. No
-Talhão Vista, a decisão escondida é o funcionamento interno de cada modelo.
+Talhão Vista, a decisão escondida é o funcionamento interno de cada
+algoritmo. O padrão Adaptador de Gamma \emph{et al.}~\cite{gamma1995}
+converte a interface de uma classe na interface que o cliente espera, e a
+plataforma aplica a mesma ideia a um serviço. Sculley \emph{et
+al.}~\cite{sculley2015} recomendam esse arranjo para pacotes de aprendizado
+de máquina: envolver o pacote numa interface comum reduz o código de cola e
+o custo de trocar de pacote.
+
+% Função: os padrões existentes e o que o contrato deste trabalho muda.
 A OpenAPI Specification~\cite{openapi2021} é um formato aberto para
 descrever interfaces HTTP (\emph{Hypertext Transfer Protocol}), legível por
 pessoas e por ferramentas. Com ela, equipes independentes implementam e
-consomem a mesma interface HTTP sem compartilhar código. O padrão OGC API -
-Processes~\cite{ogc_processes}, do Open Geospatial Consortium (OGC), já
-define uma interface HTTP para oferecer tarefas computacionais como
-processos executáveis. O painel precisa de uma única operação por modelo,
-enviar uma imagem e receber um resultado, e por isso adotamos um contrato
-menor, de duas rotas.
+consomem a mesma interface sem compartilhar código. Dois padrões já definem
+interfaces HTTP para executar algoritmos. O OGC API -
+Processes~\cite{ogc_processes}, do Open Geospatial Consortium (OGC),
+oferece tarefas computacionais como processos executáveis e descreve as
+entradas e as saídas de cada processo. O Open Inference
+Protocol~\cite{kserve_oip} padroniza a inferência entre servidores de
+modelos de aprendizado de máquina, com rotas de estado, de metadados e de
+inferência, e descreve cada entrada e cada saída por nome, formato e tipo
+de dado. Nenhum dos dois fixa onde ficam a métrica e a unidade do
+resultado: cada processo ou modelo descreve as próprias saídas. O Talhão
+Vista precisa de uma única operação por algoritmo, enviar uma imagem e
+receber um resultado, e precisa ler do mesmo jeito o resultado de todos.
+Por isso adotamos um contrato menor, de duas rotas, que fixa a métrica, o
+valor e a unidade no resultado de qualquer algoritmo.
 
 \subsection{Um questionário resume a usabilidade}
 \label{sec:fund-usabilidade}
@@ -339,7 +361,7 @@ observados são o resultado mais sólido, e a pontuação, um indicativo.
 % Função: justificar a abordagem de pesquisa e apontar os ciclos.
 Adotamos a \emph{Design Science Research} (DSR), abordagem voltada à
 criação e à avaliação de artefatos~\cite{hevner2004}, porque o resultado do
-trabalho é um artefato, o painel, e a utilidade dele precisa de
+trabalho é um artefato, a plataforma, e a utilidade dele precisa de
 demonstração. Seguimos o processo de Peffers \emph{et
 al.}~\cite{peffers2007}: identificação do problema, definição dos
 objetivos, projeto e desenvolvimento, demonstração, avaliação e
@@ -356,7 +378,7 @@ novembro de 2026.
     \toprule
     Ciclo & O que construímos & O que motivou o ciclo seguinte \\
     \midrule
-    1 & Contrato de duas rotas e adaptadores sem modelo, que devolvem
+    1 & Contrato de duas rotas e adaptadores sem algoritmo, que devolvem
         valores de exemplo
       & Necessidade de um fluxo completo para demonstrar \\
     2 & Captura da imagem, fila de análises, mapa e primeiros indicadores
@@ -366,7 +388,8 @@ novembro de 2026.
         estimativa de madeira, cruzamento com a chuva
       & Revisão das telas: gráficos e números de difícil compreensão \\
     4 & Leitura mensal, comparação com o mês anterior, projeção, alertas
-        com ação, resumo em abas e integração do modelo de contagem
+        com ação, resumo em abas e integração dos algoritmos de contagem e
+        de volume
       & Avaliação de usabilidade \\
     \bottomrule
   \end{tabular}
@@ -380,38 +403,40 @@ adaptadores usam Python com FastAPI. Todos os blocos rodam em contêineres
 Docker.
 
 % Função: ligar cada contribuição a uma frente de avaliação.
-A avaliação tem quatro frentes, uma por contribuição. Contamos o que a
-integração do modelo de contagem alterou no painel e no contrato e fizemos
-uma contagem percorrer o servidor, da API ao adaptador. Submetemos ao
-modelo um plantio
-sintético com vários tamanhos de pixel e a imagem real. Verificamos os
-cálculos e os fluxos com testes automatizados e medimos a latência de cada
-etapa de uma análise. A quarta frente é a avaliação de usabilidade, com
-tarefas e questionário. A Seção~\ref{sec:avaliacao} traz o protocolo e o
-resultado de cada frente.
+A avaliação tem cinco frentes, uma por contribuição. Contamos o que a
+integração de cada algoritmo alterou na plataforma e no contrato.
+Registramos um terceiro adaptador, de um tipo de análise novo, sem alterar
+o código da plataforma. Geramos séries mensais para seis áreas de demonstração,
+conferimos os indicadores e os alertas que a plataforma emite e pedimos uma
+leitura sobre imagem real em cada tipo de área. Verificamos os cálculos e
+os fluxos com testes automatizados e medimos a latência de cada etapa de
+uma análise. A quinta frente é a avaliação de usabilidade, com tarefas e
+questionário. A Seção~\ref{sec:avaliacao} traz o protocolo e o resultado de
+cada frente.
 
 % =========================================================================
 \section{Projeto do sistema}
 \label{sec:projeto}
 
-% Função: abrir pelos dois conceitos, antes de qualquer detalhe.
+% Função: abrir pelos conceitos, antes de qualquer detalhe.
 O projeto responde às duas limitações da Seção~\ref{sec:introducao}. O
-contrato e a fila deixam o painel independente do código de cada modelo
-(Seções~\ref{sec:arquitetura} e~\ref{sec:fila}). A leitura mensal e a
-interface web dão ao número a interpretação que falta
-(Seções~\ref{sec:indicadores} a~\ref{sec:interface}). A
-Seção~\ref{sec:integracao} trata do adaptador do modelo de contagem.
+contrato, o tipo de área e a fila deixam a plataforma independente do
+código de cada algoritmo (Seções~\ref{sec:arquitetura}
+a~\ref{sec:fila}). A leitura mensal e a interface web dão ao número a
+interpretação que falta (Seções~\ref{sec:indicadores}
+a~\ref{sec:interface}). A Seção~\ref{sec:integracao} trata dos adaptadores
+dos dois algoritmos.
 
-\subsection{Duas rotas separam o painel dos modelos}
+\subsection{Duas rotas separam a plataforma dos algoritmos}
 \label{sec:arquitetura}
 
-% Função: nomear os blocos e dizer o que é o painel.
+% Função: nomear os blocos e dizer o que é a plataforma.
 O sistema tem três blocos (Figura~\ref{fig:arquitetura}). A interface web é
 o que o usuário vê. O servidor reúne a API (interface de programação) que
 atende a interface web, o banco de dados e o trabalhador, uma rotina que
 executa as análises dentro do mesmo processo da API. A interface web e o
-servidor formam o painel. Os adaptadores ficam entre o servidor e os
-modelos, um para cada modelo. O servidor consulta ainda dois serviços
+servidor formam a plataforma. Os adaptadores ficam entre o servidor e os
+algoritmos, um para cada algoritmo. O servidor consulta ainda dois serviços
 externos, o de imagens e o de chuva.
 
 % Função: dizer o que o contrato exige e o que ele deixa em aberto.
@@ -422,7 +447,7 @@ segunda recebe a imagem e um conjunto de parâmetros, como o contorno da
 com a métrica, o valor e a unidade, que pode trazer também a margem de
 erro, os pontos detectados, uma imagem com as marcações, a origem do número
 e avisos (Tabela~\ref{tab:contrato}). Todo resultado tem a mesma forma, e
-o servidor grava e lê o resultado de qualquer modelo da mesma maneira. A
+o servidor grava e lê o resultado de qualquer algoritmo da mesma maneira. A
 descrição em OpenAPI~\cite{openapi2021} cobre as duas rotas e a forma do
 resultado. Os parâmetros do pedido viajam como um texto de formato livre em
 JSON (\emph{JavaScript Object Notation}), que essa descrição ainda não
@@ -446,7 +471,7 @@ detalha campo a campo.
     \texttt{params} & parâmetros, em texto JSON de formato livre \\
     \midrule
     \multicolumn{2}{@{}l}{\emph{Rota de análise, resultado}} \\
-    \texttt{summary.metric}* & nome da métrica, como \texttt{tree\_count} \\
+    \texttt{summary.metric}* & nome da métrica, como \texttt{volume\_m3} \\
     \texttt{summary.value}* & o número \\
     \texttt{summary.unit}* & unidade do número \\
     \texttt{summary.error} & margem de erro, na unidade do número \\
@@ -471,16 +496,70 @@ não responde ou se dois declaram o mesmo tipo. A cada resposta da rota de
 análise, o servidor compara o resultado com a forma da
 Tabela~\ref{tab:contrato} e encerra a análise com erro quando o resultado
 foge dessa forma. Numa recusa, o servidor lê o motivo e o grava como erro
-da análise. Nenhum resultado fora da forma entra no histórico.
+da análise. Nenhum resultado fora da forma entra no histórico. O servidor
+impõe ainda dois limites de tamanho, no texto da origem e no do motivo da
+recusa, que a descrição do contrato não traz.
 
 % Função: justificar o contrato diante da alternativa direta.
-Escolhemos o contrato porque os modelos vêm de pessoas diferentes, em
+Escolhemos o contrato porque os algoritmos vêm de pessoas diferentes, em
 prazos diferentes e em outra linguagem de programação. A alternativa
-direta, chamar o código de cada modelo de dentro do servidor, prenderia o
-painel aos detalhes e ao prazo de cada modelo. Com o contrato, um
+direta, chamar o código de cada algoritmo de dentro do servidor, prenderia
+a plataforma aos detalhes e ao prazo de cada algoritmo. Com o contrato, um
 simulador, isto é, um adaptador que devolve valores na mesma forma sem ter
-um modelo, ocupa o lugar do modelo enquanto ele não existe. O contrato
-aplica a ocultação de decisões de Parnas~\cite{parnas1972}.
+um algoritmo, ocupa o lugar do algoritmo enquanto ele não existe. O
+contrato aplica a ocultação de decisões de Parnas~\cite{parnas1972}, e o
+serviço que traduz cada algoritmo, o padrão Adaptador~\cite{gamma1995}.
+
+\subsection{O tipo de área separa o geral do específico}
+\label{sec:tipo-area}
+
+% Função: dizer o que vale para qualquer algoritmo e o que não vale.
+A plataforma tem duas partes diante de um algoritmo. Uma vale para qualquer
+algoritmo que cumpra o contrato, e a outra a plataforma define por tipo de
+área (Tabela~\ref{tab:geral}). A captura da imagem e o cálculo da leitura
+mensal, da comparação e da projeção não consultam o tipo de análise. Eles
+só alcançam, porém, as análises de uma área, e toda área tem um tipo.
+
+\begin{table}[!t]
+  \caption{O que vale para qualquer algoritmo e o que a plataforma define
+    por tipo de área}
+  \label{tab:geral}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.47\columnwidth}>{\raggedright\arraybackslash}p{0.47\columnwidth}@{}}
+    \toprule
+    Vale para qualquer algoritmo & Definido por tipo de área \\
+    \midrule
+    Registro do adaptador pelo tipo de análise que ele declara
+      & Tipo de análise que a área aceita \\
+    Análise avulsa, de uma imagem sem área
+      & Indicadores e limiares \\
+    Fila, trabalhador e conferência do resultado
+      & Ação recomendada de cada alerta \\
+    Histórico, com filtro por tipo, e detalhe da análise
+      & Configurações da área \\
+    Captura da imagem de uma área$^\dagger$
+      & Aba do resumo e seção da área no mapa \\
+    Leitura mensal, comparação com o mês anterior e projeção$^\dagger$
+      & Nome do tipo e da métrica em português \\
+    \bottomrule
+  \end{tabular}
+  \\[2pt]
+  \scriptsize $^\dagger$ O código dispensa o tipo de análise e só alcança
+  as análises de uma área.
+\end{table}
+
+% Função: os dois tipos de área e o que um terceiro exigiria.
+O tipo de área é o ponto em que a plataforma deixa de ser geral. Cada tipo
+aceita um único tipo de análise, e por isso a tela de uma área nunca pede
+ao usuário que escolha o algoritmo. Há dois tipos. O talhão de eucalipto
+aceita a contagem de árvores, e o reservatório de irrigação, a estimativa
+de volume. Um terceiro tipo de área pede um acréscimo em cada item da
+coluna direita da Tabela~\ref{tab:geral}. Pede ainda o nome do tipo em três
+lugares: na lista que o servidor e a interface web aceitam, no vocabulário
+da importação por planilha e na restrição do banco, que hoje só admite os
+dois tipos. A Seção~\ref{sec:res-terceiro} mede o que um algoritmo de um
+tipo novo obtém sem esses acréscimos.
 
 \subsection{Uma tabela do banco serve de fila}
 \label{sec:fila}
@@ -511,11 +590,12 @@ em que $C = 40.075.017$~m é a circunferência da Terra no equador. No nível
 18 e na latitude de $-17{,}8^\circ$ da região de demonstração, a
 Equação~\eqref{eq:pixel} dá 0,57~m. A API limita o recorte a 120 ladrilhos,
 que cobrem cerca de 250~ha nessa latitude. Ela recusa a área cujo retângulo
-envolvente toca mais ladrilhos, com a orientação de dividir o talhão. A API
+envolvente toca mais ladrilhos, com a orientação de dividir a área. A API
 grava com a análise o tamanho do pixel, o retângulo envolvente, as
 dimensões do recorte, a medida e o contorno da área, as configurações dela
 e o tempo que a captura levou. O trabalhador repassa esses parâmetros ao
-adaptador.
+adaptador. O mosaico vem do serviço Esri World Imagery, que exige
+atribuição e restringe o uso comercial~\cite{esri_imagery}.
 
 % Função: o que o banco guarda e os estados de uma análise.
 O banco tem duas tabelas. A de áreas guarda o nome, o tipo, o contorno como
@@ -553,15 +633,15 @@ O trabalhador retira a análise da fila com um único comando
 em processamento e registra o instante de início. A cláusula \texttt{SKIP
 LOCKED} faz um segundo trabalhador pular a linha que o primeiro já
 escolheu, e a documentação do PostgreSQL a indica para tabelas usadas como
-fila~\cite{postgres_select}. O painel tem um trabalhador, e a cláusula
-mantém a fila correta se ele passar a ter mais de um.
+fila~\cite{postgres_select}. A plataforma tem um trabalhador, e a cláusula
+mantém a fila correta se ela passar a ter mais de um.
 
 % Função: os dois custos da escolha.
 A tabela dispensa um serviço de mensagens e tem dois custos. A consulta a
-cada segundo acrescentou cerca de 0,6~s de espera a cada análise na
-medição da Seção~\ref{sec:res-latencia}. O painel também não repete sozinho
-uma análise que termina em erro: o servidor registra o erro, e a interface
-web mostra o motivo ao usuário.
+cada segundo acrescentou, na mediana, de 0,5 a 0,6~s de espera na medição
+da Seção~\ref{sec:res-latencia}. A plataforma também não repete
+sozinha uma análise que termina em erro: o servidor registra o erro, e a
+interface web mostra o motivo ao usuário.
 
 \subsection{Uma leitura por mês vira comparação e alerta}
 \label{sec:indicadores}
@@ -584,10 +664,10 @@ $a + bx$ aos pares $(i, y_i)$ e calcula, para os três meses seguintes,
   \label{eq:projecao}
 \end{equation}
 O máximo da Equação~\eqref{eq:projecao} impede a projeção de uma contagem
-ou de um volume negativos. A conta exige duas leituras mensais ou mais. O eixo $x$ é a ordem das
-leituras, e por isso a reta trata como consecutivas duas leituras separadas
-por um mês sem leitura. A projeção vale enquanto o ritmo da série se
-mantém, e a interface web a rotula como projeção.
+ou de um volume negativos. A conta exige duas leituras mensais ou mais. O
+eixo $x$ é a ordem das leituras, e por isso a reta trata como consecutivas
+duas leituras separadas por um mês sem leitura. A projeção vale enquanto o
+ritmo da série se mantém, e a interface web a rotula como projeção.
 
 \begin{table*}[!t]
   \caption{Indicadores com limiar}
@@ -596,7 +676,7 @@ mantém, e a interface web a rotula como projeção.
   \footnotesize
   \begin{tabular}{@{}lllll@{}}
     \toprule
-    Área & Indicador & Cálculo & Atenção & Crítico \\
+    Tipo de área & Indicador & Cálculo & Atenção & Crítico \\
     \midrule
     Talhão & Falhas de plantio & (planejado $-$ contado) $\div$ planejado
       & 10\% ou mais & 25\% ou mais \\
@@ -614,22 +694,24 @@ mantém, e a interface web a rotula como projeção.
 \end{table*}
 
 % Função: os indicadores e as definições que a tabela pede.
-O servidor calcula dez indicadores, e cinco deles têm limiar
-(Tabela~\ref{tab:indicadores}). Os outros cinco informam: árvores por
-hectare, densidade planejada, madeira estimada, madeira por hectare e
-variação do volume do reservatório. A densidade planejada é o número de
-árvores por hectare previsto no plantio. Uma falha de plantio é uma cova, a
-posição de plantio de uma árvore, que está vazia. Sem a capacidade
-configurada, o servidor calcula o nível sobre o maior volume já medido. Os
-dias até esvaziar vêm do consumo diário, quando o usuário o configura, ou
-da tendência de todas as análises, quando o volume cai.
+O servidor calcula dez indicadores, seis do talhão e quatro do
+reservatório, e cinco deles têm limiar (Tabela~\ref{tab:indicadores}). Os
+outros cinco informam: árvores por hectare, densidade planejada, madeira
+estimada, madeira por hectare e variação do volume do reservatório. No
+talhão, a densidade planejada é o número de árvores por hectare previsto no
+plantio, e uma falha de plantio é uma posição de plantio sem árvore. No
+reservatório, a capacidade é o volume do reservatório cheio. Sem a
+capacidade configurada, o servidor calcula o nível sobre o maior volume já
+medido. Os dias até esvaziar vêm do consumo diário, quando o usuário o
+configura, ou da tendência de todas as análises, quando o volume cai.
 
-% Função: o alerta, com exemplo, e a exceção da autonomia.
+% Função: o alerta, com um exemplo de cada tipo de área.
 Um indicador em atenção ou crítico gera um alerta, que é uma frase com o
-nome da área, o fato e a ação recomendada. Um exemplo é ``Talhão 7: perdeu
-3\% das árvores desde out. Verificar em campo.'' A ação depende do
-indicador e da situação (Tabela~\ref{tab:acoes}). O painel ordena os
-alertas pela gravidade, com os críticos primeiro.
+nome da área, o fato e a ação recomendada. Dois exemplos são ``Talhão 7:
+perdeu 3\% das árvores desde out. Verificar em campo.'' e ``Reservatório
+Baixada: 42\% da capacidade. Acompanhar o nível e priorizar a irrigação.''
+A ação depende do indicador e da situação (Tabela~\ref{tab:acoes}). A
+plataforma ordena os alertas pela gravidade, com os críticos primeiro.
 
 \begin{table}[!t]
   \caption{Ação recomendada em cada alerta}
@@ -654,32 +736,32 @@ alertas pela gravidade, com os críticos primeiro.
 
 % Função: a exceção da autonomia, dita com franqueza.
 A autonomia é a exceção. Com o consumo diário configurado, ela e os meses
-até esvaziar medem o mesmo fato em unidades diferentes, e o painel emite só
-o alerta de meses. Os limiares dos dois não coincidem, pois 25 dias de
-autonomia ficam em atenção num e em crítico no outro. O limiar da autonomia
-define apenas a situação mostrada na tela da área.
+até esvaziar medem o mesmo fato em unidades diferentes, e a plataforma
+emite só o alerta de meses. Os limiares dos dois não coincidem, pois 25
+dias de autonomia ficam em atenção num e em crítico no outro. O limiar da
+autonomia define apenas a situação mostrada na tela da área.
 
-% Função: mostrar o que o usuário ajusta e de onde vem o valor padrão.
-O usuário configura, por área, a densidade planejada, a distância entre
-árvores na linha, o volume de madeira por árvore, a capacidade do
-reservatório e o consumo diário de irrigação. O volume padrão de
-0,14~\mcub{} por árvore deriva da produtividade média de 34,4~\mcub{} por
-hectare ao ano~\cite{iba2026}, num ciclo de corte de sete anos e com 1.667
-árvores por hectare~\cite{embrapa_eucalipto}. A interface web o apresenta
-como estimativa ajustável. Os limiares da Tabela~\ref{tab:indicadores} e
-as ações da Tabela~\ref{tab:acoes} são escolhas de projeto.
+% Função: mostrar o que o usuário ajusta em cada tipo de área.
+O usuário configura cada área. No talhão, ele ajusta a densidade planejada,
+a distância entre árvores na linha e o volume de madeira por árvore. No
+reservatório, a capacidade, o consumo diário de irrigação, a profundidade
+máxima e o talude, a inclinação das paredes, dada pela razão entre o avanço
+horizontal e a altura. A densidade planejada e o volume por árvore têm valores
+padrão, que a interface web apresenta como estimativas ajustáveis. Os
+limiares da Tabela~\ref{tab:indicadores} e as ações da
+Tabela~\ref{tab:acoes} são escolhas de projeto.
 
-\subsection{O painel relaciona a recarga à chuva}
+\subsection{A plataforma relaciona a recarga à chuva}
 \label{sec:chuva}
 
 % Função: explicar o cruzamento com a chuva e o que ocorre sem o serviço.
-Para os reservatórios, o painel cruza o histórico de análises com a chuva
-da região, obtida de um serviço público de dados
+Para os reservatórios, a plataforma cruza o histórico de análises com a
+chuva da região, obtida de um serviço público de dados
 meteorológicos~\cite{openmeteo} para o ponto central de cada área. O
 serviço fornece a chuva diária dos 90 dias anteriores e a previsão dos sete
-dias seguintes, e o servidor reaproveita a resposta por seis horas. O
-painel trata cada aumento de volume entre duas análises consecutivas como
-uma recarga e o compara com a chuva acumulada no mesmo intervalo. A
+dias seguintes, e o servidor reaproveita a resposta por seis horas. A
+plataforma trata cada aumento de volume entre duas análises consecutivas
+como uma recarga e o compara com a chuva acumulada no mesmo intervalo. A
 comparação produz uma razão de metros cúbicos ganhos por milímetro de
 chuva, própria de cada reservatório.
 
@@ -692,51 +774,68 @@ acumulada $h_i$ em milímetros, a razão é
 \end{equation}
 A Equação~\eqref{eq:razao} divide a soma dos ganhos pela soma das chuvas e
 dá pouco peso a uma recarga de pouca chuva, que dominaria a média das
-razões de cada recarga. Uma
-recarga iniciada antes dos 90 dias fica fora da conta, pois o painel
-desconhece a chuva dela. O painel multiplica $r$ pela chuva prevista de
-cada dia e estima a reposição. Ele divide a reposição total pela queda
-diária da tendência do volume e obtém em quantos dias a chuva adia a data
-prevista de esvaziamento. Quando o serviço de chuva não responde, a tela
-informa a falta desses dados e mantém o volume e a projeção.
+razões de cada recarga. Uma recarga iniciada antes dos 90 dias fica fora da
+conta, pois a plataforma desconhece a chuva dela. A plataforma multiplica
+$r$ pela chuva prevista de cada dia e estima a reposição. Ela divide a
+reposição total pela queda diária da tendência do volume e obtém em quantos
+dias a chuva adia a data prevista de esvaziamento. Quando o serviço de
+chuva não responde, a tela informa a falta desses dados e mantém o volume e
+a projeção.
 
 \subsection{Os números do resumo vêm com interpretação}
 \label{sec:interface}
 
-% Função: apresentar as três telas e o resumo.
+% Função: apresentar as três telas e as duas abas do resumo.
 A interface web tem três telas: o resumo, o mapa das áreas e o histórico de
-análises. O resumo, que a interface web chama de Painel
-(Figura~\ref{fig:painel}), tem duas abas, uma para os talhões e outra para
-os reservatórios. Cada aba mostra os alertas, os números principais do mês,
-uma tabela por área e um gráfico com uma linha por área e a projeção
-tracejada dos três meses seguintes.
+análises. O resumo, que a interface web chama de Painel, tem duas abas, uma
+por tipo de área (Figuras~\ref{fig:painel-talhoes}
+e~\ref{fig:painel-reservatorios}). Cada aba mostra os alertas, os números
+principais do mês, uma tabela por área e um gráfico com uma linha por área
+e a projeção tracejada dos três meses seguintes. Na aba dos talhões, os
+números principais são o total de árvores, a madeira estimada e a média das
+falhas de plantio. Na dos reservatórios, são o nível total e o número de
+reservatórios abaixo de metade da capacidade, e a tabela traz o nível em
+barra, o prazo até esvaziar e a chuva prevista para sete dias.
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=0.72\textwidth]{painel-eucalipto}
+  \includegraphics[width=0.61\textwidth]{painel-eucalipto}
   \caption{Resumo, aba dos talhões, com séries de demonstração geradas:
     alertas com a ação recomendada, números principais do mês e tabela por
     talhão.}
-  \label{fig:painel}
+  \label{fig:painel-talhoes}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.61\textwidth]{painel-reservatorios}
+  \caption{Resumo, aba dos reservatórios, com séries de demonstração
+    geradas: alertas, nível total, tabela com o nível, o prazo até esvaziar
+    e a chuva prevista, e gráfico do nível de cada reservatório com a
+    projeção.}
+  \label{fig:painel-reservatorios}
 \end{figure*}
 
 % Função: as três decisões de projeto da interface, cada uma com o motivo.
 Três decisões orientam a interface web. Os números do resumo vêm com
 interpretação: a variação desde o mês anterior, a situação escrita em texto
 além da cor e uma frase que explica o que o valor representa. Essa decisão
-atende à facilidade de uso, um dos fatores de adoção da
-Seção~\ref{sec:fund-adocao}~\cite{rose2016}. A tela começa pelo que exige
-ação e segue para o conjunto e para cada área. E a área define o tipo de
-análise. Na tela de uma área, o usuário pede uma leitura pelo botão ``Nova
-leitura'', que captura a imagem do mosaico, ou envia a imagem do mês. Nos
-dois casos o painel usa o único tipo de análise que a área aceita. Só a
-análise avulsa, de uma imagem sem área, pede o tipo ao usuário.
+busca a facilidade de uso, um dos fatores de adoção da
+Seção~\ref{sec:fund-paineis}~\cite{rose2016}. A tela segue a ordem da visão
+geral ao detalhe~\cite{shneiderman1996}: começa pelos alertas, passa aos
+totais e à tabela e leva a cada área pelo botão ``Ver área''. E a área
+define o tipo de análise. Na tela de uma área, o usuário pede uma leitura
+pelo botão ``Nova leitura'', que captura a imagem do mosaico, ou envia a
+imagem do mês. Nos dois casos a plataforma usa o único tipo de análise que
+a área aceita. Só a análise avulsa pede o tipo ao usuário.
 
-% Função: o mapa, o cadastro por planilha e a tela de uma área.
+% Função: o mapa, a seção de cada tipo de área e o histórico.
 No mapa, o usuário desenha as áreas ou as importa de uma planilha no
 formato CSV (valores separados por vírgula). Quando o usuário seleciona uma
 área, o mapa mostra ao lado a comparação do mês, o gráfico da série com a
-projeção, a tabela mensal, os indicadores e as últimas análises
+projeção, a tabela mensal, os indicadores e as últimas análises. A seção de
+um talhão destaca a madeira estimada. A de um reservatório acrescenta a
+chuva medida por mês e a previsão de chuva e de recarga
 (Figura~\ref{fig:reservatorio}). O histórico lista as 200 análises mais
 recentes, de áreas ou avulsas, com a data, a área, o tipo, o estado e o
 resultado. Ele filtra a lista por área e por tipo e abre o detalhe de cada
@@ -756,204 +855,334 @@ segundo ciclo e entrou no terceiro (Tabela~\ref{tab:ciclos}).
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=0.78\textwidth]{area-reservatorio}
-  \caption{Mapa das áreas com um reservatório selecionado, com séries de
-    demonstração geradas: comparação mensal, série com projeção e previsão
-    de chuva e de recarga.}
+  \includegraphics[width=0.88\textwidth]{area-reservatorio}
+  \caption{Seção de um reservatório no mapa das áreas, com séries de
+    demonstração geradas, disposta em três colunas para caber na página:
+    comparação mensal, série com projeção e chuva medida por mês; tabela
+    mensal; previsão de chuva e de recarga e indicadores.}
   \label{fig:reservatorio}
 \end{figure*}
 
-\subsection{O adaptador marca o número que não é contagem}
+\subsection{Dois adaptadores ligam os algoritmos dos colegas}
 \label{sec:integracao}
 
-% Função: o que havia antes, o modelo de contagem e o adaptador que o liga.
-Antes do modelo de contagem, o painel funcionou com um simulador para o
-reservatório e, para o eucalipto, com um adaptador de linha de base que
-escrevemos. Esse adaptador conta copas sem aprendizado, com um limiar de
-Otsu sobre um índice de vegetação e a busca de máximos locais. No quarto
-ciclo, outro integrante do grupo disponibilizou o modelo de contagem, um
-pacote em Python que localiza cada copa numa imagem, mede a direção e o
-espaçamento das linhas de plantio e marca as covas vazias \pendente{citar o
-trabalho do colega, da forma combinada com ele e com o orientador}.
-Escrevemos um adaptador de 190 linhas que recebe a imagem e o contorno do
-talhão, chama a função de contagem do pacote e converte a resposta para a
-forma do contrato.
+% Função: o que havia antes dos algoritmos.
+Antes dos algoritmos, cada tipo de análise teve um simulador. Para a
+contagem escrevemos ainda um adaptador de linha de base, que conta copas
+sem aprendizado.
 
-% Função: a regra para quando a imagem não serve ao modelo.
-O modelo informa dois sinais de que a imagem não serve: o tamanho do pixel,
-que ele aceita até 0,5~m, e um índice de confiança de que as copas se
-alinham em linhas de plantio, com mínimo de 0,15. Quando o pixel passa do
-limite e a confiança fica abaixo do mínimo, o adaptador descarta a
-contagem. No lugar dela, ele devolve a referência, grava ``densidade de
-plantio de referência'' no campo de origem e redige um aviso com o motivo.
-O adaptador faz o mesmo quando faltam o contorno do talhão ou o tamanho do
-pixel, quando o modelo não abre a imagem e quando ele recusa o talhão. Sem
-a medida da área, o adaptador recusa a análise, e o painel mostra o motivo.
-A margem de erro também vem do adaptador. Nas contagens, ele usa os erros que
-o autor do modelo mediu em simulação, e na referência, 25\% do valor.
+% Função: o algoritmo de contagem e o que o adaptador dele faz.
+O algoritmo de contagem é um pacote em Python de um integrante do grupo
+\pendente{citar o trabalho do colega, da forma combinada com ele e com o
+orientador}. Ele localiza cada copa numa imagem, mede a direção e o
+espaçamento das linhas de plantio e marca as posições sem árvore. O
+adaptador, de 190 linhas, recebe a imagem e o contorno do talhão, chama a
+função de contagem do pacote e converte a resposta para a forma do
+contrato. Quando a imagem não permite contar, o adaptador descarta a
+contagem e devolve, no lugar dela, a densidade planejada multiplicada pela
+área, que chamamos de referência. Isso ocorre em quatro casos: pixel acima
+do limite que o algoritmo declara, sem que ele encontre as linhas de
+plantio; falta do contorno ou do tamanho do pixel; arquivo que o algoritmo
+não abre; e talhão que ele rejeita. O adaptador grava
+``densidade de plantio de referência'' no campo de origem e redige um aviso
+com o motivo. Sem a medida da área, ele recusa a análise.
 
-% Função: dizer com franqueza onde a marca aparece e onde ainda não.
-O servidor grava a referência no histórico como qualquer análise. O detalhe
-da análise mostra a origem e o aviso logo abaixo do número, mas ainda
-rotula o número como ``Árvores contadas''. O resumo não distingue a origem.
-A leitura mensal e os indicadores usam a referência, e o indicador de
-falhas de plantio fica em zero num talhão que o modelo não contou.
+% Função: o algoritmo de volume e o que o adaptador dele faz.
+O algoritmo de volume é um módulo em Python de outro integrante do grupo
+\pendente{citar o trabalho do colega, da forma combinada com ele e com o
+orientador}. Ele separa a lâmina d'água pela cor, mede a área dela e estima
+a profundidade e o volume por um tronco de pirâmide, a partir da área na
+borda do reservatório, da profundidade máxima e do talude. O autor o
+escreveu para uso interativo, com uma tela em que o operador ajusta os
+limiares de cor a cada imagem. O adaptador, de 181 linhas, chama só o
+cálculo e dispensa a tela. A plataforma já tinha dois dos quatro dados que
+o algoritmo pede. O tamanho do pixel vem da captura. A área na borda é a
+área do contorno que o usuário desenhou, que o adaptador mede nos pixels do
+recorte, a mesma base em que o algoritmo mede a lâmina. A profundidade
+máxima e o talude viraram dois campos na configuração do reservatório, e
+sem eles o adaptador usa os valores iniciais da tela do algoritmo e
+acrescenta um aviso. O contorno da área delimita a região em que o
+algoritmo procura água. O adaptador devolve o volume e a imagem com a
+lâmina marcada. No campo de origem, ele grava a área da lâmina, a fração do
+contorno que ela ocupa, a profundidade estimada e o índice de
+confiabilidade do algoritmo. Quando a lâmina ocupa 98\% do contorno ou
+mais, o adaptador avisa que o desenho passa a limitar o volume. Quando o
+algoritmo não chega a um volume, o adaptador recusa a análise com o motivo,
+sem número substituto.
+
+% Função: dizer com franqueza onde a origem aparece e onde ainda não.
+No detalhe de cada análise, a interface web mostra a origem ao lado do
+número e os avisos abaixo dele. O resumo não distingue a origem. No talhão, o
+servidor grava a referência no histórico como qualquer análise, e a
+interface web ainda rotula o número como ``Árvores contadas''. A leitura
+mensal e os indicadores usam a referência, e o indicador de falhas de
+plantio fica em zero num talhão que o algoritmo não contou.
 
 % =========================================================================
 \section{Avaliação}
 \label{sec:avaliacao}
 
 % Função: dizer o que a seção sustenta e fixar ambiente, dados e métricas.
-A avaliação sustenta três das quatro contribuições. A quarta aguarda os
+A avaliação sustenta quatro das cinco contribuições. A quinta aguarda os
 dados das sessões de usabilidade.
 
 \rotulo{Ambiente.} Executamos o sistema em contêineres numa única máquina,
 um computador portátil com processador Intel Core i5-13420H e 32~GB de
-memória. \rotulo{Dados.} Geramos as séries mensais das áreas de
-demonstração para produzir casos dentro do esperado, em atenção e críticos.
-O plantio sintético vem do gerador do pacote do modelo de contagem. Ele tem
-120 por 120~m, espaçamento de \mbox{$3 \times 2$~m}, 2.403 covas e 2.280
-árvores vivas, e cada tamanho de pixel recebe cinco sementes de ruído do
-sensor. A imagem real é a que o painel captura no nível 18 do serviço de
-imagens. \rotulo{Métricas.} Contamos as linhas alteradas na integração,
-comparamos a contagem com o número de árvores do plantio sintético e
-medimos a latência de cada etapa de uma análise. O plantio sintético serve
-para verificar que o adaptador devolve na forma do contrato o que o modelo
-produz e para localizar o tamanho de pixel em que o modelo deixa de contar.
-A precisão do modelo continua fora deste artigo.
+memória. \rotulo{Dados.} As áreas de demonstração são seis, dois talhões e
+quatro reservatórios. Cada uma tem oito leituras mensais geradas, de abril
+a novembro de 2026, para produzir casos dentro do esperado, em atenção e
+críticos. Um dos reservatórios tem o contorno traçado sobre um reservatório
+escavado que existe na região, e as outras cinco áreas são retângulos. A
+imagem real é a que a plataforma captura no nível 18 do serviço de imagens,
+com 0,57~m por pixel. \rotulo{Métricas.} Contamos as linhas alteradas em
+cada integração, somando inserções e remoções. Chamamos de linhas da
+plataforma as do código que roda no servidor e na interface web, e contamos
+à parte os dados de demonstração, o roteiro de medição e os testes.
+Conferimos os indicadores e os alertas das áreas de demonstração e medimos
+a latência de cada etapa de uma análise. A precisão
+dos algoritmos continua fora deste artigo.
 
-\subsection{O modelo entrou sem mudar a fila nem o fluxo}
+\subsection{Dois algoritmos entraram sem mudar a fila nem as etapas}
 \label{sec:res-integracao}
 
-% Função: evidência da integração. O que mudou e o que ficou igual.
-A integração do modelo de contagem ocupou dois registros no histórico do
-repositório. Fora o adaptador, eles alteraram 47 linhas em seis arquivos do
-painel, dez linhas do contrato e 13 linhas do arquivo que declara os
-contêineres, onde o serviço do adaptador passou a apontar para o adaptador
-novo. O contrato ganhou dois campos opcionais no resultado, a origem do
-número e os avisos, e a descrição do motivo na resposta de recusa. O servidor passou
-a enviar ao adaptador o contorno da área e as configurações dela, entre
-elas a distância entre árvores na linha, que virou um campo novo na tela de
-configuração. Ele passou também a repassar ao usuário o motivo de uma
-recusa do adaptador. A interface web passou a mostrar a origem e os avisos
-no detalhe da análise. A fila, o trabalhador e o fluxo de análise
-permaneceram iguais, e o endereço do adaptador no servidor também.
-
-% Função: dizer o alcance dessa medida.
-O modelo ocupou o lugar do adaptador de linha de base, no mesmo tipo de
-análise, para o qual o painel já tinha indicadores, alertas e telas. Um
-modelo de um tipo novo de análise exigiria também esses três no painel,
-custo que este trabalho não mediu. O simulador de reservatório seguiu
-funcionando sem alteração.
-
-% Função: evidência de que uma contagem atravessa o painel.
-Para verificar o caminho completo, um roteiro enviou à API do servidor o
-plantio sintético com pixel de 0,3~m, como análise avulsa, com os
-parâmetros de que o adaptador precisa para contar
-(Seção~\ref{sec:discussao}). A interface web não envia esses parâmetros
-(Seção~\ref{sec:limitacoes}). A análise percorreu a API, a fila,
-o trabalhador e o adaptador, sem a etapa de captura, e o roteiro recebeu o
-resultado em 2,6~s. O resultado trouxe a contagem de 2.249 das 2.280
-árvores, diferença de 1,4\%, o espaçamento medido de
-$3{,}01 \times 2{,}01$~m, a margem de erro e a imagem com as marcações
-(Figura~\ref{fig:marcacoes}). O modelo marcou 135 pontos como cova vazia,
-para 123 covas vazias do plantio.
-
-\begin{figure}[!t]
-  \centering
-  \includegraphics[width=0.62\columnwidth]{contagem-marcacoes}
-  \caption{Recorte de 45 por 45~m da imagem com as marcações que o
-    adaptador devolveu para o plantio sintético com pixel de 0,3~m: anéis
-    amarelos nas árvores detectadas, anéis laranja nos lugares cobertos por
-    copa em que o modelo presume uma árvore e discos vermelhos nos pontos
-    marcados como cova vazia.}
-  \label{fig:marcacoes}
-\end{figure}
-
-\rotulo{Síntese.} Ligar o modelo custou um adaptador e 47 linhas no painel,
-num tipo de análise que o painel já atendia. O contrato original não tinha
-onde dizer de onde vem o número nem por que desconfiar dele, e ganhou dois
-campos para isso.
-
-\subsection{Com pixel de 0,6~m o modelo não acha as linhas}
-\label{sec:res-imagem}
-
-% Função: evidência do limite com uma só variável, o tamanho do pixel.
-A Tabela~\ref{tab:pixel} mostra o mesmo plantio sintético com sete tamanhos
-de pixel e cinco sementes de ruído em cada um. Com 0,3, 0,4 e 0,5~m, o
-adaptador devolveu a contagem nas quinze execuções, com diferença de 1,1\%
-a 3,6\% para o número de árvores. Com 0,6, 0,7 e 1,0~m, o modelo não
-encontrou as linhas de plantio em nenhuma execução, e o adaptador devolveu
-a referência. Com 0,8~m, a confiança superou o mínimo em três das cinco
-execuções, e o adaptador devolveu contagens com diferença de 7,1\% a
-33,3\%. O gerador do pacote só aceita pixel múltiplo de 0,1~m, e por isso
-0,5 e 0,6~m cercam o valor da imagem real.
-
-\begin{table}[!t]
-  \caption{O mesmo plantio sintético, de 2.280 árvores, com sete tamanhos
-    de pixel e cinco sementes de ruído em cada um}
-  \label{tab:pixel}
+\begin{table*}[!t]
+  \caption{As duas integrações: o que cada algoritmo pede e o que cada uma
+    alterou}
+  \label{tab:integracoes}
   \centering
   \footnotesize
-  \begin{tabular}{@{}rrll@{}}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
     \toprule
-    Pixel (m) & Contagens & Diferença & Confiança \\
+    & Contagem de árvores (talhão) & Volume de água (reservatório) \\
     \midrule
-    0,3 & 5 de 5 & 1,1\% a 1,4\% & \\
-    0,4 & 5 de 5 & 2,5\% a 2,8\% & \\
-    0,5 & 5 de 5 & 1,6\% a 3,6\% & \\
+    Como o autor entregou
+      & pacote em Python
+      & módulo em Python com tela interativa \\
+    Dados que o adaptador usa além da imagem
+      & tamanho do pixel e contorno; opcional: distância entre árvores na
+        linha; para a referência: medida da área e densidade planejada
+      & tamanho do pixel e contorno, de que sai a área na borda;
+        opcionais: profundidade máxima e talude \\
+    Campo novo na configuração da área
+      & distância entre árvores na linha
+      & profundidade máxima e talude \\
+    Sem conseguir medir, o adaptador
+      & devolve a referência, com a origem e um aviso
+      & recusa a análise, com o motivo \\
     \midrule
-    0,6 & 0 de 5 & & 0,03 a 0,07 \\
-    0,7 & 0 de 5 & & 0,00 a 0,03 \\
-    0,8 & 3 de 5 & 7,1\% a 33,3\% & 0,13 a 0,14 \\
-    1,0 & 0 de 5 & & 0,01 a 0,03 \\
+    Linhas do adaptador & 190 & 181 \\
+    Linhas alteradas na plataforma & 47, em seis arquivos
+      & 7, em três arquivos \\
+    Linhas alteradas em dados de demonstração, roteiro de medição e testes
+      de ponta a ponta & nenhuma & 111 \\
+    Linhas alteradas no contrato & 10 & nenhuma \\
+    Linhas alteradas no arquivo dos contêineres & 13 & 9 \\
     \bottomrule
   \end{tabular}
   \\[2pt]
-  \scriptsize Diferença: das contagens para as 2.280 árvores. Confiança:
-  nas execuções em que o adaptador devolveu a referência; o mínimo do
-  modelo é 0,15.
-\end{table}
+  \scriptsize Linhas do adaptador: só o arquivo principal; o teste próprio
+  de cada um tem 80 e 96 linhas. A primeira integração incluiu e depois
+  retirou uma planilha de talhões de 1.288 linhas, fora do código.
+\end{table*}
 
-% Função: o que ocorreu na imagem real que o painel captura.
-Na imagem real ocorreu o que o plantio sintético mostra com 0,6~m. O painel
-captura no nível 18 do serviço de imagens, com 0,57~m por pixel na latitude
-da região de demonstração. No centro do talhão analisado, os níveis 19 a 21
-devolvem o mesmo arquivo de 2.521 bytes, o ladrilho que o serviço entrega
-quando não tem imagem. Nesse talhão, de 9,9~ha, o modelo não encontrou as
-linhas de plantio, com confiança de 0,06. O adaptador devolveu a referência
-de 16.579 árvores, e o detalhe da análise mostrou a origem e o aviso
-(Figura~\ref{fig:detalhe}). A Figura~\ref{fig:painel} mostra o mesmo talhão
-com a série de demonstração gerada, anterior a essa análise, e por isso os
-números das duas figuras diferem.
+% Função: evidência da primeira integração. O que mudou.
+A Tabela~\ref{tab:integracoes} compara as duas integrações. A do algoritmo
+de contagem, a primeira, ocupou dois registros no histórico do repositório.
+Fora o adaptador, eles alteraram 47 linhas em seis arquivos da plataforma.
+O contrato ganhou dois campos opcionais no resultado, a origem do número e
+os avisos, e a descrição do motivo na resposta de recusa. O servidor passou
+a enviar ao adaptador o contorno da área e as configurações dela e a
+repassar ao usuário o motivo de uma recusa. A interface web passou a
+mostrar a origem e os avisos no detalhe da análise.
 
-\begin{figure}[!t]
+% Função: evidência da segunda integração. O que ela reaproveitou.
+A integração do algoritmo de volume, a segunda, alterou sete linhas em três
+arquivos da plataforma e nenhuma do contrato. As sete linhas são os dois
+campos novos da configuração do reservatório. O servidor já enviava ao
+adaptador o que o algoritmo pede, e o resultado coube nos campos que a
+primeira integração acrescentou. Fora da plataforma, a segunda integração
+alterou 111 linhas: 42 nos dados de demonstração e no roteiro de medição e
+69 nos testes de ponta a ponta.
+
+% Função: o que ficou igual e o que mudou fora da plataforma.
+Nas duas integrações, a fila, o trabalhador e a sequência de etapas de uma
+análise permaneceram os mesmos. Na primeira, mudaram o conteúdo do pedido e
+o tratamento da recusa. Cada algoritmo ocupou o endereço do adaptador que
+substituiu, o de linha de base na contagem e o simulador no volume. Dois
+dos oito testes de ponta a ponta mudaram na segunda integração. Eles
+enviavam uma imagem qualquer a um reservatório e esperavam a análise
+concluída, o que só o simulador entregava. Agora verificam que a recusa do
+adaptador chega à tela com o motivo. O reservatório que os testes cadastram
+e um dos reservatórios de demonstração passaram a usar o contorno de um
+reservatório real, sem o qual a leitura não conclui.
+
+\rotulo{Síntese.} Ligar cada algoritmo custou um adaptador de menos de 200
+linhas. A plataforma mudou 47 linhas na primeira integração e 7 na segunda,
+que reaproveitou o envio dos parâmetros da área e os campos de origem e de
+avisos.
+
+\subsection{Um terceiro tipo percorre a plataforma sem alteração no código}
+\label{sec:res-terceiro}
+
+% Função: o experimento do tipo desconhecido e o que funcionou.
+Para medir o alcance do contrato, escrevemos um terceiro adaptador, de 30
+linhas, para um tipo de análise que a plataforma desconhecia: a fração da
+imagem em que o verde é o maior dos três canais de cor. O número não tem
+valor agronômico, e o adaptador existe só para o experimento. Acrescentamos
+um serviço e o endereço dele num arquivo de contêineres à parte, de 21
+linhas, sobreposto ao da plataforma, e reiniciamos o servidor, sem alterar
+o código da plataforma. O servidor registrou o
+adaptador pelo tipo que ele declara. A interface web passou a listar o tipo
+novo no formulário de análise avulsa e no filtro do histórico. Uma análise
+avulsa do tipo novo percorreu a API, a fila, o trabalhador e o adaptador em
+0,9~s e entrou no histórico com o valor, a unidade e a origem.
+
+% Função: os três pontos em que o tipo novo não entra.
+O experimento mostrou também três pontos em que o tipo novo não entra. A
+interface web exibe o tipo e a métrica pelo identificador que o adaptador
+declara, porque os nomes em português ficam numa tabela da interface. O
+servidor recusou o pedido de leitura do tipo novo numa área de
+reservatório, pois cada tipo de área aceita um único tipo de análise. E
+recusou o cadastro de uma área de um terceiro tipo. Sem área, a análise do
+tipo novo fica fora da leitura mensal e dos indicadores.
+
+\rotulo{Síntese.} A plataforma recebe sem alteração de código, até o
+histórico, um algoritmo que cumpra o contrato e dispense parâmetros. A
+evidência é um adaptador de demonstração. Os algoritmos dos dois colegas
+pedem parâmetros, e uma análise avulsa deles pela interface web termina
+recusada (Seção~\ref{sec:limitacoes}). O acompanhamento mensal, com
+indicadores e alertas, depende de um tipo de área, e a plataforma tem dois
+(Seção~\ref{sec:tipo-area}).
+
+\subsection{Uma leitura sobre imagem real atravessa os dois tipos de área}
+\label{sec:res-real}
+
+% Função: a leitura real do reservatório, com o volume e com a recusa.
+No reservatório, traçamos o contorno de um reservatório escavado que existe
+na região de demonstração, de 0,99~ha na medida geográfica e 1,01~ha nos
+pixels do recorte, e configuramos 3,5~m de profundidade máxima e talude
+1,0. Esses são os valores iniciais do
+algoritmo, pois não temos medida de campo desse reservatório, e o volume
+serve para conferir o caminho da análise. A plataforma capturou um recorte
+de 280 por 128 pixels, e o adaptador devolveu 28.416~\mcub{}, com lâmina de
+9.910~\mquad{}, profundidade estimada de 3,05~m e índice de confiabilidade
+de 85 em 100 (Figura~\ref{fig:detalhes}, à esquerda). Esse é o valor máximo
+do índice, que o algoritmo só reduz quando falta um dado ou há aviso dele.
+A lâmina marcada
+ocupou 98\% do contorno, traçado junto à linha d'água, e o adaptador
+acrescentou o aviso de que, nessa condição, o desenho limita o volume. A
+análise virou a leitura mensal da área. Num segundo contorno do mesmo
+reservatório, um retângulo de 1,89~ha que inclui o talude gramado em volta,
+o adaptador recusou a análise, e a interface web mostrou o motivo que o
+algoritmo redige. Na conta do algoritmo, uma borda tão maior que a lâmina
+pede uma folga maior que a profundidade, e isso vale para qualquer contorno
+bem mais largo que a água. Fora da plataforma, conferimos ainda que o
+algoritmo, que separa a água pela cor, marca a grama do talude como
+lâmina.
+
+% Função: a leitura real do talhão, com a referência.
+No talhão, pedimos a leitura de um talhão de 9,9~ha sobre a imagem real. O
+algoritmo de contagem declara precisar de pixel de 0,5~m ou menos, e a
+captura tem 0,57~m. Ele não encontrou as linhas de plantio, e o adaptador
+devolveu a referência de 16.579 árvores, com a origem e o aviso que o
+detalhe da análise mostra (Figura~\ref{fig:detalhes}, à direita). A
+contagem atravessou o servidor só com uma imagem sintética de pixel de
+0,3~m, do gerador que acompanha o algoritmo. Um roteiro a enviou à API com
+os parâmetros que o adaptador pede, e o resultado trouxe uma contagem, a
+margem de erro e a imagem com as marcações.
+
+\begin{figure*}[!t]
   \centering
-  \includegraphics[width=0.82\columnwidth]{detalhe-analise}
-  \caption{Detalhe de uma análise de talhão sobre a imagem real, de 0,57~m
-    por pixel: o número é a referência, com a origem e o aviso do
-    adaptador. Imagem de satélite: Esri World
-    Imagery~\cite{esri_imagery}.}
-  \label{fig:detalhe}
-\end{figure}
+  \begin{minipage}[t]{0.30\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{detalhe-reservatorio}
+  \end{minipage}
+  \hspace{0.04\textwidth}
+  \begin{minipage}[t]{0.30\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{detalhe-analise}
+  \end{minipage}
+  \caption{Detalhe de duas análises sobre imagem real, de 0,57~m por pixel.
+    À esquerda, um reservatório: o volume, a lâmina que o algoritmo marcou,
+    a origem e o aviso do adaptador. À direita, um talhão: o número é
+    a referência, com a origem e o aviso do adaptador. Imagem de satélite:
+    Esri World Imagery~\cite{esri_imagery}.}
+  \label{fig:detalhes}
+\end{figure*}
 
-\rotulo{Síntese.} No plantio sintético, o adaptador devolve a contagem até
-0,5~m, o limite que o modelo declara, e a referência com 0,6~m, em que a
-confiança fica abaixo do mínimo. A imagem real, de 0,57~m, fica do lado da
-referência, o que é coerente com a dependência entre copa e pixel da
-Seção~\ref{sec:fund-resolucao}~\cite{ke2011}. A imagem real difere do
-plantio sintético em mais que o pixel, e este trabalho não separa esses
-efeitos. Com 0,8~m, a regra do adaptador deixou passar contagens com erro
-de até 33,3\%, e por isso a confiança sozinha não basta como critério acima
-do limite do modelo. O acompanhamento mensal por contagem depende de
-imagens com pixel de 0,5~m ou menos.
+\rotulo{Síntese.} Nos dois tipos de área, o desfecho que o adaptador
+devolveu chegou ao usuário: um volume com a lâmina marcada e um aviso, uma
+recusa com o motivo e uma referência com o aviso. Nenhum dos dois números
+mede a propriedade. O volume depende de uma profundidade que não medimos e
+do contorno que traçamos, e a referência é a densidade planejada
+multiplicada pela área.
+
+\subsection{Seis áreas de demonstração geram cinco alertas}
+\label{sec:res-demonstracao}
+
+\begin{table*}[!t]
+  \caption{O que a plataforma calculou das séries geradas das seis áreas de
+    demonstração, em novembro de 2026}
+  \label{tab:demonstracao}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lrrllr@{}}
+    \toprule
+    Área & Leitura do mês & Desde outubro & Indicadores com limiar
+      & Situação & Alertas \\
+    \midrule
+    Talhão 12 & 15.539 árvores & $+0{,}3\%$ & falhas de plantio 6,3\%
+      & dentro do esperado & 0 \\
+    Talhão 7 & 18.415 árvores & $-3{,}0\%$ & falhas de plantio 20,7\%
+      & em atenção & 2 \\
+    \midrule
+    Reservatório Sede & 23.030~\mcub{} & $+16{,}7\%$
+      & nível 70\%; 11,6 meses até esvaziar & dentro do esperado & 0 \\
+    Reservatório Pivô 2 & 6.240~\mcub{} & $+20{,}0\%$
+      & nível 78\%; 13,7 meses até esvaziar & dentro do esperado & 0 \\
+    Reservatório Baixada & 6.300~\mcub{} & $+31{,}3\%$
+      & nível 42\%; 5,2 meses até esvaziar & em atenção & 1 \\
+    Reservatório Córrego Fundo & 960~\mcub{} & $+60{,}0\%$
+      & nível 16\%; 0,9 mês até esvaziar & crítico & 2 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+% Função: evidência dos indicadores e dos alertas nos dois tipos de área.
+A Tabela~\ref{tab:demonstracao} resume o que a plataforma calculou das
+séries geradas das seis áreas. Ela emitiu cinco alertas. Na aba dos
+talhões, os dois são do Talhão 7, pelas falhas de plantio e pela queda de
+3\% no mês (Figura~\ref{fig:painel-talhoes}). Na aba dos reservatórios,
+dois são do Reservatório Córrego Fundo, pelo nível e pelo prazo até
+esvaziar, e um do Reservatório Baixada, pelo nível
+(Figura~\ref{fig:painel-reservatorios}). Os números principais da aba dos
+talhões somam 33.954 árvores e 4.754~\mcub{} de madeira estimada, com
+13,5\% de falhas na média. Os da aba dos reservatórios mostram nível total
+de 59\%, com 36.530 dos 61.900~\mcub{} de capacidade, e dois dos quatro
+reservatórios abaixo de 50\%.
+
+% Função: três comportamentos do cálculo que as séries exercitam.
+As séries exercitam três comportamentos do cálculo. No Reservatório Córrego
+Fundo, a reta ajustada cruza o zero, e a Equação~\eqref{eq:projecao} fixa
+em zero a projeção dos três meses. No mesmo reservatório, a autonomia de
+27,4 dias fica em atenção e o prazo de 0,9 mês fica crítico, a divergência
+de limiares da Seção~\ref{sec:indicadores}. No Talhão 7, a projeção de
+dezembro, de cerca de 18.770 árvores, supera a leitura de novembro, porque
+a reta ajustada às oito leituras cai só 16 árvores por mês e passa acima da
+leitura de novembro.
+
+\rotulo{Síntese.} Com uma leitura por mês, a plataforma separou as seis
+áreas em três situações e redigiu a ação de cada alerta, nos dois tipos de
+área. Geramos as séries, e a demonstração mostra o cálculo, sem dizer se os
+limiares servem a uma propriedade real.
 
 \subsection{Os testes verificam cálculos e fluxos}
 \label{sec:res-testes}
 
 % Função: evidência da verificação funcional.
-O painel tem 76 testes unitários, 47 no servidor e 29 na interface web
-(Tabela~\ref{tab:testes}). O maior grupo, de 31 testes, verifica o módulo
+O repositório tem 76 testes unitários, 47 no pacote do servidor e 29 na
+interface web (Tabela~\ref{tab:testes}). Cinco dos primeiros verificam o
+roteiro de medição, que fica fora da plataforma. O maior grupo, de 31 testes, verifica o módulo
 do servidor que calcula a leitura mensal, a comparação, a projeção, os
 indicadores e os alertas. Esses testes incluem os casos de borda: série
 vazia, uma única leitura, mês sem leitura, valor anterior igual a zero e
@@ -990,34 +1219,43 @@ dois formatos de arquivo e cada erro que a tela aponta.
 
 % Função: os fluxos que os testes de ponta a ponta percorrem.
 Oito testes de ponta a ponta rodam no navegador contra o sistema completo,
-com o banco e os adaptadores, e cada um percorre um fluxo. Quatro tratam
-das telas e do cadastro: as duas abas do resumo, a passagem do resumo ao
-mapa, o desenho de uma área e a importação por planilha. Os outros quatro
-tratam das análises e das configurações: o pedido de leitura em cada tipo
-de área, a configuração de um talhão, o envio de imagem para um
-reservatório e a análise avulsa. Todos passam na versão descrita neste
-artigo. O adaptador do modelo de contagem
-tem um teste próprio, com o plantio sintético.
+com o banco e os dois adaptadores, e cada um percorre um fluxo. Quatro
+tratam das telas e do cadastro: as duas abas do resumo, a passagem do
+resumo ao mapa, o desenho de uma área e a importação por planilha. Os
+outros quatro tratam das análises e das configurações. São o pedido de
+leitura em cada tipo de área, sobre a imagem real, a configuração de um
+talhão e as duas recusas, a da imagem enviada a um reservatório e a da
+análise avulsa.
+Todos passaram em 25 de novembro de 2026, na versão descrita neste artigo.
+Cada adaptador tem um teste próprio, com uma imagem sintética: o de
+contagem, de número de árvores conhecido, e o de volume, de volume
+conferido à mão.
 
 \rotulo{Síntese.} Os testes fixam o comportamento dos cálculos e dos fluxos
 na versão avaliada. Não medimos a cobertura de código, e os testes não
 dizem se os limiares servem a uma propriedade real.
 
-\subsection{Uma análise de talhão levou 1,2~s na mediana}
+\subsection{Uma análise levou 1,3~s no talhão e 0,7~s no reservatório}
 \label{sec:res-latencia}
 
-% Função: evidência do custo. Onde o tempo vai e em que caso medimos.
+% Função: evidência do custo. Onde o tempo vai em cada tipo de área.
 A Tabela~\ref{tab:latencia} traz a latência de dez análises de cada tipo de
-área, pedidas uma por vez em 17 de novembro de 2026. As análises de talhão
-usaram o talhão da Figura~\ref{fig:detalhe}, de 9,9~ha. Nesse talhão o
-modelo roda sobre a imagem real e o adaptador devolve a referência, sem
-desenhar marcações. A análise levou 1,2~s na mediana e 1,6~s no pior caso,
-com o tempo medido no servidor. O roteiro de medição consulta o estado da
-análise a cada 0,5~s e recebeu o resultado em 1,4~s na mediana. A interface
-web consulta a cada segundo. A espera na fila, de cerca de 0,6~s, é a maior
-parcela. Ela vem do intervalo de um segundo com que o trabalhador consulta
-a fila, pois cada pedido encontrou a fila vazia. A captura depende da rede
-e do serviço de imagens. No reservatório, o processamento é o do simulador.
+área, pedidas uma por vez em 25 de novembro de 2026, com os dois algoritmos
+sobre a imagem real. As de talhão usaram o talhão de 9,9~ha da
+Figura~\ref{fig:detalhes}, em que o adaptador devolve a referência. As de
+reservatório usaram o reservatório de contorno real, de 0,99~ha, em que o
+adaptador devolve o volume e a lâmina marcada. A análise levou, na mediana,
+1,3~s no talhão e 0,7~s no reservatório, com o tempo medido no servidor. O
+roteiro de medição consulta o estado da análise a cada 0,5~s e recebeu o
+resultado em 1,5~s e 1,1~s na mediana. A interface web consulta a cada
+segundo. Nos dois tipos de área, a espera na fila é a maior parcela. Ela
+vem do intervalo de um segundo com que o trabalhador consulta a fila, pois
+cada pedido encontrou a fila vazia. O processamento no adaptador leva
+0,4~s no talhão e 25~ms no reservatório. A captura depende da rede e do
+serviço de imagens. A tabela traz a rodada mais recente. Em três rodadas de
+dez análises, em dois dias, a mediana do talhão foi de 1,2, 1,7 e 1,3~s,
+sem mudança no adaptador de contagem entre elas. As duas rodadas com o
+algoritmo de volume deram 0,8 e 0,7~s no reservatório.
 
 \begin{table}[!t]
   \caption{Latência por etapa de uma análise, em milissegundos ($n = 10$
@@ -1031,12 +1269,12 @@ e do serviço de imagens. No reservatório, o processamento é o do simulador.
     \cmidrule(lr){2-3}\cmidrule(l){4-5}
     Etapa & mediana & máximo & mediana & máximo \\
     \midrule
-    Captura da imagem          & 174   & 410   & 78    & 340 \\
-    Espera na fila             & 580   & 765   & 647   & 877 \\
-    Processamento no adaptador & 396   & 472   & 19    & 55 \\
+    Captura da imagem          & 169   & 390   & 71    & 87 \\
+    Espera na fila             & 546   & 771   & 610   & 899 \\
+    Processamento no adaptador & 437   & 715   & 25    & 34 \\
     \midrule
-    Total no servidor          & 1.168 & 1.647 & 735   & 967 \\
-    Até o resultado na medição & 1.444 & 1.953 & 1.102 & 1.130 \\
+    Total no servidor          & 1.316 & 1.640 & 707   & 994 \\
+    Até o resultado na medição & 1.543 & 1.990 & 1.096 & 1.119 \\
     \bottomrule
   \end{tabular}
   \\[2pt]
@@ -1044,13 +1282,14 @@ e do serviço de imagens. No reservatório, o processamento é o do simulador.
   soma das medianas das etapas.
 \end{table}
 
-\rotulo{Síntese.} As vinte análises terminaram em menos de dois segundos. A
-análise passa do limite de um segundo que Nielsen~\cite{nielsen1993} aponta
-para o usuário manter o fluxo de raciocínio, e por isso a interface web
-mostra o estado de cada análise. A medição cobre uma máquina, uma análise
-por vez e, no talhão, o caso em que o adaptador devolve a referência. A
-única análise com contagem e marcações, a do plantio sintético de 1,4~ha
-(Seção~\ref{sec:res-integracao}), levou 2,6~s até o resultado.
+\rotulo{Síntese.} As vinte análises terminaram em menos de dois segundos.
+No servidor, a análise de talhão passa do limite de um segundo que
+Nielsen~\cite{nielsen1993} aponta para o usuário manter o fluxo de
+raciocínio, e a de reservatório fica abaixo dele. No roteiro de medição, o
+resultado chegou em 1,5~s e 1,1~s na mediana. A interface web mostra o
+estado de cada análise enquanto o usuário espera. A medição cobre uma
+máquina, uma análise por vez e áreas de 1 a 10~ha, e a mediana do talhão
+variou de 1,2 a 1,7~s entre rodadas.
 
 \subsection{Avaliação de usabilidade}
 \label{sec:res-usabilidade}
@@ -1062,13 +1301,13 @@ por vez e, no talhão, o caso em que o adaptador devolve a referência. A
 % Função: quem participa e em que condições.
 O protocolo prevê de cinco a oito participantes, em sessões individuais de
 cerca de 25 minutos. Participa quem é maior de idade e ficou fora do
-desenvolvimento. O participante também vê o painel pela primeira vez, pois
-a primeira tarefa depende da primeira impressão do resumo. Todas as sessões
-usam a mesma máquina e o
-mesmo navegador. Antes de cada sessão, um comando apaga as áreas e as
-análises e recria as seis áreas de demonstração, e assim todo participante
-encontra o painel no mesmo estado. \pendente{número de participantes,
-perfil, período das sessões e quem moderou}
+desenvolvimento. O participante também vê a plataforma pela primeira vez,
+pois a primeira tarefa depende da primeira impressão do resumo. Todas as
+sessões usam a mesma máquina e o mesmo navegador. Antes de cada sessão, um
+comando apaga as áreas e as análises e recria as seis áreas de
+demonstração, e assim todo participante encontra a plataforma no mesmo
+estado. \pendente{número de participantes, perfil, período das sessões e
+quem moderou}
 
 % Função: a ordem da sessão e o que o moderador pode fazer.
 Cada sessão segue a mesma ordem: termo de consentimento, três perguntas de
@@ -1126,123 +1365,152 @@ observados, com o número de participantes em que cada um apareceu;
 correções feitas a partir deles}
 
 \rotulo{Síntese.} \pendente{uma ou duas frases: o que as sessões permitem
-afirmar e o que mudou no painel por causa delas}
+afirmar e o que mudou na plataforma por causa delas}
 
-\subsection{O modelo exige mais do que o contrato descreve}
+\subsection{Cada algoritmo exigiu mais do que o contrato descreve}
 \label{sec:discussao}
 
-% Função: discussão. Onde o contrato deixou de esconder o modelo, na entrada.
-A integração mostrou em que ponto o contrato de duas rotas deixou de
-esconder o modelo. O contrato fixa a forma do resultado e deixa os
-parâmetros do pedido em formato livre (Tabela~\ref{tab:contrato}). Para
-contar, o adaptador do modelo de contagem precisa, além da imagem, da
-medida da área, do tamanho do pixel e do contorno, que ele localiza na
-imagem pelo retângulo envolvente e pelas dimensões do recorte. Ele usa
-ainda dois parâmetros opcionais, a densidade planejada e a distância entre
-árvores na linha. O servidor e o adaptador combinaram os nomes desses
-parâmetros fora do contrato. Na captura, o servidor os envia. No envio de
-imagem pela interface web, eles faltam, e a análise de um talhão termina em
-erro (Seção~\ref{sec:limitacoes}). O padrão OGC API -
-Processes~\cite{ogc_processes} descreve as entradas de cada processo, a
-parte que o contrato menor dispensou.
+% Função: discussão. Onde o contrato deixou de esconder o algoritmo, na
+% entrada.
+As duas integrações mostraram em que ponto o contrato de duas rotas deixou
+de esconder o algoritmo. O contrato fixa a forma do resultado e deixa os
+parâmetros do pedido em formato livre (Tabela~\ref{tab:contrato}). Os dois
+algoritmos pedem parâmetros além da imagem
+(Tabela~\ref{tab:integracoes}), e o servidor e cada adaptador combinaram os
+nomes deles fora do contrato. Na captura, o servidor os envia. No envio de
+imagem pela interface web, eles faltam, e a análise termina recusada nos
+dois tipos de área (Seção~\ref{sec:limitacoes}). A descrição que falta vai
+além dos nomes. Na primeira versão do adaptador de volume, a área na borda
+vinha da medida geográfica do contorno, e a lâmina, da contagem de pixels.
+A diferença de 2\% entre as duas bases bastava para o algoritmo responder
+que o reservatório estava cheio sempre que a lâmina ocupava cerca de 98\%
+do contorno ou mais, como no reservatório da Seção~\ref{sec:res-real}. Uma
+revisão do código pelo assistente de inteligência artificial, numa
+instância sem acesso à conversa em que o adaptador nasceu, achou o defeito.
+O adaptador passou a medir as duas áreas nos pixels do recorte. O padrão OGC API - Processes~\cite{ogc_processes} descreve as
+entradas de cada processo, a parte que o contrato menor dispensou.
 
-% Função: o mesmo ponto na saída. Contagem ou referência.
-Na saída, o contrato também diz menos do que o painel precisa. Os campos da
-origem e dos avisos, que a
-integração acrescentou (Seção~\ref{sec:res-integracao}), são texto livre, e
-por eles o servidor não distingue uma contagem de uma referência. Por isso
-a leitura mensal trata as duas da mesma forma. Um campo de valores fixos,
-que diga se o número é contagem ou referência, permitiria ao servidor
-retirar a referência da série mensal.
+% Função: o mesmo ponto na saída. Medida ou referência.
+Na saída, o contrato também diz menos do que a plataforma precisa. Os
+campos da origem e dos avisos são texto livre, e por eles o servidor não
+distingue uma contagem de uma referência. Por isso a leitura mensal trata
+as duas da mesma forma. A interface web depende ainda de uma convenção que
+o contrato não traz: ela trata como falha de plantio toda detecção que o
+adaptador de contagem rotula de ``falha''. O adaptador de volume seguiu
+outro caminho: quando
+o algoritmo não mede, ele recusa, e a recusa o contrato já representa. Um
+campo de valores fixos, que separe a medida da referência, permitiria ao
+servidor retirar a referência da série mensal.
 
-% Função: o que os adaptadores sem o modelo não anteciparam.
-O simulador e o adaptador de linha de base permitiram construir o painel
-antes do modelo, com um limite. O simulador só recusa um arquivo vazio, e o
-adaptador de linha de base, um arquivo que ele não consegue abrir. Para
-qualquer outra entrada, os dois devolvem um número. O modelo de contagem
-trouxe dois casos que eles não produziam: a recusa de uma imagem legível,
-por falta de um parâmetro, e a referência no lugar da contagem. O painel só
-ganhou tratamento para esses casos na integração, no quarto ciclo.
+% Função: a exigência que só o segundo algoritmo trouxe.
+O algoritmo de volume trouxe uma exigência de outra natureza. Ele nasceu
+para uso interativo, em que o operador escolhe o perfil de cor da água,
+ajusta os limiares e recorta a região a cada imagem. A plataforma o chama
+sem operador, com o perfil inicial e com o contorno da área como região. O
+resultado passa a depender do contorno que o usuário desenhou, como mostrou
+o contorno largo da Seção~\ref{sec:res-real}. A plataforma não avisa o
+usuário dessa dependência ao cadastrar um reservatório.
 
-\rotulo{Síntese.} O contrato de duas rotas isolou do painel o código do
-modelo. Ficaram fora da descrição do contrato as exigências de entrada do
-modelo e a distinção entre contagem e referência. As duas correções cabem
-no próprio contrato: descrever os parâmetros do pedido e dar ao resultado o
-campo de valores fixos que separa contagem de referência.
+% Função: o que os simuladores não anteciparam.
+Os simuladores permitiram construir a plataforma antes dos algoritmos, com
+um limite. O simulador só recusa um arquivo vazio, e o adaptador de linha
+de base, um arquivo que ele não consegue abrir. Para qualquer outra
+entrada, os dois devolvem um número. Os algoritmos trouxeram casos que eles
+não produziam: a recusa de uma imagem legível, por falta de um parâmetro ou
+de lâmina d'água, e a referência no lugar da contagem. A plataforma só
+ganhou tratamento para esses casos nas integrações.
+
+\rotulo{Síntese.} O contrato de duas rotas isolou da plataforma o código
+dos dois algoritmos. Ficaram fora da descrição do contrato as exigências de
+entrada de cada algoritmo e a distinção entre medida e referência. As duas
+correções cabem no próprio contrato: descrever os parâmetros do pedido e
+dar ao resultado o campo de valores fixos.
 
 \subsection{Limitações}
 \label{sec:limitacoes}
 
 % Função: dizer uma vez o que o trabalho não cobre, primeiro no sistema.
-O painel tem limites conhecidos. O resumo não distingue a referência de uma
-contagem, e os indicadores calculados sobre ela não medem o talhão
-(Seção~\ref{sec:integracao}). Acima do limite de pixel do modelo, a regra
-do adaptador deixa passar contagens com erro alto quando a confiança supera
-o mínimo (Seção~\ref{sec:res-imagem}). A imagem que o usuário envia pela
+A plataforma tem limites conhecidos. A imagem que o usuário envia pela
 interface web chega ao adaptador sem a medida da área, o contorno e o
-tamanho do pixel, e o adaptador do modelo de contagem recusa a análise por
-falta da primeira. O painel não obtém a data da imagem do mosaico, e duas
+tamanho do pixel, e os dois adaptadores recusam a análise. O resumo não
+distingue a referência de uma contagem, e os indicadores calculados sobre
+ela não medem o talhão (Seção~\ref{sec:integracao}). A regra com que o
+adaptador de contagem escolhe entre a contagem e a referência deixou passar
+contagens com erro de até 33\% em 3 das 20 execuções com imagens sintéticas
+acima do limite de pixel do algoritmo.
+O adaptador de volume chama o algoritmo com um perfil de cor fixo, e o
+volume depende do contorno desenhado e da profundidade e do talude
+configurados. Com pixel de 0,57~m e talude 1,0, um pixel de recuo da linha
+d'água equivale a 0,57~m de nível, e a conta de volume do algoritmo usa o
+talude só no cálculo da folga até a borda. Três dos quatro reservatórios de
+demonstração são retângulos sobre terra, e uma leitura real neles termina recusada ou devolve um volume
+sem sentido. A plataforma não obtém a data da imagem do mosaico, e duas
 leituras mensais sobre a mesma imagem dão o mesmo número. Com o consumo
 diário configurado, a data de esvaziamento vem do consumo, e os dias que a
 chuva adia essa data vêm da tendência das análises. As duas contas podem
-divergir. O contrato não descreve os parâmetros do pedido. O painel atende
-a um único usuário, sem autenticação.
+divergir. O contrato não descreve os parâmetros do pedido. A plataforma
+atende a um único usuário, sem autenticação.
 
 % Função: os limites da avaliação.
-A avaliação também tem limites. Um único modelo real entrou no painel, o de
-outro integrante do mesmo grupo. Com a imagem real, esse modelo só devolveu
-a referência, e a contagem atravessou o servidor apenas com o plantio
-sintético. O modelo de volume de reservatórios não chegou até a conclusão
-deste trabalho, e o simulador atende esse tipo de análise. Os indicadores e
-os alertas rodaram só sobre séries geradas, que não descrevem uma
-propriedade real. Não comparamos o Talhão Vista com outro painel. Os
-requisitos vieram do orientador, sem um usuário do domínio, e nenhum
-especialista calibrou os limiares. A projeção é uma extrapolação linear.
-\pendente{limites da avaliação de usabilidade: tamanho e forma de escolha
-da amostra, moderação pelo próprio autor, tempo de tarefa alongado pelo
-pensar em voz alta}
+A avaliação também tem limites. Dois algoritmos entraram na plataforma,
+ambos de integrantes do mesmo grupo, e o terceiro tipo é um adaptador de
+demonstração nosso, que dispensa parâmetros. Nenhuma leitura sobre imagem
+real mediu a propriedade: o talhão recebeu a referência, e o volume do
+reservatório depende de uma profundidade sem medida de campo. A contagem
+atravessou o servidor apenas com a imagem sintética. Os indicadores e os
+alertas rodaram só sobre séries geradas, que não descrevem uma propriedade
+real. Não medimos o custo de um terceiro tipo de área, só enumeramos o que
+ele pede. Não comparamos o Talhão Vista com outra plataforma. Os requisitos
+vieram do orientador, sem um usuário do domínio, e nenhum especialista
+calibrou os limiares. A projeção é uma extrapolação linear. As seis tarefas
+do protocolo de usabilidade usam talhões, e a aba dos reservatórios fica
+fora das sessões. \pendente{limites da avaliação de usabilidade: tamanho e
+forma de escolha da amostra, moderação pelo próprio autor, tempo de tarefa
+alongado pelo pensar em voz alta}
 
 % =========================================================================
 \section{Conclusão}
 \label{sec:conclusao}
 
-% Função: responder à pergunta da introdução com os dois conceitos.
-O Talhão Vista recebe todo modelo pela mesma forma de resultado e acompanha
-cada área por uma leitura mensal. O contrato de duas rotas permitiu
-construir e testar o painel antes de o modelo de contagem existir. Ligar
-esse modelo, de outro integrante do grupo, custou um adaptador e 47 linhas
-no painel, num tipo de análise que o painel já atendia, sem mudança na fila
-nem no fluxo de análise. Da leitura mensal,
-o painel calcula a comparação com o mês anterior, a projeção de três meses,
-indicadores com limiares e alertas com a ação recomendada.
+% Função: responder à pergunta da introdução com os conceitos.
+O Talhão Vista recebe todo algoritmo pela mesma forma de resultado e
+acompanha cada área por uma leitura mensal. O contrato de duas rotas
+permitiu construir e testar a plataforma antes de os algoritmos existirem.
+Dois algoritmos, de dois autores, entraram por adaptadores de menos de 200
+linhas, com 47 e 7 linhas alteradas na plataforma e sem mudança na fila nem
+na sequência de etapas de uma análise. Um terceiro adaptador, de
+demonstração e de tipo desconhecido, chegou ao histórico sem alteração no
+código da plataforma. Da leitura mensal, a plataforma calcula a comparação
+com o mês anterior, a projeção de três meses, indicadores com limiares e
+alertas com a ação recomendada, para talhões e para reservatórios.
 
-% Função: o limite que a integração revelou e o que a usabilidade mostrou.
-A integração mostrou que a imagem limita a contagem. No plantio sintético,
-o modelo contou com pixel de até 0,5~m e deixou de encontrar as linhas de
-plantio com 0,6~m. Na imagem real, de 0,57~m, ele também não as encontrou.
-Nesse caso, o adaptador devolve a referência, e o detalhe da análise
-informa a origem ao usuário. \pendente{uma ou duas frases com a conclusão
-da avaliação de usabilidade}
+% Função: o limite que a avaliação revelou e o que a usabilidade mostrou.
+O alcance do contrato tem um limite. A plataforma recebe até o histórico
+um algoritmo que cumpra o contrato e dispense parâmetros, e o
+acompanhamento mensal depende de um tipo de área, que hoje são dois. As integrações mostraram ainda que o contrato descreve menos
+do que os algoritmos exigem: os parâmetros do pedido viajam sem descrição,
+e o resultado não separa uma medida de uma referência. \pendente{uma ou
+duas frases com a conclusão da avaliação de usabilidade}
 
 % Função: o que vem depois, em ordem de prioridade.
 Os trabalhos futuros decorrem dos limites encontrados. O mais urgente é
-tratar a referência. O resultado do contrato precisa de um campo que diga
-se o número é contagem ou referência. Esse campo permite ao servidor
-retirar a referência da série mensal e marcá-la no resumo. O adaptador deve
-ainda
-devolver a referência sempre que o pixel passar do limite do modelo. Em
-seguida vem a imagem. O painel precisa de uma fonte com data conhecida,
-pixel de 0,5~m ou menos e uma imagem nova por mês. Precisa também levar ao
-adaptador a medida da área, o contorno e o tamanho do pixel das imagens que
-o usuário envia. Antes de ligar o modelo de reservatórios, o contrato deve
-descrever os parâmetros do pedido. Restam unificar os limiares da autonomia
-e dos meses até esvaziar, calibrar os limiares com um profissional da área
-e controlar o acesso por usuário.
+levar ao adaptador a medida da área, o contorno e o tamanho do pixel das
+imagens que o usuário envia, para o envio de imagem funcionar com os
+algoritmos. Em seguida, o contrato deve descrever os parâmetros do pedido e
+ganhar o campo que separa a medida da referência. Com esse campo, o
+servidor retira a referência da série mensal e a marca no resumo. Um
+terceiro tipo de área, com indicadores próprios, mediria o custo que este
+trabalho só enumerou. A plataforma precisa também de uma fonte de imagem
+com data conhecida e de avisar o usuário de que o contorno do reservatório
+deve seguir a borda. Restam unificar os limiares da autonomia e dos meses
+até esvaziar, calibrá-los com um profissional da área e controlar o acesso
+por usuário.
 
 % =========================================================================
 \section*{Agradecimentos}
-A \preencher{nome do colega}, autor do modelo de contagem de eucalipto
-ligado ao painel. \preencher{demais agradecimentos}.
+A \preencher{nomes dos dois colegas}, autores dos algoritmos de contagem de
+árvores e de volume de reservatório ligados à plataforma.
+\preencher{demais agradecimentos}.
 
 % Declaração de uso de IA. O IEEE pede que fique nos agradecimentos e diga
 % três coisas: qual sistema, em que seções e em que grau (roteiro, passo
@@ -1253,7 +1521,8 @@ inteligência artificial generativa Claude, da Anthropic, pela ferramenta
 Claude Code \preencher{versões do modelo e período de uso; estão nas linhas
 Co-Authored-By do histórico do repositório}. O assistente atuou em três
 frentes. (i) No código do sistema descrito na Seção~\ref{sec:projeto}, que
-ele escreveu em grande parte sob a direção do autor; o autor definiu os
+ele escreveu em grande parte sob a direção do autor e, no adaptador de
+volume, revisou numa instância separada. O autor definiu os
 requisitos, acompanhou cada etapa e verificou o código pelos testes
 automatizados e pelo uso do sistema. (ii) Na busca das referências da
 Seção~\ref{sec:fundamentacao} \pendente{confirmar, depois de ler cada uma,

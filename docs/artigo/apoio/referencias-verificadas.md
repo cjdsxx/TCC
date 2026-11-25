@@ -91,3 +91,24 @@ ZHAI, Z.; MARTÍNEZ, J. F.; BELTRAN, V.; MARTÍNEZ, N. L. Decision support syste
 ## Software citado sem entrada própria
 
 Citado no texto pela versão do `package.json` ou da imagem Docker: Fastify (https://fastify.dev), Zod (https://zod.dev), node-postgres (https://node-postgres.com), sharp (https://sharp.pixelplumbing.com), React (https://react.dev), Vite (https://vite.dev), TanStack Query (https://tanstack.com/query), Leaflet (https://leafletjs.com), Recharts (https://recharts.org), Playwright (https://playwright.dev), FastAPI (https://fastapi.tiangolo.com), OpenCV (https://opencv.org), PostGIS (https://postgis.net), Docker Compose (https://docs.docker.com/compose/). Se a instituição exigir, cada um pode receber entrada própria pela página oficial com data de acesso.
+
+## Acrescentadas em 25 de novembro de 2026
+
+Entraram quando o artigo passou a tratar da plataforma, e não do domínio florestal. Para cada uma, o que foi conferido e onde. O conteúdo ainda precisa ser lido por você antes de citar (roteiro, passo 8).
+
+FEW, S. Dashboard confusion. **Intelligent Enterprise**, 20 mar. 2004. Disponível em: https://www.perceptualedge.com/articles/ie/dashboard_confusion.pdf. Acesso em: 25 nov. 2026.
+Conferido no próprio PDF: a data, a definição de painel ("a visual display of the most important information needed to achieve one or more objectives; consolidated and arranged on a single screen so the information can be monitored at a glance") e as características de resumo, exceção e ponto de partida para o detalhe. A revista e o mês vêm da lista de artigos do autor (https://www.perceptualedge.com/library.php). O artigo usa esta fonte para a definição de painel.
+
+GAMMA, E.; HELM, R.; JOHNSON, R.; VLISSIDES, J. **Design patterns**: elements of reusable object-oriented software. Reading: Addison-Wesley, 1995. ISBN 0-201-63361-2.
+Conferido por busca: os dados bibliográficos e a intenção do padrão Adapter ("Convert the interface of a class into another interface clients expect"), reproduzida no trecho do capítulo que a editora publica (https://www.informit.com/articles/article.aspx?p=1398600). A folha de rosto traz copyright de 1995; muitos trabalhos citam 1994, ano em que o livro saiu. O capítulo em si não foi lido: leia-o num exemplar antes de citar. O artigo usa esta fonte para dar nome ao adaptador.
+
+KSERVE. **Open Inference Protocol**. (*) Disponível em: https://github.com/kserve/open-inference-protocol. Acesso em: 25 nov. 2026.
+Conferido no repositório: o propósito ("a standard protocol for performing machine learning model inference across serving runtimes"), as rotas de estado, de metadados e de inferência e os campos do pedido e da resposta (nome, formato, tipo de dado e valores), em `specification/protocol/inference_rest.md`. O repositório não numera versões. O artigo usa esta fonte como exemplo de interface padronizada que termina na saída do algoritmo.
+
+SCULLEY, D.; HOLT, G.; GOLOVIN, D.; DAVYDOV, E.; PHILLIPS, T.; EBNER, D.; CHAUDHARY, V.; YOUNG, M.; CRESPO, J.-F.; DENNISON, D. Hidden technical debt in machine learning systems. In: ADVANCES IN NEURAL INFORMATION PROCESSING SYSTEMS 28 (NIPS 2015). Disponível em: https://proceedings.neurips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html. Acesso em: 25 nov. 2026.
+Conferido no PDF dos anais: a legenda da Figura 1 ("Only a small fraction of real-world ML systems is composed of the ML code [...] The required surrounding infrastructure is vast and complex") e o parágrafo sobre código de cola ("An important strategy for combating glue-code is to wrap black-box packages into common API's. This allows supporting infrastructure to be more reusable and reduces the cost of changing packages"). As páginas ficaram de fora da referência: os metadados do PDF indicam 2494-2502, e outras bases citam 2503-2511. O artigo usa esta fonte na abertura da introdução e para justificar o adaptador.
+
+SHNEIDERMAN, B. The eyes have it: a task by data type taxonomy for information visualizations. In: IEEE SYMPOSIUM ON VISUAL LANGUAGES, 1996. **Proceedings** [...]. IEEE, 1996. p. 336-343. DOI: 10.1109/VL.1996.545307.
+Conferido: os dados bibliográficos em duas bases (dblp e Semantic Scholar) e o resumo na cópia do autor (https://www.cs.umd.edu/~ben/papers/Shneiderman1996eyes.pdf), que traz a regra "overview first, zoom and filter, then details on demand" como ponto de partida para o projeto de interfaces gráficas. O artigo usa esta fonte para a ordem da tela de resumo.
+
+Deixaram de ser citadas no artigo em 25/11/2026, e continuam registradas acima: KE e QUACKENBUSH (2011), IBÁ (2026), EMBRAPA FLORESTAS (2026), INPE (2026b, câmeras do CBERS-04A) e INPE (2026c, catálogo STAC). Se você voltar a falar de espaçamento de plantio, de produtividade ou de fontes de imagem, é delas que precisa.

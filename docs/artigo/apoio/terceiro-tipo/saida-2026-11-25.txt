@@ -1,0 +1,30 @@
+adaptadores registrados:
+  eucalyptus_count: contagem_eucalipto (Marcelo) 0.1.0
+  pool_capacity: AçudeVisão (Gabriel) ec1f24e
+  green_cover: cobertura verde (demonstração) 0.1.0
+
+análise avulsa do tipo green_cover: a API respondeu 202, estado queued
+estado final: done, em 0.88 s neste roteiro
+resultado gravado: {"source": "pixels em que o verde é o maior dos três canais", "summary": {"unit": "%", "value": 3, "metric": "green_cover"}}
+no histórico, filtrando pelo tipo novo: 1 análise(s)
+
+onde o tipo novo não entra:
+  leitura do tipo novo numa área de reservatório: 400 Área do tipo reservoir só aceita análise pool_capacity, recebido green_cover
+  área de um terceiro tipo: 400 [
+  {
+    "code": "invalid_value",
+    "values": [
+      "eucalyptus",
+      "reservoir"
+    ],
+    "path": [
+      "kind"
+    ],
+    "message": "Invalid option
+
+na interface web (conferido no navegador, sem alterar a interface):
+  formulário "Enviar imagem própria", campo Tipo: Eucalipto, Reservatório, green_cover
+  histórico, filtro por tipo: Todos, Eucalipto, Reservatório, green_cover
+  histórico, linha da análise: 25/11/2026, 14:06 | Imagem avulsa | green_cover | Concluída | 3%
+  detalhe da análise: "green_cover  3% · fonte: pixels em que o verde é o maior dos três canais"
+  o tipo e a métrica aparecem pelo identificador, porque os nomes em português ficam numa tabela da interface
