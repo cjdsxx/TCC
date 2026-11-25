@@ -54,9 +54,10 @@ Os cálculos e os fluxos passam em 76 testes unitários e oito de ponta a ponta,
 - **Evidência:** saída dos comandos de teste em 25/11/2026; `apoio/medicao-latencia-2026-11-25.json`.
 - **Situação:** FORTE, com ressalva. Uma só máquina, uma análise por vez. No talhão, o adaptador devolve a referência; no reservatório, o volume com a lâmina marcada. A Tabela IX é uma rodada de dez; em três rodadas a mediana do talhão foi de 1,2, 1,7 e 1,3 s, e nas duas com o algoritmo de volume a do reservatório foi de 0,8 e 0,7 s.
 
-### C5 Usabilidade (seção V-G)
-- **Evidência:** sessões de avaliação.
-- **Situação:** FALTANDO. Sem os dados reais, a afirmação não entra no texto.
+### C5 Custo de interação (seção V-G)
+Pelo Keystroke-Level Model, um usuário treinado conclui cada uma de oito tarefas da interface web em até 15 s; as duas tarefas de consulta pedem zero e um clique.
+- **Evidência:** `apoio/tarefas-klm.mjs`, que executa as tarefas na interface real, e a saída `apoio/tarefas-klm-2026-11-25.txt`; Figuras 1 e 2 de Card, Moran e Newell (1980) para os tempos e as regras.
+- **Situação:** FORTE como previsão por modelo. Não houve sessão com pessoas: o autor decidiu não fazer. O modelo vale para quem conhece o caminho e não erra, não conta rolagem (três das oito tarefas pedem) e não mede satisfação. Nenhum dado de participante existe nem pode ser escrito.
 
 ### Leitura sobre imagem real (seção V-C), que sustenta C1
 Uma leitura real atravessou a plataforma nos dois tipos de área: no reservatório, um volume com a lâmina marcada e um aviso e, num contorno largo, uma recusa com o motivo; no talhão, a referência com o aviso.
@@ -121,7 +122,7 @@ Uma leitura real atravessou a plataforma nos dois tipos de área: no reservatór
 | séries de demonstração geradas | os dados das áreas de demonstração | dados simulados |
 | falha de plantio | posição de plantio sem árvore | falha (para análise, usar erro) |
 
-Contagens fixas: duas rotas; três blocos e dois serviços externos; três conceitos; quatro ciclos; cinco contribuições; dois tipos de área; dois algoritmos ligados e um terceiro adaptador de demonstração; dez indicadores (seis do talhão, quatro do reservatório), cinco com limiar, quatro que geram alerta, oito ações; seis áreas de demonstração (dois talhões, quatro reservatórios) e cinco alertas; três telas e duas abas no resumo; seis tarefas de usabilidade; duas tabelas no banco; quatro estados de uma análise; dois momentos em que o servidor confere o contrato; três equações; 76 testes unitários (47 e 29) e oito de ponta a ponta.
+Contagens fixas: duas rotas; três blocos e dois serviços externos; três conceitos; quatro ciclos; cinco contribuições; dois tipos de área; dois algoritmos ligados e um terceiro adaptador de demonstração; dez indicadores (seis do talhão, quatro do reservatório), cinco com limiar, quatro que geram alerta, oito ações; seis áreas de demonstração (dois talhões, quatro reservatórios) e cinco alertas; três telas e duas abas no resumo; oito tarefas na avaliação por modelo de usuário; duas tabelas no banco; quatro estados de uma análise; dois momentos em que o servidor confere o contrato; três equações; 76 testes unitários (47 e 29) e oito de ponta a ponta.
 
 ## Arquitetura das seções
 
@@ -131,10 +132,10 @@ Contagens fixas: duas rotas; três blocos e dois serviços externos; três conce
 | II Fundamentação e trabalhos relacionados | 1 | Um painel mostra primeiro o que exige atenção; plataformas publicam os resultados do próprio projeto; interfaces padronizadas param na saída do algoritmo | nenhuma |
 | III Método | 0,5 | Quatro ciclos; uma frente de avaliação por contribuição | Tabela I |
 | IV Projeto do sistema | 5 | Duas rotas, tipo de área, fila, leitura mensal, interpretação junto do número, um adaptador por algoritmo | Figuras 2 a 5, Tabelas II a V, Equações 1 a 3 |
-| V Avaliação | 4,5 | C1 a C5, uma subseção por afirmação, cada uma com síntese; uma discussão (V-H) e as limitações (V-I) | Figura 6, Tabelas VI a X |
+| V Avaliação | 4,5 | C1 a C5, uma subseção por afirmação, cada uma com síntese (a V-G é a avaliação por modelo de usuário); uma discussão (V-H) e as limitações (V-I) | Figura 6, Tabelas VI a X |
 | VI Conclusão | 0,5 | Retoma os conceitos, o limite do contrato e os trabalhos futuros | nenhuma |
 
-Numeração atual. Tabelas: I ciclos, II campos do contrato, III o que é geral e o que é de cada tipo de área, IV indicadores com limiar, V ação de cada alerta, VI as duas integrações, VII as seis áreas de demonstração, VIII testes por módulo, IX latência, X usabilidade. Figuras: 1 blocos do sistema, 2 comando da fila, 3 resumo na aba dos talhões, 4 resumo na aba dos reservatórios, 5 seção de um reservatório, 6 detalhe de duas análises sobre imagem real (reservatório à esquerda, talhão à direita). Equações: 1 tamanho do pixel, 2 projeção, 3 razão entre recarga e chuva.
+Numeração atual. Tabelas: I ciclos, II campos do contrato, III o que é geral e o que é de cada tipo de área, IV indicadores com limiar, V ação de cada alerta, VI as duas integrações, VII as seis áreas de demonstração, VIII testes por módulo, IX latência, X ações e tempo previsto pelo modelo de usuário. Figuras: 1 blocos do sistema, 2 comando da fila, 3 resumo na aba dos talhões, 4 resumo na aba dos reservatórios, 5 seção de um reservatório, 6 detalhe de duas análises sobre imagem real (reservatório à esquerda, talhão à direita). Equações: 1 tamanho do pixel, 2 projeção, 3 razão entre recarga e chuva.
 
 Subseções. IV: A duas rotas, B tipo de área, C fila, D leitura mensal, E chuva, F interface, G adaptadores. V: A integrações, B terceiro tipo, C leitura real, D demonstração, E testes, F latência, G usabilidade, H discussão, I limitações.
 
@@ -143,7 +144,7 @@ Subseções. IV: A duas rotas, B tipo de área, C fila, D leitura mensal, E chuv
 1. Modelo IEEEtran.
 2. O foco é a plataforma. Talhão e reservatório são os dois tipos de área que a demonstram e aparecem na mesma medida. Domínio florestal e precisão de algoritmo ficam fora.
 3. A precisão dos algoritmos fica fora do artigo. As imagens sintéticas servem para conferir os adaptadores.
-4. Nenhum número de usabilidade entra sem dado real. O protocolo fica no presente até as sessões ocorrerem.
+4. Não houve sessões de usabilidade com pessoas. A avaliação da interface é analítica, pelo Keystroke-Level Model, e o texto diz isso em todos os pontos. Dado de participante não entra.
 5. Seções de primeiro nível com nome convencional (Introdução, Método, Conclusão), que a banca espera. Subseções com título que afirma.
 6. Fundamentação antes do sistema, com os trabalhos relacionados dentro dela.
 7. Primeira pessoa do plural.
@@ -154,7 +155,7 @@ Subseções. IV: A duas rotas, B tipo de área, C fila, D leitura mensal, E chuv
 
 ## Perguntas em aberto
 
-1. Dados das sessões de usabilidade.
+1. O teste da interface com pessoas, que o artigo deixa como trabalho futuro (material em `docs/avaliacao/`).
 2. O curso aceita o modelo do IEEE e a primeira pessoa do plural?
 3. O título final do trabalho do Marcelo e o nome completo do Gabriel, para as duas referências e os agradecimentos. O repositório do Marcelo é privado e não entra como endereço; o do Gabriel é público e é o que o artigo cita.
 4. A permissão de uso de IA do curso vem com exigência de declarar?
@@ -214,4 +215,5 @@ Dois achados da revisão de fatos de 25/11/2026 que entraram no texto: a interfa
 | Chuva | 90 dias anteriores, sete dias de previsão, resposta reaproveitada por seis horas | constantes de `apps/api/src/weather.ts` | o próprio arquivo |
 | Campos do contrato (Tabela II) | três na identificação, dois no pedido, oito no resultado, um na recusa | `contracts/adapter.openapi.yaml` | o próprio arquivo |
 | Ações dos alertas (Tabela V) | oito, para os quatro indicadores que geram alerta | `ALERT_ACTIONS` em `apps/api/src/insights.ts` | o próprio arquivo |
-| Protocolo das sessões | cinco a oito participantes, 25 minutos, ordem da sessão, regra dos dois participantes | `docs/avaliacao/01-protocolo-avaliacao-usabilidade.md` | o próprio arquivo |
+| Ações e tempo previsto por tarefa (Tabela X) | oito tarefas; 0 a 6 cliques; 0 a 15,2 s; espera medida de 1,5 s (talhão) e 1,3 s (reservatório); rolagem em três tarefas | `node ../../docs/artigo/apoio/tarefas-klm.mjs`, a partir de `apps/web`, com os dados de demonstração recém-carregados | `apoio/tarefas-klm-2026-11-25.txt` |
+| Tempos dos operadores do modelo | tecla 0,28 s; botão do mouse 0,20 s; apontar 1,10 s; mão ao teclado 0,40 s; preparação mental 1,35 s | Figura 1 de Card, Moran e Newell (1980) | `apoio/referencias-verificadas.md` |

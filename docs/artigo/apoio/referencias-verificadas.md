@@ -112,3 +112,10 @@ SHNEIDERMAN, B. The eyes have it: a task by data type taxonomy for information v
 Conferido: os dados bibliográficos em duas bases (dblp e Semantic Scholar) e o resumo na cópia do autor (https://www.cs.umd.edu/~ben/papers/Shneiderman1996eyes.pdf), que traz a regra "overview first, zoom and filter, then details on demand" como ponto de partida para o projeto de interfaces gráficas. O artigo usa esta fonte para a ordem da tela de resumo.
 
 Deixaram de ser citadas no artigo em 25/11/2026, e continuam registradas acima: KE e QUACKENBUSH (2011), IBÁ (2026), EMBRAPA FLORESTAS (2026), INPE (2026b, câmeras do CBERS-04A) e INPE (2026c, catálogo STAC). Se você voltar a falar de espaçamento de plantio, de produtividade ou de fontes de imagem, é delas que precisa.
+
+## Acrescentada em 25 de novembro de 2026, com a avaliação por modelo de usuário
+
+CARD, S. K.; MORAN, T. P.; NEWELL, A. The keystroke-level model for user performance time with interactive systems. **Communications of the ACM**, v. 23, n. 7, p. 396-410, 1980. DOI: 10.1145/358886.358895.
+Conferido: os dados bibliográficos na página da revista (https://cacm.acm.org/research/the-keystroke-level-model-for-user-performance-time-with-interactive-systems/). A tabela dos operadores e as regras do operador M foram lidas na versão em relatório do mesmo trabalho (Xerox PARC, SSL-79-1, março de 1979), no arquivo de Allen Newell da Carnegie Mellon (https://iiif.library.cmu.edu/file/Newell_box00072_fld05090_doc0005/Newell_box00072_fld05090_doc0005.pdf): Figura 1, com 0,28 s por tecla para o digitador médio que não é secretário, 1,10 s para apontar com o mouse (sem o aperto do botão, de 0,2 s), 0,40 s para levar a mão ao teclado, 1,35 s de preparação mental e a resposta do sistema contada só quando o usuário espera; Figura 2, com as regras 0 a 4 para colocar o operador M. O artigo usa esta fonte para os tempos da Tabela X. Leia a seção 2 do trabalho antes da banca.
+
+Deixaram de ser citadas com a troca da avaliação: SAURO (2011), BANGOR, KORTUM e MILLER (2008 e 2009) e NIELSEN (2000). Continuam citadas ISO 9241-11, BROOKE (1996) e LOURENÇO, CARMONA e LOPES (2022).

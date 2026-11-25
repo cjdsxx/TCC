@@ -1,0 +1,10 @@
+Tela de 1366 x 768 px. Tempos dos operadores, em s: M 1.35, P 1.1, botão 0.2, tecla 0.28, H 0.4.
+id | tipo de área | tarefa | cliques | teclas | rolagens | M | P | H | R medido (s) | tempo previsto (s)
+T1 | talhão | Ver qual talhão exige atenção e o que fazer | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+T2 | reservatório | Ver qual reservatório está crítico e o que fazer | 1 | 0 | 0 | 1 | 1 | 0 | 0 | 2.7
+T3 | talhão | Mudar a densidade planejada de um talhão | 4 | 6 | 1 | 4 | 4 | 2 | 0 | 13.1
+T4 | reservatório | Mudar o consumo diário de um reservatório | 5 | 4 | 1 | 5 | 5 | 2 | 0 | 15.2
+T5 | talhão | Pedir uma nova leitura de um talhão e ver o resultado | 2 | 0 | 0 | 2 | 2 | 0 | 1.47 | 6.8
+T6 | reservatório | Pedir uma nova leitura de um reservatório e ver o resultado | 3 | 0 | 2 | 3 | 3 | 0 | 1.3 | 9.2
+T7 | os dois | Cadastrar uma área por planilha | 6 | 0 | 0 | 4 | 5 | 0 | 0 | 12.1
+T8 | os dois | Achar no histórico a análise mais antiga de uma área | 3 | 0 | 0 | 2 | 3 | 0 | 0 | 6.6

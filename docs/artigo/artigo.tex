@@ -88,8 +88,8 @@ Um algoritmo de análise de imagens de satélite devolve um número, como a
 quantidade de árvores de um plantio ou o volume de água de um reservatório.
 Esse número sozinho não diz a quem administra a propriedade se é preciso
 agir. O Talhão Vista é uma plataforma web de apoio à decisão que recebe
-resultados de algoritmos de integrantes diferentes de um grupo de pesquisa
-e os transforma em indicadores. A plataforma recebe todo algoritmo por um
+resultados de algoritmos de autores diferentes e os transforma em
+indicadores. A plataforma recebe todo algoritmo por um
 contrato de duas rotas, com a mesma forma de resultado, e o funcionamento
 interno do algoritmo fica em um adaptador. De uma leitura mensal de cada
 área, ela calcula a comparação com o mês anterior, a projeção de três meses
@@ -102,9 +102,8 @@ tipo que a plataforma desconhecia, percorreu a fila e chegou ao histórico
 sem alteração no código da plataforma, e ficou sem indicadores, que a
 plataforma define por tipo de área. Os testes automatizados, 76 unitários e
 oito de ponta a ponta, passam, e uma análise levou, na mediana, 1,3~s num
-talhão e 0,7~s num reservatório.
-\pendente{uma frase sobre a usabilidade: número de participantes e
-pontuação média no questionário System Usability Scale}
+talhão e 0,7~s num reservatório. Um modelo de usuário prevê até 15~s por
+tarefa, em oito tarefas da interface web.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -119,8 +118,7 @@ A satellite image analysis algorithm returns a number, such as the number
 of trees in a plantation or the volume of water in a reservoir. That number
 alone does not tell whoever manages the property whether action is needed.
 Talhão Vista is a web decision-support platform that receives results from
-algorithms written by different members of a research group and turns them
-into indicators. The platform receives every algorithm through a two-route
+algorithms by different authors and turns them into indicators. The platform receives every algorithm through a two-route
 contract, with the same result shape, and the inner workings of the
 algorithm stay in an adapter. From a monthly reading of each area, it
 computes the comparison with the previous month, a three-month projection
@@ -133,8 +131,8 @@ type the platform did not know, went through the queue and reached the
 history with no change to the platform code, and got no indicators, which
 the platform defines per type of area. The automated tests, 76 unit and
 eight end-to-end, pass, and an analysis took, at the median, 1.3~s on a
-stand and 0.7~s on a reservoir. \pendente{one sentence
-on usability: number of participants and mean System Usability Scale score}
+stand and 0.7~s on a reservoir. A user model predicts up to 15~s per task,
+on eight tasks of the web interface.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -232,8 +230,9 @@ avaliação:
     unitários e oito de ponta a ponta, passam. Uma análise
     levou, na mediana de dez medições, 1,3~s num talhão e 0,7~s num
     reservatório (Seções~\ref{sec:res-testes} e~\ref{sec:res-latencia}).
-  \item \textbf{Usabilidade.} \pendente{afirmação com o número de
-    participantes e a pontuação média, depois das sessões}
+  \item \textbf{Custo de interação.} Pelo \emph{Keystroke-Level Model}, um
+    usuário treinado conclui cada uma de oito tarefas da interface web em
+    até 15~s, e as duas tarefas de consulta pedem zero e um clique
     (Seção~\ref{sec:res-usabilidade}).
 \end{enumerate}
 
@@ -281,7 +280,7 @@ três escolhas de projeto. A tela inicial da plataforma é um resumo que
 começa pelo que exige ação e leva ao detalhe de cada área. O resumo mostra
 poucos números, cada um com sua interpretação, que reúne a variação, a
 situação e uma frase que explica o valor. E a avaliação da plataforma
-inclui a usabilidade.
+inclui o custo de interação de cada tarefa.
 
 \subsection{Plataformas publicam os resultados do próprio projeto}
 \label{sec:fund-plataformas}
@@ -333,23 +332,24 @@ receber um resultado, e precisa ler do mesmo jeito o resultado de todos.
 Por isso adotamos um contrato menor, de duas rotas, que fixa a métrica, o
 valor e a unidade no resultado de qualquer algoritmo.
 
-\subsection{Um questionário resume a usabilidade}
+\subsection{Um modelo de usuário prevê o tempo de cada tarefa}
 \label{sec:fund-usabilidade}
 
-% Função: definir usabilidade, o questionário e como ler a pontuação.
+% Função: definir usabilidade e o modelo que a avaliação usa.
 A norma ISO 9241-11 define usabilidade como a medida em que usuários
 específicos usam um sistema para atingir objetivos específicos com
 eficácia, eficiência e satisfação num contexto de uso~\cite{iso9241}. O
-\emph{System Usability Scale} (SUS), proposto por Brooke~\cite{brooke1996},
-é um questionário de dez itens que produz uma pontuação de 0 a 100.
-Sauro~\cite{sauro2011} situa a média de referência em 68 pontos. Bangor,
-Kortum e Miller~\cite{bangor2008,bangor2009} propõem faixas de
-aceitabilidade e uma escala de adjetivos para interpretar a pontuação.
-Adotamos a versão que Lourenço, Carmona e Lopes~\cite{lourenco2022}
-traduziram e adaptaram para o português do Brasil. Nielsen~\cite{nielsen2000}
-estima que cinco participantes revelem a maior parte dos problemas de
-usabilidade de um sistema. Com amostras desse tamanho, os problemas
-observados são o resultado mais sólido, e a pontuação, um indicativo.
+\emph{Keystroke-Level Model} (KLM), de Card, Moran e
+Newell~\cite{card1980}, prevê a eficiência sem participantes. Ele decompõe
+a execução de uma tarefa em operadores e soma o tempo de cada um. Os
+valores do modelo são 0,28~s por tecla, para um digitador médio, e 0,20~s
+pelo aperto do botão do mouse. Apontar um alvo na tela leva 1,10~s, levar a
+mão do mouse ao teclado, 0,40~s, e a preparação mental antes de cada
+comando, 1,35~s. A espera pelo sistema entra com o tempo medido. O modelo
+prevê o tempo de um usuário treinado, que conhece o caminho e trabalha sem
+erro. Ficam fora dele o caminho de um usuário novo e a satisfação, que pede
+um questionário respondido por pessoas, como o \emph{System Usability
+Scale}~\cite{brooke1996}.
 
 % =========================================================================
 \section{Método}
@@ -387,7 +387,7 @@ novembro de 2026.
     4 & Leitura mensal, comparação com o mês anterior, projeção, alertas
         com ação, resumo em abas e integração dos algoritmos de contagem e
         de volume
-      & Avaliação de usabilidade \\
+      & Avaliação da interface web por modelo de usuário \\
     \bottomrule
   \end{tabular}
 \end{table*}
@@ -407,9 +407,9 @@ o código da plataforma. Geramos séries mensais para seis áreas de demonstraç
 conferimos os indicadores e os alertas que a plataforma emite e pedimos uma
 leitura sobre imagem real em cada tipo de área. Verificamos os cálculos e
 os fluxos com testes automatizados e medimos a latência de cada etapa de
-uma análise. A quinta frente é a avaliação de usabilidade, com tarefas e
-questionário. A Seção~\ref{sec:avaliacao} traz o protocolo e o resultado de
-cada frente.
+uma análise. A quinta frente é a avaliação analítica da interface web, em
+que um modelo de usuário prevê o tempo de oito tarefas. A
+Seção~\ref{sec:avaliacao} traz o protocolo e o resultado de cada frente.
 
 % =========================================================================
 \section{Projeto do sistema}
@@ -918,8 +918,8 @@ plantio fica em zero num talhão que o algoritmo não contou.
 \label{sec:avaliacao}
 
 % Função: dizer o que a seção sustenta e fixar ambiente, dados e métricas.
-A avaliação sustenta quatro das cinco contribuições. A quinta aguarda os
-dados das sessões de usabilidade.
+A avaliação sustenta as cinco contribuições e termina com uma discussão e
+as limitações.
 
 \rotulo{Ambiente.} Executamos o sistema em contêineres numa única máquina,
 um computador portátil com processador Intel Core i5-13420H e 32~GB de
@@ -1286,81 +1286,68 @@ estado de cada análise enquanto o usuário espera. A medição cobre uma
 máquina, uma análise por vez e áreas de 1 a 10~ha, e a mediana do talhão
 variou de 1,2 a 1,7~s entre rodadas.
 
-\subsection{Avaliação de usabilidade}
+\subsection{Um modelo de usuário prevê até 15~s por tarefa}
 \label{sec:res-usabilidade}
-% Quando houver dados, troque o título por uma afirmação, por exemplo:
-% "Os participantes concluem N das seis tarefas sem ajuda".
-% O texto abaixo descreve o protocolo. Depois das sessões, reescreva no
-% passado e conte o que de fato ocorreu.
 
-% Função: quem participa e em que condições.
-O protocolo prevê de cinco a oito participantes, em sessões individuais de
-cerca de 25 minutos. Participa quem é maior de idade e ficou fora do
-desenvolvimento. O participante também vê a plataforma pela primeira vez,
-pois a primeira tarefa depende da primeira impressão do resumo. Todas as
-sessões usam a mesma máquina e o mesmo navegador. Antes de cada sessão, um
-comando apaga as áreas e as análises e recria as seis áreas de
-demonstração, e assim todo participante encontra a plataforma no mesmo
-estado. \pendente{número de participantes, perfil, período das sessões e
-quem moderou}
-
-% Função: a ordem da sessão e o que o moderador pode fazer.
-Cada sessão segue a mesma ordem: termo de consentimento, três perguntas de
-perfil, um texto padrão de contextualização, seis tarefas, o questionário e
-três perguntas abertas. O moderador lê o enunciado de cada tarefa e mede o
-tempo do fim da leitura até o participante dizer que terminou ou que
-desiste. O participante pensa em voz alta. O moderador pode reler o
-enunciado, mas não aponta a tela nem explica um indicador. Uma tarefa que
-recebe dica conta como não concluída sem ajuda. Depois das tarefas, o
-participante responde em papel, sem o moderador ver, à versão brasileira do
-SUS~\cite{lourenco2022}.
-
-% Função: as seis tarefas.
-As três primeiras tarefas pedem consulta e ajuste: identificar no resumo o
-talhão que exige atenção (T1), encontrar a madeira estimada e as falhas de
-plantio de um talhão (T2) e alterar a densidade planejada de um talhão
-(T3). As três últimas percorrem o cadastro e o histórico: importar um
-talhão por planilha e pedir uma análise (T4), localizar a análise mais
-antiga de um talhão (T5) e excluir o talhão importado (T6). A
-Tabela~\ref{tab:usabilidade} resume o desempenho por tarefa.
-
-% Função: o que o protocolo mede e como lê o que mede.
-As métricas do protocolo seguem as três dimensões da ISO
-9241-11~\cite{iso9241}. A conclusão sem ajuda mede a eficácia, o tempo e os
-erros observados medem a eficiência, e a pontuação do SUS mede a
-satisfação. Um problema observado em dois participantes ou mais entra no
-texto como achado, e o de um só participante, como observação. A
-interpretação da pontuação segue a Seção~\ref{sec:fund-usabilidade}.
+% Função: o método da avaliação analítica e como as ações foram contadas.
+Avaliamos a interface web pelo KLM (Seção~\ref{sec:fund-usabilidade}), sem
+participantes. Definimos oito tarefas, três de cada tipo de área e duas
+comuns aos dois. Um roteiro executa cada tarefa no navegador, com cliques e
+teclas reais, numa tela de 1.366 por 768 pixels e a partir do resumo. Ele
+conta as ações, anota quando o alvo está fora da tela e mede a espera pelo
+sistema. Codificamos cada clique num comando como preparação mental,
+apontar e apertar o botão. A troca de um valor soma a ida da mão ao
+teclado, as teclas e a volta ao mouse.
 
 \begin{table}[!t]
-  \caption{Desempenho dos participantes por tarefa}
+  \caption{Ações e tempo previsto pelo KLM em oito tarefas}
   \label{tab:usabilidade}
   \centering
   \footnotesize
-  \begin{tabular}{@{}lrr@{}}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\columnwidth}rrrr@{}}
     \toprule
-    Tarefa & Concluíram sem ajuda & Tempo mediano (s) \\
+    Tarefa & Cliques & Teclas & Espera (s) & Tempo (s) \\
     \midrule
-    T1 Talhão em atenção    & \vazio & \vazio \\
-    T2 Madeira e falhas     & \vazio & \vazio \\
-    T3 Densidade planejada  & \vazio & \vazio \\
-    T4 Importar e analisar  & \vazio & \vazio \\
-    T5 Análise mais antiga  & \vazio & \vazio \\
-    T6 Excluir o talhão     & \vazio & \vazio \\
+    \multicolumn{5}{@{}l}{\emph{Talhão}} \\
+    Ver qual exige atenção e o que fazer & 0 & 0 & & 0 \\
+    Mudar a densidade planejada$^\dagger$ & 4 & 6 & & 13,1 \\
+    Pedir uma leitura e ver o resultado & 2 & 0 & 1,5 & 6,8 \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Reservatório}} \\
+    Ver qual está crítico e o que fazer & 1 & 0 & & 2,7 \\
+    Mudar o consumo diário$^\dagger$ & 5 & 4 & & 15,2 \\
+    Pedir uma leitura e ver o resultado$^\dagger$ & 3 & 0 & 1,3 & 9,2 \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Os dois tipos}} \\
+    Cadastrar uma área por planilha & 6 & 0 & & 12,1 \\
+    Achar no histórico a análise mais antiga de uma área & 3 & 0 & & 6,6 \\
     \bottomrule
   \end{tabular}
   \\[2pt]
-  \scriptsize \vazio{} a preencher com os dados das sessões de avaliação.
+  \scriptsize $^\dagger$ Pede rolagem da tela, que o modelo não conta.
 \end{table}
 
-\pendente{pontuação SUS média, desvio padrão, mínima e máxima; comparação
-com a referência de 68 pontos~\cite{sauro2011} e com as faixas de Bangor,
-Kortum e Miller~\cite{bangor2008,bangor2009}; principais problemas
-observados, com o número de participantes em que cada um apareceu;
-correções feitas a partir deles}
+% Função: o que a tabela mostra, nos dois tipos de área.
+A Tabela~\ref{tab:usabilidade} traz o resultado. As duas tarefas de
+consulta custam zero e um clique: o talhão em atenção e a ação recomendada
+estão na primeira tela, e o reservatório crítico, na aba ao lado. As
+tarefas de reservatório custam um clique a mais que as de talhão, o da aba,
+porque o resumo abre na aba dos talhões. Mudar uma configuração leva de 13
+a 15~s no modelo. Pedir uma leitura leva de 7 a 9~s, dos quais 1,3 a 1,5~s
+são espera pela análise. O cadastro por planilha pede seis cliques, três
+deles para escolher o arquivo.
 
-\rotulo{Síntese.} \pendente{uma ou duas frases: o que as sessões permitem
-afirmar e o que mudou na plataforma por causa delas}
+% Função: o que o modelo não conta.
+Três das oito tarefas pedem rolagem, que o modelo não tem como operador. Nas
+duas de configuração, o botão das configurações fica no fim da seção da
+área. Na leitura do reservatório, a tabela da aba fica abaixo dos alertas.
+O tempo previsto dessas três tarefas é um piso.
+
+\rotulo{Síntese.} Um usuário treinado chega à informação que pede ação com
+um clique ou nenhum e conclui as demais tarefas em até 15~s no modelo. O
+modelo cobre a eficiência de quem já conhece o caminho. O teste com pessoas
+de fora do desenvolvimento fica como trabalho futuro, com o protocolo de
+seis tarefas e o questionário~\cite{lourenco2022} já preparados.
 
 \subsection{Cada algoritmo exigiu mais do que o contrato descreve}
 \label{sec:discussao}
@@ -1456,11 +1443,10 @@ alertas rodaram só sobre séries geradas, que não descrevem uma propriedade
 real. Não medimos o custo de um terceiro tipo de área, só enumeramos o que
 ele pede. Não comparamos o Talhão Vista com outra plataforma. Os requisitos
 vieram do orientador, sem um usuário do domínio, e nenhum especialista
-calibrou os limiares. A projeção é uma extrapolação linear. As seis tarefas
-do protocolo de usabilidade usam talhões, e a aba dos reservatórios fica
-fora das sessões. \pendente{limites da avaliação de usabilidade: tamanho e
-forma de escolha da amostra, moderação pelo próprio autor, tempo de tarefa
-alongado pelo pensar em voz alta}
+calibrou os limiares. A projeção é uma extrapolação linear. Nenhuma pessoa
+de fora do desenvolvimento usou a plataforma. O modelo de usuário prevê o
+tempo de quem conhece o caminho e trabalha sem erro, com uma única medição
+da espera em cada leitura. A satisfação fica fora do modelo.
 
 % =========================================================================
 \section{Conclusão}
@@ -1478,13 +1464,15 @@ código da plataforma. Da leitura mensal, a plataforma calcula a comparação
 com o mês anterior, a projeção de três meses, indicadores com limiares e
 alertas com a ação recomendada, para talhões e para reservatórios.
 
-% Função: o limite que a avaliação revelou e o que a usabilidade mostrou.
+% Função: o limite que a avaliação revelou e o que o modelo de usuário mostrou.
 O alcance do contrato tem um limite. A plataforma recebe até o histórico
 um algoritmo que cumpra o contrato e dispense parâmetros, e o
-acompanhamento mensal depende de um tipo de área, que hoje são dois. As integrações mostraram ainda que o contrato descreve menos
-do que os algoritmos exigem: os parâmetros do pedido viajam sem descrição,
-e o resultado não separa uma medida de uma referência. \pendente{uma ou
-duas frases com a conclusão da avaliação de usabilidade}
+acompanhamento mensal depende de um tipo de área, que hoje são dois. As
+integrações mostraram ainda que o contrato descreve menos do que os
+algoritmos exigem: os parâmetros do pedido viajam sem descrição, e o
+resultado não separa uma medida de uma referência. Na interface web, o
+modelo de usuário prevê zero ou um clique para chegar ao que pede ação e
+até 15~s para as demais tarefas.
 
 % Função: o que vem depois, em ordem de prioridade.
 Os trabalhos futuros decorrem dos limites encontrados. O mais urgente é
@@ -1492,9 +1480,10 @@ levar ao adaptador a medida da área, o contorno e o tamanho do pixel das
 imagens que o usuário envia, para o envio de imagem funcionar com os
 algoritmos. Em seguida, o contrato deve descrever os parâmetros do pedido e
 ganhar o campo que separa a medida da referência. Com esse campo, o
-servidor retira a referência da série mensal e a marca no resumo. Um
-terceiro tipo de área, com indicadores próprios, mediria o custo que este
-trabalho só enumerou. A plataforma precisa também de uma fonte de imagem
+servidor retira a referência da série mensal e a marca no resumo. O teste
+com pessoas de fora do desenvolvimento vem a seguir, e um terceiro tipo de
+área, com indicadores próprios, mediria o custo que este trabalho só
+enumerou. A plataforma precisa também de uma fonte de imagem
 com data conhecida e de avisar o usuário de que o contorno do reservatório
 deve seguir a borda. Restam unificar os limiares da autonomia e dos meses
 até esvaziar, calibrá-los com um profissional da área e controlar o acesso

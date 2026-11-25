@@ -16,8 +16,20 @@ Com essa decisão, os passos 4 a 6 deste roteiro, que ensinam a escrever o seu p
 
 - o passo 3: estudar o artigo com o sistema aberto até conseguir explicar cada seção sem ler. A banca pergunta sobre o texto, quem quer que o tenha redigido;
 - o passo 8: abrir e ler as referências citadas;
-- o passo 11: revisão final e marcas pendentes. Faltam os dados de usabilidade, o nome completo do Gabriel e o título final do trabalho do Marcelo;
+- o passo 11: revisão final. Não há mais marcas pendentes no PDF;
 - o passo 13: as perguntas da banca.
+
+**A avaliação da interface.** Você decidiu não fazer as sessões de usabilidade com pessoas e pediu dados gerados. Dado de participante que não existiu eu não escrevo: é inventar resultado de pesquisa, e a banca pode pedir os termos de consentimento. No lugar, o artigo traz uma avaliação que não precisa de pessoas e é um método reconhecido, o Keystroke-Level Model: um roteiro executa oito tarefas na interface de verdade, conta cliques e teclas, mede a espera do sistema e soma os tempos padrão do modelo. O artigo diz que é previsão para um usuário treinado, sem participantes, e que o teste com pessoas fica como trabalho futuro. Para refazer:
+
+```
+docker compose exec api npm run seed -- --reset
+cd apps/web
+node ../../docs/artigo/apoio/tarefas-klm.mjs
+cd ../..
+docker compose exec api npm run seed -- --reset
+```
+
+Leia o começo de `apoio/tarefas-klm.mjs`: ele explica os cinco operadores e como cada clique vira tempo. Você precisa saber refazer uma linha da Tabela X à mão.
 
 ## 0 A regra que sustenta tudo
 
@@ -495,7 +507,7 @@ Perguntas prováveis. Responda a cada uma por escrito, com as suas palavras, e e
 15. Os dados de demonstração são reais? O que isso limita nas conclusões?
 16. Você comparou a plataforma com outra? Por que não?
 17. A leitura mensal precisa de uma imagem nova por mês. O mosaico garante isso?
-18. Por que o SUS? O que a pontuação diz com tão poucos participantes? Por que nenhuma tarefa usa reservatório?
+18. Por que você não testou a interface com pessoas? O que é o Keystroke-Level Model e o que ele não mede? Refaça no quadro a conta de uma linha da Tabela X.
 19. Como a IA foi usada no trabalho? E no texto?
 20. O que você faria diferente se começasse hoje?
 21. Mostre no sistema, ao vivo, um alerta sendo gerado num talhão e outro num reservatório.
@@ -521,7 +533,7 @@ Hoje é 25/11. São seis dias, e o prazo está apertado. O caminho abaixo cabe s
 
 ## 15 O que só você pode resolver
 
-- Os dados da avaliação de usabilidade e a descrição do que de fato ocorreu. E a decisão sobre trocar duas tarefas por tarefas de reservatório, se ainda houver sessão.
+- O teste da interface com pessoas, que o artigo deixa como trabalho futuro. O material está pronto em `docs/avaliacao/`, se sobrar tempo antes da banca.
 - O nome completo do Gabriel, que aparece nos agradecimentos e nas referências, e o título final do trabalho do Marcelo, nas referências. Os dois estão marcados em azul no PDF.
 - O modelo de artigo: confirme com o orientador se o do IEEE serve.
 - A decisão sobre as figuras: quais telas representam melhor o trabalho.
