@@ -10,19 +10,25 @@ export default function App() {
   const [selectedPlotId, setSelectedPlotId] = useState<string | null>(null);
   const [selectedAnalysisId, setSelectedAnalysisId] = useState<string | null>(null);
 
+  /** Toda troca de tela começa do topo: sem isso, quem sai de uma tela rolada chega à outra já rolada. */
+  const goTo = (next: View) => {
+    setView(next);
+    window.scrollTo({ top: 0 });
+  };
+
   const openPlot = (id: string) => {
     setSelectedPlotId(id);
-    setView("map");
+    goTo("map");
   };
 
   const openAnalysis = (id: string) => {
     setSelectedAnalysisId(id);
-    setView("analyses");
+    goTo("analyses");
   };
 
   return (
     <div className="shell">
-      <Sidebar view={view} onChange={setView} />
+      <Sidebar view={view} onChange={goTo} />
       <main className="content">
         {view === "dashboard" && <DashboardView onOpenPlot={openPlot} />}
         {view === "map" && <MapPlotsView selectedPlotId={selectedPlotId} onSelectPlot={setSelectedPlotId} onOpenAnalysis={openAnalysis} />}
