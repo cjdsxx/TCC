@@ -1,0 +1,7 @@
+estado: done, em 2.6 s; erro: None
+resumo: {"unit": "árvores", "error": 268, "value": 2249, "metric": "tree_count"}
+origem: contagem direta na imagem de 0,30 m/px · plantio medido 3,01 × 2,01 m
+avisos: []
+covas vazias localizadas: 135
+imagem com as marcações: sim
+análise de teste apagada

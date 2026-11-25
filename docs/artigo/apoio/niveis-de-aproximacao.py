@@ -1,9 +1,13 @@
-"""O serviço de imagens tem nível de aproximação acima de 18 no ponto da região de demonstração?"""
+"""O serviço de imagens tem nível de aproximação acima de 18 no centro do Talhão 12, o da Figura 4?
+
+Arquivos iguais em níveis diferentes (mesmo tamanho e mesmo md5) são o ladrilho que o serviço
+entrega quando não tem imagem naquele nível.
+"""
 import hashlib
 import math
 import urllib.request
 
-LAT, LNG = -17.794, -42.873
+LAT, LNG = -17.785, -42.835  # centro do Talhão 12 das áreas de demonstração
 URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
 
 for z in (17, 18, 19, 20, 21):

@@ -27,7 +27,7 @@
   <text class="menor" x="510" y="146" text-anchor="middle">áreas, captura, indicadores, alertas</text>
   <rect class="caixa" x="345" y="200" width="330" height="80" rx="6"/>
   <text class="titulo" x="510" y="232" text-anchor="middle">Trabalhador</text>
-  <text class="menor" x="510" y="256" text-anchor="middle">retira da fila e chama o adaptador</text>
+  <text class="menor" x="510" y="256" text-anchor="middle">rotina que retira da fila e chama o adaptador</text>
   <rect class="caixa" x="345" y="320" width="330" height="80" rx="6"/>
   <text class="titulo" x="510" y="352" text-anchor="middle">PostgreSQL + PostGIS</text>
   <text class="menor" x="510" y="376" text-anchor="middle">áreas, análises (fila e histórico)</text>
@@ -53,11 +53,11 @@
   <text class="rotulo" x="240" y="155">HTTP /api</text>
   <path class="linha" d="M675,115 L800,85"/>
   <text class="rotulo" x="705" y="80">HTTP</text>
-  <path class="linha" d="M510,170 L510,200"/>
+  <!-- A API e o trabalhador falam com o banco; a API não chama o trabalhador -->
+  <path class="linha" d="M345,130 L332,130 L332,360 L345,360"/>
   <path class="linha" d="M510,280 L510,320"/>
   <text class="rotulo" x="520" y="306">SQL</text>
   <path class="linha" d="M675,240 L825,245"/>
   <path class="linha" d="M675,255 L825,355"/>
-  <text class="rotulo" x="690" y="202">GET /health</text>
-  <text class="rotulo" x="690" y="218">POST /analyze</text>
+  <text class="rotulo" x="690" y="216">POST /analyze</text>
 </svg>

@@ -10,7 +10,7 @@ No passo 4 do roteiro você escreve o seu, em `docs/artigo/project_context.md`, 
 
 **Problema e quem é afetado.** Quem administra uma propriedade com talhões de eucalipto e reservatórios de irrigação recebe de um modelo um número isolado, que não diz se é preciso agir. Quem constrói o painel depende de modelos escritos por outras pessoas, em outros prazos.
 
-**O que o leitor guarda depois de 60 segundos.** O painel recebe todo modelo pela mesma forma de resultado e acompanha cada área por uma leitura mensal. O que é próprio de cada modelo fica no adaptador.
+**O que o leitor guarda depois de 60 segundos.** O painel recebe todo modelo pela mesma forma de resultado e acompanha cada área por uma leitura mensal. O funcionamento interno de cada modelo fica no adaptador.
 
 **Ideia central em poucas palavras.** Contrato de duas rotas e leitura mensal.
 
@@ -25,17 +25,17 @@ No passo 4 do roteiro você escreve o seu, em `docs/artigo/project_context.md`, 
 ## Contribuições, como afirmações com evidência
 
 ### C1 Integração (seção V-A)
-Ligamos ao painel o modelo de contagem de outro integrante do grupo com um adaptador de 190 linhas, dois campos opcionais novos no contrato e 47 linhas alteradas no painel. A fila e o fluxo de análise permaneceram iguais.
-- **Evidência:** commits `6749ef8` e `577c248`; `adapters/eucalyptus-marcelo/main.py`; `contracts/adapter.openapi.yaml`.
-- **Situação:** FORTE para um modelo. Não generalizar para "qualquer modelo".
+Ligamos ao painel o modelo de contagem de outro integrante do grupo com um adaptador de 190 linhas, dois campos opcionais novos no contrato e 47 linhas alteradas no painel. O caminho que uma análise percorre permaneceu igual, e uma contagem do modelo o percorreu inteiro.
+- **Evidência:** commits `6749ef8` e `577c248`; `adapters/eucalyptus-marcelo/main.py`; `contracts/adapter.openapi.yaml`; `apoio/caminho-completo-2026-11-24.txt`.
+- **Situação:** FORTE para um modelo, num tipo de análise que o painel já atendia. Não generalizar para "qualquer modelo" nem para um tipo novo de análise.
 
 ### C2 Limite do pixel (seção V-B)
-Num plantio sintético, o modelo conta com pixel de até 0,5 m e deixa de encontrar as linhas de plantio a partir de 0,6 m. Na imagem real que o painel captura, de 0,57 m por pixel, o modelo também não as encontra, e o adaptador devolve um número de referência.
-- **Evidência:** `apoio/experimento-pixel-2026-11-24.txt`; Figura 4; `apoio/niveis-de-aproximacao-2026-11-24.txt`.
-- **Situação:** FORTE no plantio sintético. Na imagem real, um talhão de 9,9 ha. O artigo não separa o efeito do pixel do efeito de a imagem ser real.
+Num plantio sintético, o modelo conta com pixel de até 0,5 m e deixa de encontrar as linhas de plantio com 0,6 m. Na imagem real que o painel captura, de 0,57 m por pixel, o modelo também não as encontra, e o adaptador devolve a referência.
+- **Evidência:** `apoio/experimento-pixel-2026-11-24.txt` (sete tamanhos de pixel, cinco sementes de ruído); `apoio/analise-real-talhao-12-2026-11-24.txt`; Figura 4; `apoio/niveis-de-aproximacao-2026-11-24.txt`.
+- **Situação:** FORTE no plantio sintético. Na imagem real, um talhão de 9,9 ha. O artigo não separa o efeito do pixel do efeito de a imagem ser real. Com 0,8 m, a regra do adaptador deixou passar contagens com erro de até 33,3%.
 
 ### C3 Verificação e custo (seções V-C e V-D)
-Os cálculos e os fluxos passam em 76 testes unitários e oito de ponta a ponta, e uma análise de talhão leva 1,2 s na mediana de dez medições.
+Os cálculos e os fluxos passam em 76 testes unitários e oito de ponta a ponta, e a análise de um talhão de 9,9 ha levou 1,2 s na mediana de dez medições.
 - **Evidência:** saída dos comandos de teste; `apoio/medicao-latencia-2026-11-17.json`.
 - **Situação:** FORTE, com ressalva. A latência do talhão foi medida no caso em que o adaptador devolve a referência, numa só máquina, uma análise por vez.
 
@@ -46,21 +46,22 @@ Os cálculos e os fluxos passam em 76 testes unitários e oito de ponta a ponta,
 ## Enquadramento
 
 - **Trabalhos mais próximos:**
-  1. Plataformas públicas de monitoramento por satélite (Global Surface Water Explorer, MapBiomas). Nelas a interface de consulta acompanha os mapas do próprio projeto. Aqui os modelos são de outras pessoas e chegam em prazos diferentes.
-  2. Padrão OGC API - Processes, que define uma interface web para oferecer tarefas computacionais como processos. O painel precisa de uma única operação por modelo e adota um contrato menor.
-  3. Sistemas de apoio à decisão na agricultura. A literatura lista fatores de adoção; o trabalho aplica um deles, a facilidade de uso, ao projeto da interface.
-- **Frase de posição:** o Talhão Vista separa o painel dos modelos por um contrato de duas rotas; em troca, não produz análise de imagem própria e depende da qualidade de cada modelo que recebe.
+  1. Plataformas públicas de monitoramento por satélite (Global Surface Water Explorer, MapBiomas). Nelas a tela de consulta acompanha os mapas do próprio projeto. Aqui os modelos são de outras pessoas e chegam em prazos diferentes.
+  2. Padrão OGC API - Processes, que define uma interface HTTP para oferecer tarefas computacionais como processos. O painel precisa de uma única operação por modelo e adota um contrato menor.
+  3. Sistemas de apoio à decisão na agricultura. A literatura lista fatores de adoção; o trabalho aplica um deles, a facilidade de uso, ao projeto da interface web.
+- **Frase de posição:** o Talhão Vista recebe os modelos por um contrato de duas rotas; em troca, não produz análise de imagem própria e depende da qualidade de cada modelo que recebe.
 - **O que o trabalho não faz:** não avalia a precisão dos modelos, não compara o painel com outro painel, não usa dados de uma propriedade real.
 
 ## Mapa de termos (um nome por conceito)
 
 | Termo | Significado | Não usar como sinônimo |
 |---|---|---|
-| Talhão Vista | o painel mais os adaptadores | plataforma, sistema |
-| painel | a interface web e o servidor juntos | dashboard |
-| interface web | o que o usuário vê; tem três telas | interface (sozinho, reservado para interface HTTP), front-end |
-| servidor | a API, o trabalhador e o banco de dados | back-end |
-| trabalhador | processo do servidor que executa as análises | worker |
+| painel, Talhão Vista | a interface web e o servidor juntos | dashboard, plataforma |
+| sistema | o painel mais os adaptadores | Talhão Vista |
+| interface web | o que o usuário vê; tem três telas | interface (sozinho), front-end |
+| interface HTTP | o que a OpenAPI e o padrão do OGC descrevem | interface (sozinho) |
+| servidor | a API, o banco de dados e o trabalhador | back-end |
+| trabalhador | rotina que executa as análises, no mesmo processo da API | worker, processo |
 | adaptador | serviço que traduz um modelo para o contrato | conector, módulo, wrapper |
 | simulador | adaptador que segue o contrato sem ter um modelo | stub, mock |
 | contrato | as duas rotas e a forma do resultado | API, protocolo |
@@ -74,12 +75,15 @@ Os cálculos e os fluxos passam em 76 testes unitários e oito de ponta a ponta,
 | aviso | texto que o adaptador devolve sobre o resultado | alerta |
 | referência | densidade planejada vezes a área, devolvida no lugar da contagem | estimativa |
 | tamanho do pixel | metros por pixel da imagem | resolução, escala |
+| imagem real | a imagem de satélite gratuita que o painel captura | imagem gratuita |
+| ladrilho | cada pedaço quadrado do mosaico do serviço de imagens | bloco |
+| bloco | parte da arquitetura: interface web, servidor, adaptadores | ladrilho |
 | plantio sintético | imagem gerada pelo pacote do modelo, com número de árvores conhecido | plantio simulado |
 | séries de demonstração geradas | os dados das áreas de demonstração | dados simulados |
-| falha de plantio | cova vazia no talhão | falha (para análise, usar erro) |
+| falha de plantio, cova vazia | posição de plantio sem árvore | falha (para análise, usar erro) |
 | resumo | a primeira tela, que a interface web chama de Painel | painel (como tela) |
 
-Contagens fixas: duas rotas; três blocos e dois serviços externos; quatro ciclos; dez indicadores, cinco com limiar; três telas; seis tarefas de usabilidade.
+Contagens fixas: duas rotas; três blocos e dois serviços externos; quatro ciclos; dez indicadores, cinco com limiar, quatro que geram alerta; três telas; seis tarefas de usabilidade; sete tamanhos de pixel com cinco sementes cada.
 
 ## Arquitetura das seções
 
@@ -90,7 +94,7 @@ Contagens fixas: duas rotas; três blocos e dois serviços externos; quatro cicl
 | III Método | 0,5 | Quatro ciclos; uma frente de avaliação por contribuição | Tabela I |
 | IV Projeto do sistema | 2,5 | Duas rotas, uma fila, leitura mensal, interpretação junto do número, referência marcada | Figuras 2 e 3, Tabela II |
 | V Avaliação | 3 | C1 a C4, uma subseção por afirmação, cada uma com síntese | Figura 4, Tabelas III a V |
-| VI Conclusão | 0,5 | Retoma os dois conceitos, o limite do pixel e três trabalhos futuros | nenhuma |
+| VI Conclusão | 0,5 | Retoma os dois conceitos, o limite do pixel e os trabalhos futuros | nenhuma |
 
 ## Decisões fechadas
 
@@ -108,14 +112,20 @@ Contagens fixas: duas rotas; três blocos e dois serviços externos; quatro cicl
 2. O curso aceita o modelo do IEEE e a primeira pessoa do plural?
 3. Como citar o trabalho do colega.
 4. Regra do curso para a declaração de uso de IA.
-5. Os termos de uso do serviço de imagens permitem baixar e analisar os blocos do mosaico por programa? O artigo diz só que o serviço exige atribuição e restringe o uso comercial.
+5. Os termos de uso do serviço de imagens permitem baixar e analisar os ladrilhos do mosaico por programa? O artigo diz só que o serviço exige atribuição e restringe o uso comercial.
 
 ## Defeitos do sistema que o artigo declara como limitação
 
-1. O resumo não distingue a referência de uma contagem. A leitura mensal e os indicadores usam a referência, e o indicador de falhas de plantio fica em zero num talhão que o modelo não contou. A tela de detalhe chama o número de "Árvores contadas".
-2. Autonomia e meses até esvaziar medem o mesmo fato com limiares que não coincidem: 25 dias é atenção na primeira e crítico na segunda. O painel emite só o alerta de meses.
-3. O contrato não descreve os parâmetros do pedido.
-4. O painel não obtém a data da imagem do mosaico.
+Todos foram conferidos no código ou com o sistema no ar em 24/11/2026.
+
+1. O resumo não distingue a referência de uma contagem. A leitura mensal e os indicadores usam a referência, e o indicador de falhas de plantio fica em zero num talhão que o modelo não contou. O detalhe da análise chama o número de "Árvores contadas".
+2. A imagem que o usuário envia para um talhão ("Enviar imagem do mês") termina em erro: chega ao adaptador sem a área, sem o contorno e sem o tamanho do pixel, e o adaptador do modelo de contagem responde "Sem a área do talhão não há o que contar".
+3. Acima do limite de pixel do modelo, a regra do adaptador só devolve a referência se a confiança ficar abaixo do mínimo. Com 0,8 m, a confiança passou do mínimo em três de cinco execuções, e saíram contagens com erro de 7,1% a 33,3%.
+4. Autonomia e meses até esvaziar medem o mesmo fato com limiares que não coincidem: 25 dias é atenção na primeira e crítico na segunda. O painel emite só o alerta de meses.
+5. O contrato não descreve os parâmetros do pedido.
+6. O painel não obtém a data da imagem do mosaico.
+
+Fora do artigo, mas importante para as sessões de usabilidade: `docs/avaliacao/02-roteiro-tarefas.md` manda clicar em "Analisar pela imagem de satélite", botão que hoje se chama "Nova leitura", e a tarefa 1 espera "falhas em 19%" quando o painel mostra 20,7% e dois alertas.
 
 ## De onde vem cada número
 
@@ -123,12 +133,13 @@ Contagens fixas: duas rotas; três blocos e dois serviços externos; quatro cicl
 |---|---|---|---|
 | Testes unitários | 76 (47 no servidor, 29 na interface web) | comandos de teste do passo 3 do roteiro | saída do comando |
 | Testes de ponta a ponta | 8 | `npx playwright test` em `apps/web` | saída do comando |
-| Latência por etapa e até o cliente | Tabela IV | `docker compose exec -e BENCH_RUNS=10 api npm run bench` | `apoio/medicao-latencia-2026-11-17.json` |
+| Latência por etapa e até o resultado | Tabela IV | `docker compose exec -e BENCH_RUNS=10 api npm run bench` | `apoio/medicao-latencia-2026-11-17.json` |
 | Linhas do adaptador | 190 | `wc -l adapters/eucalyptus-marcelo/main.py` | o próprio arquivo |
-| Linhas alteradas no painel e no contrato | 47 em seis arquivos; 10 | `git show --numstat 6749ef8 577c248 -- apps contracts` | histórico do Git |
-| Plantio sintético e contagem por tamanho de pixel | Tabela III | comando do passo 3 do roteiro, com `apoio/experimento-pixel.py` | `apoio/experimento-pixel-2026-11-24.txt` |
-| Níveis de aproximação do serviço de imagens | nível 18 com 0,57 m; 19 a 21 sem imagem | `python apoio/niveis-de-aproximacao.py` | `apoio/niveis-de-aproximacao-2026-11-24.txt` |
-| Confiança e referência na imagem real | 0,06; 16.579 árvores; 9,9 ha | detalhe de uma análise de talhão no painel | Figura 4 |
+| Linhas alteradas na integração | 47 em seis arquivos do painel; 10 no contrato; 13 no arquivo dos contêineres | `git show --numstat 6749ef8 577c248 -- apps contracts docker-compose.yml` | histórico do Git |
+| Plantio sintético e contagem por tamanho de pixel | Tabela III | sétimo comando do passo 3 do roteiro, com `apoio/experimento-pixel.py` | `apoio/experimento-pixel-2026-11-24.txt` |
+| Contagem pelo caminho completo | 2.249 de 2.280; 135 covas vazias; 2,6 s | `python docs/artigo/apoio/caminho-completo.py` | `apoio/caminho-completo-2026-11-24.txt` e `apoio/caminho-completo-marcacoes.png` |
+| Níveis de aproximação do serviço de imagens | nível 18 com 0,57 m; 19 a 21 com o mesmo arquivo de 2.521 bytes | `python docs/artigo/apoio/niveis-de-aproximacao.py` | `apoio/niveis-de-aproximacao-2026-11-24.txt` |
+| Confiança e referência na imagem real | 0,06; 16.579 árvores; 9,9 ha | botão "Nova leitura" no Talhão 12 | `apoio/analise-real-talhao-12-2026-11-24.txt` e Figura 4 |
 | Limite de pixel e mínimo de confiança do modelo | 0,5 m; 0,15 | aviso mostrado no detalhe da análise | Figura 4 |
 | Indicadores | dez, cinco com limiar | `apps/api/src/insights.ts` | o próprio arquivo |
 | Árvores do Talhão 7 e texto do alerta | 18.415; "perdeu 3% das árvores desde out." | resumo do painel com as séries de demonstração | `GET /api/plots/:id/insights` |

@@ -1,0 +1,9 @@
+Análise pedida em 24/11/2026 para o Talhão 12 (9,9 ha), pelo mesmo caminho do botão "Nova leitura":
+POST /api/plots/<id do Talhão 12>/analyses com {"type": "eucalyptus_count"}. A análise foi apagada depois da leitura.
+
+estado: done | erro: None
+resumo: {"unit": "árvores", "error": 4145, "value": 16579, "metric": "tree_count"}
+origem: densidade de plantio de referência
+aviso: A imagem não tem resolução para contar árvore por árvore: com 0,57 m por pixel as copas não se separam e as linhas de plantio não foram encontradas (confiança 0,06; mínimo 0,15). O modelo precisa de imagem com 0,5 m por pixel ou menos.
+aviso: O número mostrado é a densidade planejada × área, não uma contagem.
+marcações: não | detecções: 0

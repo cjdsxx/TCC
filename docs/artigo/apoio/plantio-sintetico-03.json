@@ -1,0 +1,1 @@
+{"areaHa": 1.44, "expectedTreesPerHa": 1667, "metersPerPixel": 0.3, "width": 440, "height": 440, "bbox": {"west": 0, "east": 440, "north": 0, "south": -440}, "polygon": [[20.0, -20.0], [420.0, -20.0], [420.0, -420.0], [20.0, -420.0], [20.0, -20.0]]}

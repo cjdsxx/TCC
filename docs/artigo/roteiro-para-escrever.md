@@ -71,10 +71,11 @@ docker compose exec -e BENCH_RUNS=10 api npm run bench
 docker compose exec api npm run seed -- --reset
 docker compose run --rm --no-deps adapter-eucalyptus python test_adapter.py
 MSYS_NO_PATHCONV=1 docker compose run --rm --no-deps -v "$(pwd -W)/docs/artigo/apoio:/exp" adapter-eucalyptus python /exp/experimento-pixel.py
-git show --numstat 6749ef8 577c248 -- apps contracts
+python docs/artigo/apoio/caminho-completo.py
+git show --numstat 6749ef8 577c248 -- apps contracts docker-compose.yml
 ```
 
-Os três primeiros comandos dão o número de testes. O quarto dá a Tabela IV e grava um arquivo em `apps/api/bench/`. O quinto limpa as análises que a medição criou. O sexto confere o adaptador. O sétimo dá a Tabela III, com o mesmo plantio sintético em sete tamanhos de pixel. O oitavo mostra o que a integração do modelo do colega alterou no painel e no contrato, que é a evidência da seção V-A. Os comandos são para o Git Bash, a partir da raiz do repositório.
+Os três primeiros comandos dão o número de testes. O quarto dá a Tabela IV e grava um arquivo em `apps/api/bench/`. O quinto limpa as análises que a medição criou. O sexto confere o adaptador. O sétimo dá a Tabela III, com o mesmo plantio sintético em sete tamanhos de pixel e cinco sementes de ruído, e grava o plantio de 0,3 m em `apoio/`. O oitavo envia esse plantio ao painel pelo caminho completo e apaga a análise no fim. O nono mostra o que a integração do modelo do colega alterou no painel e no contrato. O oitavo e o nono são a evidência da seção V-A. Os comandos são para o Git Bash, a partir da raiz do repositório.
 
 **Leia cinco arquivos do código.** Você não precisa decorar, precisa saber o que cada um faz.
 
@@ -147,8 +148,9 @@ Junte os dados da avaliação de usabilidade. Preencha `docs/avaliacao/sus-respo
 python docs/avaliacao/calcular_sus.py docs/avaliacao/sus-respostas.csv
 ```
 
-Dois avisos sobre a avaliação.
+Três avisos sobre a avaliação.
 
+- O roteiro das sessões está desatualizado. O arquivo `docs/avaliacao/02-roteiro-tarefas.md` manda clicar em "Analisar pela imagem de satélite", e o botão hoje se chama "Nova leitura". A tarefa 1 espera "falhas em 19%", e o painel mostra 20,7% e dois alertas. Se ainda houver sessão a fazer, corrija o roteiro antes. Se as sessões já ocorreram com ele assim, conte isso no artigo.
 - A seção V-E do artigo-modelo descreve a avaliação como está no protocolo. Escreva o que de fato aconteceu: quantas pessoas, quem eram, quais tarefas, o que saiu diferente do planejado.
 - Os campos em vermelho no artigo-modelo, marcados com [PENDENTE] ou [?], estão vazios porque eu não tenho os seus dados. Nunca preencha uma tabela com número que não foi medido. Se a avaliação não aconteceu, o artigo precisa dizer isso, e a quarta contribuição sai da lista.
 
@@ -229,9 +231,10 @@ Cada número do seu artigo precisa ter origem que você saiba mostrar. Preencha,
 | Quantidade de testes | Saída dos comandos de teste do passo 3 |
 | Latências da Tabela IV | Arquivo gerado em `apps/api/bench/`. O do modelo está em `apoio/medicao-latencia-2026-11-17.json` |
 | Contagem por tamanho de pixel, Tabela III | Saída do sétimo comando do passo 3. A do modelo está em `apoio/experimento-pixel-2026-11-24.txt` |
+| Contagem pelo caminho completo | Saída do oitavo comando do passo 3 |
 | Confiança e referência na imagem real | Aviso mostrado no detalhe de uma análise de talhão |
 | Linhas do adaptador | `wc -l adapters/eucalyptus-marcelo/main.py` |
-| Linhas alteradas na integração | Saída do oitavo comando do passo 3 |
+| Linhas alteradas na integração | Saída do nono comando do passo 3 |
 | Pontuação SUS e desempenho por tarefa | Saída do cálculo do passo 4 |
 | Área de eucalipto e produtividade | Página da IBÁ citada nas referências |
 
@@ -284,15 +287,18 @@ Essa conferência melhora a clareza do texto. Ela não muda quem escreveu, e pas
 
 Diga a cada leitor o que você quer saber. "A introdução deixa claro qual é o problema?" rende mais que "o que achou?".
 
-Esta etapa não é enfeite. No artigo-modelo, um revisor independente conferiu o texto contra o código e o histórico do Git e achou erros de fato que eu tinha escrito, e que soavam bem:
+Esta etapa não é enfeite. No artigo-modelo, dois revisores independentes conferiram o texto contra o código e o histórico do Git e acharam erros de fato que eu tinha escrito, e que soavam bem:
 
 - o texto dizia que o modelo do colega entrou "com a troca de um endereço". O histórico mostra 47 linhas alteradas no painel e 10 no contrato;
 - o texto dizia "seis indicadores". O servidor calcula dez, cinco com limiar;
 - a Tabela II trazia a fórmula errada da variação mensal;
+- o texto dizia que a tela só oferece o botão "Nova leitura". A interface web também tem o envio de imagem, e dois dos oito testes de ponta a ponta cobrem esse envio;
 - o texto comparava um plantio sintético de 0,3 m por pixel com a imagem real de 0,57 m e concluía que o pixel era a causa. Mudavam duas coisas ao mesmo tempo. O experimento da Tabela III nasceu dessa crítica;
 - a latência do talhão foi medida num caso em que o modelo não conta, e o texto não dizia.
 
-A lição vale para o seu texto: peça ao revisor, humano ou não, que confira os fatos na fonte, e não só o estilo.
+A conferência também achou defeitos do próprio sistema, que estão listados em `apoio/contexto-do-modelo.md`. Um deles só apareceu quando repeti o experimento com cinco sementes de ruído: com pixel de 0,8 m, o adaptador deixa passar contagens com erro de até 33%.
+
+A lição vale para o seu texto: peça ao revisor, humano ou não, que confira os fatos na fonte, e não só o estilo. E repita cada medição mais de uma vez antes de escrever o que ela mostra.
 
 **Compressão.** Para cada parágrafo, pergunte: ele serve a uma das contribuições? Se não serve, saia com ele. Apague explicações que a banca já conhece. Não encha o texto para chegar ao limite de páginas.
 
@@ -379,10 +385,12 @@ Perguntas prováveis. Responda a cada uma por escrito, com as suas palavras, e e
 11. Como você sabe que o limite é o tamanho do pixel, e não o fato de a imagem ser real?
 12. O resumo mostra zero falhas de plantio num talhão que o modelo não contou. Por quê? O que falta corrigir?
 13. A leitura mensal precisa de uma imagem nova por mês. O mosaico garante isso?
-14. Por que o SUS? O que a pontuação diz com tão poucos participantes?
-15. Como a IA foi usada no trabalho? E no texto?
-16. O que você faria diferente se começasse hoje?
-17. Mostre no sistema, ao vivo, um alerta sendo gerado.
+14. O que acontece quando o usuário envia a imagem do mês de um talhão?
+15. Com pixel de 0,8 m o adaptador devolveu contagens com erro de até 33%. A regra dele está certa?
+16. Por que o SUS? O que a pontuação diz com tão poucos participantes?
+17. Como a IA foi usada no trabalho? E no texto?
+18. O que você faria diferente se começasse hoje?
+19. Mostre no sistema, ao vivo, um alerta sendo gerado.
 
 ## 14 Cronograma até a entrega em 1º de dezembro
 
@@ -405,4 +413,4 @@ Hoje é 24/11. São sete dias, e o prazo está apertado. O caminho abaixo cabe s
 - O modelo de artigo e a regra de IA do curso.
 - A forma de citar o trabalho do colega.
 - A decisão sobre as figuras: quais telas representam melhor o trabalho.
-- A decisão sobre os defeitos do sistema que o artigo-modelo declara como limitação, listados em `apoio/contexto-do-modelo.md`. O principal: o resumo trata o número de referência como contagem. Você pode corrigir o sistema antes da banca, e então o artigo descreve o sistema corrigido, ou manter a limitação escrita.
+- A decisão sobre os seis defeitos do sistema que o artigo-modelo declara como limitação, listados em `apoio/contexto-do-modelo.md`. Os três que uma banca nota primeiro: o resumo trata o número de referência como contagem, o envio da imagem do mês de um talhão termina em erro, e o adaptador deixa passar contagens ruins com pixel de 0,8 m. Você pode corrigir o sistema antes da banca, e então o artigo descreve o sistema corrigido, ou manter a limitação escrita.

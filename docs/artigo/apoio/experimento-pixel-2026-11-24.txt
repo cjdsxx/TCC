@@ -1,12 +1,43 @@
 plantio sintético: 120 x 120 m, 2403 covas, 2280 árvores vivas
-pixel 0.30 m: contagem, valor 2249, diferença 1.4%, fonte: contagem direta na imagem de 0,30 m/px · plantio medido 3,01 × 2,01 m
-pixel 0.40 m: contagem, valor 2218, diferença 2.7%, fonte: contagem direta na imagem de 0,40 m/px · plantio medido 3,00 × 2,00 m
-pixel 0.50 m: contagem, valor 2223, diferença 2.5%, fonte: contagem direta na imagem de 0,50 m/px · plantio medido 3,00 × 2,12 m
-pixel 0.60 m: referência, valor 2400, diferença 5.3%, fonte: densidade de plantio de referência
-   motivo: A imagem não tem resolução para contar árvore por árvore: com 0,60 m por pixel as copas não se separam e as linhas de plantio não foram encontradas (confiança 0,06; mínimo 0,15). O modelo precisa de imagem com 0,5 m por pixel ou menos.
-pixel 0.70 m: referência, valor 2400, diferença 5.3%, fonte: densidade de plantio de referência
-   motivo: A imagem não tem resolução para contar árvore por árvore: com 0,70 m por pixel as copas não se separam e as linhas de plantio não foram encontradas (confiança 0,00; mínimo 0,15). O modelo precisa de imagem com 0,5 m por pixel ou menos.
-pixel 0.80 m: referência, valor 2400, diferença 5.3%, fonte: densidade de plantio de referência
-   motivo: A imagem não tem resolução para contar árvore por árvore: com 0,80 m por pixel as copas não se separam e as linhas de plantio não foram encontradas (confiança 0,14; mínimo 0,15). O modelo precisa de imagem com 0,5 m por pixel ou menos.
-pixel 1.00 m: referência, valor 2400, diferença 5.3%, fonte: densidade de plantio de referência
-   motivo: A imagem não tem resolução para contar árvore por árvore: com 1,00 m por pixel as copas não se separam e as linhas de plantio não foram encontradas (confiança 0,01; mínimo 0,15). O modelo precisa de imagem com 0,5 m por pixel ou menos.
+pixel 0.3 m, semente 7: contagem, valor 2249, diferença 1.4%
+pixel 0.3 m, semente 11: contagem, valor 2255, diferença 1.1%
+pixel 0.3 m, semente 13: contagem, valor 2253, diferença 1.2%
+pixel 0.3 m, semente 17: contagem, valor 2252, diferença 1.2%
+pixel 0.3 m, semente 19: contagem, valor 2249, diferença 1.4%
+resumo 0.3 m: contagem; diferença de 1.1% a 1.4%
+pixel 0.4 m, semente 7: contagem, valor 2218, diferença 2.7%
+pixel 0.4 m, semente 11: contagem, valor 2224, diferença 2.5%
+pixel 0.4 m, semente 13: contagem, valor 2219, diferença 2.7%
+pixel 0.4 m, semente 17: contagem, valor 2216, diferença 2.8%
+pixel 0.4 m, semente 19: contagem, valor 2221, diferença 2.6%
+resumo 0.4 m: contagem; diferença de 2.5% a 2.8%
+pixel 0.5 m, semente 7: contagem, valor 2223, diferença 2.5%
+pixel 0.5 m, semente 11: contagem, valor 2199, diferença 3.6%
+pixel 0.5 m, semente 13: contagem, valor 2243, diferença 1.6%
+pixel 0.5 m, semente 17: contagem, valor 2216, diferença 2.8%
+pixel 0.5 m, semente 19: contagem, valor 2231, diferença 2.1%
+resumo 0.5 m: contagem; diferença de 1.6% a 3.6%
+pixel 0.6 m, semente 7: referência, valor 2400, confiança 0,06
+pixel 0.6 m, semente 11: referência, valor 2400, confiança 0,06
+pixel 0.6 m, semente 13: referência, valor 2400, confiança 0,03
+pixel 0.6 m, semente 17: referência, valor 2400, confiança 0,07
+pixel 0.6 m, semente 19: referência, valor 2400, confiança 0,04
+resumo 0.6 m: referência; confiança de 0.03 a 0.07
+pixel 0.7 m, semente 7: referência, valor 2400, confiança 0,00
+pixel 0.7 m, semente 11: referência, valor 2400, confiança 0,01
+pixel 0.7 m, semente 13: referência, valor 2400, confiança 0,03
+pixel 0.7 m, semente 17: referência, valor 2400, confiança 0,01
+pixel 0.7 m, semente 19: referência, valor 2400, confiança 0,02
+resumo 0.7 m: referência; confiança de 0.00 a 0.03
+pixel 0.8 m, semente 7: referência, valor 2400, confiança 0,14
+pixel 0.8 m, semente 11: contagem, valor 2119, diferença 7.1%
+pixel 0.8 m, semente 13: referência, valor 2400, confiança 0,13
+pixel 0.8 m, semente 17: contagem, valor 2110, diferença 7.5%
+pixel 0.8 m, semente 19: contagem, valor 3039, diferença 33.3%
+resumo 0.8 m: contagem e referência; diferença de 7.1% a 33.3%; confiança de 0.13 a 0.14
+pixel 1.0 m, semente 7: referência, valor 2400, confiança 0,01
+pixel 1.0 m, semente 11: referência, valor 2400, confiança 0,02
+pixel 1.0 m, semente 13: referência, valor 2400, confiança 0,03
+pixel 1.0 m, semente 17: referência, valor 2400, confiança 0,01
+pixel 1.0 m, semente 19: referência, valor 2400, confiança 0,02
+resumo 1.0 m: referência; confiança de 0.01 a 0.03
