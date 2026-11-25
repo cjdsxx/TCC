@@ -171,7 +171,7 @@ export async function registerPlotRoutes(app: FastifyInstance, deps: PlotRoutesD
       [params.data.id, JSON.stringify(body.data)],
     );
     const row = rows[0];
-    if (!row) return reply.code(404).send({ error: "Talhão não encontrado" });
+    if (!row) return reply.code(404).send({ error: "Área não encontrada" });
     return toPlotDto(row);
   });
 
@@ -184,7 +184,7 @@ export async function registerPlotRoutes(app: FastifyInstance, deps: PlotRoutesD
       [params.data.id],
     );
     const deleted = await pool.query(`DELETE FROM plots WHERE id = $1`, [params.data.id]);
-    if (deleted.rowCount === 0) return reply.code(404).send({ error: "Talhão não encontrado" });
+    if (deleted.rowCount === 0) return reply.code(404).send({ error: "Área não encontrada" });
 
     // FK tem ON DELETE CASCADE; só os arquivos ficam por nossa conta
     await Promise.all(images.rows.map((row) => removeImage(row.image_path, app)));
@@ -197,7 +197,7 @@ export async function registerPlotRoutes(app: FastifyInstance, deps: PlotRoutesD
 
     const plots = await pool.query<PlotRow>(`SELECT ${PLOT_SELECT} FROM plots WHERE id = $1`, [params.data.id]);
     const plot = plots.rows[0];
-    if (!plot) return reply.code(404).send({ error: "Talhão não encontrado" });
+    if (!plot) return reply.code(404).send({ error: "Área não encontrada" });
 
     const { rows } = await pool.query<DoneAnalysisRow>(
       `SELECT id, type, result, created_at FROM analyses
@@ -216,7 +216,7 @@ export async function registerPlotRoutes(app: FastifyInstance, deps: PlotRoutesD
       [params.data.id],
     );
     const plot = plots.rows[0];
-    if (!plot) return reply.code(404).send({ error: "Talhão não encontrado" });
+    if (!plot) return reply.code(404).send({ error: "Área não encontrada" });
     if (plot.kind !== "reservoir") return reply.code(400).send({ error: "Chuva só está disponível para reservatórios" });
 
     const { rows } = await pool.query<DoneAnalysisRow>(
@@ -252,7 +252,7 @@ export async function registerPlotRoutes(app: FastifyInstance, deps: PlotRoutesD
       [params.data.id],
     );
     const plot = rows[0];
-    if (!plot) return reply.code(404).send({ error: "Talhão não encontrado" });
+    if (!plot) return reply.code(404).send({ error: "Área não encontrada" });
     const expectedType = ANALYSIS_TYPE_BY_KIND[plotKindSchema.parse(plot.kind)];
     if (body.data.type !== expectedType) {
       return reply

@@ -137,7 +137,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Plot"
         "404":
-          description: Talhão não encontrado
+          description: Área não encontrada
     delete:
       summary: Remove o talhão, suas análises (cascata) e as imagens em disco
       parameters:
@@ -149,7 +149,7 @@ paths:
         "204":
           description: Removido
         "404":
-          description: Talhão não encontrado
+          description: Área não encontrada
   /plots/{id}/insights:
     get:
       summary: Série histórica, leituras mensais, comparação com o mês anterior, projeção, indicadores e alertas por tipo de análise do talhão
@@ -169,7 +169,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/PlotInsights"
         "404":
-          description: Talhão não encontrado
+          description: Área não encontrada
   /plots/{id}/analyses:
     post:
       summary: Captura a imagem de satélite da área e enfileira a análise
@@ -196,7 +196,7 @@ paths:
         "400":
           description: Tipo desconhecido, incompatível com o kind da área, ou área grande demais para captura
         "404":
-          description: Talhão não encontrado
+          description: Área não encontrada
   /plots/{id}/weather:
     get:
       summary: Chuva diária no centroide do reservatório (Open-Meteo) cruzada com as recargas
@@ -217,7 +217,7 @@ paths:
         "400":
           description: Área não é reservatório
         "404":
-          description: Talhão não encontrado
+          description: Área não encontrada
         "503":
           description: Open-Meteo indisponível ou sem rede
           content:

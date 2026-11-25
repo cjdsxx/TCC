@@ -77,7 +77,7 @@ app.post("/api/analyses", async (req, reply) => {
     // Vinculada a uma área, a análise entra no histórico mensal dela: o tipo tem que bater com o kind
     const plots = await pool.query<{ kind: string }>(`SELECT kind FROM plots WHERE id = $1`, [parsed.data.plotId]);
     const plot = plots.rows[0];
-    if (!plot) return reply.code(404).send({ error: "Talhão não encontrado" });
+    if (!plot) return reply.code(404).send({ error: "Área não encontrada" });
     const expectedType = ANALYSIS_TYPE_BY_KIND[plotKindSchema.parse(plot.kind)];
     if (parsed.data.type !== expectedType) {
       return reply

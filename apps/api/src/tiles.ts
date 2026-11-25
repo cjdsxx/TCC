@@ -62,7 +62,7 @@ export async function captureBbox(bbox: Bbox, zoom: number, fetchTile: TileFetch
   const cols = xMax - xMin + 1;
   const rows = yMax - yMin + 1;
   if (cols * rows > MAX_TILES) {
-    throw new CaptureError(`Área grande demais: ${cols * rows} tiles (máximo ${MAX_TILES}). Divida o talhão.`);
+    throw new CaptureError(`Área grande demais: ${cols * rows} tiles (máximo ${MAX_TILES}). Divida a área.`);
   }
 
   const coords: ReadonlyArray<{ x: number; y: number }> = Array.from({ length: cols * rows }, (_, i) => ({

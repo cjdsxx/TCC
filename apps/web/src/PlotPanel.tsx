@@ -63,7 +63,7 @@ export function PlotPanel(props: PlotPanelProps) {
           <button type="button" className="btn btn--primary" disabled={analyzeState.isPending} onClick={() => onAnalyze(analysisType)}>
             {analyzeState.isPending ? "Capturando imagem..." : "Nova leitura"}
           </button>
-          <p className="muted small">Captura a imagem de satélite de hoje e conta de novo.</p>
+          <p className="muted small">Captura a imagem de satélite da área e analisa de novo.</p>
         </div>
         <PlotUploadForm plot={plot} />
         {analyzeState.error && (
