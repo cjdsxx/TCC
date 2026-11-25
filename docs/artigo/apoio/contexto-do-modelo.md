@@ -26,9 +26,9 @@ O autor leu a versão anterior e apontou três problemas: o texto falava demais 
 
 ## Destino
 
-- **Onde:** artigo de TCC de Engenharia de Sistemas, do tipo desenvolvimento de sistema.
+- **Onde:** artigo de TCC de Engenharia de Sistemas, Universidade Estadual de Montes Claros, do tipo desenvolvimento de sistema. Orientador: Allysson Steve Mota Lacerda, o mesmo dos dois colegas, que apresentam os trabalhos deles na mesma ocasião.
 - **Prazo:** 1º/12/2026.
-- **Limite:** no mínimo 10 páginas sem contar as referências (informado pelo autor em 25/11/2026). Falta confirmar o máximo e se os agradecimentos contam. O artigo-modelo tem 14 páginas: o texto ocupa as doze primeiras, a conclusão fica na página 13 e os agradecimentos e as referências, na 14.
+- **Limite:** no mínimo 10 páginas sem contar as referências (informado pelo autor em 25/11/2026). O curso não fixa máximo; o autor fixou 14 páginas. O artigo-modelo tem 14 páginas: o texto ocupa as doze primeiras, a conclusão fica na página 13 e os agradecimentos e as referências, na 14.
 - **Formato:** IEEEtran, conferência, A4, duas colunas, em português, com resumo e abstract.
 - **Tipo de artigo:** construção de um sistema. A avaliação precisa mostrar que o sistema funciona, quanto custa e onde para de funcionar.
 
@@ -149,13 +149,15 @@ Subseções. IV: A duas rotas, B tipo de área, C fila, D leitura mensal, E chuv
 7. Primeira pessoa do plural.
 8. Os números de erro dos algoritmos dos colegas, ainda não publicados, ficam fora do texto. Do algoritmo de contagem o artigo usa o limite de 0,5 m, que aparece no aviso mostrado ao usuário. Do de volume, o que a tela mostra: a área da lâmina, a profundidade estimada e o índice de confiabilidade.
 9. O adaptador de volume não devolve número substituto: quando o algoritmo não mede, a análise é recusada. Foi a lição do adaptador de contagem, que devolve a referência.
+10. Decisão do autor em 25/11/2026: este é o artigo que ele entrega, sem reescrita. O curso permite o uso de IA, e o texto não traz declaração de uso de IA nem menção a ela. O parágrafo retirado está no commit `b97a16e`, se o curso exigir a declaração.
+11. Teto de 14 páginas.
 
 ## Perguntas em aberto
 
 1. Dados das sessões de usabilidade.
-2. O curso aceita o modelo do IEEE e a primeira pessoa do plural? Há máximo de páginas?
-3. Como citar os trabalhos dos dois colegas.
-4. Regra do curso para a declaração de uso de IA.
+2. O curso aceita o modelo do IEEE e a primeira pessoa do plural?
+3. O título final do trabalho do Marcelo e o nome completo do Gabriel, para as duas referências e os agradecimentos. O repositório do Marcelo é privado e não entra como endereço; o do Gabriel é público e é o que o artigo cita.
+4. A permissão de uso de IA do curso vem com exigência de declarar?
 5. Os termos de uso do serviço de imagens permitem baixar e analisar os ladrilhos do mosaico por programa? O artigo diz só que o serviço exige atribuição e restringe o uso comercial.
 6. As seis tarefas de usabilidade usam só talhões. Trocar duas por tarefas de reservatório antes das sessões?
 7. A profundidade e o talude do reservatório real: alguém mede em campo, ou o volume continua servindo só para conferir o caminho?

@@ -10,6 +10,15 @@ Este roteiro acompanha o `artigo.pdf` desta pasta, gerado de `artigo.tex` e `ref
 
 O passo 9 tem um teste para você conferir, no seu texto, se o foco e o equilíbrio se mantêm.
 
+**Decisão sua em 25/11/2026, à tarde.** Você não vai reescrever o artigo: o `artigo.pdf` desta pasta é o texto que você entrega. O curso permite o uso de IA e não fixa máximo de páginas; você fixou 14. O bloco de autores está preenchido, os trabalhos dos dois colegas estão citados e a declaração de uso de IA saiu do texto.
+
+Com essa decisão, os passos 4 a 6 deste roteiro, que ensinam a escrever o seu próprio texto, deixam de valer. Continuam valendo, e não dá para pular:
+
+- o passo 3: estudar o artigo com o sistema aberto até conseguir explicar cada seção sem ler. A banca pergunta sobre o texto, quem quer que o tenha redigido;
+- o passo 8: abrir e ler as referências citadas;
+- o passo 11: revisão final e marcas pendentes. Faltam os dados de usabilidade, o nome completo do Gabriel e o título final do trabalho do Marcelo;
+- o passo 13: as perguntas da banca.
+
 ## 0 A regra que sustenta tudo
 
 O roteiro não ensina a disfarçar texto, e não precisa. O que sustenta a autoria de um trabalho são três coisas que nenhuma ferramenta mede e que qualquer banca percebe:
@@ -445,6 +454,14 @@ As regras do resumo e da declaração de IA foram conferidas nas páginas do IEE
 
 ## 12 Declaração de uso de IA
 
+O artigo não traz mais a declaração. Você decidiu tirá-la em 25/11/2026, porque o curso permite o uso de IA. Confirme uma coisa só: se essa permissão vem com a exigência de declarar. Se vier, o parágrafo está guardado no histórico do repositório e volta com este comando, que mostra a versão anterior do arquivo:
+
+```
+git show b97a16e:docs/artigo/artigo.tex
+```
+
+Procure nela a seção de agradecimentos. Se a banca perguntar como a IA foi usada, responda o que aconteceu: o assistente escreveu grande parte do código e do texto sob a sua direção, você definiu os requisitos, acompanhou cada etapa e conferiu os números. O que segue é o texto original deste passo, para o caso de a declaração voltar.
+
 Siga a regra do curso, levantada no passo 1. O modelo do IEEE tem regra própria: o uso de conteúdo gerado por IA é declarado nos agradecimentos, com o nome do sistema, as seções em que foi usado e uma explicação breve do grau de uso.
 
 O parágrafo que está nos agradecimentos do artigo-modelo diz o que vale para aquela versão: o assistente escreveu grande parte do código sob a sua direção, buscou as referências e executou as medições. Na sua versão, ajuste cada frase ao que de fato ocorreu.
@@ -505,9 +522,8 @@ Hoje é 25/11. São seis dias, e o prazo está apertado. O caminho abaixo cabe s
 ## 15 O que só você pode resolver
 
 - Os dados da avaliação de usabilidade e a descrição do que de fato ocorreu. E a decisão sobre trocar duas tarefas por tarefas de reservatório, se ainda houver sessão.
-- O nome da instituição, do orientador e o seu contato, no bloco de autores.
-- O modelo de artigo e a regra de IA do curso.
-- A forma de citar os trabalhos dos dois colegas.
+- O nome completo do Gabriel, que aparece nos agradecimentos e nas referências, e o título final do trabalho do Marcelo, nas referências. Os dois estão marcados em azul no PDF.
+- O modelo de artigo: confirme com o orientador se o do IEEE serve.
 - A decisão sobre as figuras: quais telas representam melhor o trabalho.
 - A profundidade e o talude do reservatório real, se alguém puder medir em campo. Sem isso, o volume continua servindo só para conferir o caminho da análise.
 - A decisão sobre os nove defeitos do sistema que o artigo-modelo declara como limitação, listados em `apoio/contexto-do-modelo.md`. Os três que uma banca nota primeiro: o envio de imagem termina recusado nos dois tipos de área; o resumo trata o número de referência como contagem; e três dos quatro reservatórios de demonstração estão desenhados sobre terra, onde uma leitura real falha. Você pode corrigir o sistema antes da banca, e então o artigo descreve o sistema corrigido, ou manter a limitação escrita.

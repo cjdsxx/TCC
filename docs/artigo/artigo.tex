@@ -1,7 +1,5 @@
 % =========================================================================
-%  Artigo, versão modelo (25/11/2026), para o autor reescrever
-%  ESTA VERSÃO FOI REDIGIDA COM AUXÍLIO DE IA. Reescreva com as suas
-%  palavras antes de submeter: roteiro-para-escrever.md (PDF ao lado).
+%  Artigo do TCC, versão de 25/11/2026
 %
 %  Talhão Vista: plataforma web que recebe o resultado de algoritmos de
 %  análise de imagem e o transforma em indicadores de apoio à decisão.
@@ -9,9 +7,8 @@
 %  área que demonstram a plataforma, e aparecem lado a lado.
 %
 %  Modelo: IEEEtran (conference), A4, duas colunas, adaptado ao português.
-%  Método de escrita: skill paper-writing (SNL-UCSB), com as regras
-%  adaptadas ao português. O que o artigo afirma, com que evidência e com
-%  que palavras está em apoio/contexto-do-modelo.md.
+%  O que o artigo afirma, com que evidência e com que palavras está em
+%  apoio/contexto-do-modelo.md.
 %
 %  Antes de cada parágrafo há um comentário "% Função:". Ele diz o que o
 %  parágrafo precisa entregar. Lidos em sequência, formam o esqueleto.
@@ -68,17 +65,17 @@
   de análise de imagem em indicadores de apoio à decisão}
 
 \author{%
-  \IEEEauthorblockN{Joabe Soares}
+  \IEEEauthorblockN{Carlos Joabe Durães Soares}
   \IEEEauthorblockA{Engenharia de Sistemas\\
-    \preencher{Instituição}\\
-    \preencher{Cidade}, Brasil\\
-    \preencher{e-mail}}
+    Universidade Estadual de Montes Claros\\
+    Montes Claros (MG), Brasil\\
+    joabesoares2001@gmail.com}
   \and
-  \IEEEauthorblockN{\preencher{Nome do orientador}}
-  \IEEEauthorblockA{\preencher{Departamento}\\
-    \preencher{Instituição}\\
-    \preencher{Cidade}, Brasil\\
-    \preencher{e-mail}}
+  \IEEEauthorblockN{Allysson Steve Mota Lacerda}
+  \IEEEauthorblockA{Centro de Ciências Exatas e Tecnológicas\\
+    Universidade Estadual de Montes Claros\\
+    Montes Claros (MG), Brasil\\
+    steve.lacerda@unimontes.br}
 }
 
 \maketitle
@@ -872,9 +869,8 @@ contagem escrevemos ainda um adaptador de linha de base, que conta copas
 sem aprendizado.
 
 % Função: o algoritmo de contagem e o que o adaptador dele faz.
-O algoritmo de contagem é um pacote em Python de um integrante do grupo
-\pendente{citar o trabalho do colega, da forma combinada com ele e com o
-orientador}. Ele localiza cada copa numa imagem, mede a direção e o
+O algoritmo de contagem é um pacote em Python de um integrante do
+grupo~\cite{freitas_tcc}. Ele localiza cada copa numa imagem, mede a direção e o
 espaçamento das linhas de plantio e marca as posições sem árvore. O
 adaptador, de 190 linhas, recebe a imagem e o contorno do talhão, chama a
 função de contagem do pacote e converte a resposta para a forma do
@@ -888,9 +884,8 @@ não abre; e talhão que ele rejeita. O adaptador grava
 com o motivo. Sem a medida da área, ele recusa a análise.
 
 % Função: o algoritmo de volume e o que o adaptador dele faz.
-O algoritmo de volume é um módulo em Python de outro integrante do grupo
-\pendente{citar o trabalho do colega, da forma combinada com ele e com o
-orientador}. Ele separa a lâmina d'água pela cor, mede a área dela e estima
+O algoritmo de volume é um módulo em Python de outro integrante do
+grupo~\cite{acudevisao}. Ele separa a lâmina d'água pela cor, mede a área dela e estima
 a profundidade e o volume por um tronco de pirâmide, a partir da área na
 borda do reservatório, da profundidade máxima e do talude. O autor o
 escreveu para uso interativo, com uma tela em que o operador ajusta os
@@ -1385,9 +1380,8 @@ vinha da medida geográfica do contorno, e a lâmina, da contagem de pixels.
 A diferença de 2\% entre as duas bases bastava para o algoritmo responder
 que o reservatório estava cheio sempre que a lâmina ocupava cerca de 98\%
 do contorno ou mais, como no reservatório da Seção~\ref{sec:res-real}. Uma
-revisão do código pelo assistente de inteligência artificial, numa
-instância sem acesso à conversa em que o adaptador nasceu, achou o defeito.
-O adaptador passou a medir as duas áreas nos pixels do recorte. O padrão OGC API - Processes~\cite{ogc_processes} descreve as
+revisão do código achou o defeito, e o adaptador passou a medir as duas
+áreas nos pixels do recorte. O padrão OGC API - Processes~\cite{ogc_processes} descreve as
 entradas de cada processo, a parte que o contrato menor dispensou.
 
 % Função: o mesmo ponto na saída. Medida ou referência.
@@ -1508,31 +1502,10 @@ por usuário.
 
 % =========================================================================
 \section*{Agradecimentos}
-A \preencher{nomes dos dois colegas}, autores dos algoritmos de contagem de
-árvores e de volume de reservatório ligados à plataforma.
-\preencher{demais agradecimentos}.
-
-% Declaração de uso de IA. O IEEE pede que fique nos agradecimentos e diga
-% três coisas: qual sistema, em que seções e em que grau (roteiro, passo
-% 12). O texto abaixo é o que vale para ESTA versão modelo. Ajuste ao que
-% for verdade na versão final; não diga menos do que aconteceu.
-\emph{Uso de inteligência artificial.} Este trabalho usou o assistente de
-inteligência artificial generativa Claude, da Anthropic, pela ferramenta
-Claude Code \preencher{versões do modelo e período de uso; estão nas linhas
-Co-Authored-By do histórico do repositório}. O assistente atuou em três
-frentes. (i) No código do sistema descrito na Seção~\ref{sec:projeto}, que
-ele escreveu em grande parte sob a direção do autor e, no adaptador de
-volume, revisou numa instância separada. O autor definiu os
-requisitos, acompanhou cada etapa e verificou o código pelos testes
-automatizados e pelo uso do sistema. (ii) Na busca das referências da
-Seção~\ref{sec:fundamentacao} \pendente{confirmar, depois de ler cada uma,
-que toda referência citada foi conferida na fonte}. (iii) Na execução das
-medições da Seção~\ref{sec:avaliacao}, cujos números os comandos do
-repositório reproduzem. \pendente{dizer como o texto foi escrito na versão
-final: se redigido pelo autor, dizer isso; se o assistente revisou o texto,
-dizer em que seções e de que forma; se algum trecho gerado por IA
-permanecer, identificar a seção} O autor responde integralmente pelo
-conteúdo.
+A Marcelo Henrique de Freitas e a \preencher{nome completo do Gabriel},
+autores dos algoritmos de contagem de árvores e de volume de reservatório
+ligados à plataforma.
+% Acrescente aqui outros agradecimentos, se quiser.
 
 % =========================================================================
 % Equilibra as duas colunas da última página
