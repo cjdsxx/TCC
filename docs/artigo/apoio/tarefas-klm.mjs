@@ -1,8 +1,14 @@
 // Avaliação analítica da interface web pelo Keystroke-Level Model (Card, Moran e Newell, 1980).
 //
-// O roteiro executa oito tarefas na plataforma de verdade, com cliques e teclas reais, e para cada
-// uma: conta as ações, anota se o alvo estava fora da tela (rolagem, que o modelo não tem), mede a
-// espera pelo sistema quando há uma, e soma os tempos dos operadores do modelo.
+// O roteiro executa oito tarefas na plataforma de verdade e, para cada uma, conta as ações, conta
+// uma rolagem sempre que o alvo está fora da tela, mede a espera pelo sistema quando há uma e soma
+// os tempos dos operadores do modelo. Dois passos são contados sem ser executados com o mouse, porque
+// acontecem fora da página: a escolha da opção numa lista nativa e a escolha do arquivo na janela do
+// sistema operacional, com o arquivo à vista.
+//
+// O modelo prevê o tempo de EXECUÇÃO de um usuário treinado, que conhece o caminho e não erra. Ele
+// não prevê o tempo de ler a tela nem de decidir o que fazer (a fonte chama essa parte de aquisição
+// da tarefa). Por isso a tarefa que só pede leitura sai com zero ações e zero segundos de execução.
 //
 // Operadores e tempos, da Figura 1 do artigo original:
 //   K  tecla ou botão: 0,28 s por tecla (digitador médio que não é secretário, 40 palavras por
@@ -18,8 +24,11 @@
 // Codificação de cada passo:
 //   clique num comando (botão, aba, campo, lista)   M P K
 //   clique numa opção (argumento)                   P K
+//   rolagem até o alvo, como no exemplo da fonte
+//   (apontar a barra de rolagem e apertar o botão)  M P K
 //   trocar o valor do campo já clicado, com Ctrl+A
 //   e os n caracteres do valor novo                 H 2K nK H
+//   (o M dessa troca fica no clique do campo; a fonte o poria na tecla de comando, com o mesmo total)
 //   esperar o sistema                               R(t medido)
 //
 // Uso, com o sistema no ar e os dados de demonstração recém-carregados, a partir de apps/web:
@@ -33,7 +42,7 @@ const { chromium } = createRequire(resolve(process.cwd(), "x.js"))("@playwright/
 
 const BASE = process.env.E2E_BASE_URL ?? "http://localhost:5174";
 const CSV = resolve(process.cwd(), "../../docs/avaliacao/talhao-teste.csv");
-const VIEWPORT = { width: 1366, height: 768 };
+const VIEWPORT = { width: 1366, height: 768 }; // área da página, sem as barras do navegador
 const T = { K: 0.28, B: 0.2, P: 1.1, H: 0.4, M: 1.35 };
 
 const navegador = await chromium.launch();
@@ -49,10 +58,19 @@ async function foraDaTela(alvo) {
   return caixa.y < 0 || caixa.y + caixa.height > VIEWPORT.height;
 }
 
+/** Rolagem até um alvo fora da tela: M P K, como a fonte codifica o uso da barra de rolagem. */
+async function rolarSePreciso(alvo) {
+  if (!(await foraDaTela(alvo))) return;
+  c.rolagens += 1;
+  c.M += 1;
+  c.P += 1;
+  c.B += 1;
+}
+
 /** Clique num comando: M P K. */
 async function clicar(alvo) {
   await alvo.waitFor();
-  if (await foraDaTela(alvo)) c.rolagens += 1;
+  await rolarSePreciso(alvo);
   c.M += 1;
   c.P += 1;
   c.B += 1;
@@ -72,7 +90,7 @@ async function trocarValor(texto) {
 /** Escolher uma opção numa lista nativa: clique na lista (M P K) e clique na opção (P K). */
 async function escolher(lista, rotulo) {
   await lista.waitFor();
-  if (await foraDaTela(lista)) c.rolagens += 1;
+  await rolarSePreciso(lista);
   c.M += 1;
   c.P += 2;
   c.B += 2;
@@ -83,7 +101,7 @@ async function escolher(lista, rotulo) {
 /** Escolher um arquivo: clique no campo (M P K) e duplo clique no arquivo, na janela do sistema operacional (P K K). */
 async function escolherArquivo(campo, caminho) {
   await campo.waitFor();
-  if (await foraDaTela(campo)) c.rolagens += 1;
+  await rolarSePreciso(campo);
   c.M += 1;
   c.P += 2;
   c.B += 3;
@@ -176,7 +194,7 @@ const tarefas = [
     await escolher(pagina.getByLabel("Filtrar por área"), "Reservatório Córrego Fundo");
     const linhas = pagina.getByRole("row");
     await linhas.nth(8).waitFor(); // cabeçalho + oito leituras
-    if (await foraDaTela(linhas.nth(8))) c.rolagens += 1;
+    await rolarSePreciso(linhas.nth(8));
   }],
 ];
 
@@ -196,8 +214,8 @@ for (const area of areas.filter((a) => a.name === "Talhão Teste")) {
 }
 await navegador.close();
 
-console.log(`Tela de ${VIEWPORT.width} x ${VIEWPORT.height} px. Tempos dos operadores, em s: M ${T.M}, P ${T.P}, botão ${T.B}, tecla ${T.K}, H ${T.H}.`);
-console.log("id | tipo de área | tarefa | cliques | teclas | rolagens | M | P | H | R medido (s) | tempo previsto (s)");
+console.log(`Área de página de ${VIEWPORT.width} x ${VIEWPORT.height} px. Cada rolagem conta como M P K, fora da coluna de cliques. Tempos dos operadores, em s: M ${T.M}, P ${T.P}, botão ${T.B}, tecla ${T.K}, H ${T.H}.`);
+console.log("id | tipo de área | tarefa | cliques | teclas | rolagens | M | P | H | R medido (s) | tempo de execução previsto (s)");
 for (const l of linhas) {
   console.log(`${l.id} | ${l.tipo} | ${l.nome} | ${l.cliques} | ${l.teclas} | ${l.rolagens} | ${l.M} | ${l.P} | ${l.H} | ${l.R} | ${l.tempo}`);
 }

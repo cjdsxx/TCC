@@ -102,8 +102,8 @@ tipo que a plataforma desconhecia, percorreu a fila e chegou ao histórico
 sem alteração no código da plataforma, e ficou sem indicadores, que a
 plataforma define por tipo de área. Os testes automatizados, 76 unitários e
 oito de ponta a ponta, passam, e uma análise levou, na mediana, 1,3~s num
-talhão e 0,7~s num reservatório. Um modelo de usuário prevê até 15~s por
-tarefa, em oito tarefas da interface web.
+talhão e 0,7~s num reservatório. Um modelo de usuário prevê até 18~s de
+execução por tarefa, em oito tarefas da interface web.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -131,8 +131,8 @@ type the platform did not know, went through the queue and reached the
 history with no change to the platform code, and got no indicators, which
 the platform defines per type of area. The automated tests, 76 unit and
 eight end-to-end, pass, and an analysis took, at the median, 1.3~s on a
-stand and 0.7~s on a reservoir. A user model predicts up to 15~s per task,
-on eight tasks of the web interface.
+stand and 0.7~s on a reservoir. A user model predicts up to 18~s of
+execution time per task, on eight tasks of the web interface.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -231,8 +231,8 @@ avaliação:
     levou, na mediana de dez medições, 1,3~s num talhão e 0,7~s num
     reservatório (Seções~\ref{sec:res-testes} e~\ref{sec:res-latencia}).
   \item \textbf{Custo de interação.} Pelo \emph{Keystroke-Level Model}, um
-    usuário treinado conclui cada uma de oito tarefas da interface web em
-    até 15~s, e as duas tarefas de consulta pedem zero e um clique
+    usuário treinado executa cada uma de oito tarefas da interface web em
+    até 18~s, e as duas tarefas de consulta pedem zero e um clique
     (Seção~\ref{sec:res-usabilidade}).
 \end{enumerate}
 
@@ -342,13 +342,14 @@ eficácia, eficiência e satisfação num contexto de uso~\cite{iso9241}. O
 \emph{Keystroke-Level Model} (KLM), de Card, Moran e
 Newell~\cite{card1980}, prevê a eficiência sem participantes. Ele decompõe
 a execução de uma tarefa em operadores e soma o tempo de cada um. Os
-valores do modelo são 0,28~s por tecla, para um digitador médio, e 0,20~s
-pelo aperto do botão do mouse. Apontar um alvo na tela leva 1,10~s, levar a
+valores do modelo são 0,28~s por tecla, para um digitador médio que não é
+profissional, e 0,20~s pelo aperto do botão do mouse. Apontar um alvo na tela leva 1,10~s, levar a
 mão do mouse ao teclado, 0,40~s, e a preparação mental antes de cada
 comando, 1,35~s. A espera pelo sistema entra com o tempo medido. O modelo
-prevê o tempo de um usuário treinado, que conhece o caminho e trabalha sem
-erro. Ficam fora dele o caminho de um usuário novo e a satisfação, que pede
-um questionário respondido por pessoas, como o \emph{System Usability
+prevê o tempo de execução de um usuário treinado, que conhece o caminho e
+trabalha sem erro. Ficam fora dele o tempo de ler a tela e de decidir o que
+fazer, o caminho de um usuário novo e a satisfação, que pede um
+questionário respondido por pessoas, como o \emph{System Usability
 Scale}~\cite{brooke1996}.
 
 % =========================================================================
@@ -1286,37 +1287,40 @@ estado de cada análise enquanto o usuário espera. A medição cobre uma
 máquina, uma análise por vez e áreas de 1 a 10~ha, e a mediana do talhão
 variou de 1,2 a 1,7~s entre rodadas.
 
-\subsection{Um modelo de usuário prevê até 15~s por tarefa}
+\subsection{Um modelo de usuário prevê até 18~s de execução por tarefa}
 \label{sec:res-usabilidade}
 
 % Função: o método da avaliação analítica e como as ações foram contadas.
 Avaliamos a interface web pelo KLM (Seção~\ref{sec:fund-usabilidade}), sem
 participantes. Definimos oito tarefas, três de cada tipo de área e duas
-comuns aos dois. Um roteiro executa cada tarefa no navegador, com cliques e
-teclas reais, numa tela de 1.366 por 768 pixels e a partir do resumo. Ele
-conta as ações, anota quando o alvo está fora da tela e mede a espera pelo
-sistema. Codificamos cada clique num comando como preparação mental,
-apontar e apertar o botão. A troca de um valor soma a ida da mão ao
-teclado, as teclas e a volta ao mouse.
+comuns aos dois. Um roteiro executa cada tarefa no navegador, numa área de
+página de 1.366 por 768 pixels e a partir do resumo. Ele conta as ações,
+conta uma rolagem quando o alvo está fora da área visível e mede a espera
+pelo sistema. Dois passos entram na conta sem execução com o mouse, porque
+ocorrem fora da página: a escolha de uma opção numa lista e a escolha do
+arquivo na janela do sistema operacional. Codificamos cada clique num
+comando e cada rolagem como preparação mental, apontar e apertar o botão. A
+troca de um valor soma a ida da mão ao teclado, as teclas e a volta ao
+mouse.
 
 \begin{table}[!t]
-  \caption{Ações e tempo previsto pelo KLM em oito tarefas}
+  \caption{Ações e tempo de execução previsto pelo KLM em oito tarefas}
   \label{tab:usabilidade}
   \centering
   \footnotesize
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\columnwidth}rrrr@{}}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\columnwidth}rrrr@{}}
     \toprule
-    Tarefa & Cliques & Teclas & Espera (s) & Tempo (s) \\
+    Tarefa & Cliques & Teclas & Espera (s) & Execução (s) \\
     \midrule
     \multicolumn{5}{@{}l}{\emph{Talhão}} \\
     Ver qual exige atenção e o que fazer & 0 & 0 & & 0 \\
-    Mudar a densidade planejada$^\dagger$ & 4 & 6 & & 13,1 \\
-    Pedir uma leitura e ver o resultado & 2 & 0 & 1,5 & 6,8 \\
+    Mudar a densidade planejada$^\dagger$ & 4 & 6 & & 15,7 \\
+    Pedir uma leitura e ver o resultado & 2 & 0 & 1,7 & 7,0 \\
     \midrule
     \multicolumn{5}{@{}l}{\emph{Reservatório}} \\
     Ver qual está crítico e o que fazer & 1 & 0 & & 2,7 \\
-    Mudar o consumo diário$^\dagger$ & 5 & 4 & & 15,2 \\
-    Pedir uma leitura e ver o resultado$^\dagger$ & 3 & 0 & 1,3 & 9,2 \\
+    Mudar o consumo diário$^\dagger$ & 5 & 4 & & 17,8 \\
+    Pedir uma leitura e ver o resultado$^\dagger$ & 3 & 0 & 1,3 & 11,9 \\
     \midrule
     \multicolumn{5}{@{}l}{\emph{Os dois tipos}} \\
     Cadastrar uma área por planilha & 6 & 0 & & 12,1 \\
@@ -1324,30 +1328,36 @@ teclado, as teclas e a volta ao mouse.
     \bottomrule
   \end{tabular}
   \\[2pt]
-  \scriptsize $^\dagger$ Pede rolagem da tela, que o modelo não conta.
+  \scriptsize $^\dagger$ Inclui uma rolagem da página, somada ao tempo como um
+  clique.
 \end{table}
 
 % Função: o que a tabela mostra, nos dois tipos de área.
-A Tabela~\ref{tab:usabilidade} traz o resultado. As duas tarefas de
+A Tabela~\ref{tab:usabilidade} traz o resultado. O tempo é o de execução.
+O modelo não prevê o tempo de ler a tela, e por isso a consulta do talhão,
+que só pede leitura, sai com zero ações e zero segundos. As duas tarefas de
 consulta custam zero e um clique: o talhão em atenção e a ação recomendada
 estão na primeira tela, e o reservatório crítico, na aba ao lado. As
 tarefas de reservatório custam um clique a mais que as de talhão, o da aba,
-porque o resumo abre na aba dos talhões. Mudar uma configuração leva de 13
-a 15~s no modelo. Pedir uma leitura leva de 7 a 9~s, dos quais 1,3 a 1,5~s
+porque o resumo abre na aba dos talhões. Mudar uma configuração leva de 16
+a 18~s no modelo. Pedir uma leitura leva de 7 a 12~s, dos quais 1,3 a 1,7~s
 são espera pela análise. O cadastro por planilha pede seis cliques, três
 deles para escolher o arquivo.
 
-% Função: o que o modelo não conta.
-Três das oito tarefas pedem rolagem, que o modelo não tem como operador. Nas
-duas de configuração, o botão das configurações fica no fim da seção da
-área. Na leitura do reservatório, a tabela da aba fica abaixo dos alertas.
-O tempo previsto dessas três tarefas é um piso.
+% Função: as rolagens e o defeito que a avaliação revelou.
+Três das oito tarefas pedem uma rolagem. Nas duas de configuração, o botão
+das configurações fica no fim da seção da área. Na leitura do reservatório,
+a tabela da aba fica abaixo dos alertas. A primeira execução do roteiro
+contou uma segunda rolagem nessa tarefa e revelou um defeito: a troca de
+tela mantinha a página rolada, e o botão de nova leitura ficava acima da
+área visível. Corrigimos a troca de tela, que agora começa do topo.
 
 \rotulo{Síntese.} Um usuário treinado chega à informação que pede ação com
-um clique ou nenhum e conclui as demais tarefas em até 15~s no modelo. O
-modelo cobre a eficiência de quem já conhece o caminho. O teste com pessoas
-de fora do desenvolvimento fica como trabalho futuro, com o protocolo de
-seis tarefas e o questionário~\cite{lourenco2022} já preparados.
+um clique ou nenhum e executa as demais tarefas em até 18~s no modelo. O
+modelo cobre a execução por quem já conhece o caminho. O teste com pessoas
+de fora do desenvolvimento fica como trabalho futuro. O protocolo de seis
+tarefas e o questionário~\cite{lourenco2022} existem e pedem atualização
+para a interface atual.
 
 \subsection{Cada algoritmo exigiu mais do que o contrato descreve}
 \label{sec:discussao}
@@ -1445,8 +1455,9 @@ ele pede. Não comparamos o Talhão Vista com outra plataforma. Os requisitos
 vieram do orientador, sem um usuário do domínio, e nenhum especialista
 calibrou os limiares. A projeção é uma extrapolação linear. Nenhuma pessoa
 de fora do desenvolvimento usou a plataforma. O modelo de usuário prevê o
-tempo de quem conhece o caminho e trabalha sem erro, com uma única medição
-da espera em cada leitura. A satisfação fica fora do modelo.
+tempo de execução de quem conhece o caminho e trabalha sem erro, com uma
+única medição da espera em cada leitura. O tempo de ler a tela e a
+satisfação ficam fora do modelo.
 
 % =========================================================================
 \section{Conclusão}
@@ -1472,7 +1483,9 @@ integrações mostraram ainda que o contrato descreve menos do que os
 algoritmos exigem: os parâmetros do pedido viajam sem descrição, e o
 resultado não separa uma medida de uma referência. Na interface web, o
 modelo de usuário prevê zero ou um clique para chegar ao que pede ação e
-até 15~s para as demais tarefas.
+até 18~s de execução nas demais tarefas. A previsão vale para um usuário
+treinado, e a parte da pergunta sobre o usuário não técnico segue sem teste
+com pessoas.
 
 % Função: o que vem depois, em ordem de prioridade.
 Os trabalhos futuros decorrem dos limites encontrados. O mais urgente é

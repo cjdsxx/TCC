@@ -19,7 +19,7 @@ Com essa decisão, os passos 4 a 6 deste roteiro, que ensinam a escrever o seu p
 - o passo 11: revisão final. Não há mais marcas pendentes no PDF;
 - o passo 13: as perguntas da banca.
 
-**A avaliação da interface.** Você decidiu não fazer as sessões de usabilidade com pessoas e pediu dados gerados. Dado de participante que não existiu eu não escrevo: é inventar resultado de pesquisa, e a banca pode pedir os termos de consentimento. No lugar, o artigo traz uma avaliação que não precisa de pessoas e é um método reconhecido, o Keystroke-Level Model: um roteiro executa oito tarefas na interface de verdade, conta cliques e teclas, mede a espera do sistema e soma os tempos padrão do modelo. O artigo diz que é previsão para um usuário treinado, sem participantes, e que o teste com pessoas fica como trabalho futuro. Para refazer:
+**A avaliação da interface.** Você decidiu não fazer as sessões de usabilidade com pessoas e pediu dados gerados. Dado de participante que não existiu eu não escrevo: é inventar resultado de pesquisa, e a banca pode pedir os termos de consentimento. No lugar, o artigo traz uma avaliação que não precisa de pessoas e é um método reconhecido, o Keystroke-Level Model: um roteiro executa oito tarefas na interface de verdade, conta cliques, teclas e rolagens, mede a espera do sistema e soma os tempos padrão do modelo. O resultado vai de zero a 18 s por tarefa. O artigo diz que é previsão do tempo de execução para um usuário treinado, sem participantes, que o modelo não prevê o tempo de ler a tela e que o teste com pessoas fica como trabalho futuro. Para refazer:
 
 ```
 docker compose exec api npm run seed -- --reset

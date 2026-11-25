@@ -55,9 +55,9 @@ Os cálculos e os fluxos passam em 76 testes unitários e oito de ponta a ponta,
 - **Situação:** FORTE, com ressalva. Uma só máquina, uma análise por vez. No talhão, o adaptador devolve a referência; no reservatório, o volume com a lâmina marcada. A Tabela IX é uma rodada de dez; em três rodadas a mediana do talhão foi de 1,2, 1,7 e 1,3 s, e nas duas com o algoritmo de volume a do reservatório foi de 0,8 e 0,7 s.
 
 ### C5 Custo de interação (seção V-G)
-Pelo Keystroke-Level Model, um usuário treinado conclui cada uma de oito tarefas da interface web em até 15 s; as duas tarefas de consulta pedem zero e um clique.
+Pelo Keystroke-Level Model, um usuário treinado executa cada uma de oito tarefas da interface web em até 18 s; as duas tarefas de consulta pedem zero e um clique.
 - **Evidência:** `apoio/tarefas-klm.mjs`, que executa as tarefas na interface real, e a saída `apoio/tarefas-klm-2026-11-25.txt`; Figuras 1 e 2 de Card, Moran e Newell (1980) para os tempos e as regras.
-- **Situação:** FORTE como previsão por modelo. Não houve sessão com pessoas: o autor decidiu não fazer. O modelo vale para quem conhece o caminho e não erra, não conta rolagem (três das oito tarefas pedem) e não mede satisfação. Nenhum dado de participante existe nem pode ser escrito.
+- **Situação:** FORTE como previsão por modelo. Não houve sessão com pessoas: o autor decidiu não fazer. O modelo prevê só o tempo de execução de quem conhece o caminho e não erra; o tempo de ler a tela, o caminho de um usuário novo e a satisfação ficam fora. Cada rolagem conta como um clique (M P K), como no exemplo da fonte; três das oito tarefas pedem uma. A pergunta de pesquisa fala em usuário não técnico, e essa parte segue sem teste. Nenhum dado de participante existe nem pode ser escrito.
 
 ### Leitura sobre imagem real (seção V-C), que sustenta C1
 Uma leitura real atravessou a plataforma nos dois tipos de área: no reservatório, um volume com a lâmina marcada e um aviso e, num contorno largo, uma recusa com o motivo; no talhão, a referência com o aviso.
@@ -215,5 +215,5 @@ Dois achados da revisão de fatos de 25/11/2026 que entraram no texto: a interfa
 | Chuva | 90 dias anteriores, sete dias de previsão, resposta reaproveitada por seis horas | constantes de `apps/api/src/weather.ts` | o próprio arquivo |
 | Campos do contrato (Tabela II) | três na identificação, dois no pedido, oito no resultado, um na recusa | `contracts/adapter.openapi.yaml` | o próprio arquivo |
 | Ações dos alertas (Tabela V) | oito, para os quatro indicadores que geram alerta | `ALERT_ACTIONS` em `apps/api/src/insights.ts` | o próprio arquivo |
-| Ações e tempo previsto por tarefa (Tabela X) | oito tarefas; 0 a 6 cliques; 0 a 15,2 s; espera medida de 1,5 s (talhão) e 1,3 s (reservatório); rolagem em três tarefas | `node ../../docs/artigo/apoio/tarefas-klm.mjs`, a partir de `apps/web`, com os dados de demonstração recém-carregados | `apoio/tarefas-klm-2026-11-25.txt` |
+| Ações e tempo de execução previsto por tarefa (Tabela X) | oito tarefas; 0 a 6 cliques; 0 a 17,8 s; espera medida uma vez, de 1,7 s (talhão) e 1,3 s (reservatório); uma rolagem em três tarefas, contada como um clique | `node ../../docs/artigo/apoio/tarefas-klm.mjs`, a partir de `apps/web`, com os dados de demonstração recém-carregados | `apoio/tarefas-klm-2026-11-25.txt` |
 | Tempos dos operadores do modelo | tecla 0,28 s; botão do mouse 0,20 s; apontar 1,10 s; mão ao teclado 0,40 s; preparação mental 1,35 s | Figura 1 de Card, Moran e Newell (1980) | `apoio/referencias-verificadas.md` |
