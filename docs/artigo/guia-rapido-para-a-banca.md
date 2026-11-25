@@ -1,6 +1,6 @@
 # Guia rápido: o seu trabalho em linguagem simples
 
-Leia isto antes de qualquer outra coisa. São duas páginas. Se você souber dizer com as suas palavras o que está aqui, consegue defender o artigo.
+Leia isto antes de qualquer outra coisa. São três páginas. Se você souber dizer com as suas palavras o que está aqui, consegue defender o artigo.
 
 ## O trabalho em três frases
 
