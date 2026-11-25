@@ -10,7 +10,7 @@ Este roteiro acompanha o `artigo.pdf` desta pasta, gerado de `artigo.tex` e `ref
 
 O passo 9 tem um teste para você conferir, no seu texto, se o foco e o equilíbrio se mantêm.
 
-**Decisão sua em 25/11/2026, à tarde.** Você não vai reescrever o artigo: o `artigo.pdf` desta pasta é o texto que você entrega. O curso permite o uso de IA e não fixa máximo de páginas; você fixou 14. O bloco de autores está preenchido, os trabalhos dos dois colegas estão citados e a declaração de uso de IA saiu do texto.
+**Decisão sua em 25/11/2026, à tarde.** Você não vai reescrever o artigo: o `artigo.pdf` desta pasta é o texto que você entrega. O curso permite o uso de IA e não fixa máximo de páginas; você fixou 14. O bloco de autores está preenchido, os trabalhos dos dois colegas estão citados e a declaração de uso de IA saiu do texto. À noite, no mesmo dia, você aceitou recolocar uma declaração de duas frases nos agradecimentos, e é ela que está no artigo.
 
 Com essa decisão, os passos 4 a 6 deste roteiro, que ensinam a escrever o seu próprio texto, deixam de valer. Continuam valendo, e não dá para pular:
 
@@ -466,13 +466,13 @@ As regras do resumo e da declaração de IA foram conferidas nas páginas do IEE
 
 ## 12 Declaração de uso de IA
 
-O artigo não traz mais a declaração. Você decidiu tirá-la em 25/11/2026, porque o curso permite o uso de IA. Confirme uma coisa só: se essa permissão vem com a exigência de declarar. Se vier, o parágrafo está guardado no histórico do repositório e volta com este comando, que mostra a versão anterior do arquivo:
+O artigo traz uma declaração de duas frases nos agradecimentos. Você tirou a declaração em 25/11/2026, à tarde, e aceitou recolocá-la à noite, nesta forma curta. Confirme com o orientador se o curso pede mais detalhe, como o nome do sistema e as seções em que foi usado. Se pedir, o parágrafo mais longo da versão anterior está guardado no histórico do repositório e aparece com este comando:
 
 ```
 git show b97a16e:docs/artigo/artigo.tex
 ```
 
-Procure nela a seção de agradecimentos. Se a banca perguntar como a IA foi usada, responda o que aconteceu: o assistente escreveu grande parte do código e do texto sob a sua direção, você definiu os requisitos, acompanhou cada etapa e conferiu os números. O que segue é o texto original deste passo, para o caso de a declaração voltar.
+Procure nela a seção de agradecimentos. Se a banca perguntar como a IA foi usada, responda o que aconteceu: o assistente escreveu grande parte do código e do texto sob a sua direção, você definiu os requisitos, acompanhou cada etapa e conferiu os números. O que segue é o texto original deste passo.
 
 Siga a regra do curso, levantada no passo 1. O modelo do IEEE tem regra própria: o uso de conteúdo gerado por IA é declarado nos agradecimentos, com o nome do sistema, as seções em que foi usado e uma explicação breve do grau de uso.
 

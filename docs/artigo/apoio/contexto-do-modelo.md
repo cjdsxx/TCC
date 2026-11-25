@@ -150,7 +150,7 @@ Subseções. IV: A duas rotas, B tipo de área, C fila, D leitura mensal, E chuv
 7. Primeira pessoa do plural.
 8. Os números de erro dos algoritmos dos colegas, ainda não publicados, ficam fora do texto. Do algoritmo de contagem o artigo usa o limite de 0,5 m, que aparece no aviso mostrado ao usuário. Do de volume, o que a tela mostra: a área da lâmina, a profundidade estimada e o índice de confiabilidade.
 9. O adaptador de volume não devolve número substituto: quando o algoritmo não mede, a análise é recusada. Foi a lição do adaptador de contagem, que devolve a referência.
-10. Decisão do autor em 25/11/2026: este é o artigo que ele entrega, sem reescrita. O curso permite o uso de IA, e o texto não traz declaração de uso de IA nem menção a ela. O parágrafo retirado está no commit `b97a16e`, se o curso exigir a declaração.
+10. Decisão do autor em 25/11/2026: este é o artigo que ele entrega, sem reescrita. O curso permite o uso de IA. À tarde o autor pediu o texto sem declaração de uso de IA; à noite, no mesmo dia, aceitou recolocar uma declaração de duas frases nos agradecimentos, que é a que está no artigo. O parágrafo mais longo, da versão anterior, está no commit `b97a16e`, se o curso pedir mais detalhe (nome do sistema, seções).
 11. Teto de 14 páginas.
 
 ## Perguntas em aberto
