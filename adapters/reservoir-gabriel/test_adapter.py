@@ -76,6 +76,17 @@ assert "não configurados" in padrao["warnings"][0], padrao["warnings"]
 cheio = analyze(captura(borda=LAMINA, poolMaxDepthM=5, poolSlopeHV=1), png())
 assert any("limitado pelo desenho" in aviso for aviso in cheio["warnings"]), cheio["warnings"]
 
+# Lâmina a 3 px da borda da imagem, com o contorno na imagem inteira: a faixa de solo não vira água.
+# Sem a moldura, o fechamento da máscara dele enchia a faixa e a lâmina ocupava 100% do contorno.
+bgr = np.full((LADO_PX, LADO_PX, 3), SOLO_BGR, np.uint8)
+bgr[3:-3, 3:-3] = AGUA_BGR
+ok, perto_da_borda = cv2.imencode(".png", bgr)
+assert ok
+encostada = analyze(captura(borda=(0, LADO_PX), poolMaxDepthM=5, poolSlopeHV=1), perto_da_borda.tobytes())
+lamina_m2 = float(encostada["source"].split("lâmina de ")[1].split(" m²")[0].replace(".", "").replace(",", "."))
+assert abs(lamina_m2 - (LADO_PX - 6) ** 2 * ESCALA**2) < 20, encostada["source"]
+assert not any("limitado pelo desenho" in aviso for aviso in encostada["warnings"]), encostada["warnings"]
+
 # Recusas, cada uma com o seu motivo. A primeira é do próprio algoritmo: contorno de 40 m para uma
 # lâmina de 30 m pede folga de 5 m, mais que os 3,5 m de profundidade.
 assert "incompatíveis" in recusa(captura(borda=(0, LADO_PX)), png())

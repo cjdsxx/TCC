@@ -10,14 +10,13 @@ export const pool = new pg.Pool({ connectionString: env.DATABASE_URL });
 
 export type AnalysisStatus = "queued" | "running" | "done" | "failed";
 
-/** Parâmetros gravados pela captura por tiles. `.loose()` preserva chaves livres do upload manual. */
+/** Parâmetros da imagem e da área, gravados no envio. `.loose()` preserva as demais chaves. */
 export const analysisParamsSchema = z
   .object({
     metersPerPixel: z.number().optional(),
     width: z.number().optional(),
     height: z.number().optional(),
     areaHa: z.number().optional(),
-    captureMs: z.number().optional(),
     bbox: z.object({ west: z.number(), south: z.number(), east: z.number(), north: z.number() }).optional(),
   })
   .loose();

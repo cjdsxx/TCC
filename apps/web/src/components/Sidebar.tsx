@@ -16,7 +16,7 @@ export function Sidebar({ view, onChange }: SidebarProps) {
     <aside className="sidebar">
       <div className="brand">
         <div className="brand-title">Talhão Vista</div>
-        <div className="brand-sub">Monitoramento rural por satélite</div>
+        <div className="brand-sub">Monitoramento mensal por imagem</div>
       </div>
       <nav className="nav" aria-label="Seções">
         {ITEMS.map((item) => (

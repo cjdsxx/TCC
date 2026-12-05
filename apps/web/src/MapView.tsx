@@ -21,7 +21,7 @@ interface MapViewProps {
   readonly onSelect: (id: string) => void;
   readonly onCreate: (input: { name: string; kind: PlotKind; geometry: Polygon }) => void;
   readonly isCreating: boolean;
-  /** PNG das detecções posicionado pelo bbox da captura; null esconde. */
+  /** PNG das detecções posicionado pelo retângulo da área; null esconde. */
   readonly overlay: MapOverlay | null;
   /** Status por área; ausente enquanto os indicadores carregam (fica a cor do tipo). */
   readonly statusById: ReadonlyMap<string, PlotStatus>;

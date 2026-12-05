@@ -47,13 +47,12 @@ export interface Bbox {
   readonly north: number;
 }
 
-/** Metadados da captura de satélite; null em análises por upload. */
+/** Parâmetros da imagem e da área; null em análises avulsas. */
 export interface AnalysisParams {
   readonly metersPerPixel?: number;
   readonly width?: number;
   readonly height?: number;
   readonly areaHa?: number;
-  readonly captureMs?: number;
   readonly bbox?: Bbox;
 }
 
@@ -100,8 +99,6 @@ export const api = {
   listTypes: (): Promise<AdapterInfo[]> => request("/analysis-types"),
   listPlots: (): Promise<Plot[]> => request("/plots"),
   createPlot: (input: { name: string; kind: PlotKind; geometry: Polygon }): Promise<Plot> => sendJson("POST", "/plots", input),
-  analyzePlot: (input: { plotId: string; type: string }): Promise<Analysis> =>
-    sendJson("POST", `/plots/${input.plotId}/analyses`, { type: input.type }),
   updatePlotSettings: (input: { plotId: string; settings: PlotSettings }): Promise<Plot> =>
     sendJson("PATCH", `/plots/${input.plotId}`, input.settings),
   deletePlot: (plotId: string): Promise<void> => request(`/plots/${plotId}`, { method: "DELETE" }),
@@ -111,7 +108,7 @@ export const api = {
     request(plotId ? `/analyses?plotId=${encodeURIComponent(plotId)}` : "/analyses"),
   getAnalysis: (id: string): Promise<Analysis> => request(`/analyses/${id}`),
   deleteAnalysis: (id: string): Promise<void> => request(`/analyses/${id}`, { method: "DELETE" }),
-  /** Com `plotId`, a imagem vira a leitura mensal da área (o tipo deve ser o da área). */
+  /** Com `plotId`, a imagem vira a leitura mensal da área (o tipo deve ser o da área, e a data é obrigatória). */
   createAnalysis: (input: { type: string; image: File; plotId?: string; takenAt?: string }): Promise<Analysis> => {
     const form = new FormData();
     form.append("type", input.type);

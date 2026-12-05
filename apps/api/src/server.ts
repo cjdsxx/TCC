@@ -13,7 +13,7 @@ import { migrate, pool, toDto, type AnalysisRow } from "./db.js";
 import { adapterUrls, env } from "./env.js";
 import { imageTakenAt } from "./insights.js";
 import { ANALYSIS_TYPE_BY_KIND, buildAnalyzeParams, loadAnalysisArea, registerPlotRoutes, removeImage } from "./plots.js";
-import { CaptureError, imageSize, makeHttpTileFetcher, uploadedImageScale } from "./tiles.js";
+import { ImageError, imageSize, uploadedImageScale } from "./image.js";
 import { startWorker } from "./worker.js";
 
 const MAX_IMAGE_BYTES = 50 * 1024 * 1024;
@@ -22,7 +22,7 @@ const createFieldsSchema = z.object({
   type: z.string().min(1),
   plotId: z.uuid().optional(),
   params: z.string().optional(),
-  /** Data da imagem (YYYY-MM-DD); sem ela, a leitura fica no mês do envio. */
+  /** Data da imagem (YYYY-MM-DD); obrigatória quando a análise é de uma área, porque põe a leitura no mês dela. */
   takenAt: z.iso.date().optional(),
 });
 
@@ -52,7 +52,7 @@ await app.register(fastifyStatic, { root: uploadDir, prefix: "/api/uploads/" });
 await mkdir(env.CBERS_TILES_DIR, { recursive: true });
 await app.register(fastifyStatic, { root: resolve(env.CBERS_TILES_DIR), prefix: "/api/cbers-tiles/", decorateReply: false });
 
-await registerPlotRoutes(app, { registry, uploadDir, fetchTile: makeHttpTileFetcher(env.TILE_URL_TEMPLATE) });
+await registerPlotRoutes(app);
 
 app.get("/api/health", async () => ({ ok: true }));
 
@@ -83,6 +83,8 @@ app.post("/api/analyses", async (req, reply) => {
   }
   let params = parsed.data.params ?? null;
   if (parsed.data.plotId !== undefined) {
+    // Sem a data, a leitura cairia no mês do envio, e uma imagem atrasada desfaria a série
+    if (!takenAt) return reply.code(400).send({ error: "Informe a data da imagem: ela decide o mês da leitura" });
     // Vinculada a uma área, a análise entra no histórico mensal dela: o tipo tem que bater com o kind
     const area = await loadAnalysisArea(parsed.data.plotId);
     if (!area) return reply.code(404).send({ error: "Área não encontrada" });
@@ -92,14 +94,14 @@ app.post("/api/analyses", async (req, reply) => {
         .code(400)
         .send({ error: `Área do tipo ${area.kind} só aceita análise ${expectedType}, recebido ${parsed.data.type}` });
     }
-    // A imagem do mês cobre o retângulo da área: daí saem o tamanho do pixel e os mesmos parâmetros da
-    // captura. O `params` do cliente não vale aqui, para a área não ser descrita por quem envia.
+    // A imagem do mês cobre o retângulo da área: daí saem o tamanho do pixel e os parâmetros da
+    // análise. O `params` do cliente não vale aqui, para a área não ser descrita por quem envia.
     try {
       const size = await imageSize(image.buffer);
       const metersPerPixel = uploadedImageScale(area.bbox, size.width, size.height);
       params = JSON.stringify(buildAnalyzeParams(area, { metersPerPixel, ...size }));
     } catch (err) {
-      if (err instanceof CaptureError) return reply.code(400).send({ error: err.message });
+      if (err instanceof ImageError) return reply.code(400).send({ error: err.message });
       throw err;
     }
   }

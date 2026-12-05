@@ -21,9 +21,6 @@ interface PlotPanelProps {
   readonly insights: PlotInsights | undefined;
   readonly insightsError: Error | null;
   readonly analyses: readonly Analysis[];
-  /** Recebe o tipo de análise que corresponde ao tipo da área. */
-  readonly onAnalyze: (type: string) => void;
-  readonly analyzeState: MutationState;
   readonly onSaveSettings: (settings: PlotSettings) => void;
   readonly settingsState: MutationState;
   readonly overlay: OverlayControl;
@@ -34,7 +31,7 @@ interface PlotPanelProps {
 }
 
 export function PlotPanel(props: PlotPanelProps) {
-  const { plot, insights, insightsError, analyses, onAnalyze, analyzeState, onSaveSettings, settingsState, overlay, onOpenAnalysis, onDelete, deleteState, onClose } = props;
+  const { plot, insights, insightsError, analyses, onSaveSettings, settingsState, overlay, onOpenAnalysis, onDelete, deleteState, onClose } = props;
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const settingsId = useId();
 
@@ -43,6 +40,7 @@ export function PlotPanel(props: PlotPanelProps) {
   const hasData = (typeInsights?.series.length ?? 0) > 0;
   const reference = typeInsights?.latestReference;
   const suspect = typeInsights?.suspect ?? [];
+  const pending = typeInsights?.pending ?? null;
 
   return (
     <section className="card" aria-label={`Área ${plot.name}`} data-kind={plot.kind}>
@@ -61,18 +59,7 @@ export function PlotPanel(props: PlotPanelProps) {
       </div>
 
       <div className="panel-actions">
-        <div>
-          <button type="button" className="btn btn--primary" disabled={analyzeState.isPending} onClick={() => onAnalyze(analysisType)}>
-            {analyzeState.isPending ? "Capturando imagem..." : "Nova leitura"}
-          </button>
-          <p className="muted small">Captura a imagem de satélite da área e analisa de novo.</p>
-        </div>
         <PlotUploadForm plot={plot} />
-        {analyzeState.error && (
-          <p role="alert" className="error">
-            Não foi possível iniciar a leitura: {analyzeState.error.message}
-          </p>
-        )}
       </div>
 
       {insightsError && (
@@ -89,7 +76,7 @@ export function PlotPanel(props: PlotPanelProps) {
       {suspect.length > 0 && (
         <div className="notice" role="note">
           <p>
-            {suspect.length === 1 ? "Uma leitura não passou" : `${suspect.length} leituras não passaram`} na conferência de sanidade e
+            {suspect.length === 1 ? "Uma leitura não passou" : `${suspect.length} leituras não passaram`} na verificação de plausibilidade e
             {suspect.length === 1 ? " ficou" : " ficaram"} fora da leitura mensal e dos indicadores. Confira a imagem antes de agir.
           </p>
           <ul>
@@ -102,8 +89,15 @@ export function PlotPanel(props: PlotPanelProps) {
         </div>
       )}
 
+      {pending && (
+        <p className="notice" role="note">
+          A leitura de {fmtDateTime(pending.at)}, {fmtValue(pending.value, pending.unit)}, {pending.reason}. Até lá ela fica fora da leitura mensal e
+          dos indicadores. Envie uma nova imagem ou verifique em campo.
+        </p>
+      )}
+
       {insights && !hasData && (
-        <EmptyState title="Ainda sem leituras">Faça a primeira leitura, por satélite ou enviando a imagem do mês, para começar o histórico desta área.</EmptyState>
+        <EmptyState title="Ainda sem leituras">Envie a imagem do mês, com a data dela, para começar o histórico desta área.</EmptyState>
       )}
 
       {typeInsights && hasData && plot.kind === "reservoir" && (

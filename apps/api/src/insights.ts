@@ -37,17 +37,9 @@ const MONTH_KEY_FORMAT = new Intl.DateTimeFormat("en-CA", { timeZone: "America/S
 const MONTH_ABBR_FORMAT = new Intl.DateTimeFormat("pt-BR", { month: "short", timeZone: "UTC" });
 const NUMBER_FORMAT = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
 
-export interface TrendPoint {
+export interface SeriesPoint {
   readonly at: Date;
   readonly value: number;
-}
-
-export interface Trend {
-  readonly perDay: number;
-  readonly intercept: number;
-}
-
-export interface SeriesPoint extends TrendPoint {
   readonly analysisId: string;
   readonly unit: string;
 }
@@ -86,6 +78,7 @@ export interface ForecastPoint {
 export interface TypeInsight {
   readonly series: readonly { analysisId: string; at: string; value: number; unit: string }[];
   readonly latest: { value: number; unit: string; at: string } | null;
+  /** Ritmo atual, o mesmo da projeção e da data de esvaziamento. */
   readonly trend: { perDay: number } | null;
   readonly projection: { targetValue: number; targetLabel: string; reachesAt: string | null } | null;
   readonly monthly: readonly MonthlyPoint[];
@@ -95,8 +88,12 @@ export interface TypeInsight {
   readonly events?: readonly RefillEvent[];
   /** Referência mais recente, quando nenhuma medida veio depois dela; fica fora da série. */
   readonly latestReference: { analysisId: string; at: string; value: number; unit: string } | null;
-  /** Leituras que a sanidade mensal barrou: ficam no histórico, fora da série e dos indicadores. */
+  /** Leituras que a verificação de plausibilidade barrou: ficam no histórico, fora da série e dos indicadores. */
   readonly suspect: readonly SuspectReading[];
+  /** Última leitura, quando ela caiu mais que o limite e espera a próxima para entrar na série. */
+  readonly pending: SuspectReading | null;
+  /** Queda que a última leitura confirmou. */
+  readonly confirmedDrop: ConfirmedDrop | null;
 }
 
 export interface SuspectReading {
@@ -105,6 +102,15 @@ export interface SuspectReading {
   readonly value: number;
   readonly unit: string;
   readonly reason: string;
+}
+
+export interface ConfirmedDrop {
+  /** Mês da última leitura antes da queda. */
+  readonly fromMonth: string;
+  /** Mês da leitura que caiu. */
+  readonly dropMonth: string;
+  /** Variação da queda, negativa, com 1 decimal. */
+  readonly pct: number;
 }
 
 /** Recarga: intervalo entre duas análises consecutivas em que o volume subiu. */
@@ -164,8 +170,8 @@ export interface PlotAlert {
   readonly message: string;
 }
 
-/** Mínimos quadrados sobre pares (x, y). `null` com menos de 2 pontos ou todos no mesmo x. */
-function fitLine(xs: readonly number[], ys: readonly number[]): { slope: number; intercept: number } | null {
+/** Inclinação de mínimos quadrados sobre pares (x, y). `null` com menos de 2 pontos ou todos no mesmo x. */
+function fitSlope(xs: readonly number[], ys: readonly number[]): number | null {
   const n = xs.length;
   if (n < 2) return null;
   const meanX = xs.reduce((sum, x) => sum + x, 0) / n;
@@ -178,29 +184,7 @@ function fitLine(xs: readonly number[], ys: readonly number[]): { slope: number;
     sxx += dx * dx;
     sxy += dx * (ys[i]! - meanY);
   }
-  if (sxx === 0) return null;
-
-  const slope = sxy / sxx;
-  return { slope, intercept: meanY - slope * meanX };
-}
-
-/** Regressão linear simples; x em dias desde o primeiro ponto, intercept é o valor da reta em x = 0. */
-export function linearTrend(points: readonly TrendPoint[]): Trend | null {
-  const first = points[0];
-  if (!first) return null;
-  const line = fitLine(
-    points.map((p) => (p.at.getTime() - first.at.getTime()) / MS_PER_DAY),
-    points.map((p) => p.value),
-  );
-  return line ? { perDay: line.slope, intercept: line.intercept } : null;
-}
-
-/** Extrapola a inclinação a partir do último ponto observado. `null` se a reta não leva ao alvo no futuro. */
-export function projectWhen(trend: Trend, lastPoint: TrendPoint, target: number): Date | null {
-  if (trend.perDay === 0) return null;
-  const days = (target - lastPoint.value) / trend.perDay;
-  if (!Number.isFinite(days) || days <= 0) return null;
-  return new Date(lastPoint.at.getTime() + days * MS_PER_DAY);
+  return sxx === 0 ? null : sxy / sxx;
 }
 
 const round1 = (value: number): number => Math.round(value * 10) / 10;
@@ -263,42 +247,65 @@ export function compareMonths(monthly: readonly MonthlyPoint[]): MonthComparison
   };
 }
 
+// ---- Projeção: o ritmo recente, ou o consumo quando ele é conhecido ----
+
+/** Quantos meses lidos entram na inclinação recente. */
+const RECENT_MONTHS = 3;
+
 /**
- * Regressão linear com x = meses de calendário desde a primeira leitura: um mês sem leitura fica como
- * lacuna na reta, e não como se as duas leituras vizinhas fossem consecutivas. Próximos 3 meses após
- * o último, nunca negativo.
+ * Inclinação, por mês de calendário, das três últimas leituras mensais; `null` com menos de duas. Um mês
+ * sem leitura fica como lacuna, e não como se as duas leituras vizinhas fossem consecutivas.
  */
-export function forecastMonths(monthly: readonly MonthlyPoint[]): ForecastPoint[] {
-  const first = monthly[0];
-  const last = monthly[monthly.length - 1];
-  if (!first || !last) return [];
-  const origin = monthIndex(first.month);
-  const line = fitLine(
-    monthly.map((p) => monthIndex(p.month) - origin),
-    monthly.map((p) => p.value),
+function recentSlope(monthly: readonly MonthlyPoint[]): number | null {
+  const recent = monthly.slice(-RECENT_MONTHS);
+  return fitSlope(
+    recent.map((p) => monthIndex(p.month)),
+    recent.map((p) => p.value),
   );
-  if (!line) return [];
-  const lastX = monthIndex(last.month) - origin;
+}
+
+/**
+ * Ritmo da área por mês: o consumo configurado do reservatório, quando existe, senão a inclinação
+ * recente. A contagem de árvores nunca é projetada para cima, porque árvore não surge sem replantio.
+ */
+function monthlyRate(type: string, settings: PlotSettings, monthly: readonly MonthlyPoint[]): number | null {
+  if (type === "pool_capacity" && settings.irrigationM3PerDay !== undefined) return -settings.irrigationM3PerDay * DAYS_PER_MONTH;
+  const slope = recentSlope(monthly);
+  if (slope === null) return null;
+  return type === "eucalyptus_count" ? Math.min(0, slope) : slope;
+}
+
+/**
+ * Os 3 meses seguintes ao último lido, a partir da última leitura, no ritmo de `monthlyRate`. Nunca
+ * negativo, e o volume nunca passa da capacidade configurada.
+ */
+export function forecastMonths(monthly: readonly MonthlyPoint[], type: string, settings: PlotSettings): ForecastPoint[] {
+  const last = monthly[monthly.length - 1];
+  const rate = monthlyRate(type, settings, monthly);
+  if (!last || rate === null) return [];
+  const ceiling = type === "pool_capacity" ? (settings.poolCapacityM3 ?? Infinity) : Infinity;
   return Array.from({ length: FORECAST_MONTHS }, (_, k) => ({
     month: addMonths(last.month, k + 1),
-    value: Math.max(0, round1(line.intercept + line.slope * (lastX + k + 1))),
+    value: Math.min(ceiling, Math.max(0, round1(last.value + rate * (k + 1)))),
   }));
 }
 
-// ---- Sanidade mensal: o número do algoritmo precisa ser plausível antes de virar leitura ----
+// ---- Verificação de plausibilidade: o número do algoritmo precisa ser plausível antes de virar leitura ----
 
 /**
  * Tolerâncias: escolhas de projeto, folgadas em relação ao erro de contagem medido (2,1% na imagem
- * sintética) para não barrar leitura boa. Queda nunca é suspeita: é o fato que os alertas precisam ver.
+ * sintética) para não barrar leitura boa.
  */
 const MAX_VOLUME_OVER_CAPACITY = 1.1;
 const MAX_TREES_OVER_PLAN = 1.2;
 const MAX_TREE_RISE = 0.05;
+/** Queda maior que o limiar crítico do alerta espera a leitura seguinte para entrar na série. */
+const MAX_UNCONFIRMED_DROP = 0.05;
 
 const pct = (ratio: number): string => `${fmt(round1(ratio * 100))}%`;
 
-/** Motivo de a leitura ser implausível, ou `null`. `previous` é a leitura anterior, aceita ou não. */
-function implausibility(input: TypeInsightInput, point: SeriesPoint, previous: SeriesPoint | undefined): string | null {
+/** Motivo de a leitura, sozinha, ser implausível, ou `null`. */
+function absoluteImplausibility(input: TypeInsightInput, point: SeriesPoint): string | null {
   if (point.value < 0) return "valor negativo";
   if (input.type === "pool_capacity") {
     const capacity = input.settings.poolCapacityM3;
@@ -311,80 +318,120 @@ function implausibility(input: TypeInsightInput, point: SeriesPoint, previous: S
     if (planned > 0 && point.value > planned * MAX_TREES_OVER_PLAN) {
       return `${pct(point.value / planned)} do plantio planejado`;
     }
-    // Comparar com a leitura anterior, aceita ou não, faz a seguinte no mesmo nível confirmar um replantio
-    if (previous && previous.value > 0 && point.value > previous.value * (1 + MAX_TREE_RISE)) {
-      return `subiu ${pct(point.value / previous.value - 1)} desde a leitura anterior; árvores não surgem de um mês para o outro`;
-    }
   }
   return null;
 }
 
-/**
- * Queda de contagem seguida de duas leituras de volta ao nível anterior: foi subcontagem (nuvem,
- * sombra), não perda. A queda sai e a primeira volta, barrada como subida, entra. Com uma leitura
- * só de volta não se distingue subcontagem de perda verdadeira seguida de contagem alta, e perda
- * verdadeira nunca pode sumir: por isso a confirmação pede duas.
- */
-function clearUndercounts(input: TypeInsightInput, reasons: (string | null)[]): void {
-  if (input.type !== "eucalyptus_count") return;
-  const { series } = input;
-  for (let i = 3; i < series.length; i++) {
-    const [before, dip, back1, back2] = [series[i - 3]!, series[i - 2]!, series[i - 1]!, series[i]!];
-    const nearBefore = (p: SeriesPoint): boolean => Math.abs(p.value / before.value - 1) <= MAX_TREE_RISE;
-    const pattern = reasons[i - 3] === null && reasons[i - 2] === null && reasons[i - 1] !== null && reasons[i] === null;
-    if (pattern && dip.value < before.value && nearBefore(back1) && nearBefore(back2)) {
-      reasons[i - 2] = `caiu ${pct(1 - dip.value / before.value)} e as duas leituras seguintes voltaram ao nível anterior; provável subcontagem`;
-      reasons[i - 1] = null;
-    }
-  }
+export interface ScreenedReadings {
+  readonly accepted: SeriesPoint[];
+  readonly suspect: SuspectReading[];
+  readonly pending: SuspectReading | null;
+  readonly confirmedDrop: ConfirmedDrop | null;
 }
 
-/** Separa as leituras plausíveis das suspeitas, sem reordenar. */
-export function screenReadings(input: TypeInsightInput): { readonly accepted: SeriesPoint[]; readonly suspect: SuspectReading[] } {
-  const { series } = input;
-  const reasons = series.map((point, i) => implausibility(input, point, series[i - 1]));
-  clearUndercounts(input, reasons);
+const toSuspect = (point: SeriesPoint, reason: string): SuspectReading => ({
+  analysisId: point.analysisId,
+  at: point.at.toISOString(),
+  value: point.value,
+  unit: point.unit,
+  reason,
+});
+
+/**
+ * Separa as leituras plausíveis das suspeitas, em ordem cronológica. Na contagem de árvores, uma queda
+ * maior que 5% fica "a confirmar" e a leitura seguinte decide: se ela ficar mais perto do nível de antes
+ * da queda, a queda foi subcontagem (nuvem, sombra) e sai da série; se ficar mais perto do nível da
+ * queda, ou no meio, a queda se confirma, porque perda verdadeira nunca pode sumir. A subida de mais
+ * de 5% sobre a última leitura aceita é suspeita; uma segunda leitura no mesmo nível confirma o replantio.
+ */
+export function screenReadings(input: TypeInsightInput): ScreenedReadings {
   const accepted: SeriesPoint[] = [];
   const suspect: SuspectReading[] = [];
-  series.forEach((point, i) => {
-    const reason = reasons[i];
-    if (reason === null || reason === undefined) accepted.push(point);
-    else suspect.push({ analysisId: point.analysisId, at: point.at.toISOString(), value: point.value, unit: point.unit, reason });
-  });
-  return { accepted, suspect };
+  let pending: { point: SeriesPoint; before: SeriesPoint } | null = null;
+  let confirmedDrop: ConfirmedDrop | null = null;
+  let lastRise: SeriesPoint | null = null;
+
+  for (const point of input.series) {
+    confirmedDrop = null; // vale só quando a confirmação vem da última leitura
+    const absolute = absoluteImplausibility(input, point);
+    if (absolute) {
+      suspect.push(toSuspect(point, absolute));
+      continue;
+    }
+    if (input.type !== "eucalyptus_count") {
+      accepted.push(point);
+      continue;
+    }
+    if (pending) {
+      const { point: dip, before } = pending;
+      if (Math.abs(point.value - before.value) < Math.abs(point.value - dip.value)) {
+        suspect.push(toSuspect(dip, `caiu ${pct(1 - dip.value / before.value)} e a leitura seguinte voltou ao nível anterior; provável subcontagem`));
+      } else {
+        accepted.push(dip);
+        confirmedDrop = { fromMonth: monthKey(before.at), dropMonth: monthKey(dip.at), pct: round1((dip.value / before.value - 1) * 100) };
+      }
+      pending = null;
+    }
+    const base = accepted[accepted.length - 1];
+    if (base && base.value > 0 && point.value < base.value * (1 - MAX_UNCONFIRMED_DROP)) {
+      pending = { point, before: base };
+      lastRise = null;
+      continue;
+    }
+    if (base && base.value > 0 && point.value > base.value * (1 + MAX_TREE_RISE)) {
+      const sameLevelAsRise = lastRise !== null && Math.abs(point.value / lastRise.value - 1) <= MAX_TREE_RISE;
+      if (!sameLevelAsRise) {
+        suspect.push(toSuspect(point, `subiu ${pct(point.value / base.value - 1)} desde a leitura anterior; árvores não surgem de um mês para o outro`));
+        lastRise = point;
+        continue;
+      }
+    }
+    lastRise = null;
+    accepted.push(point);
+  }
+
+  suspect.sort((a, b) => a.at.localeCompare(b.at));
+  const waiting = pending
+    ? toSuspect(pending.point, `caiu ${pct(1 - pending.point.value / pending.before.value)} desde a leitura anterior e espera a próxima imagem para se confirmar`)
+    : null;
+  return { accepted, suspect, pending: waiting, confirmedDrop };
 }
 
 export function buildTypeInsight(input: TypeInsightInput): TypeInsight {
-  const { accepted: series, suspect } = screenReadings(input);
+  const { accepted: series, suspect, pending, confirmedDrop } = screenReadings(input);
   const last = series[series.length - 1];
-  const trend = linearTrend(series);
   const monthly = monthlySeries(series);
   const comparison = compareMonths(monthly);
+  const rate = monthlyRate(input.type, input.settings, monthly);
 
   const base: TypeInsight = {
     series: series.map((p) => ({ analysisId: p.analysisId, at: p.at.toISOString(), value: p.value, unit: p.unit })),
     latest: last ? { value: last.value, unit: last.unit, at: last.at.toISOString() } : null,
-    trend: trend ? { perDay: trend.perDay } : null,
+    trend: rate === null ? null : { perDay: rate / DAYS_PER_MONTH },
     projection: null,
     monthly,
     comparison,
-    forecast: forecastMonths(monthly),
+    forecast: forecastMonths(monthly, input.type, input.settings),
     indicators: [],
     latestReference: input.latestReference ? { ...input.latestReference, at: input.latestReference.at.toISOString() } : null,
     suspect,
+    pending,
+    confirmedDrop,
   };
   if (!last) return base;
 
   switch (input.type) {
     case "eucalyptus_count":
       return { ...base, indicators: eucalyptusIndicators(last.value, input.areaHa, input.settings, comparison) };
-    case "pool_capacity":
+    case "pool_capacity": {
+      const days = daysToEmpty(last.value, rate);
       return {
         ...base,
-        indicators: poolIndicators(last.value, series, input.settings, trend, comparison),
-        projection: poolProjection(trend, last, input.settings),
-        events: refillEvents(series),
+        indicators: poolIndicators({ volume: last.value, monthly, settings: input.settings, days, comparison }),
+        projection: { targetValue: 0, targetLabel: "Reservatório vazio", reachesAt: days === null ? null : new Date(last.at.getTime() + days * MS_PER_DAY).toISOString() },
+        events: refillEvents(series, input.settings.irrigationM3PerDay),
       };
+    }
     default:
       return base;
   }
@@ -459,21 +506,22 @@ function emptyingStatus(days: number): IndicatorStatus {
   return months >= 3 ? "ok" : months >= 1 ? "warn" : "bad";
 }
 
-/** Dias até esvaziar: pelo consumo configurado quando existe, senão pela tendência (só se estiver caindo). */
-function daysToEmpty(volume: number, settings: PlotSettings, trend: Trend | null): number | null {
-  if (settings.irrigationM3PerDay !== undefined) return volume / settings.irrigationM3PerDay;
-  if (trend && trend.perDay < 0) return volume / -trend.perDay;
-  return null;
+/** Dias até esvaziar no ritmo mensal de `monthlyRate`; só quando o volume cai. */
+function daysToEmpty(volume: number, monthlyRateM3: number | null): number | null {
+  if (monthlyRateM3 === null || monthlyRateM3 >= 0) return null;
+  return volume / (-monthlyRateM3 / DAYS_PER_MONTH);
 }
 
-function poolIndicators(
-  volume: number,
-  series: readonly SeriesPoint[],
-  settings: PlotSettings,
-  trend: Trend | null,
-  comparison: MonthComparison | null,
-): Indicator[] {
-  const capacity = settings.poolCapacityM3 ?? Math.max(...series.map((p) => p.value));
+interface PoolIndicatorsInput {
+  readonly volume: number;
+  readonly monthly: readonly MonthlyPoint[];
+  readonly settings: PlotSettings;
+  readonly days: number | null;
+  readonly comparison: MonthComparison | null;
+}
+
+function poolIndicators({ volume, monthly, settings, days, comparison }: PoolIndicatorsInput): Indicator[] {
+  const capacity = settings.poolCapacityM3 ?? Math.max(...monthly.map((p) => p.value));
   const indicators: Indicator[] = [];
   if (capacity > 0) {
     const fillPct = (volume / capacity) * 100;
@@ -509,7 +557,6 @@ function poolIndicators(
       hint: "Dias de irrigação que o volume atual sustenta no consumo diário configurado.",
     });
   }
-  const days = daysToEmpty(volume, settings, trend);
   if (days !== null) {
     const months = days / DAYS_PER_MONTH;
     indicators.push({
@@ -521,25 +568,25 @@ function poolIndicators(
       hint:
         irrigation !== undefined
           ? "Meses que o volume atual sustenta no consumo diário configurado; mesma base da autonomia em dias."
-          : "Meses até o volume chegar a zero mantendo a queda observada nas leituras; configure o consumo diário para estimar pelo uso real.",
+          : "Meses até o volume chegar a zero no ritmo dos três últimos meses lidos; configure o consumo diário para estimar pelo uso real.",
     });
   }
   return indicators;
 }
 
-function poolProjection(trend: Trend | null, last: TrendPoint, settings: PlotSettings): TypeInsight["projection"] {
-  const days = daysToEmpty(last.value, settings, trend);
-  const reachesAt = days !== null && days > 0 ? new Date(last.at.getTime() + days * MS_PER_DAY) : null;
-  return { targetValue: 0, targetLabel: "Reservatório vazio", reachesAt: reachesAt?.toISOString() ?? null };
-}
-
-export function refillEvents(series: readonly SeriesPoint[]): RefillEvent[] {
+/**
+ * Recarga: intervalo entre duas leituras consecutivas em que o volume subiu. Com o consumo diário
+ * configurado, o ganho soma o que se consumiu no intervalo, para a razão com a chuva usar a entrada
+ * de água, e não só o saldo.
+ */
+export function refillEvents(series: readonly SeriesPoint[], consumptionM3PerDay = 0): RefillEvent[] {
   const events: RefillEvent[] = [];
   for (let i = 1; i < series.length; i++) {
     const prev = series[i - 1]!;
     const curr = series[i]!;
     if (curr.value <= prev.value) continue;
-    events.push({ from: prev.at.toISOString(), to: curr.at.toISOString(), gainedM3: round1(curr.value - prev.value) });
+    const days = (curr.at.getTime() - prev.at.getTime()) / MS_PER_DAY;
+    events.push({ from: prev.at.toISOString(), to: curr.at.toISOString(), gainedM3: round1(curr.value - prev.value + consumptionM3PerDay * days) });
   }
   return events;
 }
@@ -598,6 +645,36 @@ export function buildAlerts({ name, type, insight, settings }: BuildAlertsInput)
     const fact = alertFact(ind, since, byConsumption);
     // "desde set." já termina em ponto
     alerts.push({ level: ind.status, type, message: `${name}: ${fact}${fact.endsWith(".") ? "" : "."} ${action}.` });
+  }
+  alerts.push(...dropAlerts(name, type, insight));
+  return alerts;
+}
+
+/**
+ * A queda a confirmar avisa em atenção e pede nova imagem; o alerta crítico só sai quando a leitura
+ * seguinte confirma a queda, para uma nuvem não mandar ninguém a campo com urgência.
+ */
+function dropAlerts(name: string, type: string, insight: TypeInsight): PlotAlert[] {
+  const alerts: PlotAlert[] = [];
+  const { pending, confirmedDrop, latest, monthly } = insight;
+  const lastMonth = monthly[monthly.length - 1];
+  if (pending && latest && lastMonth && latest.value > 0) {
+    const drop = round1((1 - pending.value / latest.value) * 100);
+    alerts.push({
+      level: "warn",
+      type,
+      message: `${name}: a contagem caiu ${fmt(drop)}% desde ${monthAbbr(lastMonth.month)} e aguarda confirmação. Enviar nova imagem ou verificar em campo.`,
+    });
+  }
+  if (confirmedDrop) {
+    const level: AlertLevel | null = confirmedDrop.pct < -5 ? "bad" : confirmedDrop.pct < -2 ? "warn" : null;
+    if (level) {
+      alerts.push({
+        level,
+        type,
+        message: `${name}: perdeu ${fmt(Math.abs(confirmedDrop.pct))}% das árvores em ${monthAbbr(confirmedDrop.dropMonth)}, queda confirmada pela leitura seguinte. ${ALERT_ACTIONS.treeChangePct![level]}.`,
+      });
+    }
   }
   return alerts;
 }

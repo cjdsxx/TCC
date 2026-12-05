@@ -49,6 +49,9 @@ MAX_PARAM = 10_000.0
 MAX_COORD_PX = 100_000.0
 # Lâmina que ocupa o contorno inteiro: o volume passa a refletir o desenho, e não o nível
 FULL_CONTOUR_RATIO = 0.98
+# O fechamento da máscara dele alcança 4 px e trata a borda da imagem como neutra: uma faixa de solo de
+# até 4 px entre a lâmina e a borda vira água. Uma moldura de 8 px, cópia da borda, afasta a borda dali.
+MOLDURA_PX = 8
 
 app = FastAPI(title="reservoir-gabriel")
 
@@ -122,14 +125,14 @@ async def analyze(image: UploadFile = File(...), params: str | None = Form(None)
         # Vale para a imagem avulsa, sem área: a plataforma não tem esses dados para mandar
         raise _recusar(
             f"A imagem chegou sem {' e sem '.join(faltam)}, e sem isso não há como medir o volume. "
-            "Peça uma nova leitura pela imagem de satélite de uma área cadastrada."
+            "Envie a imagem pela tela de uma área cadastrada."
         )
 
     roi = reservoir_cv.polygon_mask(rgb.shape[:2], contorno)
     contorno_px = int(np.count_nonzero(roi))
     if contorno_px == 0:
         raise _recusar("O contorno da área não cai dentro da imagem enviada.")
-    # Borda e lâmina na mesma base, os pixels da captura. A área geográfica do contorno difere da
+    # Borda e lâmina na mesma base, os pixels da imagem. A área geográfica do contorno difere da
     # rasterizada em 1 a 3%, e na conta dele 1% de área muda a profundidade em dezenas de centímetros.
     borda_m2 = contorno_px * escala**2
 
@@ -142,17 +145,19 @@ async def analyze(image: UploadFile = File(...), params: str | None = Form(None)
             f"e talude {_br(talude or DEFAULT_SLOPE_HV)}. Configure os dois valores do reservatório."
         )
 
+    m = MOLDURA_PX
     r = reservoir_cv.analyze(
-        rgb,
+        cv2.copyMakeBorder(rgb, m, m, m, m, cv2.BORDER_REPLICATE),
         escala,
         borda_m2,
         profundidade or DEFAULT_MAX_DEPTH_M,
         talude or DEFAULT_SLOPE_HV,
         HSV,
-        roi_mask=roi,
+        roi_mask=cv2.copyMakeBorder(roi, m, m, m, m, cv2.BORDER_CONSTANT, value=0),
         blur_size=BLUR_SIZE,
         water_profile=WATER_PROFILE,
     )
+    mascara = r.water_mask[m:-m, m:-m]
     if r.water_area_px == 0:
         raise _recusar("O algoritmo não identificou lâmina d'água dentro do contorno do reservatório.")
     if r.volume_m3 is None or r.water_area_m2 is None or r.depth_m is None or not math.isfinite(r.volume_m3):
@@ -165,7 +170,7 @@ async def analyze(image: UploadFile = File(...), params: str | None = Form(None)
             "o volume fica limitado pelo desenho, e não pelo nível."
         )
 
-    x, y, largura, altura = cv2.boundingRect(r.water_mask)
+    x, y, largura, altura = cv2.boundingRect(mascara)
     # O índice de confiabilidade dele (0 a 100) vai no texto da origem: não é acerto medido, e como
     # pontuação da detecção a tela o mostraria como "Confiança média"
     fonte = (
@@ -175,7 +180,7 @@ async def analyze(image: UploadFile = File(...), params: str | None = Form(None)
     return {
         "summary": {"metric": "volume_m3", "value": round(float(r.volume_m3), 1), "unit": "m³"},
         "detections": [{"x": x + largura / 2, "y": y + altura / 2, "w": largura, "h": altura, "label": "lâmina d'água"}],
-        "overlay_png_base64": _png_base64(reservoir_cv.overlay(rgb, r.water_mask, r)),
+        "overlay_png_base64": _png_base64(reservoir_cv.overlay(rgb, mascara, r)),
         "source": fonte[:200],
         "warnings": [aviso[:500] for aviso in [*avisos, *r.warnings]][:10],
     }

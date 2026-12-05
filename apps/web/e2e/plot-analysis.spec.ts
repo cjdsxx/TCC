@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-import { createPlot, deletePlot, gotoView, runPlotAnalysis, selectPlotChip, uniqueName, type PlotDto } from "./helpers";
+import { createPlot, deletePlot, gotoView, makePng, makeReservoirPng, selectPlotChip, uniqueName, uploadMonthImage, type PlotDto } from "./helpers";
 
-test.describe("Análise de área pela imagem de satélite", () => {
+test.describe("Análise da imagem do mês de cada área", () => {
   let reservoir: PlotDto;
   let eucalyptus: PlotDto;
 
@@ -22,12 +22,12 @@ test.describe("Análise de área pela imagem de satélite", () => {
 
     const reservoirPanel = await selectPlotChip(page, reservoir.name);
     await expect(reservoirPanel.getByLabel("Tipo de análise")).toHaveCount(0);
-    await runPlotAnalysis(reservoirPanel, "Reservatório", 60_000);
+    await uploadMonthImage(reservoirPanel, { name: "reservatorio.png", buffer: makeReservoirPng() }, { typeLabel: "Reservatório", date: "2026-11-15", timeout: 60_000 });
 
-    // Na imagem de satélite o algoritmo de contagem não conta, e o adaptador devolve a referência: a análise
+    // Numa imagem de 5 m por pixel o algoritmo de contagem não conta, e o adaptador devolve a referência: a análise
     // conclui e fica no histórico, mas não vira leitura mensal nem indicador, e a tela da área avisa.
     const eucalyptusPanel = await selectPlotChip(page, eucalyptus.name);
-    await runPlotAnalysis(eucalyptusPanel, "Eucalipto", 90_000);
+    await uploadMonthImage(eucalyptusPanel, { name: "talhao.png", buffer: makePng(60, 64) }, { typeLabel: "Eucalipto", date: "2026-11-15", timeout: 90_000 });
     await expect(eucalyptusPanel.getByRole("note")).toContainText("devolveu uma referência");
     await expect(eucalyptusPanel.getByText("Ainda sem leituras")).toBeVisible();
     await expect(eucalyptusPanel.getByRole("group", { name: "Produção estimada de madeira" })).toHaveCount(0);

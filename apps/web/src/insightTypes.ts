@@ -52,12 +52,14 @@ export interface TypeInsights {
   /** Opcionais até o servidor publicar o contrato mensal. */
   readonly monthly?: readonly MonthlyPoint[];
   readonly comparison?: Comparison | null;
-  /** Próximos 3 meses por regressão linear sobre `monthly`; [] sem base. */
+  /** Próximos 3 meses no ritmo dos três últimos meses lidos, ou no consumo configurado; [] sem base. */
   readonly forecast?: readonly MonthValue[];
   /** Referência mais recente, quando nenhuma medida veio depois dela; fica fora da série. */
   readonly latestReference?: SeriesPoint | null;
-  /** Leituras barradas pela sanidade mensal: no histórico, fora da série e dos indicadores. */
+  /** Leituras barradas pela verificação de plausibilidade: no histórico, fora da série e dos indicadores. */
   readonly suspect?: readonly SuspectReading[];
+  /** Última leitura, quando ela caiu mais que o limite e espera a próxima para entrar na série. */
+  readonly pending?: SuspectReading | null;
 }
 
 export interface SuspectReading extends SeriesPoint {

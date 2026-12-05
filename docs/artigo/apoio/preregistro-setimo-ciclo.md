@@ -1,0 +1,121 @@
+# Pré-registro dos experimentos do sétimo ciclo
+
+Escrito em 5 de dezembro de 2026 e gravado no Git **antes** de rodar os experimentos. O commit que traz este arquivo fixa a versão da plataforma avaliada, os parâmetros e os critérios. Toda mudança feita depois de ver resultados fica na seção "Desvios", com o motivo.
+
+## Por que este arquivo existe
+
+Um parecer de banca (5/dez) mostrou que os critérios da Tabela III do artigo foram escritos depois dos experimentos do sexto ciclo. Conferido no registro da sessão de 4/dez: os experimentos rodaram das 22h22 às 22h37, e a tabela dos critérios foi escrita às 22h43. Os experimentos abaixo têm critérios fixados antes, cada um com uma justificativa que não depende do resultado.
+
+## O que mudou na plataforma antes destes experimentos
+
+- **Verificação de plausibilidade.** Uma queda de mais de 5% na contagem fica "a confirmar": gera alerta de atenção, pede nova imagem e fica fora da série. A leitura seguinte decide. Se ela ficar mais perto do nível anterior à queda, a queda foi subcontagem e sai da série. Se ficar mais perto do nível da queda, ou no meio, a queda se confirma, com alerta crítico. A leitura correta depois de uma subcontagem passa a ser comparada com o nível anterior à queda, e não fica mais retida.
+- **Projeção.** Parte da última leitura, no ritmo dos três últimos meses lidos. No reservatório com consumo configurado, o ritmo é o consumo. A contagem de árvores nunca é projetada para cima, e o volume nunca passa da capacidade configurada.
+- **Meses até esvaziar sem consumo configurado.** Usam o mesmo ritmo dos três últimos meses. Antes usavam a reta de todas as análises.
+- **Recarga.** Com consumo configurado, o ganho de cada recarga soma o consumo do intervalo.
+- **Envio.** A data da imagem passa a ser obrigatória no envio para uma área.
+- **Captura.** A captura do mosaico da Esri saiu da plataforma.
+- **Adaptador de volume.** Ganhou uma moldura de 8 px em volta da imagem antes de chamar o algoritmo, para a faixa de solo junto à borda não virar água.
+- **Resumo.** A média das falhas de plantio passa a ser ponderada pelo plantio planejado.
+
+## Os critérios do sexto ciclo, como o artigo passa a tratá-los
+
+| Critério da Tabela III | Justificativa independente do resultado? | No artigo |
+|---|---|---|
+| Data de esvaziamento com erro mediano abaixo de 30 dias | Sim: a decisão é mensal, e errar mais de um mês muda o mês em que se age | critério |
+| Adaptador com menos de 200 linhas e plataforma com menos de 50 | Não | resultado descritivo |
+| Alerta em toda perda de 5% ou mais | Não | resultado descritivo; a perda de 2% vira limite de detecção medido |
+| Erros grosseiros sempre barrados, nenhuma perda verdadeira barrada | Sim: é o requisito que a regra atende | critério, com a condição da capacidade configurada declarada |
+
+## E1. As regras da plataforma sem o algoritmo (talhão)
+
+**Pergunta.** O que as regras de alerta fazem com a contagem certa, e com contagens de erro conhecido?
+
+- **Séries.** A contagem verdadeira dos dez talhões de E2.
+- **Ruído.** Multiplicativo, independente entre meses, normal, com desvio σ de 0; 0,5; 1; 2; 3 e 5%. São 2.000 réplicas por talhão e por σ, com o gerador pseudoaleatório mulberry32 e semente 7.
+- **Funções.** `buildTypeInsight` e `buildAlerts` de `apps/api/src/insights.ts`, na versão deste commit.
+- **Métricas por comparação mensal.**
+  - Alerta de queda no mês da perda. Conta qualquer alerta de variação: atenção, crítico, a confirmar ou confirmada.
+  - Alarme falso em mês sem perda.
+  - Intervalo de 95% de Wilson para as duas.
+- **Critério C1 (σ = 0).** Nenhum alarme falso, e alerta no mês de toda perda acima de 2%, isto é, nas de 5% e de 10%. A perda de exatamente 2% não gera alerta, porque a regra é "queda acima de 2%". Justificativa: com a contagem certa, a plataforma tem de reproduzir a própria regra, e isso não depende de resultado.
+- **Descritivo.**
+  - A curva de detecção e de alarme falso por σ.
+  - O maior σ em que o alarme falso fica em até 5% e a detecção da perda de 5% em 95% ou mais.
+  - Na perda gradual: se algum alerta de variação dispara, e em que mês o indicador de falhas passa de 10%.
+
+## E2. Talhão com o algoritmo real, em perdas de outro formato
+
+**Pergunta.** Com o algoritmo real, a plataforma alerta perdas espalhadas e graduais?
+
+- **Gerador.** O do algoritmo de contagem (`contagem_eucalipto.sintetico`), como no sexto ciclo:
+  - talhão de 120 × 120 m, espaçamento de 3 × 2 m e 5% de falhas de plantio;
+  - pixel de 0,3 m, imagem recortada no retângulo do talhão;
+  - oito meses, de abril a novembro de 2026.
+- **Cenário espalhado** (sementes 23, 29, 31, 37 e 41). Em junho, agosto e outubro morrem 2%, 5% e 10% das árvores vivas, sorteadas em todo o talhão.
+- **Cenário gradual** (sementes 43, 47, 53, 59 e 61). De maio a novembro morre 1,5% das árvores vivas por mês, sorteadas.
+- **Caminho.** O mesmo pedido do formulário de envio, com a data do dia 15. Os indicadores e os alertas são lidos depois de cada mês.
+- **Previsão feita antes de rodar**, a partir da variação do sexto ciclo entre meses sem perda (de −0,9 a +1,5%):
+  - no cenário espalhado, alerta no mês das perdas de 5% e de 10%, nenhum em mês sem perda, e a perda de 2% no limite;
+  - no cenário gradual, nenhum alerta de variação, porque 1,5% fica abaixo de 2%; o indicador de falhas dispara quando passar de 10%.
+- **Critério C2.** Nenhum alarme falso em mês sem perda. Justificativa: alarme falso manda alguém a campo sem motivo, e o limiar de 2% foi posto acima da variação sem perda medida no ciclo anterior.
+- **Descritivo.** O resto.
+
+## E3. Reservatório: a data de esvaziamento num mundo que o método não conhece
+
+- **Tanque.** 100 × 100 m na borda, 4 m de profundidade e talude 3, o tronco de pirâmide que o algoritmo supõe. Capacidade de 31.168 m³.
+- **Reservatórios.** Doze, com sementes de 101 a 112.
+- **Simulação diária**, de 1/4/2026 a 31/12/2027:
+  - **consumo de irrigação:** c₀ sorteado entre 70 e 110 m³/dia, com fator mensal de 1,2 (mai.–set.), 1,0 (abr. e out.) e 0,6 (nov.–mar.) e ruído diário lognormal com σ de 0,15;
+  - **evaporação:** área da lâmina × 4 mm/dia (mai.–out.) e × 3 mm/dia (nov.–abr.);
+  - **chuva:** dia chuvoso com probabilidade de 0,35 (out.–mar.), 0,12 (abr. e set.) e 0,02 (mai.–ago.), altura exponencial de média 12 mm, entrada = altura × (área da lâmina + 30.000 m² de contribuição efetiva da bacia);
+  - o volume fica entre 0 e a capacidade, e o excesso verte;
+  - o volume em 1/4/2026 é sorteado entre 60% e 95% da capacidade.
+- **Imagens.** Uma no dia 15 de cada mês, de abril a novembro de 2026, com 0,3 m por pixel. A lâmina é desenhada no tamanho de pixel que a plataforma deduz das dimensões da imagem.
+- **Verdade de cada leitura.** O primeiro dia, depois dela, em que o volume simulado chega a zero. Se não chegar até 31/12/2027, a leitura conta como "não esvazia no horizonte".
+- **Métodos comparados.**
+  - (a) Consumo configurado igual a c₀ × (1 + δ), com δ de −25, −10, 0, +10 e +25%.
+  - (b) Sem consumo configurado, o ritmo dos três últimos meses (sétimo ciclo).
+  - (c) Sem consumo configurado, a reta de todas as análises (sexto ciclo, função do commit `70bccb2`), como linha de base.
+- **Volumes.**
+  - Os lidos pelo algoritmo real, com um envio por imagem.
+  - À parte, o volume verdadeiro, como se o algoritmo fosse perfeito.
+  - As duas séries passam pelas mesmas funções da plataforma. A área com δ = 0 é conferida também pela API.
+- **Métricas.**
+  - Erro absoluto da data, em dias, com o n de cada célula: mediana, intervalo de 95% por bootstrap com 2.000 reamostragens, e máximo.
+  - Situação dos meses até esvaziar contra a verdadeira: em dia com 3 meses ou mais, atenção entre 1 e 3, crítico com menos de 1.
+  - Matriz 3 × 3 por método e acerto com intervalo de Wilson.
+- **Critério C3.** No método (a) com δ = 0, a mediana do erro fica abaixo de 30 dias. Justificativa: a decisão é mensal, e errar a data em mais de um mês muda o mês em que se age.
+- **Critério C4.** Nenhum mês crítico verdadeiro aparece como em dia, em cada método. Justificativa: deixar de avisar um reservatório que esvazia em menos de um mês custa mais que um aviso a mais.
+- **Descritivo.** O resto, inclusive os resultados com o volume verdadeiro.
+
+## E4. A projeção dos três meses
+
+O erro absoluto relativo da projeção em k = 1, 2 e 3 meses, contra o valor verdadeiro daquele mês, comparando o método do sétimo ciclo com o do sexto (a reta de todas as leituras). Entram os reservatórios de E3 (sem consumo e com δ = 0) e os talhões de E2. Descritivo, com o n de cada célula.
+
+## E5. A verificação de plausibilidade com erros injetados
+
+- **Séries.** As leituras do algoritmo em E2 (dez talhões) e em E3 (doze reservatórios).
+- **Erros**, um de cada vez, em cada mês de cada série:
+  - na contagem: ×2, +20%, +10%, +4%, subcontagem de 30% num mês só, e valor negativo;
+  - no volume: ×1.000 (litros no lugar de m³), +50% e valor negativo.
+- **Controles**, que são verdadeiros e persistem nos meses seguintes: perda de 5%, 10% e 30% no talhão; queda de 50% e reservatório vazio.
+- **Regras avaliadas.** A deste commit; a do sexto ciclo (`70bccb2`) entra como comparação.
+- **Desfecho de cada leitura injetada.** Barrada, a confirmar no fim da série, ou aceita. Matriz de confusão: erro barrado, erro aceito, verdadeira barrada, verdadeira aceita.
+- **Critérios.**
+  - **C5.** Nenhuma perda verdadeira barrada (controles de 5%, 10% e 30%). Justificativa: a regra existe para nunca esconder uma perda.
+  - **C6.** Nenhuma leitura correta retida depois de uma subcontagem de um mês. Justificativa: foi o defeito que o sexto ciclo mostrou (23 de 40 séries).
+  - **C7.** A subcontagem de um mês não gera alerta crítico no mês dela. Justificativa: um alerta crítico manda alguém a campo com urgência.
+  - **C8.** Contagem dobrada e valor negativo sempre barrados, e volume ×1.000 barrado com a capacidade configurada. Justificativa: são os erros grosseiros que a regra existe para barrar.
+- **Descritivo.** O resto.
+
+## A razão entre recarga e chuva
+
+Com a chuva e as leituras de E3, a razão que a plataforma estima, com e sem o consumo somado, contra a razão verdadeira da simulação. Descritivo.
+
+## Latência
+
+O tempo no servidor, do pedido à conclusão, de cada análise de E2 e E3, por tipo: mediana e máximo, com n de pelo menos 40. Descritivo.
+
+## Desvios
+
+Registrados aqui depois de rodar, com o motivo.

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { createPlot, deletePlot, gotoView, listPlots, runPlotAnalysis, selectPlotChip, uniqueName, type PlotDto } from "./helpers";
+import { createPlot, deletePlot, gotoView, listPlots, makePng, selectPlotChip, uniqueName, uploadMonthImage, type PlotDto } from "./helpers";
 
 test.describe("Configurações da área", () => {
   let plot: PlotDto;
@@ -31,9 +31,9 @@ test.describe("Configurações da área", () => {
       .poll(async () => (await listPlots(request)).find((p) => p.id === plot.id)?.settings?.expectedTreesPerHa)
       .toBe(1000);
 
-    // A configuração salva segue para o adaptador na leitura seguinte. Na imagem de satélite o algoritmo não
+    // A configuração salva segue para o adaptador na leitura seguinte. Numa imagem de 5 m por pixel o algoritmo não
     // conta e o adaptador devolve a referência, que é a densidade recém-salva multiplicada pela área.
-    await runPlotAnalysis(panel, "Eucalipto", 90_000);
+    await uploadMonthImage(panel, { name: "talhao.png", buffer: makePng(60, 64) }, { typeLabel: "Eucalipto", date: "2026-11-15", timeout: 90_000 });
     const reference = Math.round(1000 * plot.areaHa).toLocaleString("pt-BR");
     await expect(panel.getByRole("note")).toContainText(`referência de ${reference} árvores`);
   });

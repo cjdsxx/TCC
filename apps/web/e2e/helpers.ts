@@ -103,11 +103,23 @@ export async function selectPlotChip(page: Page, plotName: string): Promise<Loca
   return panel;
 }
 
-/** Dispara a leitura por satélite (o tipo vem do tipo da área) e espera a linha "Concluída" em "Últimas análises". */
-export async function runPlotAnalysis(panel: Locator, typeLabel: "Eucalipto" | "Reservatório", timeout: number): Promise<void> {
-  await panel.getByRole("button", { name: "Nova leitura" }).click();
+/**
+ * Envia a imagem do mês pelo formulário da área, com a data dela, e espera mais uma linha "Concluída" em
+ * "Últimas análises". O tipo da análise vem do tipo da área.
+ */
+export async function uploadMonthImage(
+  panel: Locator,
+  image: { readonly name: string; readonly buffer: Buffer },
+  options: { readonly typeLabel: "Eucalipto" | "Reservatório"; readonly date: string; readonly timeout: number },
+): Promise<void> {
   const recent = panel.getByRole("list", { name: "Últimas análises" });
-  await expect(recent.getByRole("button", { name: new RegExp(`^${typeLabel}\\s+Status: Concluída`) })).toBeVisible({ timeout });
+  const done = recent.getByRole("button", { name: new RegExp(`^${options.typeLabel}\\s+Status: Concluída`) });
+  const before = await done.count();
+  const form = panel.getByRole("form", { name: "Enviar imagem do mês" });
+  await form.getByLabel("Imagem do mês").setInputFiles({ name: image.name, mimeType: "image/png", buffer: image.buffer });
+  await form.getByLabel(/Data da imagem/).fill(options.date);
+  await form.getByRole("button", { name: "Enviar imagem do mês" }).click();
+  await expect(done).toHaveCount(before + 1, { timeout: options.timeout });
 }
 
 function pngChunk(type: string, data: Buffer): Buffer {
@@ -119,21 +131,24 @@ function pngChunk(type: string, data: Buffer): Buffer {
   return Buffer.concat([length, typed, crc]);
 }
 
-/** PNG RGB 8 bits, verde com gradiente, gerado só com zlib: evita depender de fixture binária. */
-export function makePng(size = 64): Buffer {
-  const stride = size * 3 + 1; // byte de filtro (0) + RGB por linha
-  const raw = Buffer.alloc(stride * size);
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
+type Rgb = readonly [number, number, number];
+
+/** PNG RGB 8 bits gerado só com zlib, pixel a pixel: evita depender de fixture binária. */
+function encodePng(width: number, height: number, pixel: (x: number, y: number) => Rgb): Buffer {
+  const stride = width * 3 + 1; // byte de filtro (0) + RGB por linha
+  const raw = Buffer.alloc(stride * height);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
       const i = y * stride + 1 + x * 3;
-      raw[i] = 40;
-      raw[i + 1] = 110 + ((x + y) % 80);
-      raw[i + 2] = 30;
+      const [r, g, b] = pixel(x, y);
+      raw[i] = r;
+      raw[i + 1] = g;
+      raw[i + 2] = b;
     }
   }
   const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(size, 0);
-  ihdr.writeUInt32BE(size, 4);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
   ihdr[8] = 8; // profundidade de bits
   ihdr[9] = 2; // tipo de cor RGB
   return Buffer.concat([
@@ -142,4 +157,20 @@ export function makePng(size = 64): Buffer {
     pngChunk("IDAT", deflateSync(raw)),
     pngChunk("IEND", Buffer.alloc(0)),
   ]);
+}
+
+/** Verde com gradiente, `width` × `height` px (quadrado por padrão). */
+export function makePng(width = 64, height = width): Buffer {
+  return encodePng(width, height, (x, y) => [40, 110 + ((x + y) % 80), 30]);
+}
+
+/**
+ * Imagem sintética do reservatório da demonstração, recortada no retângulo dele (cerca de 159 × 73 m, a 0,5 m
+ * por pixel): uma faixa de solo na borda e a lâmina d'água no resto, na cor que o adaptador de volume reconhece. Uma lâmina
+ * pequena demais para o contorno pede mais profundidade que a configurada, e o algoritmo recusa.
+ */
+export function makeReservoirPng(): Buffer {
+  const [width, height] = [318, 146];
+  const water = (x: number, y: number): boolean => Math.abs(x - width / 2) < width * 0.475 && Math.abs(y - height / 2) < height * 0.475;
+  return encodePng(width, height, (x, y) => (water(x, y) ? [40, 120, 60] : [150, 110, 60]));
 }

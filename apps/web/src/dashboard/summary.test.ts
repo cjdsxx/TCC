@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import type { Comparison, PlotInsights } from "../insightTypes";
-import { average, latestMonth, plotStatus, sumComparisons, toReservoirRow } from "./summary";
+import { latestMonth, plotStatus, sumComparisons, toReservoirRow, weightedAverage } from "./summary";
 
 const cmp = (current: number, previous: number | null, month = "2026-10"): Comparison => ({
   current: { month, value: current },
@@ -50,9 +50,11 @@ test("toReservoirRow usa a capacidade configurada ou o maior volume medido", () 
   assert.equal(toReservoirRow(insights({ settings: { poolCapacityM3: 5000 }, byType: { pool_capacity: pool } })).capacityM3, 5000);
 });
 
-test("average ignora null; latestMonth pega o mês mais recente entre as áreas", () => {
-  assert.equal(average([10, null, 20]), 15);
-  assert.equal(average([null]), null);
+test("weightedAverage pondera pelo plantio e ignora área sem valor; latestMonth pega o mês mais recente entre as áreas", () => {
+  // 6,3% de falhas em 9.000 covas e 20,7% em 10.000: 13,9%, e não a média simples de 13,5%
+  assert.equal(Math.round((weightedAverage([{ value: 6.3, weight: 9000 }, { value: 20.7, weight: 10000 }]) ?? 0) * 10) / 10, 13.9);
+  assert.equal(weightedAverage([{ value: 10, weight: 100 }, { value: null, weight: 100 }, { value: 30, weight: null }]), 10);
+  assert.equal(weightedAverage([{ value: null, weight: 1 }]), null);
   const a = insights({ byType: { eucalyptus_count: { series: [], latest: null, trend: null, projection: null, indicators: [], comparison: cmp(1, null, "2026-09") } } });
   const b = insights({ byType: { pool_capacity: { series: [], latest: null, trend: null, projection: null, indicators: [], comparison: cmp(1, null, "2026-10") } } });
   assert.equal(latestMonth([a, b]), "2026-10");

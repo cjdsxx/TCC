@@ -37,6 +37,8 @@ export interface EucalyptusRow extends AreaRow {
   readonly changeStatus: IndicatorStatus | null;
   readonly gapPct: number | null;
   readonly gapStatus: IndicatorStatus | null;
+  /** Covas do plantio planejado (densidade × área): o peso do talhão na média das falhas. */
+  readonly plannedTrees: number | null;
   readonly woodM3: number | null;
   /** m³ por árvore contada: converte Δ de árvores em Δ de madeira. */
   readonly woodPerTree: number | null;
@@ -46,12 +48,14 @@ export function toEucalyptusRow(insights: PlotInsights): EucalyptusRow {
   const euc = insights.byType.eucalyptus_count;
   const woodM3 = indicator(euc, "woodVolumeM3");
   const trees = euc?.comparison?.current.value ?? euc?.latest?.value ?? 0;
+  const density = indicator(euc, "expectedTreesPerHa");
   return {
     ...areaRow(insights, euc),
     changePct: indicator(euc, "treeChangePct"),
     changeStatus: statusOf(euc, "treeChangePct"),
     gapPct: indicator(euc, "plantingGapPct"),
     gapStatus: statusOf(euc, "plantingGapPct"),
+    plannedTrees: density === null ? null : density * insights.areaHa,
     woodM3,
     woodPerTree: woodM3 !== null && trees > 0 ? woodM3 / trees : null,
   };
@@ -108,10 +112,14 @@ export function sumComparisons(items: readonly { readonly comparison: Comparison
   return { current, previous, delta, deltaPct: previous > 0 ? (delta / previous) * 100 : null, month, previousMonth };
 }
 
-/** Média simples, ignorando áreas sem valor. */
-export function average(values: readonly (number | null)[]): number | null {
-  const known = values.filter((v): v is number => v !== null);
-  return known.length === 0 ? null : known.reduce((sum, v) => sum + v, 0) / known.length;
+/**
+ * Média ponderada, ignorando áreas sem valor ou sem peso. Nas falhas de plantio, o peso é o plantio
+ * planejado: a média dá as covas sem árvore sobre as covas planejadas de todos os talhões.
+ */
+export function weightedAverage(items: readonly { readonly value: number | null; readonly weight: number | null }[]): number | null {
+  const known = items.filter((i): i is { value: number; weight: number } => i.value !== null && i.weight !== null && i.weight > 0);
+  const total = known.reduce((sum, i) => sum + i.weight, 0);
+  return total === 0 ? null : known.reduce((sum, i) => sum + i.value * i.weight, 0) / total;
 }
 
 /** Mês da leitura mais recente entre todas as áreas, ou null sem leituras. */

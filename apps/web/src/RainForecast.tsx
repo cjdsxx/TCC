@@ -16,7 +16,7 @@ function emptyingWithRain(f: Forecast): string | null {
   if (fmtDate(f.emptiesAtWithRain) === fmtDate(f.emptiesAt)) {
     return `Sem chuva, esvazia por volta de ${fmtDate(f.emptiesAt)}. A chuva prevista adia essa data em menos de um dia.`;
   }
-  return `Sem chuva, esvazia por volta de ${fmtDate(f.emptiesAt)}. Com a chuva prevista, ganha cerca de ${fmtNumber(Math.round(f.extraDays))} ${Math.round(f.extraDays) === 1 ? "dia" : "dias"} e passa para ${fmtDate(f.emptiesAtWithRain)}.`;
+  return `Sem chuva, esvazia por volta de ${fmtDate(f.emptiesAt)}. Com a chuva prevista, ganha ${fmtNumber(f.extraDays)} ${f.extraDays === 1 ? "dia" : "dias"} e passa para ${fmtDate(f.emptiesAtWithRain)}.`;
 }
 
 export function RainForecast({ forecast }: RainForecastProps) {

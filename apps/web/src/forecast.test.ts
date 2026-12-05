@@ -40,6 +40,13 @@ test("chuva prevista adia o esvaziamento pelo ganho dividido pelo consumo diári
   assert.equal(f.emptiesAtWithRain, "2026-11-16T00:00:00.000Z");
 });
 
+test("o adiamento é de dias inteiros, e a data com chuva fica exatamente esse número de dias depois", () => {
+  // 1500 m³ a 700 m³ por dia = 2,14 dias, arredondados para 2: a data com chuva fica 2 dias depois, na mesma hora
+  const f = buildRainForecast(weather(50), insights(-700, "2026-12-22T23:00:00.000Z"));
+  assert.equal(f.extraDays, 2);
+  assert.equal(f.emptiesAtWithRain, "2026-12-24T23:00:00.000Z");
+});
+
 test("sem taxa m³/mm não há ganho nem adiamento", () => {
   const f = buildRainForecast(weather(null), insights(-100, "2026-11-01T00:00:00.000Z"));
   assert.equal(f.totalGainM3, null);

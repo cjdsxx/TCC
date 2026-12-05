@@ -1,12 +1,10 @@
-import { randomUUID } from "node:crypto";
-import { rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { rm } from "node:fs/promises";
 
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 
-import type { AdapterRegistry } from "./adapters.js";
-import { pool, toDto, type AnalysisRow } from "./db.js";
+import { pool, type AnalysisRow } from "./db.js";
+import type { Bbox } from "./image.js";
 import {
   buildAlerts,
   buildTypeInsight,
@@ -20,10 +18,7 @@ import {
   type PlotSettings,
   type TypeInsight,
 } from "./insights.js";
-import { CaptureError, captureBbox, type Bbox, type TileFetcher } from "./tiles.js";
 import { WeatherError, buildWeather, fetchDailyRain } from "./weather.js";
-
-const CAPTURE_ZOOM = 18; // ~0,6 m/px: copa de eucalipto (4 a 6 m) vira 7 a 10 px
 
 const positionSchema = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]);
 const polygonSchema = z.object({
@@ -42,7 +37,6 @@ const createPlotSchema = z.object({
   kind: plotKindSchema,
   geometry: polygonSchema,
 });
-const analyzePlotSchema = z.object({ type: z.string().min(1) });
 const idParamSchema = z.object({ id: z.uuid() });
 
 /**
@@ -57,8 +51,6 @@ const analyzeParamsSchema = plotSettingsSchema.extend({
   bbox: z.object({ west: z.number(), south: z.number(), east: z.number(), north: z.number() }),
   /** Contorno da área em [lng, lat], para adaptadores que analisam só dentro dela. */
   polygon: z.array(positionSchema).min(3),
-  /** Só na captura por satélite: quanto ela levou. */
-  captureMs: z.number().nonnegative().optional(),
 });
 export type AnalyzeParams = z.infer<typeof analyzeParamsSchema>;
 
@@ -74,7 +66,6 @@ interface AnalysisImage {
   readonly metersPerPixel: number;
   readonly width: number;
   readonly height: number;
-  readonly captureMs?: number;
 }
 
 /** A área como a análise precisa dela, ou `null` se não existe. */
@@ -96,7 +87,7 @@ export async function loadAnalysisArea(plotId: string): Promise<AnalysisArea | n
   };
 }
 
-/** Os mesmos parâmetros para a imagem capturada e para a imagem que o usuário envia. */
+/** Parâmetros da área e da imagem que o usuário enviou para ela. */
 export function buildAnalyzeParams(area: AnalysisArea, image: AnalysisImage): AnalyzeParams {
   return analyzeParamsSchema.parse({ ...area.settings, ...image, areaHa: area.areaHa, bbox: area.bbox, polygon: area.polygon });
 }
@@ -177,13 +168,7 @@ export async function removeImage(path: string, app: FastifyInstance): Promise<v
   }
 }
 
-export interface PlotRoutesDeps {
-  readonly registry: AdapterRegistry;
-  readonly uploadDir: string;
-  readonly fetchTile: TileFetcher;
-}
-
-export async function registerPlotRoutes(app: FastifyInstance, deps: PlotRoutesDeps): Promise<void> {
+export async function registerPlotRoutes(app: FastifyInstance): Promise<void> {
   app.get("/api/plots", async () => {
     const { rows } = await pool.query<PlotRow>(`SELECT ${PLOT_SELECT} FROM plots ORDER BY created_at DESC`);
     return rows.map(toPlotDto);
@@ -267,64 +252,17 @@ export async function registerPlotRoutes(app: FastifyInstance, deps: PlotRoutesD
       [params.data.id, ANALYSIS_TYPE_BY_KIND.reservoir],
     );
     const type = ANALYSIS_TYPE_BY_KIND.reservoir;
+    const settings = plotSettingsSchema.parse(plot.settings);
     // Recarga só entre leituras plausíveis: um volume acima da capacidade inventaria uma recarga
-    const { accepted: series } = screenReadings({
-      type,
-      areaHa: 0,
-      settings: plotSettingsSchema.parse(plot.settings),
-      series: seriesByType(rows).get(type)?.series ?? [],
-    });
+    const { accepted: series } = screenReadings({ type, areaHa: 0, settings, series: seriesByType(rows).get(type)?.series ?? [] });
 
     try {
       const rain = await fetchDailyRain(params.data.id, Number(plot.lat), Number(plot.lng));
-      return buildWeather(rain.daily, rain.today, refillEvents(series));
+      return buildWeather(rain.daily, rain.today, refillEvents(series, settings.irrigationM3PerDay));
     } catch (err) {
       if (!(err instanceof WeatherError)) throw err;
       req.log.warn({ err, plotId: params.data.id }, "falha ao consultar chuva");
       return reply.code(503).send({ error: err.message });
     }
-  });
-
-  app.post("/api/plots/:id/analyses", async (req, reply) => {
-    const params = idParamSchema.safeParse(req.params);
-    const body = analyzePlotSchema.safeParse(req.body);
-    if (!params.success) return reply.code(400).send({ error: params.error.message });
-    if (!body.success) return reply.code(400).send({ error: body.error.message });
-    if (!deps.registry.has(body.data.type)) {
-      return reply.code(400).send({ error: `Tipo de análise desconhecido: ${body.data.type}` });
-    }
-
-    const area = await loadAnalysisArea(params.data.id);
-    if (!area) return reply.code(404).send({ error: "Área não encontrada" });
-    const expectedType = ANALYSIS_TYPE_BY_KIND[area.kind];
-    if (body.data.type !== expectedType) {
-      return reply
-        .code(400)
-        .send({ error: `Área do tipo ${area.kind} só aceita análise ${expectedType}, recebido ${body.data.type}` });
-    }
-
-    let capture;
-    const captureStart = performance.now();
-    try {
-      capture = await captureBbox(area.bbox, CAPTURE_ZOOM, deps.fetchTile);
-    } catch (err) {
-      if (err instanceof CaptureError) return reply.code(400).send({ error: err.message });
-      throw err;
-    }
-    const captureMs = Math.round(performance.now() - captureStart);
-
-    const analysisParams = buildAnalyzeParams(area, {
-      metersPerPixel: capture.metersPerPixel,
-      width: capture.width,
-      height: capture.height,
-      captureMs,
-    });
-    const imagePath = join(deps.uploadDir, `${randomUUID()}.png`);
-    await writeFile(imagePath, capture.png);
-    const inserted = await pool.query<AnalysisRow>(
-      `INSERT INTO analyses (type, plot_id, image_path, params) VALUES ($1, $2, $3, $4) RETURNING *`,
-      [body.data.type, params.data.id, imagePath, JSON.stringify(analysisParams)],
-    );
-    return reply.code(202).send(toDto(inserted.rows[0]!));
   });
 }

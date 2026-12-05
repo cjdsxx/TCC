@@ -50,7 +50,8 @@ export function buildRainForecast(weather: PlotWeather, insights: TypeInsights):
   const emptiesAt = insights.projection?.reachesAt ?? null;
   const perDay = insights.trend?.perDay ?? 0;
   const canExtend = emptiesAt !== null && perDay < 0 && totalGainM3 !== null && totalGainM3 > 0;
-  const extraDays = canExtend ? totalGainM3 / -perDay : null;
+  // Dias inteiros: a frase diz "ganha N dias e passa para D", e D precisa estar N dias depois da data sem chuva
+  const extraDays = canExtend ? Math.round(totalGainM3 / -perDay) : null;
   const emptiesAtWithRain = extraDays !== null && emptiesAt !== null ? new Date(new Date(emptiesAt).getTime() + extraDays * MS_PER_DAY).toISOString() : null;
 
   return { days, totalMm, totalGainM3, m3PerMm: weather.m3PerMm, emptiesAt, emptiesAtWithRain, extraDays };

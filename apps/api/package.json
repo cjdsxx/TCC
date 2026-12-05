@@ -7,7 +7,6 @@
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
     "seed": "tsx src/seed.ts",
-    "bench": "tsx src/bench.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

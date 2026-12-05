@@ -4,7 +4,7 @@ import { MonthlyChart } from "../components/MonthlyChart";
 import type { Delta } from "../format";
 import { fmtMonthShort } from "../months";
 import { EucalyptusTable } from "./EucalyptusTable";
-import { average, sumComparisons, type EucalyptusRow, type TotalDelta } from "./summary";
+import { sumComparisons, weightedAverage, type EucalyptusRow, type TotalDelta } from "./summary";
 
 interface EucalyptusOverviewProps {
   readonly rows: readonly EucalyptusRow[];
@@ -19,7 +19,7 @@ function toDelta(total: TotalDelta, unit: string): Delta | null {
 export function EucalyptusOverview({ rows, onOpenPlot }: EucalyptusOverviewProps) {
   const trees = sumComparisons(rows.map((r) => ({ comparison: r.comparison, factor: 1 })));
   const wood = sumComparisons(rows.filter((r) => r.woodPerTree !== null).map((r) => ({ comparison: r.comparison, factor: r.woodPerTree ?? 0 })));
-  const gap = average(rows.map((r) => r.gapPct));
+  const gap = weightedAverage(rows.map((r) => ({ value: r.gapPct, weight: r.plannedTrees })));
   const chartSeries = rows
     .filter((r) => r.monthly.length > 0)
     .map((r) => ({ id: r.plotId, name: r.name, points: r.monthly.map((p) => ({ month: p.month, value: p.value })), forecast: r.forecast }));
@@ -40,7 +40,7 @@ export function EucalyptusOverview({ rows, onOpenPlot }: EucalyptusOverviewProps
           <div className="tiles" role="group" aria-label="Resumo do eucalipto">
             <BigNumber label="Árvores nos talhões" value={trees.current} unit="árvores" delta={toDelta(trees, "árvores")} />
             <BigNumber label="Madeira estimada" value={wood.current} unit="m³" delta={toDelta(wood, "m³")} note="soma dos talhões; volume por árvore configurável" />
-            <BigNumber label="Falhas de plantio" value={gap} unit="%" note="média dos talhões: covas sem árvore sobre o planejado" />
+            <BigNumber label="Falhas de plantio" value={gap} unit="%" note="todos os talhões: covas sem árvore sobre as covas planejadas" />
           </div>
           <EucalyptusTable rows={rows} onOpenPlot={onOpenPlot} />
           {chartSeries.length > 0 && (

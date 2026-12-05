@@ -45,11 +45,6 @@ export function MapPlotsView({ selectedPlotId, onSelectPlot, onOpenAnalysis }: M
     },
   });
 
-  const analyzePlot = useMutation({
-    mutationFn: api.analyzePlot,
-    onSuccess: () => void invalidate("analyses"),
-  });
-
   const deletePlot = useMutation({
     mutationFn: api.deletePlot,
     onSuccess: () => {
@@ -88,7 +83,7 @@ export function MapPlotsView({ selectedPlotId, onSelectPlot, onOpenAnalysis }: M
       <header className="page-header">
         <div>
           <h1>Mapa e áreas</h1>
-          <p>Desenhe ou importe talhões de eucalipto e reservatórios, selecione um e rode a análise pela imagem de satélite.</p>
+          <p>Desenhe ou importe talhões de eucalipto e reservatórios, selecione um e envie a imagem do mês com a data dela.</p>
         </div>
         {!isImporting && (
           <button type="button" className="btn" onClick={() => setIsImporting(true)}>
@@ -118,8 +113,6 @@ export function MapPlotsView({ selectedPlotId, onSelectPlot, onOpenAnalysis }: M
               insights={insights.data}
               insightsError={insights.error}
               analyses={analyses.data ?? []}
-              onAnalyze={(type) => analyzePlot.mutate({ plotId: selectedPlot.id, type })}
-              analyzeState={{ isPending: analyzePlot.isPending, error: analyzePlot.error }}
               onSaveSettings={(settings) => saveSettings.mutate({ plotId: selectedPlot.id, settings })}
               settingsState={{ isPending: saveSettings.isPending, error: saveSettings.error }}
               overlay={{ analysis: overlayAnalysis, visible: isOverlayVisible, onSelect: setOverlayAnalysisId, onToggle: setIsOverlayVisible }}
