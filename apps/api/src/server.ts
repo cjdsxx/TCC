@@ -11,6 +11,7 @@ import { z } from "zod";
 import { AdapterRegistry } from "./adapters.js";
 import { migrate, pool, toDto, type AnalysisRow } from "./db.js";
 import { adapterUrls, env } from "./env.js";
+import { imageTakenAt } from "./insights.js";
 import { ANALYSIS_TYPE_BY_KIND, buildAnalyzeParams, loadAnalysisArea, registerPlotRoutes, removeImage } from "./plots.js";
 import { CaptureError, imageSize, makeHttpTileFetcher, uploadedImageScale } from "./tiles.js";
 import { startWorker } from "./worker.js";
@@ -21,6 +22,8 @@ const createFieldsSchema = z.object({
   type: z.string().min(1),
   plotId: z.uuid().optional(),
   params: z.string().optional(),
+  /** Data da imagem (YYYY-MM-DD); sem ela, a leitura fica no mês do envio. */
+  takenAt: z.iso.date().optional(),
 });
 
 const listQuerySchema = z.object({
@@ -73,6 +76,11 @@ app.post("/api/analyses", async (req, reply) => {
   if (!registry.has(parsed.data.type)) {
     return reply.code(400).send({ error: `Tipo de análise desconhecido: ${parsed.data.type}` });
   }
+  let takenAt: Date | null = null;
+  if (parsed.data.takenAt !== undefined) {
+    takenAt = imageTakenAt(parsed.data.takenAt, new Date());
+    if (!takenAt) return reply.code(400).send({ error: "A data da imagem não pode ser depois de hoje" });
+  }
   let params = parsed.data.params ?? null;
   if (parsed.data.plotId !== undefined) {
     // Vinculada a uma área, a análise entra no histórico mensal dela: o tipo tem que bater com o kind
@@ -100,8 +108,8 @@ app.post("/api/analyses", async (req, reply) => {
   await writeFile(imagePath, image.buffer);
 
   const { rows } = await pool.query<AnalysisRow>(
-    `INSERT INTO analyses (type, plot_id, image_path, params) VALUES ($1, $2, $3, $4) RETURNING *`,
-    [parsed.data.type, parsed.data.plotId ?? null, imagePath, params],
+    `INSERT INTO analyses (type, plot_id, image_path, params, taken_at) VALUES ($1, $2, $3, $4, $5) RETURNING *`,
+    [parsed.data.type, parsed.data.plotId ?? null, imagePath, params, takenAt],
   );
   const row = rows[0];
   if (!row) throw new Error("INSERT não retornou linha");

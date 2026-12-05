@@ -1,7 +1,7 @@
 import type { Analysis, Plot } from "./api";
 import { ConfirmButton } from "./components/ConfirmButton";
 import { StatusBadge } from "./components/StatusBadge";
-import { fmtDateTime, fmtNumber, fmtValue, metricLabel, typeLabel } from "./format";
+import { fmtDate, fmtDateTime, fmtNumber, fmtValue, metricLabel, typeLabel } from "./format";
 
 interface AnalysisDetailProps {
   readonly analysis: Analysis;
@@ -29,6 +29,7 @@ export function AnalysisDetail({ analysis, plot, onDelete, deleteState }: Analys
         <StatusBadge kind="analysis" status={analysis.status} />
       </div>
       <p className="muted small">
+        {analysis.takenAt && `Imagem de ${fmtDate(analysis.takenAt)}. `}
         Enviada em {fmtDateTime(analysis.createdAt)}
         {analysis.finishedAt && `, concluída em ${fmtDateTime(analysis.finishedAt)}`}
       </p>
@@ -41,14 +42,18 @@ export function AnalysisDetail({ analysis, plot, onDelete, deleteState }: Analys
             <dt>{metricLabel(summary.metric, summary.basis)}</dt>
             <dd>
               {fmtValue(summary.value, summary.unit)}
-              {summary.error !== undefined && <span className="muted small"> ± {fmtNumber(summary.error)}</span>}
+              {/* Margem de erro é de medida; a referência não mediu nada */}
+              {summary.error !== undefined && summary.basis !== "reference" && <span className="muted small"> ± {fmtNumber(summary.error)}</span>}
               {analysis.result?.source && <span className="muted small"> · fonte: {analysis.result.source}</span>}
             </dd>
           </div>
-          <div>
-            <dt>{isGapList ? "Falhas de plantio" : "Detecções contadas"}</dt>
-            <dd>{fmtNumber(detections.length)}</dd>
-          </div>
+          {/* Uma região só (a lâmina d'água) não é contagem */}
+          {(isGapList || detections.length > 1) && (
+            <div>
+              <dt>{isGapList ? "Falhas de plantio" : "Detecções contadas"}</dt>
+              <dd>{fmtNumber(detections.length)}</dd>
+            </div>
+          )}
           {scored.length > 0 && (
             <div>
               <dt>Confiança média</dt>

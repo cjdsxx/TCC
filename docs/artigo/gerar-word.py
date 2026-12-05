@@ -325,7 +325,7 @@ XML_SPACE = "{http://www.w3.org/XML/1998/namespace}space"
 # cada uma desce, para ficar presa a um parágrafo que já começa na página seguinte.
 # ponytail: ajuste manual, válido para o texto de 04/12/2026. Se o texto mudar e aparecer um vão,
 # rode com --conferir e reajuste; automatizar pede ler a paginação do Word a cada tentativa.
-ADIAR: dict[str, int] = {"Figura 3": 2, "Figura 4": 6, "Figura 5": 4, "Tabela VII": 1, "Tabela VIII": 2, "Tabela IX": 3, "Tabela XI": 3, "Tabela XII": 5}
+ADIAR: dict[str, int] = {"Tabela VII": 1, "Figura 3": 2}
 
 
 def formatar(bruto: Path, plano: Plano, destino: Path) -> None:

@@ -42,6 +42,7 @@ export function PlotPanel(props: PlotPanelProps) {
   const typeInsights = insights?.byType[analysisType];
   const hasData = (typeInsights?.series.length ?? 0) > 0;
   const reference = typeInsights?.latestReference;
+  const suspect = typeInsights?.suspect ?? [];
 
   return (
     <section className="card" aria-label={`Área ${plot.name}`} data-kind={plot.kind}>
@@ -83,6 +84,22 @@ export function PlotPanel(props: PlotPanelProps) {
           A análise de {fmtDateTime(reference.at)} devolveu uma referência de {fmtValue(reference.value, reference.unit)}, que não é medida. Ela fica no
           histórico, fora da leitura mensal e dos indicadores. Abra a análise para ver o motivo.
         </p>
+      )}
+
+      {suspect.length > 0 && (
+        <div className="notice" role="note">
+          <p>
+            {suspect.length === 1 ? "Uma leitura não passou" : `${suspect.length} leituras não passaram`} na conferência de sanidade e
+            {suspect.length === 1 ? " ficou" : " ficaram"} fora da leitura mensal e dos indicadores. Confira a imagem antes de agir.
+          </p>
+          <ul>
+            {suspect.slice(-3).map((s) => (
+              <li key={s.analysisId}>
+                {fmtDateTime(s.at)}: {fmtValue(s.value, s.unit)}, {s.reason}.
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
 
       {insights && !hasData && (

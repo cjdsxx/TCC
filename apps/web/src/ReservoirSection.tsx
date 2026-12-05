@@ -56,7 +56,7 @@ export function ReservoirSection({ plotId, name, capacityM3, insights }: Reservo
 
       <ul className="insight-sentences">
         <li>{emptyingSentence(insights)}</li>
-        {weather.data && <li>Nos últimos 30 dias choveu {fmtNumber(weather.data.past30Mm)} mm na região.</li>}
+        {weather.data && <li>Nos últimos 30 dias, o modelo meteorológico estima {fmtNumber(weather.data.past30Mm)} mm de chuva na região.</li>}
       </ul>
       {weather.isPending && <p className="muted small">Carregando a chuva da região...</p>}
       {weather.isError && (

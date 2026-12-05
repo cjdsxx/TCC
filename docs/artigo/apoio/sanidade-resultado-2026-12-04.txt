@@ -1,0 +1,23 @@
+
+[talhão] 5 séries reais, 40 leituras; leituras reais barradas sem injeção: 0
+  contagem dobrada (x2): barrada em 40 de 40; leituras boas barradas por tabela: 0
+  contagem 20% maior: barrada em 35 de 40; leituras boas barradas por tabela: 0
+  contagem 10% maior: barrada em 30 de 40; leituras boas barradas por tabela: 0
+  contagem 4% maior: barrada em 2 de 40; leituras boas barradas por tabela: 0
+  valor negativo: barrada em 40 de 40; leituras boas barradas por tabela: 0
+  subcontagem de 30% num mês só (nuvem, sombra): barrada em 12 de 40; leituras boas barradas por tabela: 23
+  controle: perda verdadeira de 30%, que persiste: barrada em 0 de 40 (deveria ser 0); leituras boas barradas por tabela: 0
+
+[reservatório, com capacidade configurada] 4 séries reais, 32 leituras; leituras reais barradas sem injeção: 3
+  unidade trocada (x1000, litros): barrada em 29 de 29; leituras boas barradas por tabela: 0
+  volume 50% maior: barrada em 10 de 29; leituras boas barradas por tabela: 0
+  valor negativo: barrada em 29 de 29; leituras boas barradas por tabela: 0
+  controle: queda verdadeira de 50%, que persiste: barrada em 0 de 29 (deveria ser 0); leituras boas barradas por tabela: 0
+  controle: reservatório vazio, que persiste: barrada em 0 de 29 (deveria ser 0); leituras boas barradas por tabela: 0
+
+[reservatório, sem capacidade configurada] 4 séries reais, 32 leituras; leituras reais barradas sem injeção: 0
+  unidade trocada (x1000, litros): barrada em 0 de 32; leituras boas barradas por tabela: 0
+  volume 50% maior: barrada em 0 de 32; leituras boas barradas por tabela: 0
+  valor negativo: barrada em 32 de 32; leituras boas barradas por tabela: 0
+  controle: queda verdadeira de 50%, que persiste: barrada em 0 de 32 (deveria ser 0); leituras boas barradas por tabela: 0
+  controle: reservatório vazio, que persiste: barrada em 0 de 32 (deveria ser 0); leituras boas barradas por tabela: 0

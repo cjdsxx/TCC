@@ -89,10 +89,28 @@ O script lê pela rede só o recorte da cena no catálogo aberto do INPE (STAC e
 ## Testes
 
 ```bash
-cd apps/api && npx tsx --test src/*.test.ts            # tiles, leituras mensais, comparação, projeção, indicadores, alertas, recargas e chuva
-docker compose run --rm adapter-eucalyptus python test_count.py   # contagem em imagem sintética
-docker compose run --rm adapter-pool python test_adapter.py      # volume em imagem sintética, conferido à mão, e as recusas
+cd apps/api && npx tsx --test src/*.test.ts            # leituras mensais, sanidade, projeção, indicadores, alertas, contrato com os adaptadores, tiles, recargas e chuva
+cd apps/web && npx tsx --test src/*.test.ts src/components/*.test.ts src/dashboard/*.test.ts   # planilha, resumo, formatação, previsão, tabela mensal
+docker compose run --rm --no-deps adapter-eucalyptus python test_adapter.py   # contagem em imagem sintética
+docker compose run --rm --no-deps adapter-pool python test_adapter.py         # volume em imagem sintética, conferido à mão, e as recusas
 cd apps/web && npx playwright test                     # E2E com a stack no ar; cada spec apaga o que cria (talhão ou análise avulsa)
+```
+
+A API e a interface rodam em contêineres que, no Windows, não percebem a mudança de arquivo: depois de editar o código, `docker compose restart api web`.
+
+## Experimentos do artigo
+
+Imagens sintéticas de desfecho conhecido, enviadas mês a mês pela plataforma aos algoritmos reais (roteiros e resultados brutos em `docs/artigo/apoio/`; as imagens ficam fora do Git e saem iguais das mesmas sementes):
+
+```bash
+# talhão desfalcado (algoritmo de contagem)
+MSYS_NO_PATHCONV=1 docker compose run --rm --no-deps -v "$(pwd -W)/docs/artigo/apoio:/exp" adapter-eucalyptus python /exp/desfalque-gerar.py
+python docs/artigo/apoio/desfalque-rodar.py
+# reservatório secando (algoritmo de volume)
+MSYS_NO_PATHCONV=1 docker compose run --rm --no-deps -v "$(pwd -W)/docs/artigo/apoio:/exp" adapter-pool python /exp/secagem-gerar.py
+python docs/artigo/apoio/secagem-rodar.py
+# sanidade com erros injetados nas leituras dos dois anteriores
+cd apps/api && npx tsx ../../docs/artigo/apoio/sanidade-injetar.ts
 ```
 
 Desempenho (latência por etapa, para o capítulo de avaliação): `docker compose exec -T api npm run bench` dispara `BENCH_RUNS` análises (padrão 5) de cada tipo numa área de cada tipo (`BENCH_PLOT_NAME`, uma por tipo separadas por vírgula, padrão "Talhão 12,Reservatório Sede"; se nenhuma servir a um tipo, a medição para com erro) e mede captura, fila, processamento e tempo total. A tabela markdown sai no stdout e os dados brutos em `apps/api/bench/<timestamp>.json` (dentro do container o JSON fica em `/app/bench`; rode `cd apps/api && npm run bench` no host para gravar na pasta do repositório).

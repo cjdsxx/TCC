@@ -56,6 +56,12 @@ export interface TypeInsights {
   readonly forecast?: readonly MonthValue[];
   /** Referência mais recente, quando nenhuma medida veio depois dela; fica fora da série. */
   readonly latestReference?: SeriesPoint | null;
+  /** Leituras barradas pela sanidade mensal: no histórico, fora da série e dos indicadores. */
+  readonly suspect?: readonly SuspectReading[];
+}
+
+export interface SuspectReading extends SeriesPoint {
+  readonly reason: string;
 }
 
 export interface RechargeEvent {

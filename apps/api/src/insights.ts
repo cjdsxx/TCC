@@ -95,6 +95,16 @@ export interface TypeInsight {
   readonly events?: readonly RefillEvent[];
   /** Referência mais recente, quando nenhuma medida veio depois dela; fica fora da série. */
   readonly latestReference: { analysisId: string; at: string; value: number; unit: string } | null;
+  /** Leituras que a sanidade mensal barrou: ficam no histórico, fora da série e dos indicadores. */
+  readonly suspect: readonly SuspectReading[];
+}
+
+export interface SuspectReading {
+  readonly analysisId: string;
+  readonly at: string;
+  readonly value: number;
+  readonly unit: string;
+  readonly reason: string;
 }
 
 /** Recarga: intervalo entre duas análises consecutivas em que o volume subiu. */
@@ -116,6 +126,7 @@ export interface DoneAnalysis {
   readonly id: string;
   readonly type: string;
   readonly result: AnalysisResult | null;
+  /** Momento da leitura: a data da imagem, quando o usuário a informou, senão o pedido. */
   readonly created_at: Date;
 }
 
@@ -196,6 +207,17 @@ const round1 = (value: number): number => Math.round(value * 10) / 10;
 
 export const monthKey = (at: Date): string => MONTH_KEY_FORMAT.format(at);
 
+const DAY_KEY_FORMAT = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" });
+
+/**
+ * Data da imagem enviada (YYYY-MM-DD) como instante ao meio-dia de Brasília, longe da virada do dia;
+ * `null` se estiver depois de hoje. É ela que põe a leitura no mês certo quando o envio atrasa.
+ */
+export function imageTakenAt(day: string, now: Date): Date | null {
+  if (day > DAY_KEY_FORMAT.format(now)) return null;
+  return new Date(`${day}T12:00:00-03:00`);
+}
+
 /** Posição de uma chave YYYY-MM numa contagem contínua de meses. */
 function monthIndex(month: string): number {
   const [year, mon] = month.split("-").map(Number) as [number, number];
@@ -263,8 +285,77 @@ export function forecastMonths(monthly: readonly MonthlyPoint[]): ForecastPoint[
   }));
 }
 
-export function buildTypeInsight(input: TypeInsightInput): TypeInsight {
+// ---- Sanidade mensal: o número do algoritmo precisa ser plausível antes de virar leitura ----
+
+/**
+ * Tolerâncias: escolhas de projeto, folgadas em relação ao erro de contagem medido (2,1% na imagem
+ * sintética) para não barrar leitura boa. Queda nunca é suspeita: é o fato que os alertas precisam ver.
+ */
+const MAX_VOLUME_OVER_CAPACITY = 1.1;
+const MAX_TREES_OVER_PLAN = 1.2;
+const MAX_TREE_RISE = 0.05;
+
+const pct = (ratio: number): string => `${fmt(round1(ratio * 100))}%`;
+
+/** Motivo de a leitura ser implausível, ou `null`. `previous` é a leitura anterior, aceita ou não. */
+function implausibility(input: TypeInsightInput, point: SeriesPoint, previous: SeriesPoint | undefined): string | null {
+  if (point.value < 0) return "valor negativo";
+  if (input.type === "pool_capacity") {
+    const capacity = input.settings.poolCapacityM3;
+    if (capacity !== undefined && point.value > capacity * MAX_VOLUME_OVER_CAPACITY) {
+      return `volume ${pct(point.value / capacity)} da capacidade configurada`;
+    }
+  }
+  if (input.type === "eucalyptus_count") {
+    const planned = input.areaHa * (input.settings.expectedTreesPerHa ?? DEFAULT_TREES_PER_HA);
+    if (planned > 0 && point.value > planned * MAX_TREES_OVER_PLAN) {
+      return `${pct(point.value / planned)} do plantio planejado`;
+    }
+    // Comparar com a leitura anterior, aceita ou não, faz a seguinte no mesmo nível confirmar um replantio
+    if (previous && previous.value > 0 && point.value > previous.value * (1 + MAX_TREE_RISE)) {
+      return `subiu ${pct(point.value / previous.value - 1)} desde a leitura anterior; árvores não surgem de um mês para o outro`;
+    }
+  }
+  return null;
+}
+
+/**
+ * Queda de contagem seguida de duas leituras de volta ao nível anterior: foi subcontagem (nuvem,
+ * sombra), não perda. A queda sai e a primeira volta, barrada como subida, entra. Com uma leitura
+ * só de volta não se distingue subcontagem de perda verdadeira seguida de contagem alta, e perda
+ * verdadeira nunca pode sumir: por isso a confirmação pede duas.
+ */
+function clearUndercounts(input: TypeInsightInput, reasons: (string | null)[]): void {
+  if (input.type !== "eucalyptus_count") return;
   const { series } = input;
+  for (let i = 3; i < series.length; i++) {
+    const [before, dip, back1, back2] = [series[i - 3]!, series[i - 2]!, series[i - 1]!, series[i]!];
+    const nearBefore = (p: SeriesPoint): boolean => Math.abs(p.value / before.value - 1) <= MAX_TREE_RISE;
+    const pattern = reasons[i - 3] === null && reasons[i - 2] === null && reasons[i - 1] !== null && reasons[i] === null;
+    if (pattern && dip.value < before.value && nearBefore(back1) && nearBefore(back2)) {
+      reasons[i - 2] = `caiu ${pct(1 - dip.value / before.value)} e as duas leituras seguintes voltaram ao nível anterior; provável subcontagem`;
+      reasons[i - 1] = null;
+    }
+  }
+}
+
+/** Separa as leituras plausíveis das suspeitas, sem reordenar. */
+export function screenReadings(input: TypeInsightInput): { readonly accepted: SeriesPoint[]; readonly suspect: SuspectReading[] } {
+  const { series } = input;
+  const reasons = series.map((point, i) => implausibility(input, point, series[i - 1]));
+  clearUndercounts(input, reasons);
+  const accepted: SeriesPoint[] = [];
+  const suspect: SuspectReading[] = [];
+  series.forEach((point, i) => {
+    const reason = reasons[i];
+    if (reason === null || reason === undefined) accepted.push(point);
+    else suspect.push({ analysisId: point.analysisId, at: point.at.toISOString(), value: point.value, unit: point.unit, reason });
+  });
+  return { accepted, suspect };
+}
+
+export function buildTypeInsight(input: TypeInsightInput): TypeInsight {
+  const { accepted: series, suspect } = screenReadings(input);
   const last = series[series.length - 1];
   const trend = linearTrend(series);
   const monthly = monthlySeries(series);
@@ -280,6 +371,7 @@ export function buildTypeInsight(input: TypeInsightInput): TypeInsight {
     forecast: forecastMonths(monthly),
     indicators: [],
     latestReference: input.latestReference ? { ...input.latestReference, at: input.latestReference.at.toISOString() } : null,
+    suspect,
   };
   if (!last) return base;
 

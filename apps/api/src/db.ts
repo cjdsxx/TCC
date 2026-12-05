@@ -33,6 +33,8 @@ export interface AnalysisRow {
   readonly result: AnalysisResult | null;
   readonly error: string | null;
   readonly created_at: Date;
+  /** Data da imagem enviada, quando informada; põe a leitura no mês da imagem. */
+  readonly taken_at: Date | null;
   readonly started_at: Date | null;
   readonly finished_at: Date | null;
 }
@@ -47,6 +49,7 @@ export interface AnalysisDto {
   readonly result: AnalysisResult | null;
   readonly error: string | null;
   readonly createdAt: string;
+  readonly takenAt: string | null;
   readonly startedAt: string | null;
   readonly finishedAt: string | null;
 }
@@ -72,6 +75,7 @@ export function toDto(row: AnalysisRow): AnalysisDto {
     result: row.result,
     error: row.error,
     createdAt: row.created_at.toISOString(),
+    takenAt: row.taken_at?.toISOString() ?? null,
     startedAt: row.started_at?.toISOString() ?? null,
     finishedAt: row.finished_at?.toISOString() ?? null,
   };
@@ -102,6 +106,7 @@ export async function migrate(): Promise<void> {
     );
     CREATE INDEX IF NOT EXISTS analyses_status_created_idx ON analyses (status, created_at);
     ALTER TABLE plots ADD COLUMN IF NOT EXISTS settings jsonb NOT NULL DEFAULT '{}';
+    ALTER TABLE analyses ADD COLUMN IF NOT EXISTS taken_at timestamptz;
     -- DEFAULT preenche as linhas existentes como eucalipto; depois sai, para o INSERT exigir kind
     ALTER TABLE plots ADD COLUMN IF NOT EXISTS kind text NOT NULL DEFAULT 'eucalyptus';
     ALTER TABLE plots ALTER COLUMN kind DROP DEFAULT;

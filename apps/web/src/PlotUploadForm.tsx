@@ -13,6 +13,8 @@ export function PlotUploadForm({ plot }: PlotUploadFormProps) {
   const queryClient = useQueryClient();
   const inputId = useId();
   const hintId = useId();
+  const dateId = useId();
+  const today = new Date().toLocaleDateString("en-CA");
   const upload = useMutation({
     mutationFn: api.createAnalysis,
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["analyses"] }),
@@ -21,9 +23,11 @@ export function PlotUploadForm({ plot }: PlotUploadFormProps) {
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
-    const image = new FormData(form).get("image");
+    const data = new FormData(form);
+    const image = data.get("image");
     if (!(image instanceof File) || image.size === 0) return;
-    upload.mutate({ type: ANALYSIS_TYPE_BY_KIND[plot.kind], image, plotId: plot.id });
+    const takenAt = data.get("takenAt");
+    upload.mutate({ type: ANALYSIS_TYPE_BY_KIND[plot.kind], image, plotId: plot.id, ...(typeof takenAt === "string" && takenAt ? { takenAt } : {}) });
     form.reset();
   };
 
@@ -36,6 +40,10 @@ export function PlotUploadForm({ plot }: PlotUploadFormProps) {
       <p id={hintId} className="muted small">
         A imagem precisa cobrir o retângulo da área, com o norte em cima, como na leitura por satélite. O tamanho do pixel sai das dimensões dela.
       </p>
+      <label className="field" htmlFor={dateId}>
+        Data da imagem <span className="muted small">(opcional; sem ela, a leitura fica no mês do envio)</span>
+      </label>
+      <input id={dateId} name="takenAt" type="date" max={today} />
       <button type="submit" className="btn btn--small" disabled={upload.isPending}>
         {upload.isPending ? "Enviando..." : "Enviar imagem do mês"}
       </button>

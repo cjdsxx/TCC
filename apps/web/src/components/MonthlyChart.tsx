@@ -12,7 +12,7 @@ interface MonthlyChartProps {
   readonly domain?: readonly [number, number | "auto"];
   readonly thresholds?: readonly Threshold[];
   readonly height?: number;
-  /** Reservatório: chuva medida por mês, em barras num gráfico próprio abaixo (nunca eixo duplo). */
+  /** Reservatório: chuva por mês, estimada pelo modelo da Open-Meteo, em barras num gráfico próprio abaixo (nunca eixo duplo). */
   readonly rain?: readonly RainMonth[] | null;
 }
 
@@ -64,7 +64,7 @@ export function MonthlyChart({ series, unit, domain, thresholds = [], height = 2
 
       {rainRows !== null && (
         <figure className="chart-figure">
-          <figcaption>Chuva medida no mês (mm)</figcaption>
+          <figcaption>Chuva no mês, estimada por modelo meteorológico (mm)</figcaption>
           <div className="chart" style={{ height: 110 }}>
             <BarChart responsive width="100%" height={110} data={rainRows} margin={MARGIN}>
               <CartesianGrid vertical={false} strokeWidth={1} />

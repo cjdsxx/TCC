@@ -117,14 +117,18 @@ export class AdapterRegistry {
 async function fetchInfoWithRetry(url: string): Promise<RegisteredAdapter> {
   const maxAttempts = 30;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    let body: unknown = undefined;
     try {
       const response = await fetch(`${url}/health`, { signal: AbortSignal.timeout(2_000) });
-      if (response.ok) {
-        const info = adapterInfoSchema.parse(await response.json());
-        return { url, info };
-      }
+      if (response.ok) body = await response.json();
     } catch {
       // adaptador ainda subindo; tenta de novo
+    }
+    if (body !== undefined) {
+      // Respondeu: forma errada não melhora com nova tentativa
+      const info = adapterInfoSchema.safeParse(body);
+      if (!info.success) throw new Error(`Adaptador em ${url} respondeu /health fora do contrato: ${info.error.message}`);
+      return { url, info: info.data };
     }
     await sleep(1_000);
   }

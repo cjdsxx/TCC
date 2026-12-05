@@ -13,6 +13,7 @@ import {
   compareAlerts,
   plotSettingsSchema,
   refillEvents,
+  screenReadings,
   seriesByType,
   type DoneAnalysis,
   type PlotAlert,
@@ -240,8 +241,9 @@ export async function registerPlotRoutes(app: FastifyInstance, deps: PlotRoutesD
     if (!plot) return reply.code(404).send({ error: "Área não encontrada" });
 
     const { rows } = await pool.query<DoneAnalysis>(
-      `SELECT id, type, result, created_at FROM analyses
-       WHERE plot_id = $1 AND status = 'done' ORDER BY created_at ASC`,
+      // A leitura vale no mês da imagem, quando o usuário informou a data dela
+      `SELECT id, type, result, COALESCE(taken_at, created_at) AS created_at FROM analyses
+       WHERE plot_id = $1 AND status = 'done' ORDER BY COALESCE(taken_at, created_at) ASC, created_at ASC`,
       [params.data.id],
     );
     return buildPlotInsights(toPlotDto(plot), rows);
@@ -251,8 +253,8 @@ export async function registerPlotRoutes(app: FastifyInstance, deps: PlotRoutesD
     const params = idParamSchema.safeParse(req.params);
     if (!params.success) return reply.code(400).send({ error: params.error.message });
 
-    const plots = await pool.query<{ kind: string; lat: number; lng: number }>(
-      `SELECT kind, ST_Y(ST_Centroid(geom)) AS lat, ST_X(ST_Centroid(geom)) AS lng FROM plots WHERE id = $1`,
+    const plots = await pool.query<{ kind: string; settings: unknown; lat: number; lng: number }>(
+      `SELECT kind, settings, ST_Y(ST_Centroid(geom)) AS lat, ST_X(ST_Centroid(geom)) AS lng FROM plots WHERE id = $1`,
       [params.data.id],
     );
     const plot = plots.rows[0];
@@ -260,11 +262,18 @@ export async function registerPlotRoutes(app: FastifyInstance, deps: PlotRoutesD
     if (plot.kind !== "reservoir") return reply.code(400).send({ error: "Chuva só está disponível para reservatórios" });
 
     const { rows } = await pool.query<DoneAnalysis>(
-      `SELECT id, type, result, created_at FROM analyses
-       WHERE plot_id = $1 AND status = 'done' AND type = $2 ORDER BY created_at ASC`,
+      `SELECT id, type, result, COALESCE(taken_at, created_at) AS created_at FROM analyses
+       WHERE plot_id = $1 AND status = 'done' AND type = $2 ORDER BY COALESCE(taken_at, created_at) ASC, created_at ASC`,
       [params.data.id, ANALYSIS_TYPE_BY_KIND.reservoir],
     );
-    const series = seriesByType(rows).get(ANALYSIS_TYPE_BY_KIND.reservoir)?.series ?? [];
+    const type = ANALYSIS_TYPE_BY_KIND.reservoir;
+    // Recarga só entre leituras plausíveis: um volume acima da capacidade inventaria uma recarga
+    const { accepted: series } = screenReadings({
+      type,
+      areaHa: 0,
+      settings: plotSettingsSchema.parse(plot.settings),
+      series: seriesByType(rows).get(type)?.series ?? [],
+    });
 
     try {
       const rain = await fetchDailyRain(params.data.id, Number(plot.lat), Number(plot.lng));

@@ -11,6 +11,7 @@ paths:
       summary: Identifica o adaptador
       responses:
         "200":
+          description: Tipo de análise que o adaptador atende, nome e versão. A plataforma registra o adaptador por esse tipo ao iniciar.
           content:
             application/json:
               schema:
@@ -37,10 +38,11 @@ paths:
                   description: |
                     Texto JSON com os dados da área e da imagem. A plataforma envia todos os campos de
                     AnalyzeParams em toda análise de uma área, pela captura por satélite ou pela imagem
-                    que o usuário envia. Na análise avulsa, sem área, o campo vai vazio. O adaptador
+                    que o usuário envia. Na análise avulsa, sem área, a interface web não envia o campo. O adaptador
                     usa o que precisa e ignora o resto.
       responses:
         "200":
+          description: Resultado da análise. A plataforma confere esta forma a cada resposta; o que foge dela vira erro da análise e não entra no histórico.
           content:
             application/json:
               schema:

@@ -1,52 +1,53 @@
 # Guia rápido: o seu trabalho em linguagem simples
 
-Leia isto antes de qualquer outra coisa. São três páginas. Se você souber dizer com as suas palavras o que está aqui, consegue defender o artigo. Versão de 4 de dezembro de 2026, depois das correções.
+Leia isto antes de qualquer outra coisa. Se você souber dizer com as suas palavras o que está aqui, consegue defender o artigo. Versão de 5 de dezembro de 2026, depois da sexta etapa.
 
 ## O trabalho em três frases
 
-1. Os colegas fizeram programas que olham uma imagem de satélite e devolvem um número: o do Marcelo conta árvores de eucalipto, o do Gabriel estima o volume de água de um reservatório.
-2. Um número sozinho não diz a quem cuida da fazenda se é preciso fazer alguma coisa.
-3. O seu trabalho é o site que recebe esses números e mostra o que mudou desde o mês passado, para onde vai e o que fazer: o Talhão Vista.
+1. Os colegas fizeram programas que olham uma imagem e devolvem um número bruto: o do Marcelo conta árvores de eucalipto, o do Orlando estima o volume de água de um reservatório.
+2. Um número bruto não diz a quem cuida da fazenda se é preciso fazer alguma coisa, nem se o número está certo.
+3. O seu trabalho é a plataforma web que recebe esses números, confere se fazem sentido e mostra o que mudou desde o mês passado, para onde vai e o que fazer.
 
-## As três ideias que dão nome ao trabalho
+## As quatro ideias que dão nome ao trabalho
 
-- **Contrato de duas rotas.** Todo programa de análise fala com o site do mesmo jeito, por dois endereços: `GET /health` responde "quem é você?" e `POST /analyze` recebe uma imagem e devolve o resultado, sempre no mesmo formato. O pedaço que traduz cada programa para esse formato se chama adaptador.
-- **Tipo de área.** Toda área cadastrada é um talhão ou um reservatório. O tipo decide qual programa analisa a área e quais indicadores aparecem.
-- **Leitura mensal.** Vale uma leitura por área por mês: a última análise concluída. Dela saem a comparação com o mês anterior, a projeção de três meses e os alertas.
+- **Contrato de duas rotas.** Todo programa fala com a plataforma do mesmo jeito: `GET /health` responde "quem é você?" e `POST /analyze` recebe uma imagem e devolve o resultado, sempre no mesmo formato. O pedaço que traduz cada programa para esse formato é o adaptador.
+- **Leitura mensal.** Vale uma leitura por área por mês. O mês é o da data da imagem, que a pessoa informa ao enviar.
+- **Sanidade mensal.** Antes de virar indicador, a leitura é conferida. Volume acima da capacidade do reservatório, contagem acima do que foi plantado, ou contagem que sobe de um mês para o outro (árvore não brota sozinha) ficam de fora, com o motivo na tela. Queda nunca é barrada, porque é justamente o que o alerta precisa mostrar.
+- **Tipo de área.** Toda área é um talhão ou um reservatório. O tipo decide qual programa analisa e quais indicadores aparecem.
+
+## Como você provou que funciona, sem testar com pessoas
+
+Você criou imagens de teste em que já se sabe a resposta certa e passou cada uma pelo programa de verdade do colega, mês a mês, como um usuário faria. Depois comparou o que a plataforma mostrou com a verdade.
+
+1. **Talhão desfalcado.** Cinco talhões de teste, oito meses cada. Em junho, agosto e outubro, um pedaço do talhão perdeu 2%, 5% e 10% das árvores. Resultado: nos 20 meses sem perda, nenhum alerta falso; nas perdas de 5% e 10%, alerta em todos os 10 meses; a perda de 2% fica no limite e só deu alerta uma vez. Em 94% das árvores perdidas, o programa marcou a falha no lugar certo.
+2. **Reservatório secando.** Quatro reservatórios de teste; dois só secam, dois recebem chuva em outubro. Resultado: a data em que a água acaba, calculada pelo consumo, errou 22 dias na mediana; a reta de todos os meses errou 262 dias depois da chuva. Por isso a reta é a parte mais fraca da tela.
+3. **Erros de propósito.** Você colocou erros nos números reais: contagem dobrada, unidade trocada (litros no lugar de m³), número negativo. A conferência barrou todos eles (a unidade trocada, quando a capacidade do reservatório está configurada) e não barrou nenhuma perda verdadeira.
+
+Dois achados que vale contar na banca:
+
+- O programa de volume deu sempre um volume maior que o real nas imagens de teste (13,8% na mediana). Por isso a data prevista saiu sempre um pouco depois da real, e uma vez a plataforma mostrou "em dia" um reservatório que estava em atenção. A plataforma não corrige o programa: ela só barra o que passa do possível, como as três leituras acima da capacidade.
+- O programa de contagem conta um pouco a menos no talhão fechado e um pouco a mais depois que abre clareira. Por isso a perda de 10% apareceu como 7,7%. O alerta saiu no mês certo, mas o tamanho da perda ficou menor.
 
 ## Os números que você precisa saber de cor
 
 | O que | Número |
 |---|---|
 | Tamanho dos dois adaptadores | 190 linhas (contagem) e 181 linhas (volume) |
-| O que mudou no site para receber cada programa | 47 linhas no primeiro, 7 no segundo |
-| Terceiro programa, de um tipo que o site não conhecia | entrou sem mudar o código do site, mas ficou sem indicadores |
-| Indicadores | 10; 5 deles têm limite de atenção e de crítico |
-| Áreas de demonstração | 6 (2 talhões, 4 reservatórios), que geram 5 alertas |
-| Etapas do trabalho (ciclos) | 5; a quinta corrigiu os 6 defeitos que tinham ficado em aberto |
-| Testes automáticos | 89 pequenos e 9 que usam o site inteiro no navegador |
-| Tempo de uma análise | de 0,7 a 2,0 s na mediana, conforme o tipo de área e o dia |
-| Tempo para fazer cada tarefa na tela, pelo modelo de usuário | de 0 a 18 s |
-| Contagem pela imagem enviada (imagem de teste) | 2.233 árvores contadas, para 2.280 de verdade |
-
-## O que mudou na quinta etapa
-
-Seis defeitos tinham ficado em aberto na avaliação, e todos foram corrigidos:
-
-1. **Enviar imagem.** Antes, a imagem que a pessoa enviava era sempre recusada. Agora ela funciona, desde que venha recortada no retângulo da área.
-2. **Referência.** Quando o programa do Marcelo não consegue contar, o adaptador devolve a densidade planejada vezes a área. Antes, o site mostrava isso como "Árvores contadas". Agora mostra "Referência (não é medida)" e deixa o número fora da leitura mensal.
-3. **Projeção.** Um mês sem leitura agora fica como um buraco na reta, em vez de ser ignorado.
-4. **Autonomia e meses até esvaziar.** Os dois usam o mesmo limite, e não divergem mais.
-5. **Contrato.** A descrição passou a listar os dados que o site envia a cada programa.
-6. **Aviso.** O formulário de desenho avisa que o contorno do reservatório deve seguir a borda.
+| O que mudou na plataforma para receber cada programa | 47 linhas no primeiro, 7 no segundo |
+| Terceiro programa, de um tipo desconhecido | entrou sem mudar o código, mas ficou sem indicadores |
+| Talhões de teste | 0 alertas falsos em 20 meses; alerta em 10 de 10 meses com perda de 5% ou mais; 94% das árvores perdidas marcadas |
+| Reservatórios de teste | data pelo consumo: 22 dias de erro; reta depois da chuva: 262 dias |
+| Conferência de sanidade | barrou 100% das contagens dobradas e das trocas de unidade (com capacidade); 0 perdas verdadeiras barradas |
+| Etapas do trabalho (ciclos) | 6 |
+| Testes automáticos | 108 pequenos e 9 que usam o site inteiro no navegador |
+| Tempo de uma análise | de 0,7 a 2,0 s na mediana |
 
 ## Como mostrar funcionando, em três minutos
 
 1. Abra `http://localhost:5174`. A primeira tela já mostra os alertas do Talhão 7: falhas de plantio e queda de 3% no mês, cada um com a ação recomendada.
 2. Clique na aba **Reservatórios**. O Reservatório Córrego Fundo aparece como crítico, com "esvazia em 0,9 mês".
-3. Clique em **Ver área** na linha do **Reservatório Sede** e depois em **Nova leitura**. Em poucos segundos aparece o volume medido. Esse é o único reservatório de demonstração desenhado sobre um reservatório que existe de verdade.
-4. Clique em **Análises**, no menu, e abra a análise que acabou de rodar. A imagem mostra a água marcada em azul, o volume, de onde veio o número e um aviso.
-5. Se quiser mostrar a referência: volte ao **Painel**, abra o **Talhão 12** e clique em **Nova leitura**. A tela avisa que a análise devolveu uma referência, que não é medida.
+3. Para mostrar a sanidade: clique em **Ver área** no Córrego Fundo, abra **Configurações da área** e ponha uma capacidade bem pequena, como 100 m³. Salve. A tela passa a avisar que as leituras não passaram na conferência e por quê. Depois volte a capacidade para 6.000.
+4. Para mostrar o envio de imagem com data: na tela de uma área, use **Imagem do mês** e preencha **Data da imagem**.
 
 Antes e depois de uma apresentação, rode este comando para deixar os dados iguais aos do artigo:
 
@@ -54,46 +55,37 @@ Antes e depois de uma apresentação, rode este comando para deixar os dados igu
 docker compose exec api npm run seed -- --reset --hoje=2026-11-25
 ```
 
-## Onze perguntas prováveis, com resposta curta
+## Dez perguntas prováveis, com resposta curta
 
 **1. Qual é a sua contribuição, se os programas são dos colegas?**
-O site. Ele recebe o resultado de qualquer programa pelo mesmo contrato e transforma em indicador, alerta e ação. Analisar a imagem é o trabalho deles.
+A plataforma. Ela recebe o número bruto de qualquer programa pelo mesmo contrato, confere se faz sentido e transforma em indicador, alerta e ação. Analisar a imagem é o trabalho deles.
 
-**2. Por que um contrato, e não chamar o código de cada um direto?**
-Cada programa é de uma pessoa, fica pronto em outra data e foi escrito em outra linguagem. Com o contrato, o site ficou pronto e testado antes, com simuladores no lugar dos programas. Depois, cada programa entrou com um adaptador de menos de 200 linhas.
+**2. Como você sabe que os alertas estão certos?**
+Pelos experimentos com imagens de teste, em que a resposta certa é conhecida. Nenhum alarme falso em 20 meses sem perda, alerta em todos os meses com perda de 5% ou mais.
 
-**3. O que o seu trabalho tem de diferente dos sistemas que já existem?**
-Sistemas como o Clipper, o DLHub e o openEO também põem programas de terceiros atrás de uma interface comum, mas devolvem o resultado a outro programa. Painéis como o TerraBrasilis mostram dados a quem não é técnico, mas só os do próprio projeto. O Talhão Vista junta as duas coisas e, em troca, faz uma operação só. Está na Tabela I do artigo.
+**3. As imagens são de teste. Isso vale para a vida real?**
+Mostra o que a plataforma faz com o número que recebe. O que o programa faria numa imagem real é assunto do trabalho de cada colega. O artigo diz isso nas limitações.
 
-**4. O site recebe mesmo qualquer programa?**
-Até o histórico, sim, desde que o programa siga o contrato e não precise de dados além da imagem. Testei com um terceiro adaptador. Para ter indicadores e alertas, o programa precisa de um tipo de área, e hoje existem dois.
+**4. Por que um contrato, e não chamar o código de cada um direto?**
+Cada programa é de uma pessoa, fica pronto em outra data e foi escrito em outra linguagem. Com o contrato, a plataforma ficou pronta e testada antes. Depois, cada programa entrou com um adaptador de menos de 200 linhas.
 
-**5. Os dados são reais?**
-As séries das seis áreas são geradas, para mostrar os cálculos. Reais são duas leituras: uma num reservatório que existe, que deu 28.416 m³, e uma num talhão, que não conseguiu contar. A contagem que chegou ao indicador de falhas veio de uma imagem de teste, enviada pelo caminho do usuário.
+**5. O que tem de diferente dos sistemas que já existem?**
+Clipper, DLHub e openEO põem programas de terceiros atrás de uma interface comum, mas devolvem o resultado a outro programa. Painéis como o TerraBrasilis mostram dados só do próprio projeto. A plataforma junta as duas coisas e ainda confere o número antes de mostrar.
 
-**6. Por que a contagem não funcionou na imagem de satélite?**
-O programa do Marcelo precisa de imagem mais nítida, com pixel de 0,5 m ou menos. A imagem gratuita tem 0,57 m, e o serviço não tem imagem mais nítida para essa região. Nesse caso o adaptador devolve uma referência, e o site a mostra como referência, fora dos indicadores.
+**6. Por que a projeção erra tanto depois da chuva?**
+Porque é uma reta que usa todos os meses, inclusive a seca de antes. Quando o reservatório enche, a reta continua descendo. Calcular pelo consumo deu certo; trocar a reta é o próximo passo.
 
-**7. O volume do reservatório está certo?**
-É a conta do programa do Gabriel com uma profundidade de 3,5 m, que ninguém mediu em campo. O número serve para mostrar que o caminho funciona. A precisão é assunto do trabalho dele.
+**7. De onde vêm os limites, como 10% de falhas ou 110% da capacidade?**
+São escolhas de projeto. Os da sanidade são folgados de propósito, para não barrar leitura boa. Nenhum especialista calibrou, e o artigo diz isso.
 
-**8. De onde vêm os limites dos alertas, como 10% e 25% de falhas?**
-São escolhas de projeto. Nenhum especialista calibrou, e o artigo diz isso nas limitações.
+**8. Você testou com usuários?**
+Não. A avaliação mostra que os alertas estão certos, não que as pessoas os entendem. O teste com pessoas é o trabalho futuro mais urgente, e o roteiro e o questionário já estão escritos.
 
-**9. Você testou com usuários?**
-Não. Usei um modelo de usuário, o Keystroke-Level Model, que prevê o tempo de fazer cada tarefa a partir dos cliques e das teclas. Deu zero ou um clique para ver o que exige ação e até 18 s nas outras tarefas. Ele vale para quem já conhece a tela e tem margem de erro de 21%. O teste com pessoas ficou como trabalho futuro, com o roteiro das mesmas oito tarefas já escrito.
+**9. A imagem de satélite serve?**
+Para a demonstração. Ela não tem data, não é nítida o bastante para contar árvores e os termos da Esri pedem assinatura. Por isso a leitura mensal de verdade depende de a pessoa enviar a imagem com a data.
 
-**10. O que ainda não funciona bem?**
-Quatro coisas, todas escritas no artigo. A imagem enviada precisa vir recortada no retângulo da área. A imagem gratuita não tem data e não deixa contar árvores. Três dos quatro reservatórios de demonstração estão desenhados sobre terra. E a projeção, que é uma reta, foi contra o último mês em cinco das seis áreas.
-
-**11. O que você faria em seguida?**
-Testar com pessoas, de preferência com quem cuida de uma fazenda. Depois, aceitar imagem que já traga a própria posição no mapa, achar uma fonte de imagem com data e mais nítida, e criar um terceiro tipo de área.
-
-## Como refazer uma conta do modelo de usuário, se pedirem
-
-Cada clique num botão vale 2,65 s: 1,35 s para pensar, 1,10 s para levar o mouse até o botão e 0,20 s para apertar. Pedir uma leitura de um talhão são dois cliques, mais 1,7 s de espera pelo sistema: 2 × 2,65 + 1,7 = 7,0 s. É a terceira linha da Tabela XI.
-
-Duas linhas têm uma regra a mais: escolher uma opção numa lista e escolher o arquivo não levam o 1,35 s de pensar, porque fazem parte do comando anterior. A opção vale 1,30 s (apontar e apertar) e o arquivo, 1,50 s (apontar e apertar duas vezes). Achar a análise mais antiga dá 2,65 + 2,65 + 1,30 = 6,6 s.
+**10. Onde está o código?**
+No repositório indicado no fim do artigo, na versão marcada como `artigo-2026-12`, com os roteiros que geram cada número.
 
 ## Se perguntarem sobre inteligência artificial
 

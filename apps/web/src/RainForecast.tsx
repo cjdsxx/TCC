@@ -63,7 +63,7 @@ export function RainForecast({ forecast }: RainForecastProps) {
       {forecast.m3PerMm === null ? (
         <p className="muted small">O enchimento por milímetro ainda não pôde ser estimado: é preciso ao menos uma recarga registrada entre duas análises com chuva no período.</p>
       ) : (
-        <p className="muted small">Base: cerca de {fmtNumber(Math.round(forecast.m3PerMm))} m³ por mm de chuva, média das recargas já observadas neste reservatório.</p>
+        <p className="muted small">Base: cerca de {fmtNumber(Math.round(forecast.m3PerMm))} m³ por mm de chuva, pelo total das recargas já observadas neste reservatório.</p>
       )}
       {sentence && <p className="small">{sentence}</p>}
     </section>

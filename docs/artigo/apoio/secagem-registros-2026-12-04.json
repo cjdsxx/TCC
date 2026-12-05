@@ -1,0 +1,1130 @@
+[
+ {
+  "reservatorio": "Seca A",
+  "dia": "2026-04-15",
+  "volumeVerdade": 26000.0,
+  "esvaziaVerdade": "2026-12-31",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 30598.7,
+   "esvaziaPrevisto": "2027-02-15",
+   "erroDias": 46,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [],
+   "ultimaVariacao": null
+  },
+  "tendência": {
+   "volumeLido": 30598.7,
+   "esvaziaPrevisto": null,
+   "erroDias": null,
+   "situacao": null,
+   "suspeitas": 0,
+   "projecao3Meses": [],
+   "ultimaVariacao": null
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": null,
+   "erroDias": null
+  }
+ },
+ {
+  "reservatorio": "Seca A",
+  "dia": "2026-05-15",
+  "volumeVerdade": 23000.0,
+  "esvaziaVerdade": "2026-12-31",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 26510.5,
+   "esvaziaPrevisto": "2027-02-04",
+   "erroDias": 35,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    22422.3,
+    18334.1,
+    14245.9
+   ],
+   "ultimaVariacao": -13.4
+  },
+  "tendência": {
+   "volumeLido": 26510.5,
+   "esvaziaPrevisto": "2026-11-26",
+   "erroDias": -35,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    22422.3,
+    18334.1,
+    14245.9
+   ],
+   "ultimaVariacao": -13.4
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": null,
+   "erroDias": null
+  }
+ },
+ {
+  "reservatorio": "Seca A",
+  "dia": "2026-06-15",
+  "volumeVerdade": 19900.0,
+  "esvaziaVerdade": "2026-12-31",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 22667.7,
+   "esvaziaPrevisto": "2027-01-28",
+   "erroDias": 28,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    18661.3,
+    14695.8,
+    10730.3
+   ],
+   "ultimaVariacao": -14.5
+  },
+  "tendência": {
+   "volumeLido": 22667.7,
+   "esvaziaPrevisto": "2026-12-07",
+   "erroDias": -24,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    18661.3,
+    14695.8,
+    10730.3
+   ],
+   "ultimaVariacao": -14.5
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": "2026-12-06",
+   "erroDias": -25
+  }
+ },
+ {
+  "reservatorio": "Seca A",
+  "dia": "2026-07-15",
+  "volumeVerdade": 16900.0,
+  "esvaziaVerdade": "2026-12-31",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 19063.6,
+   "esvaziaPrevisto": "2027-01-22",
+   "erroDias": 22,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    15098.1,
+    11253.3,
+    7408.5
+   ],
+   "ultimaVariacao": -15.9
+  },
+  "tendência": {
+   "volumeLido": 19063.6,
+   "esvaziaPrevisto": "2026-12-13",
+   "erroDias": -18,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    15098.1,
+    11253.3,
+    7408.5
+   ],
+   "ultimaVariacao": -15.9
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": "2026-12-18",
+   "erroDias": -13
+  }
+ },
+ {
+  "reservatorio": "Seca A",
+  "dia": "2026-08-15",
+  "volumeVerdade": 13800.0,
+  "esvaziaVerdade": "2026-12-31",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 15228.7,
+   "esvaziaPrevisto": "2027-01-14",
+   "erroDias": 14,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    11357.8,
+    7539.1,
+    3720.4
+   ],
+   "ultimaVariacao": -20.1
+  },
+  "tendência": {
+   "volumeLido": 15228.7,
+   "esvaziaPrevisto": "2026-12-15",
+   "erroDias": -16,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    11357.8,
+    7539.1,
+    3720.4
+   ],
+   "ultimaVariacao": -20.1
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": "2026-12-17",
+   "erroDias": -14
+  }
+ },
+ {
+  "reservatorio": "Seca A",
+  "dia": "2026-09-15",
+  "volumeVerdade": 10700.0,
+  "esvaziaVerdade": "2026-12-31",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 11687.4,
+   "esvaziaPrevisto": "2027-01-10",
+   "erroDias": 10,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    7758.8,
+    3987.2,
+    215.6
+   ],
+   "ultimaVariacao": -23.3
+  },
+  "tendência": {
+   "volumeLido": 11687.4,
+   "esvaziaPrevisto": "2026-12-19",
+   "erroDias": -12,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    7758.8,
+    3987.2,
+    215.6
+   ],
+   "ultimaVariacao": -23.3
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": "2026-12-22",
+   "erroDias": -9
+  }
+ },
+ {
+  "reservatorio": "Seca A",
+  "dia": "2026-10-15",
+  "volumeVerdade": 7700.0,
+  "esvaziaVerdade": "2026-12-31",
+  "situacaoVerdade": "warn",
+  "consumo": {
+   "volumeLido": 8429.9,
+   "esvaziaPrevisto": "2027-01-07",
+   "erroDias": 7,
+   "situacao": "warn",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    4370.7,
+    671,
+    0
+   ],
+   "ultimaVariacao": -27.9
+  },
+  "tendência": {
+   "volumeLido": 8429.9,
+   "esvaziaPrevisto": "2026-12-24",
+   "erroDias": -7,
+   "situacao": "warn",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    4370.7,
+    671,
+    0
+   ],
+   "ultimaVariacao": -27.9
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": "2026-12-29",
+   "erroDias": -2
+  }
+ },
+ {
+  "reservatorio": "Seca A",
+  "dia": "2026-11-15",
+  "volumeVerdade": 4600.0,
+  "esvaziaVerdade": "2026-12-31",
+  "situacaoVerdade": "warn",
+  "consumo": {
+   "volumeLido": 4742.4,
+   "esvaziaPrevisto": "2027-01-02",
+   "erroDias": 2,
+   "situacao": "warn",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    856.8,
+    0,
+    0
+   ],
+   "ultimaVariacao": -43.7
+  },
+  "tendência": {
+   "volumeLido": 4742.4,
+   "esvaziaPrevisto": "2026-12-25",
+   "erroDias": -6,
+   "situacao": "warn",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    856.8,
+    0,
+    0
+   ],
+   "ultimaVariacao": -43.7
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": "2026-12-26",
+   "erroDias": -5
+  }
+ },
+ {
+  "reservatorio": "Seca B",
+  "dia": "2026-04-15",
+  "volumeVerdade": 30000.0,
+  "esvaziaVerdade": "2027-04-25",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 36885.3,
+   "esvaziaPrevisto": null,
+   "erroDias": null,
+   "situacao": null,
+   "suspeitas": 1,
+   "projecao3Meses": [],
+   "ultimaVariacao": null
+  },
+  "tendência": {
+   "volumeLido": 36885.3,
+   "esvaziaPrevisto": null,
+   "erroDias": null,
+   "situacao": null,
+   "suspeitas": 1,
+   "projecao3Meses": [],
+   "ultimaVariacao": null
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": null,
+   "erroDias": null
+  }
+ },
+ {
+  "reservatorio": "Seca B",
+  "dia": "2026-05-15",
+  "volumeVerdade": 27600.0,
+  "esvaziaVerdade": "2027-04-25",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 36729.2,
+   "esvaziaPrevisto": null,
+   "erroDias": null,
+   "situacao": null,
+   "suspeitas": 2,
+   "projecao3Meses": [],
+   "ultimaVariacao": null
+  },
+  "tendência": {
+   "volumeLido": 36729.2,
+   "esvaziaPrevisto": null,
+   "erroDias": null,
+   "situacao": null,
+   "suspeitas": 2,
+   "projecao3Meses": [],
+   "ultimaVariacao": null
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": null,
+   "erroDias": null
+  }
+ },
+ {
+  "reservatorio": "Seca B",
+  "dia": "2026-06-15",
+  "volumeVerdade": 25120.0,
+  "esvaziaVerdade": "2027-04-25",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 29405.2,
+   "esvaziaPrevisto": "2027-06-18",
+   "erroDias": 54,
+   "situacao": "ok",
+   "suspeitas": 2,
+   "projecao3Meses": [],
+   "ultimaVariacao": null
+  },
+  "tendência": {
+   "volumeLido": 29405.2,
+   "esvaziaPrevisto": null,
+   "erroDias": null,
+   "situacao": null,
+   "suspeitas": 2,
+   "projecao3Meses": [],
+   "ultimaVariacao": null
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": null,
+   "erroDias": null
+  }
+ },
+ {
+  "reservatorio": "Seca B",
+  "dia": "2026-07-15",
+  "volumeVerdade": 22720.0,
+  "esvaziaVerdade": "2027-04-25",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 26510.5,
+   "esvaziaPrevisto": "2027-06-12",
+   "erroDias": 48,
+   "situacao": "ok",
+   "suspeitas": 2,
+   "projecao3Meses": [
+    23615.8,
+    20721.1,
+    17826.4
+   ],
+   "ultimaVariacao": -9.8
+  },
+  "tendência": {
+   "volumeLido": 26510.5,
+   "esvaziaPrevisto": "2027-04-16",
+   "erroDias": -9,
+   "situacao": "ok",
+   "suspeitas": 2,
+   "projecao3Meses": [
+    23615.8,
+    20721.1,
+    17826.4
+   ],
+   "ultimaVariacao": -9.8
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": null,
+   "erroDias": null
+  }
+ },
+ {
+  "reservatorio": "Seca B",
+  "dia": "2026-08-15",
+  "volumeVerdade": 20240.0,
+  "esvaziaVerdade": "2027-04-25",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 23201.9,
+   "esvaziaPrevisto": "2027-06-01",
+   "erroDias": 37,
+   "situacao": "ok",
+   "suspeitas": 2,
+   "projecao3Meses": [
+    20169.2,
+    17067.6,
+    13965.9
+   ],
+   "ultimaVariacao": -12.5
+  },
+  "tendência": {
+   "volumeLido": 23201.9,
+   "esvaziaPrevisto": "2027-03-31",
+   "erroDias": -25,
+   "situacao": "ok",
+   "suspeitas": 2,
+   "projecao3Meses": [
+    20169.2,
+    17067.6,
+    13965.9
+   ],
+   "ultimaVariacao": -12.5
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": "2027-03-31",
+   "erroDias": -25
+  }
+ },
+ {
+  "reservatorio": "Seca B",
+  "dia": "2026-09-15",
+  "volumeVerdade": 17760.0,
+  "esvaziaVerdade": "2027-04-25",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 20069.4,
+   "esvaziaPrevisto": "2027-05-24",
+   "erroDias": 29,
+   "situacao": "ok",
+   "suspeitas": 2,
+   "projecao3Meses": [
+    16967.8,
+    13836.2,
+    10704.6
+   ],
+   "ultimaVariacao": -13.5
+  },
+  "tendência": {
+   "volumeLido": 20069.4,
+   "esvaziaPrevisto": "2027-03-31",
+   "erroDias": -25,
+   "situacao": "ok",
+   "suspeitas": 2,
+   "projecao3Meses": [
+    16967.8,
+    13836.2,
+    10704.6
+   ],
+   "ultimaVariacao": -13.5
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": "2027-03-27",
+   "erroDias": -29
+  }
+ },
+ {
+  "reservatorio": "Seca B",
+  "dia": "2026-10-15",
+  "volumeVerdade": 15360.0,
+  "esvaziaVerdade": "2027-04-25",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 17108.8,
+   "esvaziaPrevisto": "2027-05-17",
+   "erroDias": 22,
+   "situacao": "ok",
+   "suspeitas": 2,
+   "projecao3Meses": [
+    13949,
+    10845.6,
+    7742.2
+   ],
+   "ultimaVariacao": -14.8
+  },
+  "tendência": {
+   "volumeLido": 17108.8,
+   "esvaziaPrevisto": "2027-04-02",
+   "erroDias": -23,
+   "situacao": "ok",
+   "suspeitas": 2,
+   "projecao3Meses": [
+    13949,
+    10845.6,
+    7742.2
+   ],
+   "ultimaVariacao": -14.8
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": "2027-04-04",
+   "erroDias": -21
+  }
+ },
+ {
+  "reservatorio": "Seca B",
+  "dia": "2026-11-15",
+  "volumeVerdade": 12880.0,
+  "esvaziaVerdade": "2027-04-25",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 14316.2,
+   "esvaziaPrevisto": "2027-05-13",
+   "erroDias": 18,
+   "situacao": "ok",
+   "suspeitas": 2,
+   "projecao3Meses": [
+    11090.4,
+    8039.5,
+    4988.5
+   ],
+   "ultimaVariacao": -16.3
+  },
+  "tendência": {
+   "volumeLido": 14316.2,
+   "esvaziaPrevisto": "2027-04-08",
+   "erroDias": -17,
+   "situacao": "ok",
+   "suspeitas": 2,
+   "projecao3Meses": [
+    11090.4,
+    8039.5,
+    4988.5
+   ],
+   "ultimaVariacao": -16.3
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": "2027-04-15",
+   "erroDias": -10
+  }
+ },
+ {
+  "reservatorio": "Recarga A",
+  "dia": "2026-04-15",
+  "volumeVerdade": 22000.0,
+  "esvaziaVerdade": "2026-12-15",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 25387.8,
+   "esvaziaPrevisto": "2027-01-22",
+   "erroDias": 38,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [],
+   "ultimaVariacao": null
+  },
+  "tendência": {
+   "volumeLido": 25387.8,
+   "esvaziaPrevisto": null,
+   "erroDias": null,
+   "situacao": null,
+   "suspeitas": 0,
+   "projecao3Meses": [],
+   "ultimaVariacao": null
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": null,
+   "erroDias": null
+  }
+ },
+ {
+  "reservatorio": "Recarga A",
+  "dia": "2026-05-15",
+  "volumeVerdade": 19300.0,
+  "esvaziaVerdade": "2026-12-15",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 22138.3,
+   "esvaziaPrevisto": "2027-01-16",
+   "erroDias": 32,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    18888.8,
+    15639.3,
+    12389.8
+   ],
+   "ultimaVariacao": -12.8
+  },
+  "tendência": {
+   "volumeLido": 22138.3,
+   "esvaziaPrevisto": "2026-12-06",
+   "erroDias": -9,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    18888.8,
+    15639.3,
+    12389.8
+   ],
+   "ultimaVariacao": -12.8
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": null,
+   "erroDias": null
+  }
+ },
+ {
+  "reservatorio": "Recarga A",
+  "dia": "2026-06-15",
+  "volumeVerdade": 16510.0,
+  "esvaziaVerdade": "2026-12-15",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 18567.9,
+   "esvaziaPrevisto": "2027-01-07",
+   "erroDias": 23,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    15211.4,
+    11801.5,
+    8391.5
+   ],
+   "ultimaVariacao": -16.1
+  },
+  "tendência": {
+   "volumeLido": 18567.9,
+   "esvaziaPrevisto": "2026-11-28",
+   "erroDias": -17,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    15211.4,
+    11801.5,
+    8391.5
+   ],
+   "ultimaVariacao": -16.1
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": "2026-11-28",
+   "erroDias": -17
+  }
+ },
+ {
+  "reservatorio": "Recarga A",
+  "dia": "2026-07-15",
+  "volumeVerdade": 13810.0,
+  "esvaziaVerdade": "2026-12-15",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 15228.7,
+   "esvaziaPrevisto": "2026-12-31",
+   "erroDias": 16,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    11818.8,
+    8414,
+    5009.2
+   ],
+   "ultimaVariacao": -18
+  },
+  "tendência": {
+   "volumeLido": 15228.7,
+   "esvaziaPrevisto": "2026-11-28",
+   "erroDias": -17,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    11818.8,
+    8414,
+    5009.2
+   ],
+   "ultimaVariacao": -18
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": "2026-11-26",
+   "erroDias": -19
+  }
+ },
+ {
+  "reservatorio": "Recarga A",
+  "dia": "2026-08-15",
+  "volumeVerdade": 11020.0,
+  "esvaziaVerdade": "2026-12-15",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 12114.3,
+   "esvaziaPrevisto": "2026-12-28",
+   "erroDias": 13,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    8650.4,
+    5304.8,
+    1959.1
+   ],
+   "ultimaVariacao": -20.5
+  },
+  "tendência": {
+   "volumeLido": 12114.3,
+   "esvaziaPrevisto": "2026-12-04",
+   "erroDias": -11,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    8650.4,
+    5304.8,
+    1959.1
+   ],
+   "ultimaVariacao": -20.5
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": "2026-12-07",
+   "erroDias": -8
+  }
+ },
+ {
+  "reservatorio": "Recarga A",
+  "dia": "2026-09-15",
+  "volumeVerdade": 8230.0,
+  "esvaziaVerdade": "2026-12-15",
+  "situacaoVerdade": "warn",
+  "consumo": {
+   "volumeLido": 8821.9,
+   "esvaziaPrevisto": "2026-12-22",
+   "erroDias": 7,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    5419.1,
+    2097.9,
+    0
+   ],
+   "ultimaVariacao": -27.2
+  },
+  "tendência": {
+   "volumeLido": 8821.9,
+   "esvaziaPrevisto": "2026-12-05",
+   "erroDias": -10,
+   "situacao": "warn",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    5419.1,
+    2097.9,
+    0
+   ],
+   "ultimaVariacao": -27.2
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": "2026-12-09",
+   "erroDias": -6
+  }
+ },
+ {
+  "reservatorio": "Recarga A",
+  "dia": "2026-10-15",
+  "volumeVerdade": 14530.0,
+  "esvaziaVerdade": "2027-03-25",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 16159.5,
+   "esvaziaPrevisto": "2027-04-13",
+   "erroDias": 19,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    8235.3,
+    6064.9,
+    3894.5
+   ],
+   "ultimaVariacao": 83.2
+  },
+  "tendência": {
+   "volumeLido": 16159.5,
+   "esvaziaPrevisto": "2027-05-31",
+   "erroDias": 67,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    8235.3,
+    6064.9,
+    3894.5
+   ],
+   "ultimaVariacao": 83.2
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": null,
+   "erroDias": null
+  }
+ },
+ {
+  "reservatorio": "Recarga A",
+  "dia": "2026-11-15",
+  "volumeVerdade": 17740.0,
+  "esvaziaVerdade": "2027-05-31",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 20069.4,
+   "esvaziaPrevisto": "2027-06-26",
+   "erroDias": 26,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    11981.9,
+    10797.7,
+    9613.5
+   ],
+   "ultimaVariacao": 24.2
+  },
+  "tendência": {
+   "volumeLido": 20069.4,
+   "esvaziaPrevisto": "2028-04-17",
+   "erroDias": 322,
+   "situacao": "ok",
+   "suspeitas": 0,
+   "projecao3Meses": [
+    11981.9,
+    10797.7,
+    9613.5
+   ],
+   "ultimaVariacao": 24.2
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": null,
+   "erroDias": null
+  }
+ },
+ {
+  "reservatorio": "Recarga B",
+  "dia": "2026-04-15",
+  "volumeVerdade": 27000.0,
+  "esvaziaVerdade": "2027-05-05",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 36689,
+   "esvaziaPrevisto": null,
+   "erroDias": null,
+   "situacao": null,
+   "suspeitas": 1,
+   "projecao3Meses": [],
+   "ultimaVariacao": null
+  },
+  "tendência": {
+   "volumeLido": 36689,
+   "esvaziaPrevisto": null,
+   "erroDias": null,
+   "situacao": null,
+   "suspeitas": 1,
+   "projecao3Meses": [],
+   "ultimaVariacao": null
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": null,
+   "erroDias": null
+  }
+ },
+ {
+  "reservatorio": "Recarga B",
+  "dia": "2026-05-15",
+  "volumeVerdade": 24900.0,
+  "esvaziaVerdade": "2027-05-05",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 28816.2,
+   "esvaziaPrevisto": "2027-07-01",
+   "erroDias": 57,
+   "situacao": "ok",
+   "suspeitas": 1,
+   "projecao3Meses": [],
+   "ultimaVariacao": null
+  },
+  "tendência": {
+   "volumeLido": 28816.2,
+   "esvaziaPrevisto": null,
+   "erroDias": null,
+   "situacao": null,
+   "suspeitas": 1,
+   "projecao3Meses": [],
+   "ultimaVariacao": null
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": null,
+   "erroDias": null
+  }
+ },
+ {
+  "reservatorio": "Recarga B",
+  "dia": "2026-06-15",
+  "volumeVerdade": 22730.0,
+  "esvaziaVerdade": "2027-05-05",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 26510.5,
+   "esvaziaPrevisto": "2027-06-29",
+   "erroDias": 55,
+   "situacao": "ok",
+   "suspeitas": 1,
+   "projecao3Meses": [
+    24204.8,
+    21899.1,
+    19593.4
+   ],
+   "ultimaVariacao": -8
+  },
+  "tendência": {
+   "volumeLido": 26510.5,
+   "esvaziaPrevisto": "2027-06-07",
+   "erroDias": 33,
+   "situacao": "ok",
+   "suspeitas": 1,
+   "projecao3Meses": [
+    24204.8,
+    21899.1,
+    19593.4
+   ],
+   "ultimaVariacao": -8
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": null,
+   "erroDias": null
+  }
+ },
+ {
+  "reservatorio": "Recarga B",
+  "dia": "2026-07-15",
+  "volumeVerdade": 20630.0,
+  "esvaziaVerdade": "2027-05-05",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 23741,
+   "esvaziaPrevisto": "2027-06-19",
+   "erroDias": 45,
+   "situacao": "ok",
+   "suspeitas": 1,
+   "projecao3Meses": [
+    21280.7,
+    18743.1,
+    16205.5
+   ],
+   "ultimaVariacao": -10.4
+  },
+  "tendência": {
+   "volumeLido": 23741,
+   "esvaziaPrevisto": "2027-04-27",
+   "erroDias": -8,
+   "situacao": "ok",
+   "suspeitas": 1,
+   "projecao3Meses": [
+    21280.7,
+    18743.1,
+    16205.5
+   ],
+   "ultimaVariacao": -10.4
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": "2027-04-26",
+   "erroDias": -9
+  }
+ },
+ {
+  "reservatorio": "Recarga B",
+  "dia": "2026-08-15",
+  "volumeVerdade": 18460.0,
+  "esvaziaVerdade": "2027-05-05",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 21094.2,
+   "esvaziaPrevisto": "2027-06-12",
+   "erroDias": 38,
+   "situacao": "ok",
+   "suspeitas": 1,
+   "projecao3Meses": [
+    18556.6,
+    15963.1,
+    13369.5
+   ],
+   "ultimaVariacao": -11.1
+  },
+  "tendência": {
+   "volumeLido": 21094.2,
+   "esvaziaPrevisto": "2027-04-21",
+   "erroDias": -14,
+   "situacao": "ok",
+   "suspeitas": 1,
+   "projecao3Meses": [
+    18556.6,
+    15963.1,
+    13369.5
+   ],
+   "ultimaVariacao": -11.1
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": "2027-04-09",
+   "erroDias": -26
+  }
+ },
+ {
+  "reservatorio": "Recarga B",
+  "dia": "2026-09-15",
+  "volumeVerdade": 16290.0,
+  "esvaziaVerdade": "2027-05-05",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 18076.8,
+   "esvaziaPrevisto": "2027-05-31",
+   "erroDias": 26,
+   "situacao": "ok",
+   "suspeitas": 1,
+   "projecao3Meses": [
+    15579.2,
+    12889.7,
+    10200.2
+   ],
+   "ultimaVariacao": -14.3
+  },
+  "tendência": {
+   "volumeLido": 18076.8,
+   "esvaziaPrevisto": "2027-04-09",
+   "erroDias": -26,
+   "situacao": "ok",
+   "suspeitas": 1,
+   "projecao3Meses": [
+    15579.2,
+    12889.7,
+    10200.2
+   ],
+   "ultimaVariacao": -14.3
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": "2027-03-31",
+   "erroDias": -35
+  }
+ },
+ {
+  "reservatorio": "Recarga B",
+  "dia": "2026-10-15",
+  "volumeVerdade": 21190.0,
+  "esvaziaVerdade": "2027-08-13",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 24285,
+   "esvaziaPrevisto": "2027-09-27",
+   "erroDias": 45,
+   "situacao": "ok",
+   "suspeitas": 1,
+   "projecao3Meses": [
+    18693.6,
+    17247.7,
+    15801.9
+   ],
+   "ultimaVariacao": 34.3
+  },
+  "tendência": {
+   "volumeLido": 24285,
+   "esvaziaPrevisto": "2028-03-11",
+   "erroDias": 211,
+   "situacao": "ok",
+   "suspeitas": 1,
+   "projecao3Meses": [
+    18693.6,
+    17247.7,
+    15801.9
+   ],
+   "ultimaVariacao": 34.3
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": null,
+   "erroDias": null
+  }
+ },
+ {
+  "reservatorio": "Recarga B",
+  "dia": "2026-11-15",
+  "volumeVerdade": 19020.0,
+  "esvaziaVerdade": "2027-08-13",
+  "situacaoVerdade": "ok",
+  "consumo": {
+   "volumeLido": 21613.9,
+   "esvaziaPrevisto": "2027-09-20",
+   "erroDias": 38,
+   "situacao": "ok",
+   "suspeitas": 1,
+   "projecao3Meses": [
+    18916.5,
+    17783.6,
+    16650.6
+   ],
+   "ultimaVariacao": -11
+  },
+  "tendência": {
+   "volumeLido": 21613.9,
+   "esvaziaPrevisto": "2028-06-21",
+   "erroDias": 313,
+   "situacao": "ok",
+   "suspeitas": 1,
+   "projecao3Meses": [
+    18916.5,
+    17783.6,
+    16650.6
+   ],
+   "ultimaVariacao": -11
+  },
+  "ultimosTres": {
+   "esvaziaPrevisto": null,
+   "erroDias": null
+  }
+ }
+]

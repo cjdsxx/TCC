@@ -10,6 +10,7 @@ import {
   compareAlerts,
   compareMonths,
   forecastMonths,
+  imageTakenAt,
   linearTrend,
   monthKey,
   monthlySeries,
@@ -83,6 +84,7 @@ test("buildTypeInsight: série vazia devolve tudo nulo e sem indicadores", () =>
     forecast: [],
     indicators: [],
     latestReference: null,
+    suspect: [],
   });
 });
 
@@ -100,7 +102,7 @@ test("eucalyptus_count: densidade, esperado padrão e falha de plantio", () => {
     type: "eucalyptus_count",
     areaHa: 2,
     settings: {},
-    series: series([2800, 3000], "árvores"),
+    series: series([3000, 3000], "árvores"),
   });
   const byKey = Object.fromEntries(insight.indicators.map((i) => [i.key, i]));
   assert.equal(byKey["treesPerHa"]?.value, 1500);
@@ -309,7 +311,7 @@ test("eucalyptus_count: treeChangePct nos três status e ausente sem mês anteri
 });
 
 test("buildTypeInsight: monthly tem um item por mês lido e forecast 3 meses após o último", () => {
-  const insight = buildTypeInsight({ type: "eucalyptus_count", areaHa: 10, settings: {}, series: monthlySeriesOf([1, 2, 3, 4], "árvores") });
+  const insight = buildTypeInsight({ type: "eucalyptus_count", areaHa: 10, settings: {}, series: monthlySeriesOf([4, 3, 2, 1], "árvores") });
   assert.deepEqual(
     insight.monthly.map((m) => m.month),
     ["2026-03", "2026-04", "2026-05", "2026-06"],
@@ -419,4 +421,102 @@ test("forecastMonths: a lacuna de meses atravessa a virada do ano", () => {
     { month: "2027-04", value: 150 },
     { month: "2027-05", value: 160 },
   ]);
+});
+
+// ---- Sanidade mensal: leitura implausível fica fora da série, com o motivo ----
+
+const suspectIds = (insight: { suspect: readonly { analysisId: string }[] }): string[] => insight.suspect.map((s) => s.analysisId);
+
+test("sanidade: volume acima de 110% da capacidade fica fora da série e dos indicadores, com o motivo", () => {
+  const insight = buildTypeInsight({
+    type: "pool_capacity",
+    areaHa: 1,
+    settings: { poolCapacityM3: 6000 },
+    series: monthlySeriesOf([5000, 4000, 9000], "m³"),
+  });
+  assert.deepEqual(suspectIds(insight), ["m2"]);
+  assert.match(insight.suspect[0]!.reason, /capacidade/);
+  assert.equal(insight.latest?.value, 4000);
+  assert.equal(insight.monthly.length, 2);
+  assert.equal(byKey(insight).fillPct?.value, 66.7);
+});
+
+test("sanidade: volume até 110% da capacidade é aceito (margem para o erro do algoritmo)", () => {
+  const insight = buildTypeInsight({ type: "pool_capacity", areaHa: 1, settings: { poolCapacityM3: 6000 }, series: monthlySeriesOf([6500], "m³") });
+  assert.deepEqual(insight.suspect, []);
+});
+
+test("sanidade: contagem que sobe mais de 5% é suspeita; a leitura seguinte no mesmo nível confirma e é aceita", () => {
+  const insight = buildTypeInsight({
+    type: "eucalyptus_count",
+    areaHa: 1,
+    settings: { expectedTreesPerHa: 2000 },
+    series: monthlySeriesOf([1000, 1100, 1105], "árvores"),
+  });
+  assert.deepEqual(suspectIds(insight), ["m1"]);
+  assert.match(insight.suspect[0]!.reason, /subiu 10%/);
+  assert.deepEqual(insight.comparison?.current, { month: "2026-05", value: 1105 });
+  assert.deepEqual(insight.comparison?.previous, { month: "2026-03", value: 1000 });
+});
+
+test("sanidade: queda de árvores nunca é suspeita, porque é o que o alerta precisa ver", () => {
+  const insight = buildTypeInsight({ type: "eucalyptus_count", areaHa: 1, settings: {}, series: monthlySeriesOf([1500, 1000, 0], "árvores") });
+  assert.deepEqual(insight.suspect, []);
+  assert.equal(insight.monthly.length, 3);
+});
+
+test("sanidade: contagem acima de 120% do plantio planejado é suspeita", () => {
+  // 1 ha × 1667 árvores/ha × 1,2 = 2000,4
+  const insight = buildTypeInsight({ type: "eucalyptus_count", areaHa: 1, settings: {}, series: monthlySeriesOf([2100], "árvores") });
+  assert.deepEqual(suspectIds(insight), ["m0"]);
+  assert.match(insight.suspect[0]!.reason, /plantio planejado/);
+  assert.deepEqual(insight.monthly, []);
+  assert.deepEqual(insight.indicators, []);
+});
+
+test("sanidade: valor negativo é suspeito em qualquer tipo, inclusive desconhecido", () => {
+  const insight = buildTypeInsight({ type: "green_fraction", areaHa: 1, settings: {}, series: monthlySeriesOf([-1, 0.5], "fração") });
+  assert.deepEqual(suspectIds(insight), ["m0"]);
+  assert.equal(insight.latest?.value, 0.5);
+});
+
+test("imageTakenAt: a data da imagem cai no mês dela, ao meio-dia de Brasília; data futura é recusada", () => {
+  const now = new Date("2026-12-04T15:00:00Z");
+  const april = imageTakenAt("2026-04-30", now);
+  assert.ok(april);
+  assert.equal(monthKey(april), "2026-04");
+  assert.equal(monthKey(imageTakenAt("2026-12-04", now)!), "2026-12");
+  assert.equal(imageTakenAt("2026-12-05", now), null);
+});
+
+test("sanidade: queda seguida de duas leituras de volta ao nível é subcontagem; a queda sai, as voltas ficam", () => {
+  const confirmada = buildTypeInsight({
+    type: "eucalyptus_count",
+    areaHa: 1,
+    settings: { expectedTreesPerHa: 2000 },
+    series: monthlySeriesOf([1500, 1050, 1495, 1502], "árvores"),
+  });
+  assert.deepEqual(suspectIds(confirmada), ["m1"]);
+  assert.match(confirmada.suspect[0]!.reason, /caiu 30% e as duas leituras seguintes voltaram/);
+  assert.deepEqual(confirmada.monthly.map((m) => m.value), [1500, 1495, 1502]);
+  assert.equal(byKey(confirmada).treeChangePct?.status, "ok");
+
+  // Com uma volta só, ainda pode ser perda verdadeira seguida de contagem alta: a queda fica
+  const aguardando = buildTypeInsight({
+    type: "eucalyptus_count",
+    areaHa: 1,
+    settings: { expectedTreesPerHa: 2000 },
+    series: monthlySeriesOf([1500, 1050, 1495], "árvores"),
+  });
+  assert.deepEqual(suspectIds(aguardando), ["m2"]);
+});
+
+test("sanidade: queda que persiste não é subcontagem, e a subida depois dela continua suspeita", () => {
+  const insight = buildTypeInsight({
+    type: "eucalyptus_count",
+    areaHa: 1,
+    settings: { expectedTreesPerHa: 2000 },
+    series: monthlySeriesOf([1500, 1050, 1060, 1300], "árvores"),
+  });
+  assert.deepEqual(suspectIds(insight), ["m3"]);
 });

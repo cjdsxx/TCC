@@ -1,0 +1,48 @@
+Seca A 2026-04-15: verdade 26,000 m³, esvazia 2026-12-31 (ok); lido 30,599 m³ (+17.7%); erro em dias: consumo 46, tendência None, 3 últimos None; situação consumo ok, tendência None
+Seca A 2026-05-15: verdade 23,000 m³, esvazia 2026-12-31 (ok); lido 26,510 m³ (+15.3%); erro em dias: consumo 35, tendência -35, 3 últimos None; situação consumo ok, tendência ok
+Seca A 2026-06-15: verdade 19,900 m³, esvazia 2026-12-31 (ok); lido 22,668 m³ (+13.9%); erro em dias: consumo 28, tendência -24, 3 últimos -25; situação consumo ok, tendência ok
+Seca A 2026-07-15: verdade 16,900 m³, esvazia 2026-12-31 (ok); lido 19,064 m³ (+12.8%); erro em dias: consumo 22, tendência -18, 3 últimos -13; situação consumo ok, tendência ok
+Seca A 2026-08-15: verdade 13,800 m³, esvazia 2026-12-31 (ok); lido 15,229 m³ (+10.4%); erro em dias: consumo 14, tendência -16, 3 últimos -14; situação consumo ok, tendência ok
+Seca A 2026-09-15: verdade 10,700 m³, esvazia 2026-12-31 (ok); lido 11,687 m³ (+9.2%); erro em dias: consumo 10, tendência -12, 3 últimos -9; situação consumo ok, tendência ok
+Seca A 2026-10-15: verdade 7,700 m³, esvazia 2026-12-31 (warn); lido 8,430 m³ (+9.5%); erro em dias: consumo 7, tendência -7, 3 últimos -2; situação consumo warn, tendência warn
+Seca A 2026-11-15: verdade 4,600 m³, esvazia 2026-12-31 (warn); lido 4,742 m³ (+3.1%); erro em dias: consumo 2, tendência -6, 3 últimos -5; situação consumo warn, tendência warn
+Seca B 2026-04-15: verdade 30,000 m³, esvazia 2027-04-25 (ok); lido 36,885 m³ (+23.0%); erro em dias: consumo None, tendência None, 3 últimos None; situação consumo None, tendência None
+Seca B 2026-05-15: verdade 27,600 m³, esvazia 2027-04-25 (ok); lido 36,729 m³ (+33.1%); erro em dias: consumo None, tendência None, 3 últimos None; situação consumo None, tendência None
+Seca B 2026-06-15: verdade 25,120 m³, esvazia 2027-04-25 (ok); lido 29,405 m³ (+17.1%); erro em dias: consumo 54, tendência None, 3 últimos None; situação consumo ok, tendência None
+Seca B 2026-07-15: verdade 22,720 m³, esvazia 2027-04-25 (ok); lido 26,510 m³ (+16.7%); erro em dias: consumo 48, tendência -9, 3 últimos None; situação consumo ok, tendência ok
+Seca B 2026-08-15: verdade 20,240 m³, esvazia 2027-04-25 (ok); lido 23,202 m³ (+14.6%); erro em dias: consumo 37, tendência -25, 3 últimos -25; situação consumo ok, tendência ok
+Seca B 2026-09-15: verdade 17,760 m³, esvazia 2027-04-25 (ok); lido 20,069 m³ (+13.0%); erro em dias: consumo 29, tendência -25, 3 últimos -29; situação consumo ok, tendência ok
+Seca B 2026-10-15: verdade 15,360 m³, esvazia 2027-04-25 (ok); lido 17,109 m³ (+11.4%); erro em dias: consumo 22, tendência -23, 3 últimos -21; situação consumo ok, tendência ok
+Seca B 2026-11-15: verdade 12,880 m³, esvazia 2027-04-25 (ok); lido 14,316 m³ (+11.2%); erro em dias: consumo 18, tendência -17, 3 últimos -10; situação consumo ok, tendência ok
+Recarga A 2026-04-15: verdade 22,000 m³, esvazia 2026-12-15 (ok); lido 25,388 m³ (+15.4%); erro em dias: consumo 38, tendência None, 3 últimos None; situação consumo ok, tendência None
+Recarga A 2026-05-15: verdade 19,300 m³, esvazia 2026-12-15 (ok); lido 22,138 m³ (+14.7%); erro em dias: consumo 32, tendência -9, 3 últimos None; situação consumo ok, tendência ok
+Recarga A 2026-06-15: verdade 16,510 m³, esvazia 2026-12-15 (ok); lido 18,568 m³ (+12.5%); erro em dias: consumo 23, tendência -17, 3 últimos -17; situação consumo ok, tendência ok
+Recarga A 2026-07-15: verdade 13,810 m³, esvazia 2026-12-15 (ok); lido 15,229 m³ (+10.3%); erro em dias: consumo 16, tendência -17, 3 últimos -19; situação consumo ok, tendência ok
+Recarga A 2026-08-15: verdade 11,020 m³, esvazia 2026-12-15 (ok); lido 12,114 m³ (+9.9%); erro em dias: consumo 13, tendência -11, 3 últimos -8; situação consumo ok, tendência ok
+Recarga A 2026-09-15: verdade 8,230 m³, esvazia 2026-12-15 (warn); lido 8,822 m³ (+7.2%); erro em dias: consumo 7, tendência -10, 3 últimos -6; situação consumo ok, tendência warn
+Recarga A 2026-10-15: verdade 14,530 m³, esvazia 2027-03-25 (ok); lido 16,160 m³ (+11.2%); erro em dias: consumo 19, tendência 67, 3 últimos None; situação consumo ok, tendência ok
+Recarga A 2026-11-15: verdade 17,740 m³, esvazia 2027-05-31 (ok); lido 20,069 m³ (+13.1%); erro em dias: consumo 26, tendência 322, 3 últimos None; situação consumo ok, tendência ok
+Recarga B 2026-04-15: verdade 27,000 m³, esvazia 2027-05-05 (ok); lido 36,689 m³ (+35.9%); erro em dias: consumo None, tendência None, 3 últimos None; situação consumo None, tendência None
+Recarga B 2026-05-15: verdade 24,900 m³, esvazia 2027-05-05 (ok); lido 28,816 m³ (+15.7%); erro em dias: consumo 57, tendência None, 3 últimos None; situação consumo ok, tendência None
+Recarga B 2026-06-15: verdade 22,730 m³, esvazia 2027-05-05 (ok); lido 26,510 m³ (+16.6%); erro em dias: consumo 55, tendência 33, 3 últimos None; situação consumo ok, tendência ok
+Recarga B 2026-07-15: verdade 20,630 m³, esvazia 2027-05-05 (ok); lido 23,741 m³ (+15.1%); erro em dias: consumo 45, tendência -8, 3 últimos -9; situação consumo ok, tendência ok
+Recarga B 2026-08-15: verdade 18,460 m³, esvazia 2027-05-05 (ok); lido 21,094 m³ (+14.3%); erro em dias: consumo 38, tendência -14, 3 últimos -26; situação consumo ok, tendência ok
+Recarga B 2026-09-15: verdade 16,290 m³, esvazia 2027-05-05 (ok); lido 18,077 m³ (+11.0%); erro em dias: consumo 26, tendência -26, 3 últimos -35; situação consumo ok, tendência ok
+Recarga B 2026-10-15: verdade 21,190 m³, esvazia 2027-08-13 (ok); lido 24,285 m³ (+14.6%); erro em dias: consumo 45, tendência 211, 3 últimos None; situação consumo ok, tendência ok
+Recarga B 2026-11-15: verdade 19,020 m³, esvazia 2027-08-13 (ok); lido 21,614 m³ (+13.6%); erro em dias: consumo 38, tendência 313, 3 últimos None; situação consumo ok, tendência ok
+
+SÍNTESE (estimativas a partir do segundo mês)
+erro do volume lido nas 32 leituras: mediano 13.8%, máximo 35.9%
+[antes da chuva, nos quatro]
+  pelo consumo configurado: 23 estimativas; erro absoluto mediano 26 dias, máximo 57 dias
+  pela tendência de todas as leituras: 21 estimativas; erro absoluto mediano 17 dias, máximo 35 dias
+  pela inclinação dos 3 últimos meses (alternativa): 17 estimativas; erro absoluto mediano 14 dias, máximo 35 dias
+[depois da chuva, nos dois com recarga]
+  pelo consumo configurado: 4 estimativas; erro absoluto mediano 32 dias, máximo 45 dias
+  pela tendência de todas as leituras: 4 estimativas; erro absoluto mediano 262 dias, máximo 322 dias
+  pela inclinação dos 3 últimos meses (alternativa): sem estimativa
+situação dos meses até esvaziar igual à verdadeira, por consumo: 28 de 29
+situação dos meses até esvaziar igual à verdadeira, por tendência: 25 de 25
+leituras barradas pela sanidade (volume acima de 110% da capacidade), por reservatório: [('Seca A', 0), ('Seca B', 2), ('Recarga A', 0), ('Recarga B', 1)]
+leituras do algoritmo acima de 110% da capacidade: 3; todas barradas: True
+áreas de teste e análises apagadas
