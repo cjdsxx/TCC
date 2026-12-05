@@ -16,6 +16,17 @@
 
 % -------------------------------------------- Método e projeto de software
 
+@article{venable2016,
+  author  = {Venable, J. and Pries-Heje, J. and Baskerville, R.},
+  title   = {{FEDS}: a framework for evaluation in design science research},
+  journal = {European Journal of Information Systems},
+  volume  = {25},
+  number  = {1},
+  pages   = {77--89},
+  year    = {2016},
+  doi     = {10.1057/ejis.2014.36}
+}
+
 @article{hevner2004,
   author  = {Hevner, A. R. and March, S. T. and Park, J. and Ram, S.},
   title   = {Design science in information systems research},
@@ -74,16 +85,17 @@
   journal = {ACM Computing Surveys},
   volume  = {55},
   number  = {6},
-  note    = {Art. 114},
+  eid     = {114},
   year    = {2023},
   doi     = {10.1145/3533378}
 }
 
 @inproceedings{polyzotis2019,
-  author    = {Polyzotis, N. and Zinkevich, M. and Roy, S. and Breck, E. and
-               Whang, S.},
+  author    = {Breck, E. and Polyzotis, N. and Roy, S. and Whang, S. E. and
+               Zinkevich, M.},
   title     = {Data validation for machine learning},
   booktitle = {Proceedings of Machine Learning and Systems 1 ({MLSys} 2019)},
+  pages     = {334--347},
   year      = {2019}
 }
 
@@ -99,8 +111,9 @@
 
 @misc{kserve_oip,
   author       = {{KServe}},
-  title        = {{Open Inference Protocol}},
+  title        = {{Open Inference Protocol}, vers{\~a}o 2.0},
   howpublished = {\url{https://github.com/kserve/open-inference-protocol}},
+  year         = {2023},
   note         = {Especifica{\c{c}}{\~a}o, acessado em 25 nov. 2026}
 }
 
@@ -175,7 +188,7 @@
              challenges},
   journal = {Computers and Electronics in Agriculture},
   volume  = {170},
-  pages   = {105256},
+  eid     = {105256},
   year    = {2020},
   doi     = {10.1016/j.compag.2020.105256}
 }
@@ -198,7 +211,7 @@
              systems: an {HCI} perspective},
   journal = {Computers and Electronics in Agriculture},
   volume  = {163},
-  pages   = {104844},
+  eid     = {104844},
   year    = {2019},
   doi     = {10.1016/j.compag.2019.05.053}
 }
@@ -222,7 +235,7 @@
   journal = {Agriculture},
   volume  = {12},
   number  = {7},
-  pages   = {1027},
+  eid     = {1027},
   year    = {2022},
   doi     = {10.3390/agriculture12071027}
 }
@@ -234,7 +247,7 @@
              integrated pest management},
   journal = {Open Research Europe},
   volume  = {5},
-  pages   = {320},
+  eid     = {320},
   year    = {2025},
   doi     = {10.12688/openreseurope.21411.1}
 }
@@ -282,7 +295,7 @@
   journal = {ISPRS International Journal of Geo-Information},
   volume  = {8},
   number  = {11},
-  pages   = {513},
+  eid     = {513},
   year    = {2019},
   doi     = {10.3390/ijgi8110513}
 }
@@ -317,7 +330,7 @@
   journal = {Remote Sensing},
   volume  = {13},
   number  = {6},
-  pages   = {1125},
+  eid     = {1125},
   year    = {2021},
   doi     = {10.3390/rs13061125}
 }
@@ -325,20 +338,17 @@
 % ------------------------------------------------ Controle de qualidade de dados
 
 @techreport{qartod2021,
-  author      = {Bushnell, M. and Worthington, H.},
-  title       = {Manual for Real-Time Quality Control of Water Level Data,
+  author      = {{U.S. Integrated Ocean Observing System}},
+  title       = {Manual for Real-Time Quality Control of Water Level Data
                  Version 2.1: A Guide to Quality Control and Quality Assurance
-                 for Water Level Observations},
-  institution = {U.S. Integrated Ocean Observing System},
-  address     = {Silver Spring},
+                 of Water Level Observations},
+  institution = {U.S. National Ocean Service},
   year        = {2021},
   doi         = {10.25923/vpsx-dc82}
 }
 
 @article{elhachem2024,
-  author  = {{El Hachem}, A. and Seidel, J. and O'Hara, T. and
-             {Villalobos Herrera}, R. and Overeem, A. and Uijlenhoet, R. and
-             B{\'a}rdossy, A. and {de Vos}, L.},
+  author  = {{El Hachem}, A. and others},
   title   = {Technical note: a guide to using three open-source quality
              control algorithms for rainfall data from personal weather
              stations},
@@ -350,6 +360,76 @@
   doi     = {10.5194/hess-28-4715-2024}
 }
 
+% ------------------------------- Alertas por satélite e controle estatístico
+
+@article{hansen2016,
+  author  = {Hansen, M. C. and others},
+  title   = {Humid tropical forest disturbance alerts using {Landsat} data},
+  journal = {Environmental Research Letters},
+  volume  = {11},
+  number  = {3},
+  eid     = {034008},
+  year    = {2016},
+  doi     = {10.1088/1748-9326/11/3/034008}
+}
+
+@article{reiche2021,
+  author  = {Reiche, J. and others},
+  title   = {Forest disturbance alerts for the {Congo Basin} using {Sentinel-1}},
+  journal = {Environmental Research Letters},
+  volume  = {16},
+  number  = {2},
+  eid     = {024005},
+  year    = {2021},
+  doi     = {10.1088/1748-9326/abd0a8}
+}
+
+@article{diniz2015,
+  author  = {Diniz, C. G. and others},
+  title   = {{DETER-B}: the new {Amazon} near real-time deforestation detection
+             system},
+  journal = {IEEE Journal of Selected Topics in Applied Earth Observations and
+             Remote Sensing},
+  volume  = {8},
+  number  = {7},
+  pages   = {3619--3628},
+  year    = {2015},
+  doi     = {10.1109/JSTARS.2015.2437075}
+}
+
+@article{verbesselt2010,
+  author  = {Verbesselt, J. and Hyndman, R. and Newnham, G. and Culvenor, D.},
+  title   = {Detecting trend and seasonal changes in satellite image time series},
+  journal = {Remote Sensing of Environment},
+  volume  = {114},
+  number  = {1},
+  pages   = {106--115},
+  year    = {2010},
+  doi     = {10.1016/j.rse.2009.08.014}
+}
+
+@article{page1954,
+  author  = {Page, E. S.},
+  title   = {Continuous inspection schemes},
+  journal = {Biometrika},
+  volume  = {41},
+  number  = {1--2},
+  pages   = {100--115},
+  year    = {1954},
+  doi     = {10.1093/biomet/41.1-2.100}
+}
+
+@article{roberts1959,
+  author  = {Roberts, S. W.},
+  title   = {Control chart tests based on geometric moving averages},
+  journal = {Technometrics},
+  volume  = {1},
+  number  = {3},
+  pages   = {239--250},
+  year    = {1959},
+  doi     = {10.1080/00401706.1959.10489860}
+}
+
 % ------------------------------- Erro de algoritmos de contagem e de volume por imagem
 
 @article{li2023,
@@ -359,7 +439,7 @@
   journal = {PNAS Nexus},
   volume  = {2},
   number  = {4},
-  pages   = {pgad076},
+  eid     = {pgad076},
   year    = {2023},
   doi     = {10.1093/pnasnexus/pgad076}
 }
@@ -372,20 +452,19 @@
   journal = {New Forests},
   volume  = {57},
   number  = {5},
-  pages   = {69},
+  eid     = {69},
   year    = {2026},
   doi     = {10.1007/s11056-026-10215-z}
 }
 
 @article{zhang2021,
-  author  = {Zhang, S. and Foerster, S. and Medeiros, P. and {de Ara{\'u}jo}, J. C.
-             and Duan, Z. and Bronstert, A. and Waske, B.},
+  author  = {Zhang, S. and others},
   title   = {Mapping regional surface water volume variation in reservoirs in
              northeastern {Brazil} during 2009--2017 using high-resolution
              satellite images},
   journal = {Science of the Total Environment},
   volume  = {789},
-  pages   = {147711},
+  eid     = {147711},
   year    = {2021},
   doi     = {10.1016/j.scitotenv.2021.147711}
 }
@@ -397,7 +476,7 @@
              using satellite imagery, computer vision and deep learning},
   journal = {Remote Sensing Applications: Society and Environment},
   volume  = {35},
-  pages   = {101205},
+  eid     = {101205},
   year    = {2024},
   doi     = {10.1016/j.rsase.2024.101205}
 }
@@ -409,10 +488,11 @@
   title     = {Implanta{\c{c}}{\~a}o de povoamentos florestais com esp{\'e}cies
                de r{\'a}pido crescimento},
   booktitle = {Reflorestamento de Propriedades Rurais para Fins Produtivos e
-               Ambientais},
+               Ambientais: um Guia para A{\c{c}}{\~o}es Municipais e Regionais},
   editor    = {Galv{\~a}o, A. P. M.},
-  publisher = {Embrapa Florestas},
-  address   = {Colombo},
+  publisher = {Embrapa Comunica{\c{c}}{\~a}o para Transfer{\^e}ncia de
+               Tecnologia; Colombo: Embrapa Florestas},
+  address   = {Bras{\'i}lia},
   year      = {2000},
   pages     = {209--218}
 }
@@ -456,14 +536,15 @@
 
 @misc{esri_basemap,
   author       = {{Esri}},
-  title        = {Map: {ArcGIS} Maps {SDK} for {JavaScript}},
+  title        = {Map {\textbar} References {\textbar} {ArcGIS} Maps {SDK} for
+                  {JavaScript}},
   howpublished = {\url{https://developers.arcgis.com/javascript/latest/references/core/Map/}},
   note         = {Acessado em 5 dez. 2026}
 }
 
 @misc{planet2026,
   author       = {{Planet Labs}},
-  title        = {Satellite tasking pricing},
+  title        = {{Planet} tasking pricing},
   howpublished = {\url{https://www.planet.com/pricing/satellite-tasking/}},
   note         = {Acessado em 5 dez. 2026}
 }
@@ -513,6 +594,18 @@
 
 % --------------------------------------------------------------- Usabilidade
 
+@article{card1980,
+  author  = {Card, S. K. and Moran, T. P. and Newell, A.},
+  title   = {The keystroke-level model for user performance time with
+             interactive systems},
+  journal = {Communications of the ACM},
+  volume  = {23},
+  number  = {7},
+  pages   = {396--410},
+  year    = {1980},
+  doi     = {10.1145/358886.358895}
+}
+
 @manual{iso9241,
   organization = {{International Organization for Standardization}},
   title        = {{ISO} 9241-11:2018: Ergonomics of human-system
@@ -539,7 +632,7 @@
   journal = {Aquichan},
   volume  = {22},
   number  = {2},
-  pages   = {e2228},
+  eid     = {e2228},
   year    = {2022},
   doi     = {10.5294/aqui.2022.22.2.8}
 }

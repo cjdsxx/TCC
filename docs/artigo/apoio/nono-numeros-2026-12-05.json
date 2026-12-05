@@ -1,0 +1,1070 @@
+{
+ "talhoes": {
+  "E2 (imagens do sétimo ciclo, sem alteração)": {
+   "falso": 0,
+   "criticoFalso": 0,
+   "semPerda": 20,
+   "d2": 3,
+   "n2": 5,
+   "d5": 5,
+   "n5": 5,
+   "d10": 5,
+   "n10": 5,
+   "crit10Seguinte": 5,
+   "gradualComAlerta": 0,
+   "gradualSeries": 5,
+   "falsoIc": [
+    0,
+    0.16113012549493322
+   ],
+   "referencias": 0,
+   "recusadas": 0,
+   "erroMediano": -1.9273404442877293,
+   "erroMin": -2.8751123090745736,
+   "erroMax": -0.9483667017913594,
+   "nComparacoes": 70,
+   "dpPp": 0.30093210574270446,
+   "sigma": 0.21279113264741348
+  },
+  "E6 radiométrica (contraste, brilho, iluminação, desfoque)": {
+   "falso": 1,
+   "criticoFalso": 0,
+   "semPerda": 20,
+   "d2": 2,
+   "n2": 5,
+   "d5": 5,
+   "n5": 5,
+   "d10": 5,
+   "n10": 5,
+   "crit10Seguinte": 5,
+   "gradualComAlerta": 2,
+   "gradualSeries": 5,
+   "falsoIc": [
+    0.008881219432873136,
+    0.23613589351256675
+   ],
+   "referencias": 0,
+   "recusadas": 0,
+   "erroMediano": -2.030975875439932,
+   "erroMin": -3.6283185840707963,
+   "erroMax": 1.8917498686284815,
+   "nComparacoes": 70,
+   "dpPp": 0.7180954142047725,
+   "sigma": 0.5077701369231573
+  },
+  "E6 completa (radiométrica + recorte deslocado 1–3 px + pixel 0,3–0,5 m)": {
+   "falso": 5,
+   "criticoFalso": 0,
+   "semPerda": 20,
+   "d2": 1,
+   "n2": 5,
+   "d5": 3,
+   "n5": 5,
+   "d10": 4,
+   "n10": 5,
+   "crit10Seguinte": 2,
+   "gradualComAlerta": 5,
+   "gradualSeries": 5,
+   "falsoIc": [
+    0.11186005278940309,
+    0.4687050099580636
+   ],
+   "referencias": 0,
+   "recusadas": 0,
+   "erroMediano": -2.5965807832647414,
+   "erroMin": -6.102877070619006,
+   "erroMax": 9.623430962343097,
+   "nComparacoes": 70,
+   "dpPp": 3.280005766222176,
+   "sigma": 2.3193143196266783
+  },
+  "E7 (sementes novas, sem alteração)": {
+   "falso": 0,
+   "criticoFalso": 0,
+   "semPerda": 20,
+   "d2": 3,
+   "n2": 5,
+   "d5": 5,
+   "n5": 5,
+   "d10": 5,
+   "n10": 5,
+   "crit10Seguinte": 5,
+   "gradualComAlerta": 0,
+   "gradualSeries": 5,
+   "falsoIc": [
+    0,
+    0.16113012549493322
+   ],
+   "referencias": 0,
+   "recusadas": 0,
+   "erroMediano": -1.9317366549129154,
+   "erroMin": -2.5516937967443907,
+   "erroMax": -0.8942661756970015,
+   "nComparacoes": 70,
+   "dpPp": 0.27073080796629506,
+   "sigma": 0.1914355901890802
+  }
+ },
+ "conferenciaApiTalhoes": {
+  "iguais": 79,
+  "total": 80
+ },
+ "e1ComSigmaMedido": {
+  "E2 (imagens do sétimo ciclo, sem alteração)": {
+   "sigma": 0.0021279113264741347,
+   "falso": 0,
+   "d5": 1,
+   "d10": 1,
+   "limiar5pct": 0.4950333139467488
+  },
+  "E6 radiométrica (contraste, brilho, iluminação, desfoque)": {
+   "sigma": 0.005077701369231573,
+   "falso": 0.001675,
+   "d5": 1,
+   "d10": 1,
+   "limiar5pct": 1.181266956366851
+  },
+  "E6 completa (radiométrica + recorte deslocado 1–3 px + pixel 0,3–0,5 m)": {
+   "sigma": 0.023193143196266783,
+   "falso": 0.286425,
+   "d5": 0.8099,
+   "d10": 0.9953,
+   "limiar5pct": 5.39560948543548
+  },
+  "E7 (sementes novas, sem alteração)": {
+   "sigma": 0.001914355901890802,
+   "falso": 0,
+   "d5": 1,
+   "d10": 1,
+   "limiar5pct": 0.4453521791045554
+  }
+ },
+ "e5": {
+  "séries de E2 (as que mostraram o defeito da primeira leitura) | contagem dobrada": {
+   "barrada": 80,
+   "aConfirmar": 0,
+   "aceita": 0,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  },
+  "séries de E2 (as que mostraram o defeito da primeira leitura) | contagem 20% maior": {
+   "barrada": 70,
+   "aConfirmar": 0,
+   "aceita": 10,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  },
+  "séries de E2 (as que mostraram o defeito da primeira leitura) | contagem 10% maior": {
+   "barrada": 55,
+   "aConfirmar": 0,
+   "aceita": 25,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  },
+  "séries de E2 (as que mostraram o defeito da primeira leitura) | contagem 4% maior": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 80,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  },
+  "séries de E2 (as que mostraram o defeito da primeira leitura) | subcontagem de 30% num mês": {
+   "barrada": 70,
+   "aConfirmar": 10,
+   "aceita": 0,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  },
+  "séries de E2 (as que mostraram o defeito da primeira leitura) | valor negativo": {
+   "barrada": 80,
+   "aConfirmar": 0,
+   "aceita": 0,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  },
+  "séries de E2 (as que mostraram o defeito da primeira leitura) | controle: perda verdadeira de 5%": {
+   "barrada": 0,
+   "aConfirmar": 7,
+   "aceita": 73,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  },
+  "séries de E2 (as que mostraram o defeito da primeira leitura) | controle: perda verdadeira de 10%": {
+   "barrada": 0,
+   "aConfirmar": 10,
+   "aceita": 70,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  },
+  "séries de E2 (as que mostraram o defeito da primeira leitura) | controle: perda verdadeira de 30%": {
+   "barrada": 0,
+   "aConfirmar": 10,
+   "aceita": 70,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  },
+  "séries de E7 (sementes novas) | contagem dobrada": {
+   "barrada": 80,
+   "aConfirmar": 0,
+   "aceita": 0,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  },
+  "séries de E7 (sementes novas) | contagem 20% maior": {
+   "barrada": 70,
+   "aConfirmar": 0,
+   "aceita": 10,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  },
+  "séries de E7 (sementes novas) | contagem 10% maior": {
+   "barrada": 55,
+   "aConfirmar": 0,
+   "aceita": 25,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  },
+  "séries de E7 (sementes novas) | contagem 4% maior": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 80,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  },
+  "séries de E7 (sementes novas) | subcontagem de 30% num mês": {
+   "barrada": 70,
+   "aConfirmar": 10,
+   "aceita": 0,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  },
+  "séries de E7 (sementes novas) | valor negativo": {
+   "barrada": 80,
+   "aConfirmar": 0,
+   "aceita": 0,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  },
+  "séries de E7 (sementes novas) | controle: perda verdadeira de 5%": {
+   "barrada": 0,
+   "aConfirmar": 6,
+   "aceita": 74,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  },
+  "séries de E7 (sementes novas) | controle: perda verdadeira de 10%": {
+   "barrada": 0,
+   "aConfirmar": 10,
+   "aceita": 70,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  },
+  "séries de E7 (sementes novas) | controle: perda verdadeira de 30%": {
+   "barrada": 0,
+   "aConfirmar": 10,
+   "aceita": 70,
+   "elegiveis": 80,
+   "retidas": 0,
+   "criticoNovo": 0,
+   "criticoNovoFalhas": 0,
+   "criticoNovoPrimeiro": 0
+  }
+ },
+ "reservatorios": {
+  "e3": {
+   "classes": {
+    "ok": 61,
+    "warn": 10,
+    "bad": 8
+   },
+   "metodos": {
+    "maioria (sempre em dia)": {
+     "n": 79,
+     "exatas": 0,
+     "mediana": null,
+     "ic": [
+      null,
+      null
+     ],
+     "censuradas": 0,
+     "perdidas": 51,
+     "certasSemData": 28,
+     "medianaTodas": null,
+     "ateTrinta": {
+      "k": 28,
+      "n": 79,
+      "ic": [
+       0.2579524012236301,
+       0.4644093107664811
+      ]
+     },
+     "certos": {
+      "k": 61,
+      "n": 79,
+      "ic": [
+       0.6683294466956345,
+       0.8507334395837226
+      ]
+     },
+     "criticoComoCritico": {
+      "k": 0,
+      "n": 8,
+      "ic": [
+       0,
+       0.3244156195108769
+      ]
+     },
+     "riscoAvisado": {
+      "k": 0,
+      "n": 18,
+      "ic": [
+       0,
+       0.1758845505823749
+      ]
+     },
+     "alarmeEmDia": {
+      "k": 0,
+      "n": 61,
+      "ic": [
+       0,
+       0.05924591620194442
+      ]
+     },
+     "criticoEmDia": 8,
+     "matriz": {
+      "ok": {
+       "ok": 61,
+       "warn": 0,
+       "bad": 0
+      },
+      "warn": {
+       "ok": 10,
+       "warn": 0,
+       "bad": 0
+      },
+      "bad": {
+       "ok": 8,
+       "warn": 0,
+       "bad": 0
+      }
+     }
+    },
+    "consumo configurado exato": {
+     "n": 79,
+     "exatas": 51,
+     "mediana": 83.96037539103233,
+     "ic": [
+      42.3544776119403,
+      207.18534031413614
+     ],
+     "censuradas": 28,
+     "perdidas": 0,
+     "certasSemData": 0,
+     "medianaTodas": 221.88727272727274,
+     "ateTrinta": {
+      "k": 15,
+      "n": 79,
+      "ic": [
+       0.11858126823689083,
+       0.28992846600291133
+      ]
+     },
+     "certos": {
+      "k": 54,
+      "n": 79,
+      "ic": [
+       0.5745170514704335,
+       0.7755486160202957
+      ]
+     },
+     "criticoComoCritico": {
+      "k": 6,
+      "n": 8,
+      "ic": [
+       0.40926987910258916,
+       0.9285223111419724
+      ]
+     },
+     "riscoAvisado": {
+      "k": 13,
+      "n": 18,
+      "ic": [
+       0.49126922453805477,
+       0.8750043085364452
+      ]
+     },
+     "alarmeEmDia": {
+      "k": 17,
+      "n": 61,
+      "ic": [
+       0.18188396512091543,
+       0.40171668631273205
+      ]
+     },
+     "criticoEmDia": 0,
+     "matriz": {
+      "ok": {
+       "ok": 44,
+       "warn": 13,
+       "bad": 4
+      },
+      "warn": {
+       "ok": 5,
+       "warn": 4,
+       "bad": 1
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 2,
+       "bad": 6
+      }
+     }
+    },
+    "ritmo das três últimas leituras (plataforma)": {
+     "n": 79,
+     "exatas": 49,
+     "mediana": 33.14463855324075,
+     "ic": [
+      13.724174641203703,
+      217.75643028935184
+     ],
+     "censuradas": 24,
+     "perdidas": 2,
+     "certasSemData": 4,
+     "medianaTodas": 250.50944756944443,
+     "ateTrinta": {
+      "k": 27,
+      "n": 79,
+      "ic": [
+       0.24670818573119846,
+       0.4515110664319659
+      ]
+     },
+     "certos": {
+      "k": 56,
+      "n": 79,
+      "ic": [
+       0.6008691203651904,
+       0.7974814667794325
+      ]
+     },
+     "criticoComoCritico": {
+      "k": 8,
+      "n": 8,
+      "ic": [
+       0.6755843804891231,
+       1
+      ]
+     },
+     "riscoAvisado": {
+      "k": 17,
+      "n": 18,
+      "ic": [
+       0.7424220019799247,
+       0.9901250641690756
+      ]
+     },
+     "alarmeEmDia": {
+      "k": 21,
+      "n": 61,
+      "ic": [
+       0.23747339039863208,
+       0.4695048457954161
+      ]
+     },
+     "criticoEmDia": 0,
+     "matriz": {
+      "ok": {
+       "ok": 40,
+       "warn": 18,
+       "bad": 3
+      },
+      "warn": {
+       "ok": 1,
+       "warn": 8,
+       "bad": 1
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 0,
+       "bad": 8
+      }
+     }
+    },
+    "balanço hídrico (climatologia do simulador)": {
+     "n": 79,
+     "exatas": 46,
+     "mediana": 50,
+     "ic": [
+      32.5,
+      261
+     ],
+     "censuradas": 0,
+     "perdidas": 5,
+     "certasSemData": 28,
+     "medianaTodas": 21,
+     "ateTrinta": {
+      "k": 43,
+      "n": 79,
+      "ic": [
+       0.4349813769749742,
+       0.6495172324193399
+      ]
+     },
+     "certos": {
+      "k": 65,
+      "n": 79,
+      "ic": [
+       0.7242360050880349,
+       0.8913967204991099
+      ]
+     },
+     "criticoComoCritico": {
+      "k": 2,
+      "n": 8,
+      "ic": [
+       0.07147768885802763,
+       0.5907301208974108
+      ]
+     },
+     "riscoAvisado": {
+      "k": 4,
+      "n": 18,
+      "ic": [
+       0.09000781913382,
+       0.4521502645230549
+      ]
+     },
+     "alarmeEmDia": {
+      "k": 0,
+      "n": 61,
+      "ic": [
+       0,
+       0.05924591620194442
+      ]
+     },
+     "criticoEmDia": 6,
+     "matriz": {
+      "ok": {
+       "ok": 61,
+       "warn": 0,
+       "bad": 0
+      },
+      "warn": {
+       "ok": 8,
+       "warn": 2,
+       "bad": 0
+      },
+      "bad": {
+       "ok": 6,
+       "warn": 0,
+       "bad": 2
+      }
+     }
+    },
+    "oráculo (volume, consumo e evaporação reais; chuva esperada)": {
+     "n": 79,
+     "exatas": 50,
+     "mediana": 34.5,
+     "ic": [
+      23.5,
+      219
+     ],
+     "censuradas": 1,
+     "perdidas": 1,
+     "certasSemData": 27,
+     "medianaTodas": 17,
+     "ateTrinta": {
+      "k": 49,
+      "n": 79,
+      "ic": [
+       0.5100166778257305,
+       0.7193366905302645
+      ]
+     },
+     "certos": {
+      "k": 65,
+      "n": 79,
+      "ic": [
+       0.7242360050880349,
+       0.8913967204991099
+      ]
+     },
+     "criticoComoCritico": {
+      "k": 2,
+      "n": 8,
+      "ic": [
+       0.07147768885802763,
+       0.5907301208974108
+      ]
+     },
+     "riscoAvisado": {
+      "k": 4,
+      "n": 18,
+      "ic": [
+       0.09000781913382,
+       0.4521502645230549
+      ]
+     },
+     "alarmeEmDia": {
+      "k": 0,
+      "n": 61,
+      "ic": [
+       0,
+       0.05924591620194442
+      ]
+     },
+     "criticoEmDia": 6,
+     "matriz": {
+      "ok": {
+       "ok": 61,
+       "warn": 0,
+       "bad": 0
+      },
+      "warn": {
+       "ok": 8,
+       "warn": 2,
+       "bad": 0
+      },
+      "bad": {
+       "ok": 6,
+       "warn": 0,
+       "bad": 2
+      }
+     }
+    }
+   }
+  },
+  "e7": {
+   "classes": {
+    "ok": 68,
+    "warn": 8,
+    "bad": 5
+   },
+   "metodos": {
+    "maioria (sempre em dia)": {
+     "n": 81,
+     "exatas": 0,
+     "mediana": null,
+     "ic": [
+      null,
+      null
+     ],
+     "censuradas": 0,
+     "perdidas": 53,
+     "certasSemData": 28,
+     "medianaTodas": null,
+     "ateTrinta": {
+      "k": 28,
+      "n": 81,
+      "ic": [
+       0.2512249524256235,
+       0.4541082803281198
+      ]
+     },
+     "certos": {
+      "k": 68,
+      "n": 81,
+      "ic": [
+       0.7445275209556033,
+       0.9037393669861611
+      ]
+     },
+     "criticoComoCritico": {
+      "k": 0,
+      "n": 5,
+      "ic": [
+       0,
+       0.43449149475208104
+      ]
+     },
+     "riscoAvisado": {
+      "k": 0,
+      "n": 13,
+      "ic": [
+       0,
+       0.22810184305529166
+      ]
+     },
+     "alarmeEmDia": {
+      "k": 0,
+      "n": 68,
+      "ic": [
+       0,
+       0.05347319658804926
+      ]
+     },
+     "criticoEmDia": 5,
+     "matriz": {
+      "ok": {
+       "ok": 68,
+       "warn": 0,
+       "bad": 0
+      },
+      "warn": {
+       "ok": 8,
+       "warn": 0,
+       "bad": 0
+      },
+      "bad": {
+       "ok": 5,
+       "warn": 0,
+       "bad": 0
+      }
+     }
+    },
+    "consumo configurado exato": {
+     "n": 81,
+     "exatas": 53,
+     "mediana": 210.57114624505928,
+     "ic": [
+      170.05018248175182,
+      231.05018248175182
+     ],
+     "censuradas": 28,
+     "perdidas": 0,
+     "certasSemData": 0,
+     "medianaTodas": 266.54347826086956,
+     "ateTrinta": {
+      "k": 8,
+      "n": 81,
+      "ic": [
+       0.05089950757441662,
+       0.1829668975853163
+      ]
+     },
+     "certos": {
+      "k": 48,
+      "n": 81,
+      "ic": [
+       0.4837611469314996,
+       0.6930389134162541
+      ]
+     },
+     "criticoComoCritico": {
+      "k": 3,
+      "n": 5,
+      "ic": [
+       0.23071993220883708,
+       0.8823817688407467
+      ]
+     },
+     "riscoAvisado": {
+      "k": 9,
+      "n": 13,
+      "ic": [
+       0.4236888781333764,
+       0.8731950283838191
+      ]
+     },
+     "alarmeEmDia": {
+      "k": 27,
+      "n": 68,
+      "ic": [
+       0.28928521841697113,
+       0.5158416161746859
+      ]
+     },
+     "criticoEmDia": 0,
+     "matriz": {
+      "ok": {
+       "ok": 41,
+       "warn": 18,
+       "bad": 9
+      },
+      "warn": {
+       "ok": 4,
+       "warn": 4,
+       "bad": 0
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 2,
+       "bad": 3
+      }
+     }
+    },
+    "ritmo das três últimas leituras (plataforma)": {
+     "n": 81,
+     "exatas": 48,
+     "mediana": 229.76032861689816,
+     "ic": [
+      38.022943454861114,
+      260.1448342013889
+     ],
+     "censuradas": 25,
+     "perdidas": 5,
+     "certasSemData": 3,
+     "medianaTodas": 295.74286575231486,
+     "ateTrinta": {
+      "k": 20,
+      "n": 81,
+      "ic": [
+       0.16590187380267346,
+       0.35084462791346566
+      ]
+     },
+     "certos": {
+      "k": 52,
+      "n": 81,
+      "ic": [
+       0.53332859558884,
+       0.737764830277716
+      ]
+     },
+     "criticoComoCritico": {
+      "k": 5,
+      "n": 5,
+      "ic": [
+       0.5655085052479191,
+       1
+      ]
+     },
+     "riscoAvisado": {
+      "k": 13,
+      "n": 13,
+      "ic": [
+       0.7718981569447083,
+       1
+      ]
+     },
+     "alarmeEmDia": {
+      "k": 29,
+      "n": 68,
+      "ic": [
+       0.31597057562082875,
+       0.5448343062303549
+      ]
+     },
+     "criticoEmDia": 0,
+     "matriz": {
+      "ok": {
+       "ok": 39,
+       "warn": 23,
+       "bad": 6
+      },
+      "warn": {
+       "ok": 0,
+       "warn": 8,
+       "bad": 0
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 0,
+       "bad": 5
+      }
+     }
+    },
+    "balanço hídrico (climatologia do simulador)": {
+     "n": 81,
+     "exatas": 52,
+     "mediana": 33,
+     "ic": [
+      25,
+      43
+     ],
+     "censuradas": 12,
+     "perdidas": 1,
+     "certasSemData": 16,
+     "medianaTodas": 31,
+     "ateTrinta": {
+      "k": 40,
+      "n": 81,
+      "ic": [
+       0.38771930018551176,
+       0.6004940291246379
+      ]
+     },
+     "certos": {
+      "k": 75,
+      "n": 81,
+      "ic": [
+       0.8476694394931942,
+       0.965610838106474
+      ]
+     },
+     "criticoComoCritico": {
+      "k": 3,
+      "n": 5,
+      "ic": [
+       0.23071993220883708,
+       0.8823817688407467
+      ]
+     },
+     "riscoAvisado": {
+      "k": 8,
+      "n": 13,
+      "ic": [
+       0.35522480972268555,
+       0.8229055341876319
+      ]
+     },
+     "alarmeEmDia": {
+      "k": 0,
+      "n": 68,
+      "ic": [
+       0,
+       0.05347319658804926
+      ]
+     },
+     "criticoEmDia": 1,
+     "matriz": {
+      "ok": {
+       "ok": 68,
+       "warn": 0,
+       "bad": 0
+      },
+      "warn": {
+       "ok": 4,
+       "warn": 4,
+       "bad": 0
+      },
+      "bad": {
+       "ok": 1,
+       "warn": 1,
+       "bad": 3
+      }
+     }
+    },
+    "oráculo (volume, consumo e evaporação reais; chuva esperada)": {
+     "n": 81,
+     "exatas": 53,
+     "mediana": 22,
+     "ic": [
+      16,
+      27
+     ],
+     "censuradas": 14,
+     "perdidas": 0,
+     "certasSemData": 14,
+     "medianaTodas": 22,
+     "ateTrinta": {
+      "k": 49,
+      "n": 81,
+      "ic": [
+       0.4960527758726388,
+       0.7043206258548158
+      ]
+     },
+     "certos": {
+      "k": 77,
+      "n": 81,
+      "ic": [
+       0.8797959524607503,
+       0.9806310078983188
+      ]
+     },
+     "criticoComoCritico": {
+      "k": 4,
+      "n": 5,
+      "ic": [
+       0.3755282641185388,
+       0.9637768390302125
+      ]
+     },
+     "riscoAvisado": {
+      "k": 9,
+      "n": 13,
+      "ic": [
+       0.4236888781333764,
+       0.8731950283838191
+      ]
+     },
+     "alarmeEmDia": {
+      "k": 0,
+      "n": 68,
+      "ic": [
+       0,
+       0.05347319658804926
+      ]
+     },
+     "criticoEmDia": 1,
+     "matriz": {
+      "ok": {
+       "ok": 68,
+       "warn": 0,
+       "bad": 0
+      },
+      "warn": {
+       "ok": 3,
+       "warn": 5,
+       "bad": 0
+      },
+      "bad": {
+       "ok": 1,
+       "warn": 0,
+       "bad": 4
+      }
+     }
+    }
+   }
+  }
+ },
+ "viesE3": {
+  "n": 86,
+  "mediana": 8.629688141397322,
+  "min": -2.9255792433355814,
+  "max": 17.290782758408664,
+  "recusadas": 5,
+  "nivelMax": 0.8870347792607802
+ },
+ "viesE7": {
+  "n": 89,
+  "mediana": 8.747887140813946,
+  "min": -2.4390243902438966,
+  "max": 17.137661741061176,
+  "recusadas": 3,
+  "nivelMax": 0.83810318275154
+ }
+}

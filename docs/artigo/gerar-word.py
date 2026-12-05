@@ -300,12 +300,13 @@ def rodar_pandoc(tmp: Path) -> None:
 
 
 def exportar_diagrama(tmp: Path) -> None:
-    """O Word não lê PDF como figura: o diagrama da arquitetura vai como PNG de 400 pontos por polegada."""
+    """O Word não lê PDF como figura: os diagramas (arquitetura e estados) vão como PNG de 400 pontos por polegada."""
     import fitz
 
     (tmp / "img").mkdir(exist_ok=True)
-    pagina = fitz.open(RAIZ / "img" / "arquitetura.pdf")[0]
-    pagina.get_pixmap(dpi=400).save(tmp / "img" / "arquitetura.png")
+    for nome in ("arquitetura", "estados"):
+        pagina = fitz.open(RAIZ / "img" / f"{nome}.pdf")[0]
+        pagina.get_pixmap(dpi=400).save(tmp / "img" / f"{nome}.png")
 
 
 # --------------------------------------------------------------------------- formatação do Word
@@ -325,7 +326,7 @@ XML_SPACE = "{http://www.w3.org/XML/1998/namespace}space"
 # cada uma desce, para ficar presa a um parágrafo que já começa na página seguinte.
 # ponytail: ajuste manual, válido para o texto de 05/12/2026. Se o texto mudar e aparecer um vão,
 # rode com --conferir e reajuste; automatizar pede ler a paginação do Word a cada tentativa.
-ADIAR: dict[str, int] = {"Tabela III": 4, "Tabela V": 2, "Figura 3": 3, "Figura 4": 5, "Tabela X": 5}
+ADIAR: dict[str, int] = {"Tabela V": 3, "Figura 2": 4, "Tabela VI": 4, "Tabela VII": 6, "Figura 3": 9, "Figura 4": 10, "Figura 5": 9, "Tabela VIII": 3, "Tabela IX": 3, "Tabela X": 3, "Tabela XI": 3}
 
 
 def formatar(bruto: Path, plano: Plano, destino: Path) -> None:

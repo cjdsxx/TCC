@@ -1,0 +1,33 @@
+Testes do nono ciclo, 05/12/2026 18:13, commit b9d30cd (código de apps e adapters sem alteração: 0 arquivos alterados)
+
+== cd apps/api && npx tsx --test src/*.test.ts
+ℹ tests 78
+ℹ pass 78
+ℹ fail 0
+
+== cd apps/web && npx tsx --test src/*.test.ts src/components/*.test.ts src/dashboard/*.test.ts
+ℹ tests 29
+ℹ pass 29
+ℹ fail 0
+
+== docker compose exec -T adapter-eucalyptus python test_adapter.py
+   as copas não se alinham em linhas (confiança 0.01, mínimo 0.15). Vale só a contagem das copas; as falhas não foram procuradas.
+0,3 m/px: 2248 contadas, 2280 reais, 137 falhas; contagem direta na imagem de 0,30 m/px · plantio medido 3,01 × 2,01 m
+1,5 m/px: caiu na referência. A imagem não tem resolução para contar árvore por árvore: com 1,50 m por pixel as copas não se separam e as linhas de plantio não foram encontradas (confiança 0,01; mínimo 0,15). O modelo precisa de imagem com 0,5 m por pixel ou menos.
+ok: adaptador do Marcelo
+
+== docker compose exec -T adapter-pool python test_adapter.py
+ok: o adaptador devolve o volume do algoritmo e recusa com motivo
+
+== cd apps/web && npx playwright test
+  ✓   1 [chromium] › e2e\dashboard.spec.ts:19:3 › Painel › uma aba por tipo de área, cada uma com seus alertas e uma linha por área (9.3s)
+  ✓   2 [chromium] › e2e\dashboard.spec.ts:46:3 › Painel › Ver área abre o mapa com a área selecionada (1.9s)
+  ✓   3 [chromium] › e2e\draw-plot.spec.ts:13:1 › desenha um reservatório no mapa e o salva com o tipo escolhido (2.2s)
+  ✓   4 [chromium] › e2e\import-csv.spec.ts:16:3 › Importar áreas por CSV › pré-visualiza, cadastra as áreas válidas e mostra o resultado por área (2.2s)
+  ✓   5 [chromium] › e2e\plot-analysis.spec.ts:19:3 › Análise da imagem do mês de cada área › cada área roda a análise do seu tipo, sem seletor, e aparece no histórico (5.2s)
+  ✓   6 [chromium] › e2e\plot-settings.spec.ts:16:3 › Configurações da área › talhão mostra só os campos de eucalipto e salva a densidade planejada (3.5s)
+  ✓   7 [chromium] › e2e\plot-upload.spec.ts:19:3 › Imagem do mês enviada para a área › imagem fora da proporção do retângulo da área é recusada no envio, com o motivo (1.8s)
+  ✓   8 [chromium] › e2e\plot-upload.spec.ts:38:3 › Imagem do mês enviada para a área › imagem que cobre o retângulo da área conclui e vira a leitura do mês da data informada (3.3s)
+  ✓   9 [chromium] › e2e\plot-upload.spec.ts:52:3 › Imagem do mês enviada para a área › sem a data da imagem, o servidor recusa o envio para a área (40ms)
+  ✓  10 [chromium] › e2e\upload.spec.ts:14:3 › Upload de imagem própria › envia uma imagem própria de Reservatório e vê a recusa do adaptador com o motivo (3.4s)
+  10 passed (34.8s)

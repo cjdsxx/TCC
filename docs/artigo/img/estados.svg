@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" font-family="Helvetica, Arial, sans-serif" font-size="27">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <style>
+      .caixa { fill: #fff; stroke: #333; stroke-width: 2.5; }
+      .fora { fill: #f3dede; stroke: #9b2c2c; stroke-width: 2.5; }
+      .espera { fill: #fbf1d6; stroke: #a46b00; stroke-width: 2.5; }
+      .dentro { fill: #dff0e3; stroke: #23703a; stroke-width: 2.5; }
+      .seta { stroke: #333; stroke-width: 2.5; fill: none; marker-end: url(#seta); }
+      .linha { stroke: #333; stroke-width: 2.5; fill: none; }
+      .rotulo { font-size: 23px; fill: #333; text-anchor: start; }
+      text { text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- leitura e teste de faixa -->
+  <rect class="caixa" x="400" y="10" width="300" height="56" rx="12"/>
+  <text x="550" y="47">Leitura do mês</text>
+  <line class="seta" x1="550" y1="66" x2="550" y2="110"/>
+  <rect class="caixa" x="300" y="112" width="500" height="88" rx="12"/>
+  <text x="550" y="148">Faixa: negativa, &gt; 110% da</text>
+  <text x="550" y="182">capacidade ou &gt; 120% do plantio?</text>
+  <line class="seta" x1="800" y1="156" x2="898" y2="156"/>
+  <text class="rotulo" x="830" y="144">sim</text>
+  <rect class="fora" x="900" y="122" width="180" height="68" rx="12"/>
+  <text x="990" y="165">Barrada</text>
+
+  <!-- variação contra a última leitura aceita (talhão) -->
+  <line class="seta" x1="550" y1="200" x2="550" y2="248"/>
+  <text class="rotulo" x="562" y="232">não</text>
+  <rect class="caixa" x="20" y="250" width="1060" height="88" rx="12"/>
+  <text x="550" y="286">Talhão: variação contra a última leitura aceita</text>
+  <text x="550" y="320">(a primeira leitura, contra o plantio planejado)</text>
+
+  <line class="seta" x1="170" y1="338" x2="170" y2="438"/>
+  <text class="rotulo" x="182" y="374">queda &gt; 5%</text>
+  <text class="rotulo" x="182" y="400">(1ª: falhas &gt; 25%)</text>
+  <line class="seta" x1="550" y1="338" x2="550" y2="438"/>
+  <text class="rotulo" x="562" y="374">até 5%</text>
+  <text class="rotulo" x="562" y="400">(1ª: até 25%)</text>
+  <line class="seta" x1="930" y1="338" x2="930" y2="438"/>
+  <text class="rotulo" x="942" y="374">subida &gt; 5%</text>
+  <text class="rotulo" x="942" y="400">(só da 2ª)</text>
+
+  <rect class="espera" x="15" y="440" width="310" height="88" rx="12"/>
+  <text x="170" y="476">A confirmar:</text>
+  <text x="170" y="510">atenção, fora da série</text>
+  <rect class="dentro" x="420" y="440" width="260" height="88" rx="12"/>
+  <text x="550" y="476">Aceita: série</text>
+  <text x="550" y="510">e indicadores</text>
+  <rect class="fora" x="770" y="440" width="320" height="120" rx="12"/>
+  <text x="930" y="476">Barrada; a seguinte</text>
+  <text x="930" y="508">no mesmo nível entra</text>
+  <text x="930" y="540">como replantio</text>
+
+  <!-- a leitura seguinte decide -->
+  <path class="linha" d="M 170 528 L 170 585 L 790 585"/>
+  <line class="seta" x1="170" y1="585" x2="170" y2="680"/>
+  <line class="seta" x1="790" y1="585" x2="790" y2="680"/>
+  <text class="rotulo" x="182" y="624">a seguinte fica perto</text>
+  <text class="rotulo" x="182" y="650">do nível anterior</text>
+  <text class="rotulo" x="802" y="624">perto da queda</text>
+  <text class="rotulo" x="802" y="650">ou no meio</text>
+
+  <rect class="fora" x="15" y="682" width="350" height="88" rx="12"/>
+  <text x="190" y="718">Desmentida:</text>
+  <text x="190" y="752">subcontagem, barrada</text>
+  <rect class="dentro" x="560" y="682" width="520" height="88" rx="12"/>
+  <text x="820" y="718">Confirmada: entra na série;</text>
+  <text x="820" y="752">crítica acima do limiar (5%)</text>
+</svg>

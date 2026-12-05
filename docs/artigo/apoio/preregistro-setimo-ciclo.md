@@ -138,3 +138,39 @@ Registrado em 5/dez, à tarde (14h54), depois de uma revisão crítica simulada 
 6. **Erro da data com as previsões censuradas.** A mediana do E3 deixava de fora as previsões de esvaziamento que não se cumpriram até 31/12/2027. Contando as 79, com o volume lido, o erro passa de 30 dias em 64 pelo consumo certo e em 52 pelos três últimos meses.
 7. **A plataforma mudou depois destes experimentos.** Por causa do C3, o oitavo ciclo passou a projetar o reservatório pelo ritmo das três últimas leituras. Para as contas deste pré-registro continuarem as mesmas, `setimo-analisar.ts` passou a importar `insights-setimo-ciclo.ts`, a cópia da versão avaliada, e reproduz os registros byte a byte.
 8. **Resultado contra os critérios, revisto.** O C1 só confere a implementação da regra. Atendidos: C2, C4, C5 e C8. Não atendidos: C3, C6 e C7.
+
+## Depois da revisão de 5/dez à noite (nono ciclo)
+
+Registrado em 5/dez, à noite, depois de outra revisão crítica do artigo simulada por um assistente de IA, que leu o PDF e o repositório público. Nada desta seção estava no plano, e os registros brutos do sétimo ciclo não mudaram.
+
+9. **Esclarecimento sobre a abertura deste arquivo.** O "parecer de banca (5/dez)" citado em "Por que este arquivo existe" foi uma revisão crítica do artigo simulada por um assistente de IA no papel de examinador, e não o parecer de uma banca. O texto acima fica como foi gravado.
+10. **A plataforma mudou de novo.**
+    - A primeira leitura de um talhão com falhas acima de 25% fica a confirmar, como a queda, com o plantio planejado no lugar do nível anterior.
+    - O servidor sobe sem o adaptador que não responde e o procura a cada 30 s.
+    - A autonomia em dias só informa.
+    - O alerta de meses até esvaziar diz a faixa.
+    - A tela não mostra a data de esvaziamento nem o adiamento pela chuva.
+    - Os limiares de queda mensal do talhão, de 2 e 5% por padrão, passam a ser configuráveis por talhão. Os experimentos usam o padrão.
+11. **Experimentos novos, fora do plano.** Os roteiros são `nono-talhoes-gerar.py`, `nono-reservatorios-gerar.py`, `nono-rodar.py` e `nono-analisar.ts`, e a saída está em `nono-resultado-2026-12-05.txt`.
+    - **E6:** os talhões de E2 com cada imagem mensal alterada. Na condição radiométrica, mudam o contraste, o brilho, a iluminação e o desfoque. Na condição completa, também o recorte, deslocado de 1 a 3 px, e o pixel, de 0,3 a 0,5 m.
+    - **E7:** dez talhões (sementes 67 a 107) e doze reservatórios (sementes 201 a 212) que nenhum experimento anterior usou.
+    - **Linhas de base no E3 e no E7:**
+      - a classe majoritária;
+      - um balanço hídrico com a climatologia do simulador;
+      - um oráculo que conhece o volume, o consumo e a evaporação reais, mas não a chuva futura.
+    - **E5 refeito com a regra do nono ciclo,** nas séries de E2 e nas de E7.
+12. **Resultados.**
+    - **E6:**
+      - A variação radiométrica levou o σ entre meses a 0,5% e deu 1 alarme falso em 20.
+      - A completa levou o σ a 2,3%, com 5 alarmes falsos em 20, nenhum crítico, e o alerta no mês da perda de 5% em 3 de 5.
+    - **E7, talhões:** σ de 0,2% e 0 alarme falso em 20.
+    - **E5 com a regra nova:** a subcontagem da primeira leitura não reteve leitura correta nem gerou alerta crítico, nas séries de E2 e nas de E7.
+    - **Reservatórios:**
+      - O ritmo mostrou como críticos 8 de 8 meses críticos no E3 e 5 de 5 no E7.
+      - Errou a data em 33 dias na mediana no E3 e em 230 no E7.
+      - O oráculo sem a chuva ficou em 35 e 22 dias e mostrou em dia 6 dos 8 críticos do E3.
+13. **Resultado contra os critérios: o mesmo do item 8.** A regra da primeira leitura elimina as falhas do C6 e do C7, mas foi avaliada fora do plano.
+14. **Achados da revisão de fatos de 5/dez à noite.**
+    - No E6 completo, a confirmação pela leitura seguinte descartou como subcontagem 2 das 5 perdas verdadeiras de 10%: a leitura do mês seguinte saiu perto do nível anterior. Em um terceiro talhão, a perda só apareceu um mês depois.
+    - O `setimo-rodar.py` conferia se havia código alterado com `git status -- apps adapters` a partir da pasta `apoio`, onde esses caminhos não existem. Por isso o campo `codigoAlterado` saiu sempre falso, e os registros do sétimo ciclo não garantem que o código estava igual ao do commit anotado. O arquivo fica como foi gravado.
+    - No `nono-rodar.py`, a conferência passou a usar caminhos a partir da raiz. Os envios de E6 e E7 foram refeitos depois do commit `b9d30cd`, que tem o código do nono ciclo.

@@ -264,6 +264,8 @@ ENTRY
     chapter
     day
     dayfiled
+    doi
+    eid
     edition
     editor
     howpublished
@@ -1931,6 +1933,41 @@ FUNCTION {format.url}
 
 
 
+%% DOI e número de artigo (acrescentados para o artigo do TCC):
+%% "doi: 10.xxxx/yyyy", com link para https://doi.org/, e "Art. no. NNN"
+%% no lugar das páginas quando o veículo numera os artigos.
+
+FUNCTION {format.doi}
+{ doi empty$
+    { "" }
+    { this.to.prev.status
+      this.status.std
+      cap.yes 'status.cap :=
+      "doi: \href{https://doi.org/" doi * "}{\nolinkurl{" * doi * "}}" *
+      punct.no 'this.status.punct :=
+      punct.period 'prev.status.punct :=
+      space.normal 'this.status.space :=
+      space.normal 'prev.status.space :=
+      quote.no 'this.status.quote :=
+    }
+  if$
+}
+
+FUNCTION {format.eid}
+{ eid duplicate$ empty$ 'skip$
+    { this.to.prev.status
+      this.status.std
+      "Art. no." swap$
+      tie.or.space.prefix
+      "eid" bibinfo.check
+      * *
+      cap.status.std
+    }
+  if$
+}
+
+
+
 %%%%%%%%%%%%%%%%%%%%
 %% ENTRY HANDLERS %%
 %%%%%%%%%%%%%%%%%%%%
@@ -1950,8 +1987,10 @@ FUNCTION {article}
   format.volume output
   format.number.if.use.for.article output
   format.pages output
+  format.eid output
   format.date "year" output.warn
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -1976,6 +2015,7 @@ FUNCTION {book}
   format.volume output
   format.number output
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -2054,6 +2094,7 @@ FUNCTION {incollection}
   format.chapter output
   format.pages output
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -2080,6 +2121,7 @@ FUNCTION {inproceedings}
   format.paper output
   format.pages output
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -2097,6 +2139,7 @@ FUNCTION {manual}
   format.address "address" bibinfo.check output
   format.date output
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -2132,6 +2175,7 @@ FUNCTION {misc}
   format.pages output
   format.date output
   format.note output
+  format.doi output
   format.url output
   fin.entry
   empty.entry.warn
@@ -2241,6 +2285,7 @@ FUNCTION {techreport}
   format.tech.report.number output.nonnull
   format.date "year" output.warn
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
