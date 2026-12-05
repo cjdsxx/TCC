@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { after, test } from "node:test";
+import { setTimeout as sleep } from "node:timers/promises";
 
 import { AdapterError, AdapterRegistry } from "./adapters.js";
 
@@ -46,6 +47,28 @@ test("discover: interrompe o início quando dois adaptadores declaram o mesmo ti
 test("discover: /health fora do contrato interrompe o início na hora, com o motivo", async () => {
   const url = await fakeAdapter({ health: { name: "sem tipo", version: "1" } });
   await assert.rejects(AdapterRegistry.discover([url]), /fora do contrato/);
+});
+
+test("discover: adaptador que não responde não impede o início; os outros ficam, e ele entra quando responder", async () => {
+  let up = false;
+  const late = createServer((req, res) => {
+    req.resume();
+    req.on("end", () => {
+      res.writeHead(up ? 200 : 503, { "content-type": "application/json" });
+      res.end(JSON.stringify(info("tarde")));
+    });
+  });
+  servers.push(late);
+  await new Promise<void>((resolve) => late.listen(0, "127.0.0.1", resolve));
+  const lateUrl = `http://127.0.0.1:${(late.address() as AddressInfo).port}`;
+  const silent = { info() {}, warn() {}, error() {} };
+
+  const registry = await AdapterRegistry.discover([await fakeAdapter({ health: info("a") }), lateUrl], silent, { attempts: 2, intervalMs: 5, backgroundMs: 10 });
+  assert.deepEqual(registry.list().map((i) => i.type), ["a"]);
+
+  up = true;
+  for (let i = 0; i < 200 && !registry.has("tarde"); i++) await sleep(10);
+  assert.equal(registry.has("tarde"), true);
 });
 
 test("analyze: resultado na forma do contrato é aceito, e campos a mais são descartados", async () => {

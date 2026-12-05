@@ -191,6 +191,10 @@ export async function registerPlotRoutes(app: FastifyInstance): Promise<void> {
     const body = plotSettingsSchema.safeParse(req.body);
     if (!params.success) return reply.code(400).send({ error: params.error.message });
     if (!body.success) return reply.code(400).send({ error: body.error.message });
+    const { dropWarnPct, dropBadPct } = body.data;
+    if (dropWarnPct !== undefined && dropBadPct !== undefined && dropWarnPct >= dropBadPct) {
+      return reply.code(400).send({ error: "A queda mensal para atenção precisa ser menor que a crítica" });
+    }
 
     const { rows } = await pool.query<PlotRow>(
       `UPDATE plots SET settings = settings || $2::jsonb WHERE id = $1 RETURNING ${PLOT_SELECT}`,

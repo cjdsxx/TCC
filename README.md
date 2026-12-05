@@ -71,7 +71,7 @@ As áreas são fixas e a cadência é mensal: uma leitura por área por mês, fe
 3. A API enfileira a análise, e o processo de análises (`worker.ts`) chama o adaptador.
 4. O histórico atualiza sozinho; o detalhe mostra o overlay das detecções.
 
-Meses até esvaziar, data de esvaziamento e projeção do reservatório seguem o ritmo dos três últimos meses lidos, que já inclui consumo, evaporação e chuva; o `irrigationM3PerDay` configurado só entra enquanto não há duas leituras mensais (no oitavo ciclo, porque o consumo errou mais a data nas previsões de esvaziamento que se cumpriram e errou mais a projeção). Com o consumo configurado, a autonomia em dias divide o volume pelo consumo, sem gerar alerta, e o ganho de cada recarga soma o consumo do intervalo.
+Meses até esvaziar e projeção do reservatório seguem o ritmo dos três últimos meses lidos, que já inclui consumo, evaporação e chuva; o `irrigationM3PerDay` configurado só entra enquanto não há duas leituras mensais. A tela mostra a faixa dos meses até esvaziar (menos de 1, de 1 a 3, mais de 3), e não a data, porque nos experimentos a data errou por meses com qualquer método (nono ciclo); pelo mesmo motivo saiu o adiamento da data pela chuva prevista, que contava duas vezes a chuva recente. Com o consumo configurado, a autonomia em dias divide o volume pelo consumo e só informa, e o ganho de cada recarga soma o consumo do intervalo. A primeira leitura de um talhão com falhas acima de 25% fica a confirmar até a segunda, como uma queda. Os limiares de queda mensal do talhão (`dropWarnPct` e `dropBadPct`, 2 e 5% por padrão) se ajustam por talhão, para seguir o erro do algoritmo na fonte de imagem. Um adaptador que não responde no início não derruba a API: ela sobe com os outros e o procura a cada 30 s.
 
 Reservatórios mostram a chuva (`GET /api/plots/:id/weather`): precipitação diária da [Open-Meteo](https://open-meteo.com/en/docs) no centroide da área, 90 dias passados e 7 de previsão, cruzada com as recargas para estimar m³ ganhos por mm. Sem chave de API; a resposta fica 6 h em cache na memória da API. Sem internet a rota responde 503 e o resto do painel continua funcionando.
 
@@ -116,6 +116,15 @@ A plataforma mudou no oitavo ciclo: o reservatório passou a ser projetado pelo 
 
 ```bash
 cd apps/api && npx tsx ../../docs/artigo/apoio/reanalise-pos-parecer.ts 2026-12-05
+```
+
+O nono ciclo, também fora do pré-registro, tem dois experimentos novos (E6: os talhões de E2 com cada imagem alterada; E7: talhões e reservatórios de sementes novas) e as linhas de base do reservatório (classe majoritária, balanço hídrico e oráculo sem a chuva), com a plataforma do nono ciclo:
+
+```bash
+MSYS_NO_PATHCONV=1 docker compose run --rm --no-deps -v "$(pwd -W)/docs/artigo/apoio:/exp" adapter-eucalyptus python /exp/nono-talhoes-gerar.py
+MSYS_NO_PATHCONV=1 docker compose run --rm --no-deps -v "$(pwd -W)/docs/artigo/apoio:/exp" adapter-pool python /exp/nono-reservatorios-gerar.py
+python docs/artigo/apoio/nono-rodar.py
+cd apps/api && npx tsx ../../docs/artigo/apoio/nono-analisar.ts AAAA-MM-DD   # data dos registros gravados
 ```
 
 Os do sexto ciclo, registrados em 4/12/2026 (a regra de plausibilidade mudou depois; o resultado gravado é o daquela versão):

@@ -12,10 +12,11 @@ interface ReservoirTableProps {
 
 const dash = <span className="muted">—</span>;
 
+/** A faixa, e não o número: nos experimentos, a data errou por meses. */
 function monthsToEmptyText(months: number | null): string {
   if (months === null) return "sem previsão";
   if (months < 1) return "em menos de 1 mês";
-  return `em ~${fmtNumber(Math.round(months))} ${Math.round(months) === 1 ? "mês" : "meses"}`;
+  return months < 3 ? "em 1 a 3 meses" : "em mais de 3 meses";
 }
 
 export function ReservoirTable({ rows, onOpenPlot }: ReservoirTableProps) {

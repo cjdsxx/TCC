@@ -90,7 +90,8 @@ test("eucalyptus_count: settings.expectedTreesPerHa sobrescreve o padrão", () =
     type: "eucalyptus_count",
     areaHa: 1,
     settings: { expectedTreesPerHa: 1000 },
-    series: series([600], "árvores"),
+    // 40% de falhas: a primeira leitura espera a segunda, que a confirma no mesmo nível
+    series: series([600, 600], "árvores"),
   });
   const gap = insight.indicators.find((i) => i.key === "plantingGapPct");
   assert.equal(gap?.value, 40);
@@ -112,16 +113,71 @@ test("eucalyptus_count: settings.woodVolumePerTreeM3 sobrescreve o padrão", () 
     type: "eucalyptus_count",
     areaHa: 4,
     settings: { woodVolumePerTreeM3: 0.25 },
-    series: series([2000], "árvores"),
+    series: series([6000], "árvores"),
   });
   const byKey = Object.fromEntries(insight.indicators.map((i) => [i.key, i]));
-  assert.equal(byKey["woodVolumeM3"]?.value, 500);
-  assert.equal(byKey["woodVolumePerHa"]?.value, 125);
+  assert.equal(byKey["woodVolumeM3"]?.value, 1500);
+  assert.equal(byKey["woodVolumePerHa"]?.value, 375);
 });
 
 test("eucalyptus_count: área zero não gera indicadores (sem divisão por zero)", () => {
   const insight = buildTypeInsight({ type: "eucalyptus_count", areaHa: 0, settings: {}, series: series([100]) });
   assert.deepEqual(insight.indicators, []);
+});
+
+test("eucalyptus_count: primeira leitura com falhas acima de 25% espera a segunda, com aviso em atenção", () => {
+  const settings = { expectedTreesPerHa: 1000 };
+  const insight = buildTypeInsight({ type: "eucalyptus_count", areaHa: 1, settings, series: series([600], "árvores") });
+  assert.equal(insight.latest, null);
+  assert.deepEqual(insight.indicators, []);
+  assert.match(insight.pending?.reason ?? "", /ficou 40% abaixo do plantio planejado e espera a próxima imagem/);
+  assert.deepEqual(
+    buildAlerts({ name: "T", type: "eucalyptus_count", insight, settings }).map((a) => [a.level, a.message]),
+    [["warn", "T: a primeira contagem ficou mais de 25% abaixo do plantio planejado e aguarda confirmação. Enviar nova imagem ou verificar em campo."]],
+  );
+});
+
+test("eucalyptus_count: segunda leitura perto do plantio desmente a primeira, sem alerta crítico", () => {
+  const settings = { expectedTreesPerHa: 1000 };
+  const insight = buildTypeInsight({ type: "eucalyptus_count", areaHa: 1, settings, series: series([600, 950], "árvores") });
+  assert.deepEqual(insight.series.map((p) => p.value), [950]);
+  assert.match(insight.suspect[0]?.reason ?? "", /ficou 40% abaixo do plantio planejado e a leitura seguinte ficou mais perto dele/);
+  assert.equal(insight.pending, null);
+  assert.deepEqual(buildAlerts({ name: "T", type: "eucalyptus_count", insight, settings }), []);
+});
+
+test("eucalyptus_count: segunda leitura no nível da primeira a confirma, e as falhas alertam um mês depois", () => {
+  const settings = { expectedTreesPerHa: 1000 };
+  const insight = buildTypeInsight({ type: "eucalyptus_count", areaHa: 1, settings, series: series([600, 610], "árvores") });
+  assert.deepEqual(insight.series.map((p) => p.value), [600, 610]);
+  assert.equal(insight.confirmedDrop, null);
+  assert.deepEqual(
+    buildAlerts({ name: "T", type: "eucalyptus_count", insight, settings }).map((a) => [a.level, a.message]),
+    [["bad", "T: 39% de falhas de plantio. Verificar as falhas em campo com urgência."]],
+  );
+});
+
+test("eucalyptus_count: primeira leitura com falhas de até 25% entra direto na série", () => {
+  const insight = buildTypeInsight({ type: "eucalyptus_count", areaHa: 1, settings: { expectedTreesPerHa: 1000 }, series: series([760], "árvores") });
+  assert.deepEqual(insight.series.map((p) => p.value), [760]);
+  assert.equal(insight.pending, null);
+});
+
+test("eucalyptus_count: limiares de queda configurados mudam a situação, o alerta e a confirmação", () => {
+  // 9 ha com 15.000 árvores e queda de 4,1% no mês: com o padrão (2 e 5%), atenção; com 5 e 8%, nada
+  const series = monthlySeriesOf([15415, 14783], "árvores");
+  const padrao = buildTypeInsight({ type: "eucalyptus_count", areaHa: 9, settings: {}, series });
+  assert.equal(byKey(padrao)["treeChangePct"]?.status, "warn");
+  const settings = { dropWarnPct: 5, dropBadPct: 8 };
+  const largo = buildTypeInsight({ type: "eucalyptus_count", areaHa: 9, settings, series });
+  assert.equal(byKey(largo)["treeChangePct"]?.status, "ok");
+  assert.deepEqual(buildAlerts({ name: "T", type: "eucalyptus_count", insight: largo, settings }), []);
+  // Queda de 6%: com o padrão, fica a confirmar; com crítico em 8%, entra na série em atenção
+  const seis = monthlySeriesOf([15000, 14100], "árvores");
+  assert.notEqual(buildTypeInsight({ type: "eucalyptus_count", areaHa: 9, settings: {}, series: seis }).pending, null);
+  const comLimiar = buildTypeInsight({ type: "eucalyptus_count", areaHa: 9, settings, series: seis });
+  assert.equal(comLimiar.pending, null);
+  assert.equal(byKey(comLimiar)["treeChangePct"]?.status, "warn");
 });
 
 test("refillEvents: só intervalos consecutivos em que o volume subiu", () => {
@@ -158,23 +214,23 @@ test("pool_capacity: com uma leitura mensal só, autonomia e esvaziamento vêm d
   // As duas leituras caem no mesmo mês: sem duas leituras mensais, vale o consumo.
   // 6000 m³ / 100 m³ por dia = 60 dias ≈ 2,0 meses, independentemente da queda observada (2000 m³ em 7 dias)
   assert.equal(ind["monthsToEmpty"]?.value, 2);
-  // Autonomia e meses são o mesmo prazo: a situação é a mesma nos dois
-  assert.equal(ind["autonomyDays"]?.status, "warn");
+  // A autonomia só informa; a situação fica com os meses até esvaziar
+  assert.equal(ind["autonomyDays"]?.status, "info");
   assert.equal(ind["monthsToEmpty"]?.status, "warn");
   assert.equal(insight.projection?.reachesAt, daysAfter(7 + 60).toISOString());
   assert.deepEqual(insight.events, []);
 });
 
-test("pool_capacity: pelo consumo, autonomia e meses até esvaziar têm a mesma situação", () => {
+test("pool_capacity: a autonomia só informa, e a situação pelo consumo fica com os meses até esvaziar", () => {
   const statuses = (volume: number): (string | undefined)[] => {
     const ind = byKey(
       buildTypeInsight({ type: "pool_capacity", areaHa: 1, settings: { poolCapacityM3: 10000, irrigationM3PerDay: 100 }, series: series([volume], "m³") }),
     );
     return [ind["autonomyDays"]?.status, ind["monthsToEmpty"]?.status];
   };
-  assert.deepEqual(statuses(2500), ["bad", "bad"]); // 25 dias: antes ficava em atenção num e crítico no outro
-  assert.deepEqual(statuses(3100), ["warn", "warn"]); // 31 dias, pouco mais de 1 mês
-  assert.deepEqual(statuses(9200), ["ok", "ok"]); // 92 dias, pouco mais de 3 meses
+  assert.deepEqual(statuses(2500), ["info", "bad"]); // 25 dias
+  assert.deepEqual(statuses(3100), ["info", "warn"]); // 31 dias, pouco mais de 1 mês
+  assert.deepEqual(statuses(9200), ["info", "ok"]); // 92 dias, pouco mais de 3 meses
 });
 
 test("pool_capacity: sem consumo configurado, esvaziamento e monthsToEmpty seguem os três últimos meses", () => {
@@ -226,9 +282,9 @@ test("pool_capacity: com duas leituras mensais, o ritmo delas vale mesmo com o c
   assert.deepEqual(insight.forecast.map((f) => f.value), [3000, 3500, 4000]);
   assert.equal(insight.projection?.reachesAt, null);
   assert.equal(ind["monthsToEmpty"], undefined);
-  // A autonomia continua a dividir o volume pelo consumo (25 dias, crítica), mas não vira alerta
+  // A autonomia continua a dividir o volume pelo consumo (25 dias), só como informação, sem cor nem alerta
   assert.equal(ind["autonomyDays"]?.value, 25);
-  assert.equal(ind["autonomyDays"]?.status, "bad");
+  assert.equal(ind["autonomyDays"]?.status, "info");
   assert.deepEqual(
     buildAlerts({ name: "R", type: "pool_capacity", insight, settings }).map((a) => a.message),
     ["R: 25% da capacidade. Acompanhar o nível e priorizar a irrigação."],
@@ -398,16 +454,16 @@ test("buildAlerts: frase de ação para queda de árvores, nível crítico e esv
     alerts.map((a) => [a.level, a.message]),
     [
       // autonomia em dias (12 dias) não vira alerta; o esvaziamento segue o ritmo das leituras:
-      // 960 m³ a 2040 m³ por mês dão 14 dias, ou 0,5 mês
+      // 960 m³ a 2040 m³ por mês dão 14 dias, ou 0,5 mês: o alerta diz a faixa, e não o número
       ["bad", "Reservatório Córrego Fundo: 16% da capacidade. Reduzir irrigação ou planejar captação."],
-      ["bad", "Reservatório Córrego Fundo: esvazia em 0,5 mês na tendência atual. Reduzir irrigação ou planejar captação."],
+      ["bad", "Reservatório Córrego Fundo: pode esvaziar em menos de 1 mês no ritmo atual. Reduzir irrigação ou planejar captação."],
     ],
   );
   // Com uma leitura mensal só, o esvaziamento vem do consumo: 960 / 80 = 12 dias, ou 0,4 mês
   const first = buildTypeInsight({ type: "pool_capacity", areaHa: 1, settings, series: monthlySeriesOf([960], "m³") });
   assert.deepEqual(
     buildAlerts({ name: "Reservatório Córrego Fundo", type: "pool_capacity", insight: first, settings }).map((a) => a.message).at(-1),
-    "Reservatório Córrego Fundo: esvazia em 0,4 mês no consumo atual. Reduzir irrigação ou planejar captação.",
+    "Reservatório Córrego Fundo: pode esvaziar em menos de 1 mês no consumo configurado. Reduzir irrigação ou planejar captação.",
   );
 });
 

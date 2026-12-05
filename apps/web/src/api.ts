@@ -77,6 +77,9 @@ export interface PlotSettings {
   readonly expectedTreesPerHa?: number;
   readonly woodVolumePerTreeM3?: number;
   readonly treeSpacingM?: number;
+  /** Queda mensal da contagem, em %, para atenção e para crítico; padrão 2 e 5. */
+  readonly dropWarnPct?: number;
+  readonly dropBadPct?: number;
   /** Reservatório */
   readonly irrigationM3PerDay?: number;
   readonly poolCapacityM3?: number;

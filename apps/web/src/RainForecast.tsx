@@ -1,27 +1,14 @@
 import { useId } from "react";
 
 import type { RainForecast as Forecast } from "./forecast";
-import { fmtDate, fmtDayMonth, fmtNumber, rainDayTime } from "./format";
+import { fmtDayMonth, fmtNumber, rainDayTime } from "./format";
 
 interface RainForecastProps {
   readonly forecast: Forecast;
 }
 
-function emptyingWithRain(f: Forecast): string | null {
-  if (f.emptiesAt === null) return null;
-  if (f.emptiesAtWithRain === null || f.extraDays === null) {
-    return `No ritmo atual, esvazia por volta de ${fmtDate(f.emptiesAt)}. A chuva prevista não muda essa data.`;
-  }
-  // Ganho menor que um dia: a data não muda, e "ganha 1 dia e passa para" a mesma data confundiria
-  if (fmtDate(f.emptiesAtWithRain) === fmtDate(f.emptiesAt)) {
-    return `Sem chuva, esvazia por volta de ${fmtDate(f.emptiesAt)}. A chuva prevista adia essa data em menos de um dia.`;
-  }
-  return `Sem chuva, esvazia por volta de ${fmtDate(f.emptiesAt)}. Com a chuva prevista, ganha ${fmtNumber(f.extraDays)} ${f.extraDays === 1 ? "dia" : "dias"} e passa para ${fmtDate(f.emptiesAtWithRain)}.`;
-}
-
 export function RainForecast({ forecast }: RainForecastProps) {
   const titleId = useId();
-  const sentence = emptyingWithRain(forecast);
   return (
     <section className="recharges" aria-labelledby={titleId}>
       <h4 id={titleId}>Previsão de chuva e de enchimento nos próximos 7 dias</h4>
@@ -65,7 +52,6 @@ export function RainForecast({ forecast }: RainForecastProps) {
       ) : (
         <p className="muted small">Base: cerca de {fmtNumber(Math.round(forecast.m3PerMm))} m³ por mm de chuva, pelo total das recargas já observadas neste reservatório.</p>
       )}
-      {sentence && <p className="small">{sentence}</p>}
     </section>
   );
 }

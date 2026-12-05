@@ -42,9 +42,8 @@ const uploadDir = resolve(env.UPLOAD_DIR);
 await mkdir(uploadDir, { recursive: true });
 await migrate();
 
-const registry = await AdapterRegistry.discover(adapterUrls);
-
 const app = Fastify({ logger: true });
+const registry = await AdapterRegistry.discover(adapterUrls, app.log);
 await app.register(cors, { origin: true });
 await app.register(multipart, { limits: { fileSize: MAX_IMAGE_BYTES, files: 1 } });
 await app.register(fastifyStatic, { root: uploadDir, prefix: "/api/uploads/" });
@@ -74,7 +73,7 @@ app.post("/api/analyses", async (req, reply) => {
   if (!parsed.success) return reply.code(400).send({ error: parsed.error.message });
   if (!image || image.buffer.length === 0) return reply.code(400).send({ error: "Imagem obrigatória" });
   if (!registry.has(parsed.data.type)) {
-    return reply.code(400).send({ error: `Tipo de análise desconhecido: ${parsed.data.type}` });
+    return reply.code(400).send({ error: `Tipo de análise desconhecido ou com o adaptador fora do ar: ${parsed.data.type}` });
   }
   let takenAt: Date | null = null;
   if (parsed.data.takenAt !== undefined) {

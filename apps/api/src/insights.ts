@@ -7,6 +7,13 @@ export const plotSettingsSchema = z.object({
   woodVolumePerTreeM3: z.number().positive().optional(),
   /** Distância entre árvores na linha de plantio, em metros; repassada ao adaptador de contagem. */
   treeSpacingM: z.number().positive().optional(),
+  /**
+   * Queda mensal da contagem, em %, a partir da qual o talhão entra em atenção e em crítico; a crítica
+   * também é a queda que espera confirmação. Padrão 2 e 5: servem a imagens de mesma resolução e bem
+   * registradas; para outra fonte, tirar do erro do algoritmo nela (E6 do artigo).
+   */
+  dropWarnPct: z.number().positive().max(50).optional(),
+  dropBadPct: z.number().positive().max(50).optional(),
   irrigationM3PerDay: z.number().positive().optional(),
   poolCapacityM3: z.number().positive().optional(),
   /** Profundidade máxima (m) e talude (H:V) do reservatório; repassados ao adaptador de volume. */
@@ -26,6 +33,9 @@ export const DEFAULT_TREES_PER_HA = 1667;
  * volumétrico: é ordem de grandeza, configurável por talhão.
  */
 export const DEFAULT_WOOD_VOLUME_PER_TREE_M3 = 0.14;
+/** Limiares padrão de queda mensal da contagem, em %: atenção e crítico (o crítico espera confirmação). */
+export const DEFAULT_DROP_WARN_PCT = 2;
+export const DEFAULT_DROP_BAD_PCT = 5;
 const MS_PER_DAY = 86_400_000;
 /** Mês médio (365,25 / 12); converte dias de autonomia em meses até esvaziar. */
 const DAYS_PER_MONTH = 30.44;
@@ -277,8 +287,8 @@ interface MonthlyRate {
  * menos que o consumo certo a data nas previsões de esvaziamento cumpridas (mediana de 33 contra 84 dias)
  * e a projeção, porque o consumo não vê a evaporação nem a chuva e sofre mais com o viés do volume lido.
  * Contando as previsões que não se cumpriram, os dois erram por meses (docs/artigo/apoio/
- * reanalise-pos-parecer-2026-12-05.txt). A contagem de árvores nunca é projetada para cima, porque árvore
- * não surge sem replantio.
+ * reanalise-pos-parecer-2026-12-05.txt). A projeção da contagem de árvores nunca sobe: a subida
+ * verdadeira, de replantio ou brotação, entra pela regra de replantio da verificação.
  */
 function monthlyRate(type: string, settings: PlotSettings, monthly: readonly MonthlyPoint[]): MonthlyRate | null {
   const slope = recentSlope(monthly);
@@ -311,10 +321,21 @@ export function forecastMonths(monthly: readonly MonthlyPoint[], type: string, s
 const MAX_VOLUME_OVER_CAPACITY = 1.1;
 const MAX_TREES_OVER_PLAN = 1.2;
 const MAX_TREE_RISE = 0.05;
-/** Queda maior que o limiar crítico do alerta espera a leitura seguinte para entrar na série. */
-const MAX_UNCONFIRMED_DROP = 0.05;
+/** Limiares de queda mensal do talhão, em %. A queda maior que o crítico espera a leitura seguinte para entrar na série. */
+const dropThresholds = (settings: PlotSettings): { readonly warn: number; readonly bad: number } => ({
+  warn: settings.dropWarnPct ?? DEFAULT_DROP_WARN_PCT,
+  bad: settings.dropBadPct ?? DEFAULT_DROP_BAD_PCT,
+});
+/**
+ * A primeira leitura de um talhão, que não tem anterior com que se comparar, compara-se com o plantio
+ * planejado: com falhas acima do limiar crítico (25%), ela espera a segunda, como a queda. Uma nuvem na
+ * primeira imagem não gera alerta crítico; um talhão de fato ruim gera, um mês depois.
+ */
+const MAX_UNCONFIRMED_FIRST_GAP = 0.25;
 
 const pct = (ratio: number): string => `${fmt(round1(ratio * 100))}%`;
+
+const plannedTrees = (input: TypeInsightInput): number => input.areaHa * (input.settings.expectedTreesPerHa ?? DEFAULT_TREES_PER_HA);
 
 /** Motivo de a leitura, sozinha, ser implausível, ou `null`. */
 function absoluteImplausibility(input: TypeInsightInput, point: SeriesPoint): string | null {
@@ -326,7 +347,7 @@ function absoluteImplausibility(input: TypeInsightInput, point: SeriesPoint): st
     }
   }
   if (input.type === "eucalyptus_count") {
-    const planned = input.areaHa * (input.settings.expectedTreesPerHa ?? DEFAULT_TREES_PER_HA);
+    const planned = plannedTrees(input);
     if (planned > 0 && point.value > planned * MAX_TREES_OVER_PLAN) {
       return `${pct(point.value / planned)} do plantio planejado`;
     }
@@ -351,17 +372,22 @@ const toSuspect = (point: SeriesPoint, reason: string): SuspectReading => ({
 
 /**
  * Separa as leituras plausíveis das suspeitas, em ordem cronológica. Na contagem de árvores, uma queda
- * maior que 5% fica "a confirmar" e a leitura seguinte decide: se ela ficar mais perto do nível de antes
+ * maior que o limiar crítico (5% por padrão, `dropBadPct`) fica "a confirmar" e a leitura seguinte
+ * decide: se ela ficar mais perto do nível de antes
  * da queda, a queda foi subcontagem (nuvem, sombra) e sai da série; se ficar mais perto do nível da
  * queda, ou no meio, a queda se confirma, porque perda verdadeira nunca pode sumir. A subida de mais
  * de 5% sobre a última leitura aceita é suspeita; uma segunda leitura no mesmo nível confirma o replantio.
+ * A primeira leitura de um talhão com falhas acima de 25% espera a segunda do mesmo modo, com o plantio
+ * planejado no lugar do nível anterior.
  */
 export function screenReadings(input: TypeInsightInput): ScreenedReadings {
   const accepted: SeriesPoint[] = [];
   const suspect: SuspectReading[] = [];
-  let pending: { point: SeriesPoint; before: SeriesPoint } | null = null;
+  let pending: { point: SeriesPoint; before: SeriesPoint; first: boolean } | null = null;
   let confirmedDrop: ConfirmedDrop | null = null;
   let lastRise: SeriesPoint | null = null;
+  const planned = input.type === "eucalyptus_count" ? plannedTrees(input) : 0;
+  const maxUnconfirmedDrop = dropThresholds(input.settings).bad / 100;
 
   for (const point of input.series) {
     confirmedDrop = null; // vale só quando a confirmação vem da última leitura
@@ -375,18 +401,31 @@ export function screenReadings(input: TypeInsightInput): ScreenedReadings {
       continue;
     }
     if (pending) {
-      const { point: dip, before } = pending;
+      const { point: dip, before, first } = pending;
       if (Math.abs(point.value - before.value) < Math.abs(point.value - dip.value)) {
-        suspect.push(toSuspect(dip, `caiu ${pct(1 - dip.value / before.value)} e a leitura seguinte voltou ao nível anterior; provável subcontagem`));
+        suspect.push(
+          toSuspect(
+            dip,
+            first
+              ? `ficou ${pct(1 - dip.value / before.value)} abaixo do plantio planejado e a leitura seguinte ficou mais perto dele; provável subcontagem`
+              : `caiu ${pct(1 - dip.value / before.value)} e a leitura seguinte voltou ao nível anterior; provável subcontagem`,
+          ),
+        );
       } else {
         accepted.push(dip);
-        confirmedDrop = { fromMonth: monthKey(before.at), dropMonth: monthKey(dip.at), pct: round1((dip.value / before.value - 1) * 100) };
+        // a primeira leitura confirmada não é queda: as falhas acima de 25% já alertam pelo indicador
+        if (!first) confirmedDrop = { fromMonth: monthKey(before.at), dropMonth: monthKey(dip.at), pct: round1((dip.value / before.value - 1) * 100) };
       }
       pending = null;
     }
     const base = accepted[accepted.length - 1];
-    if (base && base.value > 0 && point.value < base.value * (1 - MAX_UNCONFIRMED_DROP)) {
-      pending = { point, before: base };
+    if (!base && planned > 0 && point.value < planned * (1 - MAX_UNCONFIRMED_FIRST_GAP)) {
+      pending = { point, before: { ...point, value: planned }, first: true };
+      lastRise = null;
+      continue;
+    }
+    if (base && base.value > 0 && point.value < base.value * (1 - maxUnconfirmedDrop)) {
+      pending = { point, before: base, first: false };
       lastRise = null;
       continue;
     }
@@ -404,7 +443,12 @@ export function screenReadings(input: TypeInsightInput): ScreenedReadings {
 
   suspect.sort((a, b) => a.at.localeCompare(b.at));
   const waiting = pending
-    ? toSuspect(pending.point, `caiu ${pct(1 - pending.point.value / pending.before.value)} desde a leitura anterior e espera a próxima imagem para se confirmar`)
+    ? toSuspect(
+        pending.point,
+        pending.first
+          ? `ficou ${pct(1 - pending.point.value / pending.before.value)} abaixo do plantio planejado e espera a próxima imagem para se confirmar`
+          : `caiu ${pct(1 - pending.point.value / pending.before.value)} desde a leitura anterior e espera a próxima imagem para se confirmar`,
+      )
     : null;
   return { accepted, suspect, pending: waiting, confirmedDrop };
 }
@@ -500,19 +544,20 @@ function eucalyptusIndicators(trees: number, areaHa: number, settings: PlotSetti
   ];
   const changePct = comparison?.deltaPct;
   if (changePct !== null && changePct !== undefined) {
+    const t = dropThresholds(settings);
     indicators.push({
       key: "treeChangePct",
       label: "Variação de árvores",
       value: changePct,
       unit: "%",
-      status: changePct >= -2 ? "ok" : changePct >= -5 ? "warn" : "bad",
-      hint: "Variação de árvores detectadas em relação ao mês anterior; queda pode indicar mortalidade, corte ou falha de detecção.",
+      status: changePct >= -t.warn ? "ok" : changePct >= -t.bad ? "warn" : "bad",
+      hint: `Variação de árvores detectadas em relação ao mês anterior; queda pode indicar mortalidade, corte ou falha de detecção. Atenção com queda acima de ${fmt(t.warn)}% e crítico acima de ${fmt(t.bad)}%, limiares que se ajustam nas configurações do talhão.`,
     });
   }
   return indicators;
 }
 
-/** Autonomia em dias e meses até esvaziar usam a mesma régua, a dos meses. */
+/** Situação dos meses até esvaziar: menos de 1 mês é crítico, de 1 a 3 é atenção. */
 function emptyingStatus(days: number): IndicatorStatus {
   const months = days / DAYS_PER_MONTH;
   return months >= 3 ? "ok" : months >= 1 ? "warn" : "bad";
@@ -567,8 +612,9 @@ function poolIndicators({ volume, monthly, settings, days, byConsumption, compar
       label: "Autonomia de irrigação",
       value: round1(autonomyDays),
       unit: "dias",
-      status: emptyingStatus(autonomyDays),
-      hint: "Dias de irrigação que o volume atual sustenta no consumo diário configurado, sem contar chuva nem evaporação.",
+      // Só informa: o risco de esvaziar fica com os meses até esvaziar, para a tela não dar duas situações
+      status: "info",
+      hint: "Dias de irrigação que o volume atual sustenta no consumo diário configurado, sem contar chuva nem evaporação. Não é a previsão de esvaziamento: essa está em Meses até esvaziar, que segue as leituras.",
     });
   }
   if (days !== null) {
@@ -580,8 +626,8 @@ function poolIndicators({ volume, monthly, settings, days, byConsumption, compar
       unit: "meses",
       status: emptyingStatus(days),
       hint: byConsumption
-        ? "Meses que o volume atual sustenta no consumo diário configurado; com duas leituras mensais, passa a seguir o ritmo dos três últimos meses."
-        : "Meses até o volume chegar a zero no ritmo dos três últimos meses lidos, que já inclui consumo, evaporação e chuva.",
+        ? "Meses que o volume atual sustenta no consumo diário configurado; com duas leituras mensais, passa a seguir o ritmo dos três últimos meses. É uma estimativa grosseira: vale a faixa (menos de 1 mês, de 1 a 3, mais de 3), não o número."
+        : "Meses até o volume chegar a zero no ritmo dos três últimos meses lidos, que já inclui consumo, evaporação e chuva, mas não a chuva que ainda vai cair. É uma estimativa grosseira: vale a faixa (menos de 1 mês, de 1 a 3, mais de 3), não o número.",
     });
   }
   return indicators;
@@ -611,7 +657,7 @@ type AlertLevel = PlotAlert["level"];
 /**
  * Uma ação por (indicador, status). Indicador sem entrada aqui não vira alerta. Replantio só vale até
  * cerca de 30 dias depois do plantio (Embrapa Florestas); num talhão já formado, a falha se confere em campo.
- * A autonomia em dias não alerta: o risco de esvaziar fica com os meses até esvaziar, que seguem o ritmo
+ * A autonomia em dias só informa: o risco de esvaziar fica com os meses até esvaziar, que seguem o ritmo
  * das leituras; no experimento do sétimo ciclo, esse ritmo mostrou como críticos todos os meses críticos.
  */
 const ALERT_ACTIONS: Readonly<Record<string, Readonly<Record<AlertLevel, string>>>> = {
@@ -633,7 +679,8 @@ function alertFact(ind: Indicator, since: string | null, byConsumption: boolean)
     case "fillPct":
       return `${fmt(ind.value)}% da capacidade`;
     case "monthsToEmpty":
-      return `esvazia em ${fmt(ind.value)} ${ind.value <= 1 ? "mês" : "meses"} ${byConsumption ? "no consumo atual" : "na tendência atual"}`;
+      // A faixa, e não o número: no E3, a data errou por meses (Seção V-D do artigo)
+      return `pode esvaziar em menos de ${ind.status === "bad" ? "1 mês" : "3 meses"} ${byConsumption ? "no consumo configurado" : "no ritmo atual"}`;
     default:
       return `${ind.label.toLowerCase()} em ${fmt(ind.value)} ${ind.unit}`;
   }
@@ -658,7 +705,7 @@ export function buildAlerts({ name, type, insight, settings }: BuildAlertsInput)
     // "desde set." já termina em ponto
     alerts.push({ level: ind.status, type, message: `${name}: ${fact}${fact.endsWith(".") ? "" : "."} ${action}.` });
   }
-  alerts.push(...dropAlerts(name, type, insight));
+  alerts.push(...dropAlerts(name, type, insight, dropThresholds(settings)));
   return alerts;
 }
 
@@ -666,10 +713,17 @@ export function buildAlerts({ name, type, insight, settings }: BuildAlertsInput)
  * A queda a confirmar avisa em atenção e pede nova imagem; o alerta crítico só sai quando a leitura
  * seguinte confirma a queda, para uma nuvem não mandar ninguém a campo com urgência.
  */
-function dropAlerts(name: string, type: string, insight: TypeInsight): PlotAlert[] {
+function dropAlerts(name: string, type: string, insight: TypeInsight, t: { readonly warn: number; readonly bad: number }): PlotAlert[] {
   const alerts: PlotAlert[] = [];
   const { pending, confirmedDrop, latest, monthly } = insight;
   const lastMonth = monthly[monthly.length - 1];
+  if (pending && !latest) {
+    alerts.push({
+      level: "warn",
+      type,
+      message: `${name}: a primeira contagem ficou mais de ${fmt(MAX_UNCONFIRMED_FIRST_GAP * 100)}% abaixo do plantio planejado e aguarda confirmação. Enviar nova imagem ou verificar em campo.`,
+    });
+  }
   if (pending && latest && lastMonth && latest.value > 0) {
     const drop = round1((1 - pending.value / latest.value) * 100);
     alerts.push({
@@ -679,7 +733,7 @@ function dropAlerts(name: string, type: string, insight: TypeInsight): PlotAlert
     });
   }
   if (confirmedDrop) {
-    const level: AlertLevel | null = confirmedDrop.pct < -5 ? "bad" : confirmedDrop.pct < -2 ? "warn" : null;
+    const level: AlertLevel | null = confirmedDrop.pct < -t.bad ? "bad" : confirmedDrop.pct < -t.warn ? "warn" : null;
     if (level) {
       alerts.push({
         level,

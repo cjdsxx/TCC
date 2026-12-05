@@ -1,4 +1,4 @@
-import type { AnalysisStatus, IndicatorStatus, TypeInsights } from "./api";
+import type { AnalysisStatus, IndicatorStatus } from "./api";
 
 export const TYPE_LABEL: Record<string, string> = {
   eucalyptus_count: "Eucalipto",
@@ -74,21 +74,6 @@ export function fmtDateTime(iso: string): string {
 export function fmtSigned(value: number, unit: string): string {
   const sign = value > 0 ? "+" : "";
   return `${sign}${fmtValue(value, unit)}`;
-}
-
-/** A frase que o produtor lê: para onde o valor vai no ritmo atual. */
-export function projectionSentence(insights: TypeInsights): string {
-  const { latest, trend, projection, series } = insights;
-  if (!latest || series.length < 2) return "Faça uma segunda análise para ver a tendência e a projeção.";
-  const unit = latest.unit;
-  if (projection?.reachesAt) {
-    return `No ritmo atual, atinge ${projection.targetLabel.toLowerCase()} em ${fmtDate(projection.reachesAt)}.`;
-  }
-  if (projection && trend) {
-    return `No ritmo atual (${fmtSigned(trend.perDay, unit)} por dia), não atinge ${projection.targetLabel.toLowerCase()}.`;
-  }
-  if (trend) return `Tendência de ${fmtSigned(trend.perDay, unit)} por dia.`;
-  return "Sem tendência calculada para esta série.";
 }
 
 const integer = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });

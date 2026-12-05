@@ -18,9 +18,16 @@ interface ReservoirSectionProps {
 /** Variação mensal já está no bloco de comparação. */
 const SHOWN_ELSEWHERE: ReadonlySet<string> = new Set(["levelChangePct"]);
 
-function emptyingSentence({ series, projection, trend }: TypeInsights): string {
+/** A faixa dos meses até esvaziar, e não uma data: na avaliação, a data errou por meses. */
+function emptyingRange(months: number): string {
+  if (months < 1) return "menos de 1 mês";
+  return months < 3 ? "1 a 3 meses" : "mais de 3 meses";
+}
+
+function emptyingSentence({ series, indicators, trend }: TypeInsights): string {
   if (series.length < 2) return "Faça uma segunda leitura para ver a tendência de esvaziamento.";
-  if (projection?.reachesAt) return `No ritmo atual, o reservatório esvazia por volta de ${fmtDate(projection.reachesAt)}.`;
+  const months = indicators.find((i) => i.key === "monthsToEmpty");
+  if (months) return `No ritmo atual, o reservatório pode esvaziar em ${emptyingRange(months.value)}.`;
   if (trend && trend.perDay >= 0) return `O volume está estável ou subindo (${fmtSigned(trend.perDay, "m³")} por dia): sem previsão de esvaziamento.`;
   return "Sem previsão de esvaziamento calculada.";
 }
@@ -64,7 +71,7 @@ export function ReservoirSection({ plotId, name, capacityM3, insights }: Reservo
           Sem dados de chuva: verifique a conexão. O volume e a projeção continuam disponíveis.
         </p>
       )}
-      {weather.data && <RainForecast forecast={buildRainForecast(weather.data, insights)} />}
+      {weather.data && <RainForecast forecast={buildRainForecast(weather.data)} />}
 
       <IndicatorGrid indicators={indicators} exclude={SHOWN_ELSEWHERE} />
     </section>

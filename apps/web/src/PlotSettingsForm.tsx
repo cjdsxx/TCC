@@ -23,6 +23,8 @@ const FIELDS: Readonly<Record<PlotKind, readonly Field[]>> = {
     { key: "expectedTreesPerHa", label: "Densidade planejada", unit: "árvores/ha" },
     { key: "woodVolumePerTreeM3", label: "Volume de madeira por árvore", unit: "m³" },
     { key: "treeSpacingM", label: "Distância entre árvores na linha", unit: "m" },
+    { key: "dropWarnPct", label: "Queda mensal para atenção", unit: "%" },
+    { key: "dropBadPct", label: "Queda mensal crítica", unit: "%" },
   ],
   reservoir: [
     { key: "poolCapacityM3", label: "Capacidade do reservatório", unit: "m³" },

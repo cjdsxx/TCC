@@ -10,7 +10,7 @@ Antes de cada sessão, o moderador roda `docker compose exec api npm run seed --
 - **Reservatório Sede:** 70%.
 - **Reservatório Pivô 2:** 78%.
 - **Reservatório Baixada:** 42%, em atenção.
-- **Reservatório Córrego Fundo:** 16%, crítico; esvazia em 2,9 meses no ritmo dos três últimos meses.
+- **Reservatório Córrego Fundo:** 16%, crítico; pode esvaziar em menos de 3 meses no ritmo dos três últimos meses (2,9 meses).
 
 A fazenda fica ao norte de Itamarandiba, MG.
 
@@ -39,7 +39,7 @@ A fazenda fica ao norte de Itamarandiba, MG.
 
 **Critério de sucesso:** o participante abre a aba "Reservatórios", nomeia o **Reservatório Córrego Fundo** e lê a ação.
 
-**Resposta esperada:** Reservatório Córrego Fundo, com dois alertas: "16% da capacidade. Reduzir irrigação ou planejar captação.", que é o crítico, e "esvazia em 2,9 meses na tendência atual. Planejar captação antes do fim do período.", em atenção.
+**Resposta esperada:** Reservatório Córrego Fundo, com dois alertas: "16% da capacidade. Reduzir irrigação ou planejar captação.", que é o crítico, e "pode esvaziar em menos de 3 meses no ritmo atual. Planejar captação antes do fim do período.", em atenção.
 
 **Limite:** 2 min.
 

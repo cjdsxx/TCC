@@ -63,20 +63,69 @@ export interface AnalyzeInput {
   readonly params: string | null;
 }
 
-export class AdapterRegistry {
-  private constructor(private readonly byType: ReadonlyMap<string, RegisteredAdapter>) {}
+/** O que o registro usa de um logger; o do Fastify e o `console` servem. */
+export interface RegistryLog {
+  info(msg: string): void;
+  warn(msg: string): void;
+  error(msg: string): void;
+}
 
-  /** Chama /health de cada URL até responder. Falha no boot se algum adaptador não subir. */
-  static async discover(urls: readonly string[]): Promise<AdapterRegistry> {
-    const entries = await Promise.all(urls.map(fetchInfoWithRetry));
-    const byType = new Map<string, RegisteredAdapter>();
-    for (const entry of entries) {
-      if (byType.has(entry.info.type)) {
-        throw new Error(`Tipo de análise duplicado entre adaptadores: ${entry.info.type}`);
+export interface DiscoverRetry {
+  /** Tentativas de /health no início, antes de o servidor subir sem o adaptador. */
+  readonly attempts: number;
+  readonly intervalMs: number;
+  /** Intervalo da procura em segundo plano pelo adaptador que não respondeu no início. */
+  readonly backgroundMs: number;
+}
+
+const DEFAULT_RETRY: DiscoverRetry = { attempts: 30, intervalMs: 1_000, backgroundMs: 30_000 };
+
+export class AdapterRegistry {
+  private readonly byType = new Map<string, RegisteredAdapter>();
+
+  private constructor(private readonly log: RegistryLog) {}
+
+  /**
+   * Chama /health de cada URL até responder. O adaptador que não responde não impede o início: o
+   * servidor sobe com os outros e segue procurando por ele em segundo plano. /health fora do contrato e
+   * tipo repetido param o início, porque são erro de configuração e não melhoram com o tempo.
+   */
+  static async discover(urls: readonly string[], log: RegistryLog = console, retry: DiscoverRetry = DEFAULT_RETRY): Promise<AdapterRegistry> {
+    const registry = new AdapterRegistry(log);
+    const entries = await Promise.all(urls.map((url) => fetchInfoWithRetry(url, retry)));
+    entries.forEach((entry, i) => {
+      if (entry) {
+        registry.add(entry);
+        return;
       }
-      byType.set(entry.info.type, entry);
+      log.warn(`Adaptador em ${urls[i]} não respondeu /health; o servidor segue sem ele e tenta de novo a cada ${retry.backgroundMs / 1000} s`);
+      void registry.lookFor(urls[i]!, retry);
+    });
+    return registry;
+  }
+
+  private add(entry: RegisteredAdapter): void {
+    if (this.byType.has(entry.info.type)) {
+      throw new Error(`Tipo de análise duplicado entre adaptadores: ${entry.info.type}`);
     }
-    return new AdapterRegistry(byType);
+    this.byType.set(entry.info.type, entry);
+  }
+
+  /** Procura em segundo plano, sem prender o processo, o adaptador que faltou no início. */
+  private async lookFor(url: string, retry: DiscoverRetry): Promise<void> {
+    for (;;) {
+      await sleep(retry.backgroundMs, undefined, { ref: false });
+      try {
+        const entry = await fetchInfo(url);
+        if (!entry) continue;
+        this.add(entry);
+        this.log.info(`Adaptador ${entry.info.type} em ${url} respondeu e foi registrado`);
+        return;
+      } catch (err) {
+        this.log.error(`Adaptador em ${url} ficou fora do registro: ${err instanceof Error ? err.message : String(err)}`);
+        return;
+      }
+    }
   }
 
   list(): readonly AdapterInfo[] {
@@ -114,23 +163,27 @@ export class AdapterRegistry {
   }
 }
 
-async function fetchInfoWithRetry(url: string): Promise<RegisteredAdapter> {
-  const maxAttempts = 30;
-  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    let body: unknown = undefined;
-    try {
-      const response = await fetch(`${url}/health`, { signal: AbortSignal.timeout(2_000) });
-      if (response.ok) body = await response.json();
-    } catch {
-      // adaptador ainda subindo; tenta de novo
-    }
-    if (body !== undefined) {
-      // Respondeu: forma errada não melhora com nova tentativa
-      const info = adapterInfoSchema.safeParse(body);
-      if (!info.success) throw new Error(`Adaptador em ${url} respondeu /health fora do contrato: ${info.error.message}`);
-      return { url, info: info.data };
-    }
-    await sleep(1_000);
+/** Uma chamada a /health: o adaptador registrado, `null` se ele não respondeu, erro se respondeu fora do contrato. */
+async function fetchInfo(url: string): Promise<RegisteredAdapter | null> {
+  let body: unknown = undefined;
+  try {
+    const response = await fetch(`${url}/health`, { signal: AbortSignal.timeout(2_000) });
+    if (response.ok) body = await response.json();
+  } catch {
+    // adaptador ainda subindo ou fora do ar
   }
-  throw new Error(`Adaptador em ${url} não respondeu /health após ${maxAttempts} tentativas`);
+  if (body === undefined) return null;
+  // Respondeu: forma errada não melhora com nova tentativa
+  const info = adapterInfoSchema.safeParse(body);
+  if (!info.success) throw new Error(`Adaptador em ${url} respondeu /health fora do contrato: ${info.error.message}`);
+  return { url, info: info.data };
+}
+
+async function fetchInfoWithRetry(url: string, retry: DiscoverRetry): Promise<RegisteredAdapter | null> {
+  for (let attempt = 1; attempt <= retry.attempts; attempt++) {
+    const entry = await fetchInfo(url);
+    if (entry) return entry;
+    if (attempt < retry.attempts) await sleep(retry.intervalMs);
+  }
+  return null;
 }

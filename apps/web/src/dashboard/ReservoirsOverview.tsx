@@ -38,7 +38,7 @@ export function ReservoirsOverview({ rows, onOpenPlot }: ReservoirsOverviewProps
           <span className="type-dot" aria-hidden="true" />
           Reservatórios
         </h2>
-        <p className="muted small">Quanto de água há em cada reservatório e em quantos meses ele esvazia no ritmo atual.</p>
+        <p className="muted small">Quanto de água há em cada reservatório e em que faixa de meses ele pode esvaziar no ritmo atual.</p>
       </div>
       {rows.length === 0 ? (
         <EmptyState title="Nenhum reservatório cadastrado">Desenhe ou importe um reservatório em “Mapa e áreas”.</EmptyState>

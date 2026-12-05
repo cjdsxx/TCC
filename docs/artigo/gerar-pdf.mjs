@@ -4,7 +4,7 @@
 // e 2 cm (inferior e direita), como pede a ABNT NBR 6022:2018 com a convenção da NBR 14724.
 //
 // Uso, a partir de apps/web (onde o Playwright está instalado):
-//   node ../../docs/artigo/gerar-pdf.mjs ../../docs/artigo/roteiro-para-escrever.md
+//   node ../../docs/artigo/gerar-pdf.mjs ../../docs/avaliacao/COMO-FAZER.md
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";

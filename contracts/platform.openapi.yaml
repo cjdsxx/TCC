@@ -229,6 +229,16 @@ components:
           type: number
           exclusiveMinimum: 0
           description: "Eucalipto. Padrão 0,14 m³ (34,4 m³/ha/ano, IBÁ 2026, × 7 anos ÷ 1667 árvores/ha)"
+        dropWarnPct:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 50
+          description: "Eucalipto. Queda mensal da contagem, em %, a partir da qual o talhão entra em atenção. Padrão 2; menor que dropBadPct"
+        dropBadPct:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 50
+          description: "Eucalipto. Queda mensal crítica, em %; a queda maior que ela espera a leitura seguinte para se confirmar. Padrão 5"
         irrigationM3PerDay: { type: number, exclusiveMinimum: 0 }
         poolCapacityM3: { type: number, exclusiveMinimum: 0 }
     Plot:
@@ -252,7 +262,7 @@ components:
             Eucalipto: treesPerHa, expectedTreesPerHa, plantingGapPct, woodVolumeM3, woodVolumePerHa e
             treeChangePct (variação de árvores vs mês anterior em %; ok ≥ −2, warn < −2, bad < −5; ausente sem mês anterior).
             Reservatório: fillPct, levelChangePct (variação do volume vs mês anterior em %, info),
-            autonomyDays (só com irrigationM3PerDay; não gera alerta) e monthsToEmpty (meses, 1 decimal; ok ≥ 3,
+            autonomyDays (só com irrigationM3PerDay; status info, sem alerta) e monthsToEmpty (meses, 1 decimal; ok ≥ 3,
             warn ≥ 1, bad < 1; pelo ritmo dos três últimos meses lidos, ou pelo consumo configurado enquanto não há
             duas leituras mensais; ausente se o volume não cai).
           examples: [treesPerHa, plantingGapPct, treeChangePct, woodVolumeM3, fillPct, levelChangePct, autonomyDays, monthsToEmpty]
@@ -324,7 +334,8 @@ components:
           description: |
             Só pool_capacity. reachesAt = latest.at + os dias até zerar no ritmo dos três últimos meses lidos (mesma
             base de monthsToEmpty); com menos de duas leituras mensais, latest.value / irrigationM3PerDay dias, se o
-            consumo estiver configurado; null se o volume não cai.
+            consumo estiver configurado; null se o volume não cai. A interface não mostra essa data, porque na
+            avaliação ela errou por meses: mostra a faixa dos meses até esvaziar (menos de 1, de 1 a 3, mais de 3).
           required: [targetValue, targetLabel, reachesAt]
           properties:
             targetValue: { type: number }
@@ -426,7 +437,8 @@ components:
                   "<nome>: <fato>. <ação>." Valor com no máximo 1 decimal em pt-BR; quando há comparação, o mês anterior abreviado.
                 examples:
                   - "Talhão 7: perdeu 3% das árvores desde set. Verificar em campo."
-                  - "Reservatório Córrego Fundo: esvazia em 2,9 meses na tendência atual. Planejar captação antes do fim do período."
+                  - "Reservatório Córrego Fundo: pode esvaziar em menos de 3 meses no ritmo atual. Planejar captação antes do fim do período."
+                  - "Talhão 3: a primeira contagem ficou mais de 25% abaixo do plantio planejado e aguarda confirmação. Enviar nova imagem ou verificar em campo."
     AnalysisParams:
       type: object
       nullable: true
