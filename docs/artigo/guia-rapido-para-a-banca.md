@@ -85,8 +85,8 @@ Não. A avaliação mostra que os alertas estão certos, não que as pessoas os 
 Para a demonstração. Ela não tem data, não é nítida o bastante para contar árvores e os termos da Esri pedem assinatura. Por isso a leitura mensal de verdade depende de a pessoa enviar a imagem com a data.
 
 **10. Onde está o código?**
-No repositório indicado no fim do artigo, na versão marcada como `artigo-2026-12`, com os roteiros que geram cada número.
+O artigo não traz o endereço do código. Se a banca quiser ver, mostre no seu computador: a plataforma rodando e os roteiros, em `docs/artigo/apoio`, que geram cada número.
 
 ## Se perguntarem sobre inteligência artificial
 
-Diga o que aconteceu, sem enfeitar e sem esconder: você usou um assistente de IA para escrever o código e o texto, sob a sua direção. Você definiu o que o sistema faz, acompanhou cada etapa e conferiu os resultados, e todo número do artigo sai de um comando que está no repositório. Negar o uso é o único jeito de transformar isso em problema.
+Diga o que aconteceu, sem enfeitar e sem esconder: você usou um assistente de IA para escrever o código e o texto, sob a sua direção. Você definiu o que o sistema faz, acompanhou cada etapa e conferiu os resultados, e todo número do artigo sai de um roteiro que você pode rodar. Negar o uso é o único jeito de transformar isso em problema.
