@@ -1,13 +1,15 @@
-"""Doze reservatórios novos do nono ciclo (E7), no mesmo mundo simulado de E3 (secagem2-gerar.py).
+"""Cem reservatórios novos do nono ciclo (E7), no mesmo mundo simulado de E3 (secagem2-gerar.py).
 
 Fora do plano de análise do sétimo ciclo. O código é o de secagem2-gerar.py, copiado para que aquele
-arquivo, gravado antes dos experimentos, não mude; só mudam as sementes (201 a 212, que nenhum
+arquivo, gravado antes dos experimentos, não mude; só mudam as sementes (201 a 300, que nenhum
 experimento anterior usou) e os nomes de saída. Servem para avaliar em dados novos o ritmo das três
-últimas leituras, que a plataforma adotou no oitavo ciclo depois de ver E3.
+últimas leituras, que a plataforma adotou no oitavo ciclo depois de ver E3. Os doze primeiros (201 a
+212) são os da primeira rodada do nono ciclo (tag artigo-2026-12-v3).
 
 Roda dentro da imagem do adaptador de volume, a partir da raiz do repositório (Git Bash):
 
-    MSYS_NO_PATHCONV=1 docker compose run --rm --no-deps         -v "$(pwd -W)/docs/artigo/apoio:/exp" adapter-pool python /exp/nono-reservatorios-gerar.py
+    MSYS_NO_PATHCONV=1 docker compose run --rm --no-deps \
+        -v "$(pwd -W)/docs/artigo/apoio:/exp" adapter-pool python /exp/nono-reservatorios-gerar.py
 
 Grava nono-reservatorios-imagens/ (fora do Git) e nono-reservatorios-verdade.json.
 """
@@ -29,7 +31,7 @@ AGUA_BGR = (60, 120, 40)
 BACIA_M2 = 30_000.0
 INICIO, FIM = date(2026, 4, 1), date(2027, 12, 31)
 LEITURAS = [date(2026, m, 15) for m in range(4, 12)]
-SEMENTES = range(201, 213)
+SEMENTES = range(201, 301)
 
 
 def volume(lado_m: float) -> float:

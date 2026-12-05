@@ -40,6 +40,16 @@ export type AnalysisResult = z.infer<typeof analysisResultSchema>;
 
 const adapterRefusalSchema = z.object({ detail: z.string().min(1).max(1000) });
 
+/**
+ * Métrica e unidade que os tipos de área da plataforma esperam de cada tipo de análise. Um resultado
+ * desses tipos em outra unidade (litros no lugar de m³, por exemplo) é recusado antes de virar leitura.
+ * Tipo de análise sem tipo de área, como o de um adaptador novo, não tem essa conferência.
+ */
+const EXPECTED_SUMMARY: Readonly<Record<string, { readonly metric: string; readonly unit: string }>> = {
+  eucalyptus_count: { metric: "tree_count", unit: "árvores" },
+  pool_capacity: { metric: "volume_m3", unit: "m³" },
+};
+
 export class AdapterError extends Error {
   constructor(
     message: string,
@@ -158,6 +168,11 @@ export class AdapterRegistry {
     const parsed = analysisResultSchema.safeParse(await response.json());
     if (!parsed.success) {
       throw new AdapterError(`Resposta fora do contrato: ${parsed.error.message}`, input.type);
+    }
+    const expected = EXPECTED_SUMMARY[input.type];
+    const { metric, unit } = parsed.data.summary;
+    if (expected && (metric !== expected.metric || unit !== expected.unit)) {
+      throw new AdapterError(`Métrica ou unidade inesperada para ${input.type}: ${metric} em ${unit}; a plataforma espera ${expected.metric} em ${expected.unit}`, input.type);
     }
     return parsed.data;
   }

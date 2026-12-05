@@ -1,15 +1,18 @@
 """Imagens dos talhões do nono ciclo, fora do plano de análise do sétimo: E6 e E7.
 
-E6 (variação entre imagens): os mesmos dez talhões de E2 (mesmas sementes, mesmas árvores e mesmas perdas,
-pela mesma ordem de sorteios de desfalque2-gerar.py), com cada imagem mensal alterada de forma independente,
-como imagens reais de datas diferentes. Duas condições, com sorteios separados dos do talhão:
+E7 (sementes novas): quarenta talhões com sementes que nenhum experimento anterior usou, no desenho de E2
+(perdas espalhadas de 2, 5 e 10% em junho, agosto e outubro; perda gradual de 1,5% ao mês), sem alteração
+de imagem. Servem para avaliar em dados novos as regras que mudaram depois de ver E2 e E5. Os dez primeiros
+(67 a 107) são os da primeira rodada do nono ciclo (tag artigo-2026-12-v3); os outros trinta entraram na
+segunda, para estreitar os intervalos.
+E6 (variação entre imagens): os mesmos quarenta talhões de E7, com cada imagem mensal alterada de forma
+independente, como imagens reais de datas diferentes. Duas condições, com sorteios separados dos do talhão:
   - radiometrica: contraste x U(0,85; 1,15), brilho + U(-15; 15) níveis, gradiente de iluminação linear de
     até +-10% numa direção sorteada e desfoque gaussiano de sigma U(0; 1) pixel, com 0,3 m por pixel;
   - completa: a radiométrica, mais o recorte deslocado de 1 a 3 pixels em x e em y (erro de
     georreferência) e o pixel reamostrado para U(0,3; 0,5) m pela média da área (sensor mais grosso).
-E7 (sementes novas): dez talhões com sementes que nenhum experimento anterior usou, no desenho de E2
-(perdas espalhadas de 2, 5 e 10% em junho, agosto e outubro; perda gradual de 1,5% ao mês), sem alteração
-de imagem. Servem para avaliar em dados novos as regras que mudaram depois de ver E2 e E5.
+Na primeira rodada, o E6 alterava os dez talhões de E2; a comparação com E7 sobre os mesmos talhões separa
+melhor o efeito da alteração.
 
 Roda dentro da imagem do adaptador, a partir da raiz do repositório (Git Bash):
 
@@ -34,9 +37,12 @@ ESCALA_M = 0.3
 MESES = ("2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11")
 PERDA_ESPALHADA = {"2026-06": 0.02, "2026-08": 0.05, "2026-10": 0.10}
 PERDA_GRADUAL = {m: 0.015 for m in MESES[1:]}
-E2 = {"espalhada": (23, 29, 31, 37, 41), "gradual": (43, 47, 53, 59, 61)}
-E7 = {"espalhada": (67, 71, 73, 79, 83), "gradual": (89, 97, 101, 103, 107)}
-CONDICOES = ("radiometrica", "completa")
+E7 = {
+    "espalhada": (67, 71, 73, 79, 83, *range(1101, 1116)),
+    "gradual": (89, 97, 101, 103, 107, *range(1201, 1216)),
+}
+# k do sorteio da alteração: 0 é a imagem sem alteração, 1 e 2 as condições do E6
+CONDICOES = (("E7", "sem alteração"), ("E6", "radiometrica"), ("E6", "completa"))
 
 
 def recorte(rgb: np.ndarray, dx: int = 0, dy: int = 0) -> np.ndarray:
@@ -88,37 +94,32 @@ def talhao(cenario: str, semente: int, perdas: dict):
 
 SAIDA.mkdir(exist_ok=True)
 verdade = []
-for experimento, sementes in (("E6", E2), ("E7", E7)):
-    for cenario, lista in sementes.items():
-        perdas = PERDA_ESPALHADA if cenario == "espalhada" else PERDA_GRADUAL
-        for semente in lista:
-            for mes, rgb, v in talhao(cenario, semente, perdas):
-                if experimento == "E6":
-                    # A base de E6 é, pixel a pixel, a imagem que E2 enviou
-                    e2 = iio.imread(PASTA / "desfalque2-imagens" / f"{cenario}-s{semente}-{mes}.png")
-                    assert np.array_equal(e2, np.clip(recorte(rgb), 0, 255).astype(np.uint8)), f"base diferente de E2: {cenario} s{semente} {mes}"
-                condicoes = CONDICOES if experimento == "E6" else ("sem alteração",)
-                for k, condicao in enumerate(condicoes):
-                    # Sorteio da alteração separado do talhão: a mesma imagem de base nas duas condições
-                    rng_img = np.random.default_rng([semente, MESES.index(mes), k, 9])
-                    params: dict = {"pixelM": ESCALA_M}
-                    if condicao == "sem alteração":
-                        img = recorte(rgb)
-                    else:
-                        dx = dy = 0
-                        if condicao == "completa":
-                            dx = int(rng_img.choice([-1, 1]) * rng_img.integers(1, 4))
-                            dy = int(rng_img.choice([-1, 1]) * rng_img.integers(1, 4))
-                        img, params = radiometria(recorte(rgb, dx, dy), rng_img)
-                        params["deslocamentoPx"] = [dx, dy]
-                        params["pixelM"] = ESCALA_M
-                        if condicao == "completa":
-                            params["pixelM"] = float(rng_img.uniform(0.3, 0.5))
-                            img = reamostrar(img, params["pixelM"])
-                    sufixo = "" if condicao == "sem alteração" else f"-{condicao}"
-                    nome = f"{experimento.lower()}{sufixo}-{cenario}-s{semente}-{mes}.png"
-                    iio.imwrite(SAIDA / nome, np.clip(img, 0, 255).astype(np.uint8))
-                    verdade.append({**v, "experimento": experimento, "condicao": condicao, "arquivo": nome, "lado": int(img.shape[0]), **params})
-                    print(f"{experimento} {condicao} {cenario} s{semente} {mes}: {v['vivas']} vivas; {img.shape[1]} px; {params}")
+for cenario, lista in E7.items():
+    perdas = PERDA_ESPALHADA if cenario == "espalhada" else PERDA_GRADUAL
+    for semente in lista:
+        for mes, rgb, v in talhao(cenario, semente, perdas):
+            # A mesma imagem de base para E7 e para as duas condições do E6; o sorteio da alteração é
+            # separado do talhão
+            for k, (experimento, condicao) in enumerate(CONDICOES):
+                rng_img = np.random.default_rng([semente, MESES.index(mes), k, 9])
+                params: dict = {"pixelM": ESCALA_M}
+                if condicao == "sem alteração":
+                    img = recorte(rgb)
+                else:
+                    dx = dy = 0
+                    if condicao == "completa":
+                        dx = int(rng_img.choice([-1, 1]) * rng_img.integers(1, 4))
+                        dy = int(rng_img.choice([-1, 1]) * rng_img.integers(1, 4))
+                    img, params = radiometria(recorte(rgb, dx, dy), rng_img)
+                    params["deslocamentoPx"] = [dx, dy]
+                    params["pixelM"] = ESCALA_M
+                    if condicao == "completa":
+                        params["pixelM"] = float(rng_img.uniform(0.3, 0.5))
+                        img = reamostrar(img, params["pixelM"])
+                sufixo = "" if condicao == "sem alteração" else f"-{condicao}"
+                nome = f"{experimento.lower()}{sufixo}-{cenario}-s{semente}-{mes}.png"
+                iio.imwrite(SAIDA / nome, np.clip(img, 0, 255).astype(np.uint8))
+                verdade.append({**v, "experimento": experimento, "condicao": condicao, "arquivo": nome, "lado": int(img.shape[0]), **params})
+                print(f"{experimento} {condicao} {cenario} s{semente} {mes}: {v['vivas']} vivas; {img.shape[1]} px; {params}")
 
 (PASTA / "nono-talhoes-verdade.json").write_text(json.dumps(verdade, ensure_ascii=False), encoding="utf-8")

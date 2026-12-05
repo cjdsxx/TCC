@@ -90,6 +90,15 @@ for (const [caso, body] of [
   });
 }
 
+test("analyze: tipo de área conhecido recusa métrica ou unidade diferente da esperada", async () => {
+  const emLitros = { summary: { metric: "volume_m3", value: 960_000, unit: "L" } };
+  const registry = await AdapterRegistry.discover([await fakeAdapter({ health: info("pool_capacity"), analyze: { status: 200, body: emLitros } })]);
+  await assert.rejects(registry.analyze(input("pool_capacity")), /Métrica ou unidade inesperada para pool_capacity: volume_m3 em L/);
+  const certo = { summary: { metric: "volume_m3", value: 960, unit: "m³" } };
+  const ok = await AdapterRegistry.discover([await fakeAdapter({ health: info("pool_capacity"), analyze: { status: 200, body: certo } })]);
+  assert.equal((await ok.analyze(input("pool_capacity"))).summary.value, 960);
+});
+
 test("analyze: recusa do adaptador chega com o motivo que ele redigiu", async () => {
   const analyze = { status: 422, body: { detail: "Imagem sem resolução para contar árvores" } };
   const registry = await AdapterRegistry.discover([await fakeAdapter({ health: info("t"), analyze })]);

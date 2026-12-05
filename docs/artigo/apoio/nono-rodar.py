@@ -6,9 +6,13 @@ mês o roteiro grava o que a plataforma mostra. A plataforma é a do nono ciclo 
 Os talhões de E6 têm uma área por condição de imagem; o pixel de cada imagem sai, como para o usuário, do
 tamanho dela e do retângulo da área.
 
+A fase "conferencia" reenvia as imagens de E2 e E3 do sétimo ciclo (desfalque2-imagens e secagem2-imagens)
+e grava as leituras dos algoritmos, para conferir que são as mesmas dos registros do sétimo ciclo: o roteiro
+daquele ciclo não conferia se havia código alterado.
+
 Uso, com o sistema no ar (depois de nono-talhoes-gerar.py e nono-reservatorios-gerar.py):
-    python docs/artigo/apoio/nono-rodar.py [talhoes|reservatorios] [--manter]
-Grava nono-talhoes-AAAA-MM-DD.json e nono-reservatorios-AAAA-MM-DD.json.
+    python docs/artigo/apoio/nono-rodar.py [talhoes|reservatorios|conferencia] [--manter]
+Grava nono-talhoes-AAAA-MM-DD.json, nono-reservatorios-AAAA-MM-DD.json e nono-conferencia-AAAA-MM-DD.json.
 """
 import json
 import math
@@ -149,15 +153,42 @@ def reservatorios(criados):
     return registros
 
 
+def conferencia(criados):
+    """Reenvia as imagens de E2 e E3 do sétimo ciclo e grava só a leitura de cada uma."""
+    registros = []
+    talhoes7 = json.loads((PASTA / "desfalque2-verdade.json").read_text(encoding="utf-8"))
+    chaves = list(dict.fromkeys((v["cenario"], v["semente"]) for v in talhoes7))
+    for i, (cenario, semente) in enumerate(chaves):
+        area = nova_area(f"Conferência E2 {cenario} s{semente} (experimento)", "eucalyptus", quadrado((-42.85 + 0.004 * i, -17.75), 120.0), None)
+        criados.append(area["id"])
+        for v in (x for x in talhoes7 if (x["cenario"], x["semente"]) == (cenario, semente)):
+            analise, _ = enviar(area["id"], "eucalyptus_count", f"{v['mes']}-15", v["arquivo"], (PASTA / "desfalque2-imagens" / v["arquivo"]).read_bytes())
+            lido = analise["result"]["summary"]["value"] if analise.get("result") else None
+            registros.append({"experimento": "E2", "cenario": cenario, "semente": semente, "mes": v["mes"], "valorLido": lido})
+    reservatorios7 = json.loads((PASTA / "secagem2-verdade.json").read_text(encoding="utf-8"))
+    config = {"poolMaxDepthM": reservatorios7["profundidadeM"], "poolSlopeHV": reservatorios7["talude"], "poolCapacityM3": reservatorios7["capacidade"]}
+    for i, res in enumerate(reservatorios7["reservatorios"]):
+        area = nova_area(f"Conferência E3 {res['nome']} (experimento)", "reservoir", quadrado((-42.86 + 0.003 * i, -17.73), reservatorios7["bordaM"]), config)
+        criados.append(area["id"])
+        for v in res["leituras"]:
+            analise, _ = enviar(area["id"], "pool_capacity", v["dia"], v["arquivo"], (PASTA / "secagem2-imagens" / v["arquivo"]).read_bytes())
+            lido = analise["result"]["summary"]["value"] if analise.get("result") else None
+            registros.append({"experimento": "E3", "reservatorio": res["nome"], "dia": v["dia"], "status": analise["status"], "valorLido": lido})
+    print(f"conferência: {len(registros)} leituras reenviadas")
+    return registros
+
+
+ROTEIROS = {"talhoes": talhoes, "reservatorios": reservatorios, "conferencia": conferencia}
+
 commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=PASTA).stdout.strip()
 # ":(top)" faz os caminhos valerem a partir da raiz do repositório; sem ele, rodando da pasta apoio, o
 # git não acha apps nem adapters e diz sempre que o código não mudou (defeito do setimo-rodar.py)
 sujo = bool(subprocess.run(["git", "status", "--porcelain", "--", ":(top)apps", ":(top)adapters"], capture_output=True, text=True, cwd=PASTA).stdout.strip())
-fases = [a for a in sys.argv[1:] if not a.startswith("--")] or ["talhoes", "reservatorios"]
+fases = [a for a in sys.argv[1:] if not a.startswith("--")] or ["talhoes", "reservatorios", "conferencia"]
 criados: list[str] = []
 hoje = date.today().isoformat()
 for fase in fases:
-    registros = talhoes(criados) if fase == "talhoes" else reservatorios(criados)
+    registros = ROTEIROS[fase](criados)
     saida = PASTA / f"nono-{fase}-{hoje}.json"
     saida.write_text(json.dumps({"commit": commit, "codigoAlterado": sujo, "registros": registros}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"gravado {saida.name} (commit {commit}{', com código alterado' if sujo else ''})")

@@ -74,6 +74,9 @@ components:
         summary:
           type: object
           required: [metric, value, unit]
+          description: |
+            Para os tipos que têm tipo de área na plataforma, a combinação é fixa, e outra é recusada:
+            eucalyptus_count devolve tree_count em "árvores", e pool_capacity, volume_m3 em "m³".
           properties:
             metric:
               type: string
@@ -82,6 +85,7 @@ components:
               type: number
             unit:
               type: string
+              examples: ["árvores", "m³"]
             error:
               type: number
               description: Erro estimado na mesma unidade do valor, se o modelo souber
