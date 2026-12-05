@@ -1,0 +1,4126 @@
+{
+ "commit": "5597ef3",
+ "codigoAlterado": false,
+ "registros": [
+  {
+   "reservatorio": "R101",
+   "dia": "2026-04-15",
+   "volume": 23679.2,
+   "arquivo": "r101-2026-04.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": 179,
+   "volumeDesenhado": 23538.6,
+   "status": "done",
+   "erro": null,
+   "valorLido": 27079.4,
+   "basis": "measured",
+   "msServidor": 925.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 86.9,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 1,
+   "projecao": [],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R101",
+   "dia": "2026-05-15",
+   "volume": 20225.7,
+   "arquivo": "r101-2026-05.png",
+   "esvaziaEm": "2026-11-13T18:28:16.771Z",
+   "diasAteEsvaziar": 149,
+   "volumeDesenhado": 20433.3,
+   "status": "done",
+   "erro": null,
+   "valorLido": 23201.9,
+   "basis": "measured",
+   "msServidor": 789.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 74.4,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -14.3,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 6,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 2,
+   "projecao": [
+    19324.4,
+    15446.9,
+    11569.4
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R101",
+   "dia": "2026-06-15",
+   "volume": 15234.3,
+   "arquivo": "r101-2026-06.png",
+   "esvaziaEm": "2026-09-28T02:10:19.457Z",
+   "diasAteEsvaziar": 118,
+   "volumeDesenhado": 15427.2,
+   "status": "done",
+   "erro": null,
+   "valorLido": 17108.8,
+   "basis": "measured",
+   "msServidor": 930.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 54.9,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -26.3,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 3.4,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 3,
+   "projecao": [
+    12123.5,
+    7138.2,
+    2152.9
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R101",
+   "dia": "2026-07-15",
+   "volume": 10550.7,
+   "arquivo": "r101-2026-07.png",
+   "esvaziaEm": "2026-09-11T01:51:11.531Z",
+   "diasAteEsvaziar": 88,
+   "volumeDesenhado": 10440.5,
+   "status": "done",
+   "erro": null,
+   "valorLido": 11264.9,
+   "basis": "measured",
+   "msServidor": 928.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 36.1,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -34.2,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 1.9,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R101 (experimento): 36,1% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R101 (experimento): esvazia em 1,9 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 4,
+   "projecao": [
+    5296.4,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R101",
+   "dia": "2026-08-15",
+   "volume": 5853.0,
+   "arquivo": "r101-2026-08.png",
+   "esvaziaEm": "2026-09-18T22:33:21.249Z",
+   "diasAteEsvaziar": 57,
+   "volumeDesenhado": 5888.7,
+   "status": "done",
+   "erro": null,
+   "valorLido": 6167.2,
+   "basis": "measured",
+   "msServidor": 890.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 19.8,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -45.3,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 1.1,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R101 (experimento): 19,8% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R101 (experimento): esvazia em 1,1 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 5,
+   "projecao": [
+    696.4,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R101",
+   "dia": "2026-09-15",
+   "volume": 2531.0,
+   "arquivo": "r101-2026-09.png",
+   "esvaziaEm": "2026-10-05T01:47:37.432Z",
+   "diasAteEsvaziar": 26,
+   "volumeDesenhado": 2670.6,
+   "status": "done",
+   "erro": null,
+   "valorLido": 2727.5,
+   "basis": "measured",
+   "msServidor": 804.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 8.8,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -55.8,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 0.6,
+     "situacao": "bad"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R101 (experimento): 8,8% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "bad",
+     "texto": "E3 R101 (experimento): esvazia em 0,6 mês na tendência atual. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 6,
+   "projecao": [
+    0,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R101",
+   "dia": "2026-10-15",
+   "volume": 372.3,
+   "arquivo": "r101-2026-10.png",
+   "esvaziaEm": "2026-10-18T08:05:05.818Z",
+   "diasAteEsvaziar": 24,
+   "volumeDesenhado": 266.9,
+   "status": "done",
+   "erro": null,
+   "valorLido": 263,
+   "basis": "measured",
+   "msServidor": 959.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 0.8,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -90.4,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 0.1,
+     "situacao": "bad"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R101 (experimento): 0,8% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "bad",
+     "texto": "E3 R101 (experimento): esvazia em 0,1 mês na tendência atual. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 7,
+   "projecao": [
+    0,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R101",
+   "dia": "2026-11-15",
+   "volume": 569.3,
+   "arquivo": "r101-2026-11.png",
+   "esvaziaEm": "2026-12-01T06:17:43.009Z",
+   "diasAteEsvaziar": 229,
+   "volumeDesenhado": 559.3,
+   "status": "done",
+   "erro": null,
+   "valorLido": 557.4,
+   "basis": "measured",
+   "msServidor": 905.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 1.8,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": 111.9,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 0.5,
+     "situacao": "bad"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R101 (experimento): 1,8% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "bad",
+     "texto": "E3 R101 (experimento): esvazia em 0,5 mês na tendência atual. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 8,
+   "projecao": [
+    0,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R101",
+   "conferenciaApi": true,
+   "c0": 107.7,
+   "esvaziaEm": "2026-11-20T19:12:42.116Z"
+  },
+  {
+   "reservatorio": "R102",
+   "dia": "2026-04-15",
+   "volume": 23759.7,
+   "arquivo": "r102-2026-04.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 23538.6,
+   "status": "done",
+   "erro": null,
+   "valorLido": 27079.4,
+   "basis": "measured",
+   "msServidor": 702.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 86.9,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 1,
+   "projecao": [],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R102",
+   "dia": "2026-05-15",
+   "volume": 20994.3,
+   "arquivo": "r102-2026-05.png",
+   "esvaziaEm": "2026-12-18T02:22:13.889Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 20868.4,
+   "status": "done",
+   "erro": null,
+   "valorLido": 23741,
+   "basis": "measured",
+   "msServidor": 913.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 76.2,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -12.3,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 7.1,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 2,
+   "projecao": [
+    20402.6,
+    17064.2,
+    13725.8
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R102",
+   "dia": "2026-06-15",
+   "volume": 17120.9,
+   "arquivo": "r102-2026-06.png",
+   "esvaziaEm": "2026-11-07T09:54:46.623Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 17052.1,
+   "status": "done",
+   "erro": null,
+   "valorLido": 19063.6,
+   "basis": "measured",
+   "msServidor": 858.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 61.2,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -19.7,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 4.8,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 3,
+   "projecao": [
+    15055.7,
+    11047.8,
+    7039.9
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R102",
+   "dia": "2026-07-15",
+   "volume": 14016.8,
+   "arquivo": "r102-2026-07.png",
+   "esvaziaEm": "2026-11-01T12:58:37.930Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 13845.3,
+   "status": "done",
+   "erro": null,
+   "valorLido": 15228.7,
+   "basis": "measured",
+   "msServidor": 938.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 48.9,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -20.1,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 3.6,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R102 (experimento): 48,9% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 4,
+   "projecao": [
+    10972.6,
+    6716.4,
+    2460.3
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R102",
+   "dia": "2026-08-15",
+   "volume": 10238.4,
+   "arquivo": "r102-2026-08.png",
+   "esvaziaEm": "2026-11-03T23:47:21.697Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 10075.2,
+   "status": "done",
+   "erro": null,
+   "valorLido": 10846.8,
+   "basis": "measured",
+   "msServidor": 872.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 34.8,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -28.8,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 2.6,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R102 (experimento): 34,8% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R102 (experimento): esvazia em 2,6 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 5,
+   "projecao": [
+    6738.4,
+    2630,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R102",
+   "dia": "2026-09-15",
+   "volume": 6595.8,
+   "arquivo": "r102-2026-09.png",
+   "esvaziaEm": "2026-11-05T02:57:24.286Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 6561.4,
+   "status": "done",
+   "erro": null,
+   "valorLido": 6904.6,
+   "basis": "measured",
+   "msServidor": 881.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 22.2,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -36.3,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 1.7,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R102 (experimento): 22,2% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R102 (experimento): esvazia em 1,7 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 6,
+   "projecao": [
+    2742.6,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R102",
+   "dia": "2026-10-15",
+   "volume": 5969.1,
+   "arquivo": "r102-2026-10.png",
+   "esvaziaEm": "2027-01-03T20:35:45.771Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 5888.7,
+   "status": "done",
+   "erro": null,
+   "valorLido": 6167.2,
+   "basis": "measured",
+   "msServidor": 847.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 19.8,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -10.7,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 2.6,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R102 (experimento): 19,8% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R102 (experimento): esvazia em 2,6 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 7,
+   "projecao": [
+    3827.4,
+    1487.6,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R102",
+   "dia": "2026-11-15",
+   "volume": 8375.7,
+   "arquivo": "r102-2026-11.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 8286.8,
+   "status": "done",
+   "erro": null,
+   "valorLido": 8821.9,
+   "basis": "measured",
+   "msServidor": 787.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 28.3,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": 43,
+     "situacao": "info"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R102 (experimento): 28,3% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 8,
+   "projecao": [
+    9780.6,
+    10739.2,
+    11697.8
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R102",
+   "conferenciaApi": true,
+   "c0": 76.4,
+   "esvaziaEm": "2027-03-11T02:16:38.952Z"
+  },
+  {
+   "reservatorio": "R103",
+   "dia": "2026-04-15",
+   "volume": 19690.3,
+   "arquivo": "r103-2026-04.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": 471,
+   "volumeDesenhado": 19571.4,
+   "status": "done",
+   "erro": null,
+   "valorLido": 22138.3,
+   "basis": "measured",
+   "msServidor": 843.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 71,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 1,
+   "projecao": [],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R103",
+   "dia": "2026-05-15",
+   "volume": 16057.7,
+   "arquivo": "r103-2026-05.png",
+   "esvaziaEm": "2026-09-28T02:33:14.787Z",
+   "diasAteEsvaziar": 441,
+   "volumeDesenhado": 16234.2,
+   "status": "done",
+   "erro": null,
+   "valorLido": 18076.8,
+   "basis": "measured",
+   "msServidor": 1040.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 58,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -18.3,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 4.5,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 2,
+   "projecao": [
+    14015.3,
+    9953.8,
+    5892.3
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R103",
+   "dia": "2026-06-15",
+   "volume": 12274.8,
+   "arquivo": "r103-2026-06.png",
+   "esvaziaEm": "2026-09-17T08:56:24.255Z",
+   "diasAteEsvaziar": 410,
+   "volumeDesenhado": 12305.9,
+   "status": "done",
+   "erro": null,
+   "valorLido": 13422,
+   "basis": "measured",
+   "msServidor": 976.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 43.1,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -25.8,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 3.1,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R103 (experimento): 43,1% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 3,
+   "projecao": [
+    9063.9,
+    4705.7,
+    347.6
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R103",
+   "dia": "2026-07-15",
+   "volume": 8353.9,
+   "arquivo": "r103-2026-07.png",
+   "esvaziaEm": "2026-09-11T15:45:36.001Z",
+   "diasAteEsvaziar": 380,
+   "volumeDesenhado": 8286.8,
+   "status": "done",
+   "erro": null,
+   "valorLido": 8821.9,
+   "basis": "measured",
+   "msServidor": 896.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 28.3,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -34.3,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 1.9,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R103 (experimento): 28,3% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R103 (experimento): esvazia em 1,9 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 4,
+   "projecao": [
+    4194.5,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R103",
+   "dia": "2026-08-15",
+   "volume": 4389.9,
+   "arquivo": "r103-2026-08.png",
+   "esvaziaEm": "2026-09-14T06:42:59.210Z",
+   "diasAteEsvaziar": 349,
+   "volumeDesenhado": 4249.5,
+   "status": "done",
+   "erro": null,
+   "valorLido": 4396.4,
+   "basis": "measured",
+   "msServidor": 830.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 14.1,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -50.2,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 1,
+     "situacao": "bad"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R103 (experimento): 14,1% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "bad",
+     "texto": "E3 R103 (experimento): esvazia em 1 mês na tendência atual. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 5,
+   "projecao": [
+    0,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R103",
+   "dia": "2026-09-15",
+   "volume": 3048.5,
+   "arquivo": "r103-2026-09.png",
+   "esvaziaEm": "2026-10-17T20:19:37.274Z",
+   "diasAteEsvaziar": 318,
+   "volumeDesenhado": 2981.6,
+   "status": "done",
+   "erro": null,
+   "valorLido": 3053.2,
+   "basis": "measured",
+   "msServidor": 980.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 9.8,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -30.6,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 1.1,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R103 (experimento): 9,8% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R103 (experimento): esvazia em 1,1 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 6,
+   "projecao": [
+    168.8,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R103",
+   "dia": "2026-10-15",
+   "volume": 3796.6,
+   "arquivo": "r103-2026-10.png",
+   "esvaziaEm": "2028-10-06T19:31:31.126Z",
+   "diasAteEsvaziar": 288,
+   "volumeDesenhado": 3929.0,
+   "status": "done",
+   "erro": null,
+   "valorLido": 4054.6,
+   "basis": "measured",
+   "msServidor": 865.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 13,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": 32.8,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 23.7,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R103 (experimento): 13% da capacidade. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 7,
+   "projecao": [
+    3883.7,
+    3712.8,
+    3541.9
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R103",
+   "dia": "2026-11-15",
+   "volume": 8530.1,
+   "arquivo": "r103-2026-11.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": 257,
+   "volumeDesenhado": 8639.4,
+   "status": "done",
+   "erro": null,
+   "valorLido": 9218.2,
+   "basis": "measured",
+   "msServidor": 1006.9999999999999,
+   "indicadores": {
+    "fillPct": {
+     "valor": 29.6,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": 127.4,
+     "situacao": "info"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R103 (experimento): 29,6% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 8,
+   "projecao": [
+    12300.7,
+    15383.2,
+    18465.7
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R103",
+   "conferenciaApi": true,
+   "c0": 82.5,
+   "esvaziaEm": "2027-03-07T08:39:29.454Z"
+  },
+  {
+   "reservatorio": "R104",
+   "dia": "2026-04-15",
+   "volume": 24662.6,
+   "arquivo": "r104-2026-04.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": 188,
+   "volumeDesenhado": 24451.5,
+   "status": "done",
+   "erro": null,
+   "valorLido": 28232.2,
+   "basis": "measured",
+   "msServidor": 923.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 90.6,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 1,
+   "projecao": [],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R104",
+   "dia": "2026-05-15",
+   "volume": 20707.9,
+   "arquivo": "r104-2026-05.png",
+   "esvaziaEm": "2026-10-23T12:49:27.210Z",
+   "diasAteEsvaziar": 158,
+   "volumeDesenhado": 20868.4,
+   "status": "done",
+   "erro": null,
+   "valorLido": 23741,
+   "basis": "measured",
+   "msServidor": 782.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 76.2,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -15.9,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 5.3,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 2,
+   "projecao": [
+    19249.8,
+    14758.6,
+    10267.4
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R104",
+   "dia": "2026-06-15",
+   "volume": 15854.6,
+   "arquivo": "r104-2026-06.png",
+   "esvaziaEm": "2026-09-24T06:11:59.161Z",
+   "diasAteEsvaziar": 127,
+   "volumeDesenhado": 15829.3,
+   "status": "done",
+   "erro": null,
+   "valorLido": 17590.5,
+   "basis": "measured",
+   "msServidor": 963.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 56.4,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -25.9,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 3.3,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 3,
+   "projecao": [
+    12269.7,
+    6948.8,
+    1627.9
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R104",
+   "dia": "2026-07-15",
+   "volume": 11231.4,
+   "arquivo": "r104-2026-07.png",
+   "esvaziaEm": "2026-09-17T01:23:46.975Z",
+   "diasAteEsvaziar": 97,
+   "volumeDesenhado": 11178.9,
+   "status": "done",
+   "erro": null,
+   "valorLido": 12114.3,
+   "basis": "measured",
+   "msServidor": 940.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 38.9,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -31.1,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 2.1,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R104 (experimento): 38,9% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R104 (experimento): esvazia em 2,1 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 4,
+   "projecao": [
+    6300.9,
+    487.6,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R104",
+   "dia": "2026-08-15",
+   "volume": 6638.7,
+   "arquivo": "r104-2026-08.png",
+   "esvaziaEm": "2026-09-23T23:05:23.265Z",
+   "diasAteEsvaziar": 66,
+   "volumeDesenhado": 6561.4,
+   "status": "done",
+   "erro": null,
+   "valorLido": 6904.6,
+   "basis": "measured",
+   "msServidor": 828.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 22.2,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -43,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 1.3,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R104 (experimento): 22,2% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R104 (experimento): esvazia em 1,3 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 5,
+   "projecao": [
+    1561.7,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R104",
+   "dia": "2026-09-15",
+   "volume": 2809.7,
+   "arquivo": "r104-2026-09.png",
+   "esvaziaEm": "2026-10-03T07:33:14.903Z",
+   "diasAteEsvaziar": 35,
+   "volumeDesenhado": 2670.6,
+   "status": "done",
+   "erro": null,
+   "valorLido": 2727.5,
+   "basis": "measured",
+   "msServidor": 1000.9999999999999,
+   "indicadores": {
+    "fillPct": {
+     "valor": 8.8,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -60.5,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 0.6,
+     "situacao": "bad"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R104 (experimento): 8,8% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "bad",
+     "texto": "E3 R104 (experimento): esvazia em 0,6 mês na tendência atual. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 6,
+   "projecao": [
+    0,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R104",
+   "dia": "2026-10-15",
+   "volume": 470.5,
+   "arquivo": "r104-2026-10.png",
+   "esvaziaEm": "2026-10-20T23:18:46.808Z",
+   "diasAteEsvaziar": 5,
+   "volumeDesenhado": 559.3,
+   "status": "done",
+   "erro": null,
+   "valorLido": 557.4,
+   "basis": "measured",
+   "msServidor": 943.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 1.8,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -79.6,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 0.2,
+     "situacao": "bad"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R104 (experimento): 1,8% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "bad",
+     "texto": "E3 R104 (experimento): esvazia em 0,2 mês na tendência atual. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 7,
+   "projecao": [
+    0,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R104",
+   "dia": "2026-11-15",
+   "volume": 178.8,
+   "arquivo": "r104-2026-11.png",
+   "esvaziaEm": "2026-11-22T02:55:26.198Z",
+   "diasAteEsvaziar": 3,
+   "volumeDesenhado": 266.9,
+   "status": "done",
+   "erro": null,
+   "valorLido": 263,
+   "basis": "measured",
+   "msServidor": 853.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 0.8,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -52.8,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 0.2,
+     "situacao": "bad"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R104 (experimento): 0,8% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "bad",
+     "texto": "E3 R104 (experimento): esvazia em 0,2 mês na tendência atual. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 8,
+   "projecao": [
+    0,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R104",
+   "conferenciaApi": true,
+   "c0": 103.5,
+   "esvaziaEm": "2026-11-18T03:59:07.826Z"
+  },
+  {
+   "reservatorio": "R105",
+   "dia": "2026-04-15",
+   "volume": 27647.1,
+   "arquivo": "r105-2026-04.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": 500,
+   "volumeDesenhado": 27737.6,
+   "status": "done",
+   "erro": null,
+   "valorLido": 32427.5,
+   "basis": "measured",
+   "msServidor": 987.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 104,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 1,
+   "projecao": [],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R105",
+   "dia": "2026-05-15",
+   "volume": 23938.0,
+   "arquivo": "r105-2026-05.png",
+   "esvaziaEm": "2026-11-07T22:28:22.987Z",
+   "diasAteEsvaziar": 470,
+   "volumeDesenhado": 23993.6,
+   "status": "done",
+   "erro": null,
+   "valorLido": 27653.2,
+   "basis": "measured",
+   "msServidor": 948.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 88.7,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -14.7,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 5.8,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 2,
+   "projecao": [
+    22878.9,
+    18104.6,
+    13330.3
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R105",
+   "dia": "2026-06-15",
+   "volume": 19591.6,
+   "arquivo": "r105-2026-06.png",
+   "esvaziaEm": "2026-10-24T14:45:14.133Z",
+   "diasAteEsvaziar": 439,
+   "volumeDesenhado": 19571.4,
+   "status": "done",
+   "erro": null,
+   "valorLido": 22138.3,
+   "basis": "measured",
+   "msServidor": 862.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 71,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -19.9,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 4.3,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 3,
+   "projecao": [
+    16993.7,
+    11849.1,
+    6704.5
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R105",
+   "dia": "2026-07-15",
+   "volume": 16036.5,
+   "arquivo": "r105-2026-07.png",
+   "esvaziaEm": "2026-11-07T13:04:09.168Z",
+   "diasAteEsvaziar": 409,
+   "volumeDesenhado": 16234.2,
+   "status": "done",
+   "erro": null,
+   "valorLido": 18076.8,
+   "basis": "measured",
+   "msServidor": 814.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 58,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -18.3,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 3.8,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 4,
+   "projecao": [
+    13288.6,
+    8500.4,
+    3712.2
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R105",
+   "dia": "2026-08-15",
+   "volume": 12220.0,
+   "arquivo": "r105-2026-08.png",
+   "esvaziaEm": "2026-11-17T08:56:24.255Z",
+   "diasAteEsvaziar": 378,
+   "volumeDesenhado": 12305.9,
+   "status": "done",
+   "erro": null,
+   "valorLido": 13422,
+   "basis": "measured",
+   "msServidor": 959.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 43.1,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -25.8,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 3.1,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R105 (experimento): 43,1% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 5,
+   "projecao": [
+    9063.9,
+    4705.7,
+    347.6
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R105",
+   "dia": "2026-09-15",
+   "volume": 8692.1,
+   "arquivo": "r105-2026-09.png",
+   "esvaziaEm": "2026-11-17T23:25:54.171Z",
+   "diasAteEsvaziar": 347,
+   "volumeDesenhado": 8639.4,
+   "status": "done",
+   "erro": null,
+   "valorLido": 9218.2,
+   "basis": "measured",
+   "msServidor": 881.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 29.6,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -31.3,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 2.1,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R105 (experimento): 29,6% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R105 (experimento): esvazia em 2,1 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 6,
+   "projecao": [
+    4788.9,
+    359.6,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R105",
+   "dia": "2026-10-15",
+   "volume": 7224.1,
+   "arquivo": "r105-2026-10.png",
+   "esvaziaEm": "2027-01-04T12:42:12.752Z",
+   "diasAteEsvaziar": 317,
+   "volumeDesenhado": 7244.1,
+   "status": "done",
+   "erro": null,
+   "valorLido": 7658.8,
+   "basis": "measured",
+   "msServidor": 863.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 24.6,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -16.9,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 2.7,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R105 (experimento): 24,6% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R105 (experimento): esvazia em 2,7 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 7,
+   "projecao": [
+    4777.2,
+    1895.6,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R105",
+   "dia": "2026-11-15",
+   "volume": 5790.9,
+   "arquivo": "r105-2026-11.png",
+   "esvaziaEm": "2027-03-18T16:27:51.107Z",
+   "diasAteEsvaziar": 286,
+   "volumeDesenhado": 5888.7,
+   "status": "done",
+   "erro": null,
+   "valorLido": 6167.2,
+   "basis": "measured",
+   "msServidor": 774.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 19.8,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -19.5,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 4,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R105 (experimento): 19,8% da capacidade. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 8,
+   "projecao": [
+    4641.7,
+    3116.2,
+    1590.7
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R105",
+   "conferenciaApi": true,
+   "c0": 95.5,
+   "esvaziaEm": "2027-01-19T04:52:20.104Z"
+  },
+  {
+   "reservatorio": "R106",
+   "dia": "2026-04-15",
+   "volume": 18151.7,
+   "arquivo": "r106-2026-04.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": 118,
+   "volumeDesenhado": 18299.3,
+   "status": "done",
+   "erro": null,
+   "valorLido": 20579.4,
+   "basis": "measured",
+   "msServidor": 756.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 66,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 1,
+   "projecao": [],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R106",
+   "dia": "2026-05-15",
+   "volume": 14407.4,
+   "arquivo": "r106-2026-05.png",
+   "esvaziaEm": "2026-08-21T08:29:12.571Z",
+   "diasAteEsvaziar": 88,
+   "volumeDesenhado": 14236.8,
+   "status": "done",
+   "erro": null,
+   "valorLido": 15691.8,
+   "basis": "measured",
+   "msServidor": 916.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 50.3,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -23.7,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 3.2,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 2,
+   "projecao": [
+    10804.2,
+    5916.6,
+    1029
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R106",
+   "dia": "2026-06-15",
+   "volume": 9254.7,
+   "arquivo": "r106-2026-06.png",
+   "esvaziaEm": "2026-08-12T10:30:27.166Z",
+   "diasAteEsvaziar": 57,
+   "volumeDesenhado": 9352.2,
+   "status": "done",
+   "erro": null,
+   "valorLido": 10023.8,
+   "basis": "measured",
+   "msServidor": 922.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 32.2,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -36.1,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 1.9,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R106 (experimento): 32,2% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R106 (experimento): esvazia em 1,9 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 3,
+   "projecao": [
+    4746,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R106",
+   "dia": "2026-07-15",
+   "volume": 4304.6,
+   "arquivo": "r106-2026-07.png",
+   "esvaziaEm": "2026-08-08T07:41:51.709Z",
+   "diasAteEsvaziar": 27,
+   "volumeDesenhado": 4249.5,
+   "status": "done",
+   "erro": null,
+   "valorLido": 4396.4,
+   "basis": "measured",
+   "msServidor": 835.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 14.1,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -56.1,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 0.8,
+     "situacao": "bad"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R106 (experimento): 14,1% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "bad",
+     "texto": "E3 R106 (experimento): esvazia em 0,8 mês na tendência atual. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 4,
+   "projecao": [
+    0,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R106",
+   "dia": "2026-08-15",
+   "volume": 0.0,
+   "arquivo": "r106-2026-08.png",
+   "esvaziaEm": "2026-08-08T07:41:51.709Z",
+   "diasAteEsvaziar": 1,
+   "volumeDesenhado": 0.0,
+   "status": "failed",
+   "erro": "O algoritmo não identificou lâmina d'água dentro do contorno do reservatório.",
+   "valorLido": null,
+   "basis": null,
+   "msServidor": 978.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 14.1,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -56.1,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 0.8,
+     "situacao": "bad"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R106 (experimento): 14,1% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "bad",
+     "texto": "E3 R106 (experimento): esvazia em 0,8 mês na tendência atual. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 4,
+   "projecao": [
+    0,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R106",
+   "dia": "2026-09-15",
+   "volume": 86.8,
+   "arquivo": "r106-2026-09.png",
+   "esvaziaEm": "2026-08-08T07:41:51.709Z",
+   "diasAteEsvaziar": 1,
+   "volumeDesenhado": -23.1,
+   "status": "failed",
+   "erro": "A área da lâmina, área de borda, talude e profundidade informados são incompatíveis. O volume não foi calculado: calibre este açude em campo.",
+   "valorLido": null,
+   "basis": null,
+   "msServidor": 900.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 14.1,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -56.1,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 0.8,
+     "situacao": "bad"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R106 (experimento): 14,1% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "bad",
+     "texto": "E3 R106 (experimento): esvazia em 0,8 mês na tendência atual. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 4,
+   "projecao": [
+    0,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R106",
+   "dia": "2026-10-15",
+   "volume": 709.8,
+   "arquivo": "r106-2026-10.png",
+   "esvaziaEm": "2026-10-28T10:09:54.275Z",
+   "diasAteEsvaziar": 20,
+   "volumeDesenhado": 853.9,
+   "status": "done",
+   "erro": null,
+   "valorLido": 855.8,
+   "basis": "measured",
+   "msServidor": 810.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 2.7,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -80.5,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 0.4,
+     "situacao": "bad"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R106 (experimento): 2,7% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "bad",
+     "texto": "E3 R106 (experimento): esvazia em 0,4 mês na tendência atual. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 5,
+   "projecao": [
+    0,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R106",
+   "dia": "2026-11-15",
+   "volume": 0.0,
+   "arquivo": "r106-2026-11.png",
+   "esvaziaEm": "2026-10-28T10:09:54.275Z",
+   "diasAteEsvaziar": 1,
+   "volumeDesenhado": 0.0,
+   "status": "failed",
+   "erro": "O algoritmo não identificou lâmina d'água dentro do contorno do reservatório.",
+   "valorLido": null,
+   "basis": null,
+   "msServidor": 954.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 2.7,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -80.5,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 0.4,
+     "situacao": "bad"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R106 (experimento): 2,7% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "bad",
+     "texto": "E3 R106 (experimento): esvazia em 0,4 mês na tendência atual. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 5,
+   "projecao": [
+    0,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R106",
+   "conferenciaApi": true,
+   "c0": 109.3,
+   "esvaziaEm": "2026-10-23T10:54:56.980Z"
+  },
+  {
+   "reservatorio": "R107",
+   "dia": "2026-04-15",
+   "volume": 22782.7,
+   "arquivo": "r107-2026-04.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": 166,
+   "volumeDesenhado": 22637.2,
+   "status": "done",
+   "erro": null,
+   "valorLido": 25946.7,
+   "basis": "measured",
+   "msServidor": 852.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 83.2,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 1,
+   "projecao": [],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R107",
+   "dia": "2026-05-15",
+   "volume": 18670.2,
+   "arquivo": "r107-2026-05.png",
+   "esvaziaEm": "2026-09-24T22:48:06.863Z",
+   "diasAteEsvaziar": 136,
+   "volumeDesenhado": 18720.6,
+   "status": "done",
+   "erro": null,
+   "valorLido": 21094.2,
+   "basis": "measured",
+   "msServidor": 812.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 67.7,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -18.7,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 4.3,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 2,
+   "projecao": [
+    16241.7,
+    11389.2,
+    6536.7
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R107",
+   "dia": "2026-06-15",
+   "volume": 14448.5,
+   "arquivo": "r107-2026-06.png",
+   "esvaziaEm": "2026-09-24T03:26:00.411Z",
+   "diasAteEsvaziar": 105,
+   "volumeDesenhado": 14630.9,
+   "status": "done",
+   "erro": null,
+   "valorLido": 16159.5,
+   "basis": "measured",
+   "msServidor": 991.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 51.8,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -23.4,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 3.3,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 3,
+   "projecao": [
+    11265.9,
+    6372.3,
+    1478.7
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R107",
+   "dia": "2026-07-15",
+   "volume": 10082.2,
+   "arquivo": "r107-2026-07.png",
+   "esvaziaEm": "2026-09-18T01:35:06.452Z",
+   "diasAteEsvaziar": 75,
+   "volumeDesenhado": 10075.2,
+   "status": "done",
+   "erro": null,
+   "valorLido": 10846.8,
+   "basis": "measured",
+   "msServidor": 842.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 34.8,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -32.9,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 2.1,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R107 (experimento): 34,8% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R107 (experimento): esvazia em 2,1 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 4,
+   "projecao": [
+    5723.1,
+    599.4,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R107",
+   "dia": "2026-08-15",
+   "volume": 5606.7,
+   "arquivo": "r107-2026-08.png",
+   "esvaziaEm": "2026-09-18T18:05:51.171Z",
+   "diasAteEsvaziar": 44,
+   "volumeDesenhado": 5556.0,
+   "status": "done",
+   "erro": null,
+   "valorLido": 5804.8,
+   "basis": "measured",
+   "msServidor": 1018.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 18.6,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -46.5,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 1.1,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R107 (experimento): 18,6% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R107 (experimento): esvazia em 1,1 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 5,
+   "projecao": [
+    627.4,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R107",
+   "dia": "2026-09-15",
+   "volume": 1472.4,
+   "arquivo": "r107-2026-09.png",
+   "esvaziaEm": "2026-09-25T02:58:43.754Z",
+   "diasAteEsvaziar": 13,
+   "volumeDesenhado": 1450.1,
+   "status": "done",
+   "erro": null,
+   "valorLido": 1464,
+   "basis": "measured",
+   "msServidor": 969.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 4.7,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -74.8,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 0.3,
+     "situacao": "bad"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R107 (experimento): 4,7% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "bad",
+     "texto": "E3 R107 (experimento): esvazia em 0,3 mês na tendência atual. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 6,
+   "projecao": [
+    0,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R107",
+   "dia": "2026-10-15",
+   "volume": 56.0,
+   "arquivo": "r107-2026-10.png",
+   "esvaziaEm": "2026-09-25T02:58:43.754Z",
+   "diasAteEsvaziar": 1,
+   "volumeDesenhado": -23.1,
+   "status": "failed",
+   "erro": "A área da lâmina, área de borda, talude e profundidade informados são incompatíveis. O volume não foi calculado: calibre este açude em campo.",
+   "valorLido": null,
+   "basis": null,
+   "msServidor": 856.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 4.7,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -74.8,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 0.3,
+     "situacao": "bad"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R107 (experimento): 4,7% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "bad",
+     "texto": "E3 R107 (experimento): esvazia em 0,3 mês na tendência atual. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 6,
+   "projecao": [
+    0,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R107",
+   "dia": "2026-11-15",
+   "volume": 1415.6,
+   "arquivo": "r107-2026-11.png",
+   "esvaziaEm": "2026-12-21T13:22:23.398Z",
+   "diasAteEsvaziar": 225,
+   "volumeDesenhado": 1450.1,
+   "status": "done",
+   "erro": null,
+   "valorLido": 1464,
+   "basis": "measured",
+   "msServidor": 826.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 4.7,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": 0,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 1.2,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R107 (experimento): 4,7% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R107 (experimento): esvazia em 1,2 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 7,
+   "projecao": [
+    223.8,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R107",
+   "conferenciaApi": true,
+   "c0": 95.9,
+   "esvaziaEm": "2026-11-30T21:22:53.931Z"
+  },
+  {
+   "reservatorio": "R108",
+   "dia": "2026-04-15",
+   "volume": 25227.1,
+   "arquivo": "r108-2026-04.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": 432,
+   "volumeDesenhado": 25375.8,
+   "status": "done",
+   "erro": null,
+   "valorLido": 29405.2,
+   "basis": "measured",
+   "msServidor": 945.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 94.3,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 1,
+   "projecao": [],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R108",
+   "dia": "2026-05-15",
+   "volume": 21473.3,
+   "arquivo": "r108-2026-05.png",
+   "esvaziaEm": "2026-10-07T00:01:50.105Z",
+   "diasAteEsvaziar": 402,
+   "volumeDesenhado": 21306.4,
+   "status": "done",
+   "erro": null,
+   "valorLido": 24285,
+   "basis": "measured",
+   "msServidor": 913.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 77.9,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -17.4,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 4.7,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 2,
+   "projecao": [
+    19164.8,
+    14044.6,
+    8924.4
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R108",
+   "dia": "2026-06-15",
+   "volume": 17312.6,
+   "arquivo": "r108-2026-06.png",
+   "esvaziaEm": "2026-10-14T15:42:19.981Z",
+   "diasAteEsvaziar": 371,
+   "volumeDesenhado": 17465.1,
+   "status": "done",
+   "erro": null,
+   "valorLido": 19564.1,
+   "basis": "measured",
+   "msServidor": 839.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 62.8,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -19.4,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 4,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 3,
+   "projecao": [
+    14643.5,
+    9723,
+    4802.4
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R108",
+   "dia": "2026-07-15",
+   "volume": 12357.6,
+   "arquivo": "r108-2026-07.png",
+   "esvaziaEm": "2026-09-28T20:18:59.234Z",
+   "diasAteEsvaziar": 341,
+   "volumeDesenhado": 12305.9,
+   "status": "done",
+   "erro": null,
+   "valorLido": 13422,
+   "basis": "measured",
+   "msServidor": 986.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 43.1,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -31.4,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 2.5,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R108 (experimento): 43,1% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R108 (experimento): esvazia em 2,5 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 4,
+   "projecao": [
+    7990.5,
+    2559,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R108",
+   "dia": "2026-08-15",
+   "volume": 7527.4,
+   "arquivo": "r108-2026-08.png",
+   "esvaziaEm": "2026-09-27T02:51:02.983Z",
+   "diasAteEsvaziar": 310,
+   "volumeDesenhado": 7589.2,
+   "status": "done",
+   "erro": null,
+   "valorLido": 8042.2,
+   "basis": "measured",
+   "msServidor": 890.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 25.8,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -40.1,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 1.4,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R108 (experimento): 25,8% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R108 (experimento): esvazia em 1,4 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 5,
+   "projecao": [
+    2281.3,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R108",
+   "dia": "2026-09-15",
+   "volume": 3512.4,
+   "arquivo": "r108-2026-09.png",
+   "esvaziaEm": "2026-10-08T22:33:54.214Z",
+   "diasAteEsvaziar": 279,
+   "volumeDesenhado": 3610.8,
+   "status": "done",
+   "erro": null,
+   "valorLido": 3716.8,
+   "basis": "measured",
+   "msServidor": 818.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 11.9,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -53.8,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 0.8,
+     "situacao": "bad"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R108 (experimento): 11,9% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "bad",
+     "texto": "E3 R108 (experimento): esvazia em 0,8 mês na tendência atual. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 6,
+   "projecao": [
+    0,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R108",
+   "dia": "2026-10-15",
+   "volume": 2749.3,
+   "arquivo": "r108-2026-10.png",
+   "esvaziaEm": "2026-11-15T20:50:44.423Z",
+   "diasAteEsvaziar": 249,
+   "volumeDesenhado": 2670.6,
+   "status": "done",
+   "erro": null,
+   "valorLido": 2727.5,
+   "basis": "measured",
+   "msServidor": 1018.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 8.8,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -26.6,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 1,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R108 (experimento): 8,8% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R108 (experimento): esvazia em 1 mês na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 7,
+   "projecao": [
+    70.2,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R108",
+   "dia": "2026-11-15",
+   "volume": 2416.9,
+   "arquivo": "r108-2026-11.png",
+   "esvaziaEm": "2027-03-07T07:58:02.711Z",
+   "diasAteEsvaziar": 218,
+   "volumeDesenhado": 2362.0,
+   "status": "done",
+   "erro": null,
+   "valorLido": 2405.7,
+   "basis": "measured",
+   "msServidor": 986.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 7.7,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -11.8,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 3.7,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R108 (experimento): 7,7% da capacidade. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 8,
+   "projecao": [
+    1750.1,
+    1094.6,
+    439
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R108",
+   "conferenciaApi": true,
+   "c0": 104.2,
+   "esvaziaEm": "2026-12-08T17:05:45.489Z"
+  },
+  {
+   "reservatorio": "R109",
+   "dia": "2026-04-15",
+   "volume": 27126.0,
+   "arquivo": "r109-2026-04.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 27259.4,
+   "status": "done",
+   "erro": null,
+   "valorLido": 31812.7,
+   "basis": "measured",
+   "msServidor": 854.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 102.1,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 1,
+   "projecao": [],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R109",
+   "dia": "2026-05-15",
+   "volume": 25094.5,
+   "arquivo": "r109-2026-05.png",
+   "esvaziaEm": "2027-03-04T08:31:02.859Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 24912.2,
+   "status": "done",
+   "erro": null,
+   "valorLido": 28816.2,
+   "basis": "measured",
+   "msServidor": 1016.9999999999999,
+   "indicadores": {
+    "fillPct": {
+     "valor": 92.5,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -9.4,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 9.6,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 2,
+   "projecao": [
+    25819.7,
+    22823.2,
+    19826.7
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R109",
+   "dia": "2026-06-15",
+   "volume": 20567.0,
+   "arquivo": "r109-2026-06.png",
+   "esvaziaEm": "2026-11-26T16:00:16.943Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 20433.3,
+   "status": "done",
+   "erro": null,
+   "valorLido": 23201.9,
+   "basis": "measured",
+   "msServidor": 976.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 74.4,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -19.5,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 5.4,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 3,
+   "projecao": [
+    18896.5,
+    14591.1,
+    10285.7
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R109",
+   "dia": "2026-07-15",
+   "volume": 16351.7,
+   "arquivo": "r109-2026-07.png",
+   "esvaziaEm": "2026-10-26T02:23:24.351Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 16234.2,
+   "status": "done",
+   "erro": null,
+   "valorLido": 18076.8,
+   "basis": "measured",
+   "msServidor": 891.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 58,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -22.1,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 3.4,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 4,
+   "projecao": [
+    12707.1,
+    7337.4,
+    1967.7
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R109",
+   "dia": "2026-08-15",
+   "volume": 12236.2,
+   "arquivo": "r109-2026-08.png",
+   "esvaziaEm": "2026-11-07T04:15:03.005Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 12305.9,
+   "status": "done",
+   "erro": null,
+   "valorLido": 13422,
+   "basis": "measured",
+   "msServidor": 848.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 43.1,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -25.8,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 2.7,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R109 (experimento): 43,1% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R109 (experimento): esvazia em 2,7 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 5,
+   "projecao": [
+    8532.1,
+    3642.1,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R109",
+   "dia": "2026-09-15",
+   "volume": 7984.9,
+   "arquivo": "r109-2026-09.png",
+   "esvaziaEm": "2026-11-07T19:47:35.209Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 7936.7,
+   "status": "done",
+   "erro": null,
+   "valorLido": 8429.9,
+   "basis": "measured",
+   "msServidor": 956.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 27,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -37.2,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 1.7,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R109 (experimento): 27% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R109 (experimento): esvazia em 1,7 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 6,
+   "projecao": [
+    3606.5,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R109",
+   "dia": "2026-10-15",
+   "volume": 10688.5,
+   "arquivo": "r109-2026-10.png",
+   "esvaziaEm": "2027-11-29T19:44:40.362Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 10808.4,
+   "status": "done",
+   "erro": null,
+   "valorLido": 11687.4,
+   "basis": "measured",
+   "msServidor": 831.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 37.5,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": 38.6,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 13.5,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R109 (experimento): 37,5% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 7,
+   "projecao": [
+    10820.1,
+    9952.8,
+    9085.5
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R109",
+   "dia": "2026-11-15",
+   "volume": 11384.3,
+   "arquivo": "r109-2026-11.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 11552.0,
+   "status": "done",
+   "erro": null,
+   "valorLido": 12545.7,
+   "basis": "measured",
+   "msServidor": 996.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 40.3,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": 7.3,
+     "situacao": "info"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R109 (experimento): 40,3% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 8,
+   "projecao": [
+    14603.6,
+    16661.5,
+    18719.4
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R109",
+   "conferenciaApi": true,
+   "c0": 91.7,
+   "esvaziaEm": "2027-04-01T10:29:54.111Z"
+  },
+  {
+   "reservatorio": "R110",
+   "dia": "2026-04-15",
+   "volume": 22241.7,
+   "arquivo": "r110-2026-04.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": 148,
+   "volumeDesenhado": 22190.8,
+   "status": "done",
+   "erro": null,
+   "valorLido": 25387.8,
+   "basis": "measured",
+   "msServidor": 834.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 81.5,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 1,
+   "projecao": [],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R110",
+   "dia": "2026-05-15",
+   "volume": 17745.1,
+   "arquivo": "r110-2026-05.png",
+   "esvaziaEm": "2026-09-07T11:49:31.884Z",
+   "diasAteEsvaziar": 118,
+   "volumeDesenhado": 17880.8,
+   "status": "done",
+   "erro": null,
+   "valorLido": 20069.4,
+   "basis": "measured",
+   "msServidor": 990.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 64.4,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -20.9,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 3.8,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 2,
+   "projecao": [
+    14751,
+    9432.6,
+    4114.2
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R110",
+   "dia": "2026-06-15",
+   "volume": 12773.9,
+   "arquivo": "r110-2026-06.png",
+   "esvaziaEm": "2026-08-27T21:37:11.311Z",
+   "diasAteEsvaziar": 87,
+   "volumeDesenhado": 12686.8,
+   "status": "done",
+   "erro": null,
+   "valorLido": 13866.8,
+   "basis": "measured",
+   "msServidor": 918.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 44.5,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -30.9,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 2.4,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R110 (experimento): 44,5% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R110 (experimento): esvazia em 2,4 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 3,
+   "projecao": [
+    8106.3,
+    2345.8,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R110",
+   "dia": "2026-07-15",
+   "volume": 7969.9,
+   "arquivo": "r110-2026-07.png",
+   "esvaziaEm": "2026-08-28T17:12:54.617Z",
+   "diasAteEsvaziar": 57,
+   "volumeDesenhado": 7936.7,
+   "status": "done",
+   "erro": null,
+   "valorLido": 8429.9,
+   "basis": "measured",
+   "msServidor": 847.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 27,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -39.2,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 1.4,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R110 (experimento): 27% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R110 (experimento): esvazia em 1,4 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 4,
+   "projecao": [
+    2610.1,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R110",
+   "dia": "2026-08-15",
+   "volume": 3265.5,
+   "arquivo": "r110-2026-08.png",
+   "esvaziaEm": "2026-09-04T06:29:10.984Z",
+   "diasAteEsvaziar": 26,
+   "volumeDesenhado": 3295.0,
+   "status": "done",
+   "erro": null,
+   "valorLido": 3383,
+   "basis": "measured",
+   "msServidor": 1002.9999999999999,
+   "indicadores": {
+    "fillPct": {
+     "valor": 10.9,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -59.9,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 0.6,
+     "situacao": "bad"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R110 (experimento): 10,9% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "bad",
+     "texto": "E3 R110 (experimento): esvazia em 0,6 mês na tendência atual. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 5,
+   "projecao": [
+    0,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R110",
+   "dia": "2026-09-15",
+   "volume": 0.0,
+   "arquivo": "r110-2026-09.png",
+   "esvaziaEm": "2026-09-04T06:29:10.984Z",
+   "diasAteEsvaziar": 1,
+   "volumeDesenhado": 0.0,
+   "status": "failed",
+   "erro": "O algoritmo não identificou lâmina d'água dentro do contorno do reservatório.",
+   "valorLido": null,
+   "basis": null,
+   "msServidor": 908.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 10.9,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -59.9,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 0.6,
+     "situacao": "bad"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R110 (experimento): 10,9% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "bad",
+     "texto": "E3 R110 (experimento): esvazia em 0,6 mês na tendência atual. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 5,
+   "projecao": [
+    0,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R110",
+   "dia": "2026-10-15",
+   "volume": 3292.8,
+   "arquivo": "r110-2026-10.png",
+   "esvaziaEm": "2026-12-26T00:57:43.815Z",
+   "diasAteEsvaziar": 244,
+   "volumeDesenhado": 3295.0,
+   "status": "done",
+   "erro": null,
+   "valorLido": 3383,
+   "basis": "measured",
+   "msServidor": 856.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 10.9,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": 0,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 2.3,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R110 (experimento): 10,9% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R110 (experimento): esvazia em 2,3 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 6,
+   "projecao": [
+    1941,
+    499.1,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R110",
+   "dia": "2026-11-15",
+   "volume": 3851.3,
+   "arquivo": "r110-2026-11.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": 213,
+   "volumeDesenhado": 3929.0,
+   "status": "done",
+   "erro": null,
+   "valorLido": 4054.6,
+   "basis": "measured",
+   "msServidor": 747.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 13,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": 19.9,
+     "situacao": "info"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R110 (experimento): 13% da capacidade. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 7,
+   "projecao": [
+    4246.5,
+    4438.4,
+    4630.3
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R110",
+   "conferenciaApi": true,
+   "c0": 107.2,
+   "esvaziaEm": "2026-12-23T10:44:46.567Z"
+  },
+  {
+   "reservatorio": "R111",
+   "dia": "2026-04-15",
+   "volume": 20463.9,
+   "arquivo": "r111-2026-04.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 20433.3,
+   "status": "done",
+   "erro": null,
+   "valorLido": 23201.9,
+   "basis": "measured",
+   "msServidor": 772.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 74.4,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 1,
+   "projecao": [],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R111",
+   "dia": "2026-05-15",
+   "volume": 18047.6,
+   "arquivo": "r111-2026-05.png",
+   "esvaziaEm": "2026-11-26T15:34:29.628Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 17880.8,
+   "status": "done",
+   "erro": null,
+   "valorLido": 20069.4,
+   "basis": "measured",
+   "msServidor": 915.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 64.4,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -13.5,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 6.4,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 2,
+   "projecao": [
+    16936.9,
+    13804.4,
+    10671.9
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R111",
+   "dia": "2026-06-15",
+   "volume": 14029.5,
+   "arquivo": "r111-2026-06.png",
+   "esvaziaEm": "2026-10-09T21:43:07.232Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 13845.3,
+   "status": "done",
+   "erro": null,
+   "valorLido": 15228.7,
+   "basis": "measured",
+   "msServidor": 814.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 48.9,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -24.1,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 3.8,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R111 (experimento): 48,9% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 3,
+   "projecao": [
+    11242.1,
+    7255.5,
+    3268.9
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R111",
+   "dia": "2026-07-15",
+   "volume": 10255.8,
+   "arquivo": "r111-2026-07.png",
+   "esvaziaEm": "2026-09-25T05:26:20.749Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 10075.2,
+   "status": "done",
+   "erro": null,
+   "valorLido": 10846.8,
+   "basis": "measured",
+   "msServidor": 929.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 34.8,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -28.8,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 2.4,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R111 (experimento): 34,8% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R111 (experimento): esvazia em 2,4 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 4,
+   "projecao": [
+    6235.5,
+    1624.2,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R111",
+   "dia": "2026-08-15",
+   "volume": 7197.8,
+   "arquivo": "r111-2026-08.png",
+   "esvaziaEm": "2026-10-16T05:16:45.186Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 7244.1,
+   "status": "done",
+   "erro": null,
+   "valorLido": 7658.8,
+   "basis": "measured",
+   "msServidor": 875.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 24.6,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -29.4,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 2,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R111 (experimento): 24,6% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R111 (experimento): esvazia em 2 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 5,
+   "projecao": [
+    3873.9,
+    88.9,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R111",
+   "dia": "2026-09-15",
+   "volume": 4127.1,
+   "arquivo": "r111-2026-09.png",
+   "esvaziaEm": "2026-10-27T02:51:20.721Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 4249.5,
+   "status": "done",
+   "erro": null,
+   "valorLido": 4396.4,
+   "basis": "measured",
+   "msServidor": 790.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 14.1,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": -42.6,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 1.4,
+     "situacao": "warn"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R111 (experimento): 14,1% da capacidade. Reduzir irrigação ou planejar captação."
+    },
+    {
+     "nivel": "warn",
+     "texto": "E3 R111 (experimento): esvazia em 1,4 meses na tendência atual. Planejar captação antes do fim do período."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 6,
+   "projecao": [
+    1171.2,
+    0,
+    0
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R111",
+   "dia": "2026-10-15",
+   "volume": 4888.3,
+   "arquivo": "r111-2026-10.png",
+   "esvaziaEm": "2027-02-13T10:14:21.127Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 4897.9,
+   "status": "done",
+   "erro": null,
+   "valorLido": 5092.4,
+   "basis": "measured",
+   "msServidor": 950.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 16.3,
+     "situacao": "bad"
+    },
+    "levelChangePct": {
+     "valor": 15.8,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 4,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "bad",
+     "texto": "E3 R111 (experimento): 16,3% da capacidade. Reduzir irrigação ou planejar captação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 7,
+   "projecao": [
+    3809.2,
+    2526,
+    1242.8
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R111",
+   "dia": "2026-11-15",
+   "volume": 10072.4,
+   "arquivo": "r111-2026-11.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 10075.2,
+   "status": "done",
+   "erro": null,
+   "valorLido": 10846.8,
+   "basis": "measured",
+   "msServidor": 892.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 34.8,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": 113,
+     "situacao": "info"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R111 (experimento): 34,8% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 8,
+   "projecao": [
+    14072,
+    17297.2,
+    20522.4
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R111",
+   "conferenciaApi": true,
+   "c0": 76.1,
+   "esvaziaEm": "2027-04-07T03:48:15.137Z"
+  },
+  {
+   "reservatorio": "R112",
+   "dia": "2026-04-15",
+   "volume": 27223.2,
+   "arquivo": "r112-2026-04.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 27259.4,
+   "status": "done",
+   "erro": null,
+   "valorLido": 31812.7,
+   "basis": "measured",
+   "msServidor": 673.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 102.1,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 1,
+   "projecao": [],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R112",
+   "dia": "2026-05-15",
+   "volume": 25143.2,
+   "arquivo": "r112-2026-05.png",
+   "esvaziaEm": "2027-03-04T08:31:02.859Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 24912.2,
+   "status": "done",
+   "erro": null,
+   "valorLido": 28816.2,
+   "basis": "measured",
+   "msServidor": 793.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 92.5,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -9.4,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 9.6,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 2,
+   "projecao": [
+    25819.7,
+    22823.2,
+    19826.7
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R112",
+   "dia": "2026-06-15",
+   "volume": 21480.8,
+   "arquivo": "r112-2026-06.png",
+   "esvaziaEm": "2026-12-29T00:41:50.296Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 21306.4,
+   "status": "done",
+   "erro": null,
+   "valorLido": 24285,
+   "basis": "measured",
+   "msServidor": 977.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 77.9,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -15.7,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 6.5,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 3,
+   "projecao": [
+    20521.2,
+    16757.3,
+    12993.4
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R112",
+   "dia": "2026-07-15",
+   "volume": 17592.5,
+   "arquivo": "r112-2026-07.png",
+   "esvaziaEm": "2026-11-21T08:37:21.567Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 17465.1,
+   "status": "done",
+   "erro": null,
+   "valorLido": 19564.1,
+   "basis": "measured",
+   "msServidor": 924.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 62.8,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -19.4,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 4.2,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 4,
+   "projecao": [
+    14938,
+    10312,
+    5685.9
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R112",
+   "dia": "2026-08-15",
+   "volume": 15445.7,
+   "arquivo": "r112-2026-08.png",
+   "esvaziaEm": "2027-01-07T18:27:38.108Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 15427.2,
+   "status": "done",
+   "erro": null,
+   "valorLido": 17108.8,
+   "basis": "measured",
+   "msServidor": 858.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 54.9,
+     "situacao": "ok"
+    },
+    "levelChangePct": {
+     "valor": -12.6,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 4.8,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 5,
+   "projecao": [
+    13520.7,
+    9932.6,
+    6344.5
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R112",
+   "dia": "2026-09-15",
+   "volume": 11774.7,
+   "arquivo": "r112-2026-09.png",
+   "esvaziaEm": "2027-01-13T16:31:50.278Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 11927.6,
+   "status": "done",
+   "erro": null,
+   "valorLido": 12981.6,
+   "basis": "measured",
+   "msServidor": 762.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 41.7,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": -24.1,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 3.9,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R112 (experimento): 41,7% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 6,
+   "projecao": [
+    9690.4,
+    6399.1,
+    3107.9
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R112",
+   "dia": "2026-10-15",
+   "volume": 11993.8,
+   "arquivo": "r112-2026-10.png",
+   "esvaziaEm": "2027-04-25T02:46:23.730Z",
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 11927.6,
+   "status": "done",
+   "erro": null,
+   "valorLido": 12981.6,
+   "basis": "measured",
+   "msServidor": 918.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 41.7,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": 0,
+     "situacao": "info"
+    },
+    "monthsToEmpty": {
+     "valor": 6.3,
+     "situacao": "ok"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R112 (experimento): 41,7% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 7,
+   "projecao": [
+    10918,
+    8854.4,
+    6790.8
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R112",
+   "dia": "2026-11-15",
+   "volume": 12437.1,
+   "arquivo": "r112-2026-11.png",
+   "esvaziaEm": null,
+   "diasAteEsvaziar": null,
+   "volumeDesenhado": 12305.9,
+   "status": "done",
+   "erro": null,
+   "valorLido": 13422,
+   "basis": "measured",
+   "msServidor": 847.0,
+   "indicadores": {
+    "fillPct": {
+     "valor": 43.1,
+     "situacao": "warn"
+    },
+    "levelChangePct": {
+     "valor": 3.4,
+     "situacao": "info"
+    }
+   },
+   "alertas": [
+    {
+     "nivel": "warn",
+     "texto": "E3 R112 (experimento): 43,1% da capacidade. Acompanhar o nível e priorizar a irrigação."
+    }
+   ],
+   "aConfirmar": null,
+   "quedaConfirmada": null,
+   "barradas": 0,
+   "mesesNaSerie": 8,
+   "projecao": [
+    13642.2,
+    13862.4,
+    14082.6
+   ],
+   "detectadasFalha": 0
+  },
+  {
+   "reservatorio": "R112",
+   "conferenciaApi": true,
+   "c0": 74.7,
+   "esvaziaEm": "2027-05-14T07:17:20.963Z"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 // Figuras do artigo (docs/artigo/img). Uso, com o sistema no ar e só as seis áreas de demonstração:
-//   npx tsx e2e/_figuras.ts painel                     o topo das duas abas do resumo e a seção de um reservatório, em três recortes
+//   npx tsx e2e/_figuras.ts painel                     o topo das duas abas do painel e o gráfico de um reservatório
 //   npx tsx e2e/_figuras.ts detalhe "<área>" <arquivo>   detalhe da análise mais recente da área
 // FIG_OUT muda a pasta de saída. As capturas saem com 2 pixels por pixel de tela, e a largura da
 // janela é escolhida para o texto da tela ficar legível na largura da página do artigo.
@@ -58,15 +58,14 @@ try {
     await shotRange(page, panel, (await box(alerts)).y, (await box(reservoirs)).y - TABLE_CARD_TOP, "painel-reservatorios.png");
 
     await page.setViewportSize({ width: 1320, height: 3400 });
-    // Seção de um reservatório no mapa das áreas, em três recortes que o artigo põe lado a lado
+    // Gráfico de um reservatório no mapa das áreas: a série com a projeção, numa coluna do artigo
     await page.getByRole("button", { name: "Ver Reservatório Córrego Fundo", exact: true }).first().click();
     const section = page.getByRole("region", { name: "Área Reservatório Córrego Fundo" }).getByRole("region", { name: "Reservatório", exact: true });
     await section.getByRole("region", { name: /Previsão de chuva/ }).waitFor();
     await page.mouse.move(0, 0);
     await page.waitForTimeout(2000);
-    await shotBetween(page, section, section.getByRole("heading", { level: 3, name: "Água no reservatório" }), section.getByRole("figure", { name: /Volume de água por mês/ }), "area-reservatorio-a.png");
-    await shotBetween(page, section, section.getByText("No ritmo atual de consumo"), section.getByRole("region", { name: /Previsão de chuva/ }), "area-reservatorio-b.png");
-    await shotBetween(page, section, section.getByRole("group", { name: "Nível do reservatório" }), section.getByRole("group", { name: "Meses até esvaziar" }), "area-reservatorio-c.png");
+    const grafico = section.getByRole("figure", { name: /Volume de água por mês/ });
+    await shotBetween(page, section, grafico, grafico, "area-reservatorio.png");
   } else if (mode === "detalhe" && plotName && fileName) {
     await page.getByRole("navigation", { name: "Seções" }).getByRole("button", { name: "Análises" }).click();
     await page.getByLabel("Filtrar por área").selectOption({ label: plotName });

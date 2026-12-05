@@ -1,0 +1,1069 @@
+{
+ "e1": [
+  {
+   "sigma": 0,
+   "falso": 0,
+   "semPerda": 20,
+   "d2": 0,
+   "n2": 5,
+   "d5": 5,
+   "n5": 5,
+   "d10": 5,
+   "n10": 5,
+   "crit10Seguinte": 5,
+   "gradualComAlerta": 0,
+   "gradualSeries": 5
+  },
+  {
+   "sigma": 0.005,
+   "falso": 52,
+   "semPerda": 40000,
+   "d2": 4778,
+   "n2": 10000,
+   "d5": 10000,
+   "n5": 10000,
+   "d10": 10000,
+   "n10": 10000,
+   "crit10Seguinte": 10000,
+   "gradualComAlerta": 8814,
+   "gradualSeries": 10000
+  },
+  {
+   "sigma": 0.01,
+   "falso": 2981,
+   "semPerda": 40000,
+   "d2": 4901,
+   "n2": 10000,
+   "d5": 9838,
+   "n5": 10000,
+   "d10": 10000,
+   "n10": 10000,
+   "crit10Seguinte": 9998,
+   "gradualComAlerta": 9909,
+   "gradualSeries": 10000
+  },
+  {
+   "sigma": 0.02,
+   "falso": 9953,
+   "semPerda": 40000,
+   "d2": 4672,
+   "n2": 10000,
+   "d5": 8492,
+   "n5": 10000,
+   "d10": 9986,
+   "n10": 10000,
+   "crit10Seguinte": 9523,
+   "gradualComAlerta": 9993,
+   "gradualSeries": 10000
+  },
+  {
+   "sigma": 0.03,
+   "falso": 13777,
+   "semPerda": 40000,
+   "d2": 4271,
+   "n2": 10000,
+   "d5": 7395,
+   "n5": 10000,
+   "d10": 9732,
+   "n10": 10000,
+   "crit10Seguinte": 8221,
+   "gradualComAlerta": 9997,
+   "gradualSeries": 10000
+  },
+  {
+   "sigma": 0.05,
+   "falso": 16617,
+   "semPerda": 40000,
+   "d2": 4017,
+   "n2": 10000,
+   "d5": 6261,
+   "n5": 10000,
+   "d10": 8719,
+   "n10": 10000,
+   "crit10Seguinte": 5955,
+   "gradualComAlerta": 9973,
+   "gradualSeries": 10000
+  }
+ ],
+ "e1MesFalhaGradual": [
+  "2026-08",
+  "2026-08",
+  "2026-08",
+  "2026-08",
+  "2026-08"
+ ],
+ "e2RuidoEntreMeses": {
+  "n": 70,
+  "dp": 0.30093210574270446,
+  "min": -0.5466970387243753,
+  "max": 0.8811846872342932
+ },
+ "e2": {
+  "falso": 0,
+  "semPerda": 20,
+  "d2": 3,
+  "n2": 5,
+  "d5": 5,
+  "n5": 5,
+  "d10": 5,
+  "n10": 5,
+  "crit10Seguinte": 5,
+  "gradualComAlerta": 0,
+  "gradualSeries": 5,
+  "barradas": 0,
+  "erroMedianoPct": -1.9273404442877293,
+  "erroAbsMaxPct": 2.8751123090745736,
+  "mesFalhaAlgoritmo": [
+   "2026-07",
+   "2026-08",
+   "2026-07",
+   "2026-07",
+   "2026-08"
+  ]
+ },
+ "e3": {
+  "algoritmo": {
+   "recusadas": 5,
+   "porMetodo": {
+    "consumo configurado -25%": {
+     "n": 51,
+     "mediana": 120.65962892361111,
+     "ic": [
+      85.47263680555557,
+      157.28050052083336
+     ],
+     "max": 277.9470707175926,
+     "semPrevisao": 0,
+     "previuSemVerdade": 28,
+     "matriz": {
+      "ok": {
+       "ok": 48,
+       "warn": 11,
+       "bad": 2
+      },
+      "warn": {
+       "ok": 6,
+       "warn": 4,
+       "bad": 0
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 3,
+       "bad": 5
+      }
+     },
+     "certos": 57,
+     "total": 79
+    },
+    "consumo configurado -10%": {
+     "n": 51,
+     "mediana": 108.4004170949074,
+     "ic": [
+      58.5067574537037,
+      192.34740883101853
+     ],
+     "max": 289.7892255902778,
+     "semPrevisao": 0,
+     "previuSemVerdade": 28,
+     "matriz": {
+      "ok": {
+       "ok": 45,
+       "warn": 12,
+       "bad": 4
+      },
+      "warn": {
+       "ok": 5,
+       "warn": 4,
+       "bad": 1
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 2,
+       "bad": 6
+      }
+     },
+     "certos": 55,
+     "total": 79
+    },
+    "consumo configurado certo": {
+     "n": 51,
+     "mediana": 83.96037538194443,
+     "ic": [
+      42.354477604166675,
+      207.18534032407408
+     ],
+     "max": 295.7103030324074,
+     "semPrevisao": 0,
+     "previuSemVerdade": 28,
+     "matriz": {
+      "ok": {
+       "ok": 44,
+       "warn": 13,
+       "bad": 4
+      },
+      "warn": {
+       "ok": 5,
+       "warn": 4,
+       "bad": 1
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 2,
+       "bad": 6
+      }
+     },
+     "certos": 54,
+     "total": 79
+    },
+    "consumo configurado +10%": {
+     "n": 51,
+     "mediana": 63.96397762731482,
+     "ic": [
+      27.823016388888888,
+      211.12190729166667
+     ],
+     "max": 300.5548209375,
+     "semPrevisao": 0,
+     "previuSemVerdade": 28,
+     "matriz": {
+      "ok": {
+       "ok": 42,
+       "warn": 14,
+       "bad": 5
+      },
+      "warn": {
+       "ok": 4,
+       "warn": 5,
+       "bad": 1
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 1,
+       "bad": 7
+      }
+     },
+     "certos": 54,
+     "total": 79
+    },
+    "consumo configurado +25%": {
+     "n": 51,
+     "mediana": 39.96830031249999,
+     "ic": [
+      16.48358208333333,
+      220.7957773611111
+     ],
+     "max": 306.36824243055554,
+     "semPrevisao": 0,
+     "previuSemVerdade": 28,
+     "matriz": {
+      "ok": {
+       "ok": 39,
+       "warn": 14,
+       "bad": 8
+      },
+      "warn": {
+       "ok": 2,
+       "warn": 7,
+       "bad": 1
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 1,
+       "bad": 7
+      }
+     },
+     "certos": 53,
+     "total": 79
+    },
+    "três últimos meses (sétimo ciclo)": {
+     "n": 49,
+     "mediana": 33.14463855324075,
+     "ic": [
+      13.724174641203703,
+      217.75643028935184
+     ],
+     "max": 434.1885546990741,
+     "semPrevisao": 2,
+     "previuSemVerdade": 24,
+     "matriz": {
+      "ok": {
+       "ok": 40,
+       "warn": 18,
+       "bad": 3
+      },
+      "warn": {
+       "ok": 1,
+       "warn": 8,
+       "bad": 1
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 0,
+       "bad": 8
+      }
+     },
+     "certos": 56,
+     "total": 79
+    },
+    "reta de todas as análises (sexto ciclo)": {
+     "n": 51,
+     "mediana": 30.511798831018524,
+     "ic": [
+      19.079915243055556,
+      231.40561653935185
+     ],
+     "max": 319.87720015046295,
+     "semPrevisao": 0,
+     "previuSemVerdade": 28,
+     "matriz": {
+      "ok": {
+       "ok": 32,
+       "warn": 21,
+       "bad": 8
+      },
+      "warn": {
+       "ok": 1,
+       "warn": 8,
+       "bad": 1
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 0,
+       "bad": 8
+      }
+     },
+     "certos": 48,
+     "total": 79
+    }
+   }
+  },
+  "perfeito": {
+   "recusadas": 3,
+   "porMetodo": {
+    "consumo configurado -25%": {
+     "n": 53,
+     "mediana": 108.76843799768517,
+     "ic": [
+      70.60167130787036,
+      165.4698080324074
+     ],
+     "max": 278.0521212152778,
+     "semPrevisao": 0,
+     "previuSemVerdade": 28,
+     "matriz": {
+      "ok": {
+       "ok": 48,
+       "warn": 11,
+       "bad": 2
+      },
+      "warn": {
+       "ok": 6,
+       "warn": 4,
+       "bad": 0
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 3,
+       "bad": 7
+      }
+     },
+     "certos": 59,
+     "total": 81
+    },
+    "consumo configurado -10%": {
+     "n": 53,
+     "mediana": 65.92516583333332,
+     "ic": [
+      41.813810671296295,
+      192.22798038194443
+     ],
+     "max": 289.8767676851852,
+     "semPrevisao": 0,
+     "previuSemVerdade": 28,
+     "matriz": {
+      "ok": {
+       "ok": 45,
+       "warn": 12,
+       "bad": 4
+      },
+      "warn": {
+       "ok": 5,
+       "warn": 4,
+       "bad": 1
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 2,
+       "bad": 8
+      }
+     },
+     "certos": 57,
+     "total": 81
+    },
+    "consumo configurado certo": {
+     "n": 53,
+     "mediana": 47.532649247685185,
+     "ic": [
+      27.672461111111105,
+      210.23879041666666
+     ],
+     "max": 295.78909091435185,
+     "semPrevisao": 0,
+     "previuSemVerdade": 28,
+     "matriz": {
+      "ok": {
+       "ok": 42,
+       "warn": 15,
+       "bad": 4
+      },
+      "warn": {
+       "ok": 4,
+       "warn": 5,
+       "bad": 1
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 2,
+       "bad": 8
+      }
+     },
+     "certos": 55,
+     "total": 81
+    },
+    "consumo configurado +10%": {
+     "n": 53,
+     "mediana": 32.484226585648145,
+     "ic": [
+      20.57493600694444,
+      216.07598372685186
+     ],
+     "max": 300.6264462847222,
+     "semPrevisao": 0,
+     "previuSemVerdade": 28,
+     "matriz": {
+      "ok": {
+       "ok": 41,
+       "warn": 15,
+       "bad": 5
+      },
+      "warn": {
+       "ok": 3,
+       "warn": 6,
+       "bad": 1
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 1,
+       "bad": 9
+      }
+     },
+     "certos": 56,
+     "total": 81
+    },
+    "consumo configurado +25%": {
+     "n": 53,
+     "mediana": 19.747236701388886,
+     "ic": [
+      13.282512083333334,
+      224.7712163425926
+     ],
+     "max": 306.4312727314815,
+     "semPrevisao": 0,
+     "previuSemVerdade": 28,
+     "matriz": {
+      "ok": {
+       "ok": 37,
+       "warn": 16,
+       "bad": 8
+      },
+      "warn": {
+       "ok": 2,
+       "warn": 7,
+       "bad": 1
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 1,
+       "bad": 9
+      }
+     },
+     "certos": 53,
+     "total": 81
+    },
+    "três últimos meses (sétimo ciclo)": {
+     "n": 51,
+     "mediana": 24.84597351851852,
+     "ic": [
+      8.17463984953703,
+      211.33216903935184
+     ],
+     "max": 1292.2839436574075,
+     "semPrevisao": 2,
+     "previuSemVerdade": 24,
+     "matriz": {
+      "ok": {
+       "ok": 41,
+       "warn": 18,
+       "bad": 2
+      },
+      "warn": {
+       "ok": 1,
+       "warn": 8,
+       "bad": 1
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 0,
+       "bad": 10
+      }
+     },
+     "certos": 59,
+     "total": 81
+    },
+    "reta de todas as análises (sexto ciclo)": {
+     "n": 53,
+     "mediana": 26.697408425925914,
+     "ic": [
+      15.720950497685184,
+      224.18396585648148
+     ],
+     "max": 314.0459074074074,
+     "semPrevisao": 0,
+     "previuSemVerdade": 28,
+     "matriz": {
+      "ok": {
+       "ok": 37,
+       "warn": 17,
+       "bad": 7
+      },
+      "warn": {
+       "ok": 1,
+       "warn": 8,
+       "bad": 1
+      },
+      "bad": {
+       "ok": 0,
+       "warn": 0,
+       "bad": 10
+      }
+     },
+     "certos": 55,
+     "total": 81
+    }
+   }
+  }
+ },
+ "e3ConferenciaApi": {
+  "iguais": 12,
+  "conferidas": 12
+ },
+ "e4": {
+  "reservatorios": {
+   "três últimos meses": [
+    {
+     "mediana": 4.799152977412734,
+     "n": 79
+    },
+    {
+     "mediana": 8.120508213552363,
+     "n": 79
+    },
+    {
+     "mediana": 14.056083162217659,
+     "n": 79
+    }
+   ],
+   "consumo certo": [
+    {
+     "mediana": 8.735882956878854,
+     "n": 79
+    },
+    {
+     "mediana": 14.46740246406571,
+     "n": 79
+    },
+    {
+     "mediana": 19.741401437371664,
+     "n": 79
+    }
+   ],
+   "reta de todas (sexto ciclo)": [
+    {
+     "mediana": 5.942633470225875,
+     "n": 79
+    },
+    {
+     "mediana": 10.060318275154003,
+     "n": 79
+    },
+    {
+     "mediana": 14.78086498973306,
+     "n": 79
+    }
+   ]
+  },
+  "talhoes": {
+   "três últimos meses": [
+    {
+     "mediana": 2.062822315986873,
+     "n": 60
+    },
+    {
+     "mediana": 1.7306635442701224,
+     "n": 50
+    },
+    {
+     "mediana": 2.0972369301593607,
+     "n": 40
+    }
+   ],
+   "reta de todas (sexto ciclo)": [
+    {
+     "mediana": 1.8472939813356297,
+     "n": 60
+    },
+    {
+     "mediana": 1.692573998035395,
+     "n": 50
+    },
+    {
+     "mediana": 2.857173086529386,
+     "n": 40
+    }
+   ]
+  }
+ },
+ "e5": {
+  "talhão | contagem dobrada | sétimo": {
+   "barrada": 80,
+   "aConfirmar": 0,
+   "aceita": 0,
+   "elegiveis": 80,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "talhão | contagem dobrada | sexto": {
+   "barrada": 80,
+   "aConfirmar": 0,
+   "aceita": 0,
+   "elegiveis": 80,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 6
+  },
+  "talhão | contagem 20% maior | sétimo": {
+   "barrada": 70,
+   "aConfirmar": 0,
+   "aceita": 10,
+   "elegiveis": 80,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "talhão | contagem 20% maior | sexto": {
+   "barrada": 70,
+   "aConfirmar": 0,
+   "aceita": 10,
+   "elegiveis": 80,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 6
+  },
+  "talhão | contagem 10% maior | sétimo": {
+   "barrada": 55,
+   "aConfirmar": 0,
+   "aceita": 25,
+   "elegiveis": 80,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "talhão | contagem 10% maior | sexto": {
+   "barrada": 61,
+   "aConfirmar": 0,
+   "aceita": 19,
+   "elegiveis": 80,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 6
+  },
+  "talhão | contagem 4% maior | sétimo": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 80,
+   "elegiveis": 80,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "talhão | contagem 4% maior | sexto": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 80,
+   "elegiveis": 80,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "talhão | subcontagem de 30% num mês | sétimo": {
+   "barrada": 60,
+   "aConfirmar": 10,
+   "aceita": 10,
+   "elegiveis": 80,
+   "retidas": 10,
+   "retidasNoPrimeiroMes": 10,
+   "criticosNoMes": 0
+  },
+  "talhão | subcontagem de 30% num mês | sexto": {
+   "barrada": 33,
+   "aConfirmar": 0,
+   "aceita": 47,
+   "elegiveis": 80,
+   "retidas": 37,
+   "retidasNoPrimeiroMes": 10,
+   "criticosNoMes": 64
+  },
+  "talhão | valor negativo | sétimo": {
+   "barrada": 80,
+   "aConfirmar": 0,
+   "aceita": 0,
+   "elegiveis": 80,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "talhão | valor negativo | sexto": {
+   "barrada": 80,
+   "aConfirmar": 0,
+   "aceita": 0,
+   "elegiveis": 80,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 6
+  },
+  "talhão | controle: perda verdadeira de 5% | sétimo": {
+   "barrada": 0,
+   "aConfirmar": 7,
+   "aceita": 73,
+   "elegiveis": 80,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "talhão | controle: perda verdadeira de 5% | sexto": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 80,
+   "elegiveis": 80,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 51
+  },
+  "talhão | controle: perda verdadeira de 10% | sétimo": {
+   "barrada": 0,
+   "aConfirmar": 10,
+   "aceita": 70,
+   "elegiveis": 80,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "talhão | controle: perda verdadeira de 10% | sexto": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 80,
+   "elegiveis": 80,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 64
+  },
+  "talhão | controle: perda verdadeira de 30% | sétimo": {
+   "barrada": 0,
+   "aConfirmar": 10,
+   "aceita": 70,
+   "elegiveis": 80,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "talhão | controle: perda verdadeira de 30% | sexto": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 80,
+   "elegiveis": 80,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 64
+  },
+  "reservatório com capacidade | unidade trocada (×1.000, litros) | sétimo": {
+   "barrada": 91,
+   "aConfirmar": 0,
+   "aceita": 0,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório com capacidade | unidade trocada (×1.000, litros) | sexto": {
+   "barrada": 91,
+   "aConfirmar": 0,
+   "aceita": 0,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório com capacidade | volume 50% maior | sétimo": {
+   "barrada": 19,
+   "aConfirmar": 0,
+   "aceita": 72,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório com capacidade | volume 50% maior | sexto": {
+   "barrada": 19,
+   "aConfirmar": 0,
+   "aceita": 72,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório com capacidade | valor negativo | sétimo": {
+   "barrada": 91,
+   "aConfirmar": 0,
+   "aceita": 0,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório com capacidade | valor negativo | sexto": {
+   "barrada": 91,
+   "aConfirmar": 0,
+   "aceita": 0,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório com capacidade | controle: queda verdadeira de 50% | sétimo": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 91,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório com capacidade | controle: queda verdadeira de 50% | sexto": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 91,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório com capacidade | controle: reservatório vazio | sétimo": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 91,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório com capacidade | controle: reservatório vazio | sexto": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 91,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório sem capacidade | unidade trocada (×1.000, litros) | sétimo": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 91,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório sem capacidade | unidade trocada (×1.000, litros) | sexto": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 91,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório sem capacidade | volume 50% maior | sétimo": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 91,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório sem capacidade | volume 50% maior | sexto": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 91,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório sem capacidade | valor negativo | sétimo": {
+   "barrada": 91,
+   "aConfirmar": 0,
+   "aceita": 0,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório sem capacidade | valor negativo | sexto": {
+   "barrada": 91,
+   "aConfirmar": 0,
+   "aceita": 0,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório sem capacidade | controle: queda verdadeira de 50% | sétimo": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 91,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório sem capacidade | controle: queda verdadeira de 50% | sexto": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 91,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório sem capacidade | controle: reservatório vazio | sétimo": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 91,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  },
+  "reservatório sem capacidade | controle: reservatório vazio | sexto": {
+   "barrada": 0,
+   "aConfirmar": 0,
+   "aceita": 91,
+   "elegiveis": 91,
+   "retidas": 0,
+   "retidasNoPrimeiroMes": 0,
+   "criticosNoMes": 0
+  }
+ },
+ "razao": {
+  "n": 7,
+  "erroSemPct": 59.57142577321608,
+  "erroComPct": 4.858088652968505,
+  "razoes": [
+   {
+    "res": "R101",
+    "verdade": 35.780110497237565,
+    "sem": 3.3,
+    "com": 40.1
+   },
+   {
+    "res": "R102",
+    "verdade": 36.85481481481481,
+    "sem": 19.7,
+    "com": 37.2
+   },
+   {
+    "res": "R103",
+    "verdade": 36.47194513715711,
+    "sem": 19.2,
+    "com": 34.9
+   },
+   {
+    "res": "R104",
+    "verdade": null,
+    "sem": null,
+    "com": null
+   },
+   {
+    "res": "R105",
+    "verdade": null,
+    "sem": null,
+    "com": null
+   },
+   {
+    "res": "R106",
+    "verdade": null,
+    "sem": null,
+    "com": null
+   },
+   {
+    "res": "R107",
+    "verdade": null,
+    "sem": null,
+    "com": null
+   },
+   {
+    "res": "R108",
+    "verdade": null,
+    "sem": null,
+    "com": null
+   },
+   {
+    "res": "R109",
+    "verdade": 37.10247093023256,
+    "sem": 15,
+    "com": 35.3
+   },
+   {
+    "res": "R110",
+    "verdade": 36.22077922077923,
+    "sem": 6.2,
+    "com": 37.1
+   },
+   {
+    "res": "R111",
+    "verdade": 36.679008567931454,
+    "sem": 19.7,
+    "com": 33.9
+   },
+   {
+    "res": "R112",
+    "verdade": 37.45738295318128,
+    "sem": 5.3,
+    "com": 33.1
+   }
+  ]
+ },
+ "latencia contagem (talhão, 0,3 m)": {
+  "n": 80,
+  "medianaMs": 1608.5,
+  "maxMs": 1872
+ },
+ "latencia volume (reservatório, 0,3 m)": {
+  "n": 96,
+  "medianaMs": 891.5,
+  "maxMs": 1040
+ }
+}

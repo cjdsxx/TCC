@@ -108,58 +108,81 @@ const talhoes = [...new Set(verdadeTalhoes.map(chaveTalhao))].map((k) => verdade
 
 // ---------------------------------------------------------------- E1: regras sem o algoritmo
 
-/** Alerta de queda (e o nível) em cada mês, com a série vista até aquele mês, pela regra deste ciclo. */
-function quedaMesAMes(valores: readonly number[]): ({ nivel: "warn" | "bad" } | null)[] {
+/**
+ * O que a tela mostra de queda em cada mês, com a série vista até ele. `doMes`: alerta de variação deste mês
+ * ou queda deste mês a confirmar. `confirmada`: a queda de um mês anterior que esta leitura confirmou; o
+ * alerta dela sai neste mês, mas fala do mês da queda.
+ */
+interface QuedaNoMes {
+  readonly doMes: boolean;
+  readonly confirmada: { readonly dropMonth: string; readonly critica: boolean } | null;
+}
+function quedasMesAMes(valores: readonly number[]): QuedaNoMes[] {
   return valores.map((_, i) => {
     const series = valores.slice(0, i + 1).map((v, j) => ponto(`${MESES[j]}-15`, v, j, "árvores"));
     const insight = atual.buildTypeInsight({ type: "eucalyptus_count", areaHa: AREA_HA, settings: {}, series });
-    const quedas = alertasDeQueda(atual.buildAlerts({ name: "T", type: "eucalyptus_count", insight, settings: {} }));
-    if (quedas.length === 0) return null;
-    return { nivel: quedas.some((a) => a.level === "bad") ? "bad" : "warn" };
+    const mes = MESES[i]!;
+    const variacao = insight.comparison?.current.month === mes ? insight.indicators.find((x) => x.key === "treeChangePct") : undefined;
+    const alertaDeVariacao = variacao !== undefined && (variacao.status === "warn" || variacao.status === "bad");
+    const pendenteDoMes = insight.pending !== null && atual.monthKey(new Date(insight.pending.at)) === mes;
+    const cd = insight.confirmedDrop;
+    return { doMes: alertaDeVariacao || pendenteDoMes, confirmada: cd && cd.pct < -2 ? { dropMonth: cd.dropMonth, critica: cd.pct < -5 } : null };
   });
 }
+/** Alarme falso no mês `i`: queda deste mês, ou confirmação de uma queda num mês em que não houve perda. */
+const alarmeFalso = (q: QuedaNoMes, perdaPorMes: ReadonlyMap<string, number>): boolean =>
+  q.doMes || (q.confirmada !== null && (perdaPorMes.get(q.confirmada.dropMonth) ?? 0) === 0);
 
 escrever("\nE1. REGRAS DA PLATAFORMA SOBRE A CONTAGEM VERDADEIRA E COM RUÍDO CONHECIDO (10 talhões; 2.000 réplicas por talhão e σ)");
 const SIGMAS = [0, 0.005, 0.01, 0.02, 0.03, 0.05] as const;
 const e1: Record<string, unknown>[] = [];
+type Contagem = { falso: number; semPerda: number; d2: number; n2: number; d5: number; n5: number; d10: number; n10: number; crit10Seguinte: number; gradualComAlerta: number; gradualSeries: number };
+const contagemVazia = (): Contagem => ({ falso: 0, semPerda: 0, d2: 0, n2: 0, d5: 0, n5: 0, d10: 0, n10: 0, crit10Seguinte: 0, gradualComAlerta: 0, gradualSeries: 0 });
+/** Soma uma série: detecção no mês da perda, alarme falso em mês sem perda, crítico confirmado depois da perda de 10%. */
+function somar(conta: Contagem, quedas: readonly QuedaNoMes[], perdas: readonly number[], gradual: boolean): void {
+  if (gradual) {
+    conta.gradualSeries++;
+    if (quedas.some((q) => q.doMes || q.confirmada !== null)) conta.gradualComAlerta++;
+    return;
+  }
+  const perdaPorMes = new Map(MESES.map((m, i) => [m as string, perdas[i] ?? 0]));
+  perdas.forEach((perda, i) => {
+    if (i === 0) return;
+    const q = quedas[i]!;
+    if (perda === 0) {
+      conta.semPerda++;
+      if (alarmeFalso(q, perdaPorMes)) conta.falso++;
+    } else if (perda === 0.02) {
+      conta.n2++;
+      if (q.doMes) conta.d2++;
+    } else if (perda === 0.05) {
+      conta.n5++;
+      if (q.doMes) conta.d5++;
+    } else {
+      conta.n10++;
+      if (q.doMes) conta.d10++;
+      const seguinte = quedas[i + 1]?.confirmada;
+      if (seguinte && seguinte.dropMonth === MESES[i] && seguinte.critica) conta.crit10Seguinte++;
+    }
+  });
+}
+const relatar = (rotulo: string, c: Contagem): void =>
+  escrever(
+    `${rotulo}: alarme falso ${pct(c.falso, c.semPerda)}; alerta no mês da perda de 2% ${pct(c.d2, c.n2)}, de 5% ${pct(c.d5, c.n5)}, de 10% ${pct(c.d10, c.n10)} ` +
+      `(crítico confirmado no mês seguinte à de 10% em ${pct(c.crit10Seguinte, c.n10)}); perda gradual com algum alerta de queda: ${pct(c.gradualComAlerta, c.gradualSeries)}`,
+  );
 for (const sigma of SIGMAS) {
   const rand = mulberry32(7);
-  const conta = { falso: 0, semPerda: 0, d2: 0, n2: 0, d5: 0, n5: 0, d10: 0, n10: 0, crit10Seguinte: 0, gradualComAlerta: 0, gradualSeries: 0 };
+  const conta = contagemVazia();
   const replicas = sigma === 0 ? 1 : 2000;
   for (let r = 0; r < replicas; r++) {
     for (const t of talhoes) {
       const valores = t.map((v) => Math.round(v.vivas * (1 + sigma * normal(rand))));
-      const quedas = quedaMesAMes(valores);
-      if (t[0]!.cenario === "gradual") {
-        conta.gradualSeries++;
-        if (quedas.some((q) => q !== null)) conta.gradualComAlerta++;
-        continue;
-      }
-      t.forEach((v, i) => {
-        if (i === 0) return;
-        const alerta = quedas[i] !== null;
-        if (v.perdaNoMes === 0) {
-          conta.semPerda++;
-          if (alerta) conta.falso++;
-        } else if (v.perdaNoMes === 0.02) {
-          conta.n2++;
-          if (alerta) conta.d2++;
-        } else if (v.perdaNoMes === 0.05) {
-          conta.n5++;
-          if (alerta) conta.d5++;
-        } else {
-          conta.n10++;
-          if (alerta) conta.d10++;
-          if (quedas[i + 1]?.nivel === "bad") conta.crit10Seguinte++;
-        }
-      });
+      somar(conta, quedasMesAMes(valores), t.map((v) => v.perdaNoMes), t[0]!.cenario === "gradual");
     }
   }
   e1.push({ sigma, ...conta });
-  escrever(
-    `σ = ${br(sigma * 100, 1)}%: alarme falso ${pct(conta.falso, conta.semPerda)}; detecção da perda de 2% ${pct(conta.d2, conta.n2)}, de 5% ${pct(conta.d5, conta.n5)}, ` +
-      `de 10% ${pct(conta.d10, conta.n10)} (crítico confirmado no mês seguinte em ${pct(conta.crit10Seguinte, conta.n10)}); gradual com algum alerta de queda: ${pct(conta.gradualComAlerta, conta.gradualSeries)}`,
-  );
+  relatar(`σ = ${br(sigma * 100, 1)}%`, conta);
 }
 numeros.e1 = e1;
 // Mês em que o indicador de falhas passa de 10% na perda gradual, com a contagem verdadeira
@@ -178,50 +201,50 @@ numeros.e1MesFalhaGradual = mesesFalha.map((i) => (i >= 0 ? MESES[i] : null));
 escrever("\nE2. TALHÕES COM O ALGORITMO REAL (perdas espalhadas e graduais)");
 const porTalhao = new Map<string, RegistroTalhao[]>();
 for (const r of registrosTalhoes.registros) porTalhao.set(chaveTalhao(r), [...(porTalhao.get(chaveTalhao(r)) ?? []), r]);
-const e2 = { falso: 0, semPerda: 0, d2: 0, n2: 0, d5: 0, n5: 0, d10: 0, n10: 0, crit10Seguinte: 0, gradualComAlerta: 0, gradualSeries: 0, barradas: 0 };
+const e2 = contagemVazia();
+let barradasE2 = 0;
 const errosContagem: number[] = [];
 const mesFalhaAlgoritmo: (string | null)[] = [];
+/** O que a tela mostrou de queda no mês do registro (o envio grava a tela depois de cada mês). */
+function quedaDoRegistro(r: RegistroTalhao): QuedaNoMes {
+  const pendente = r.aConfirmar as { at: string } | null;
+  const pendenteDoMes = pendente !== null && pendente !== undefined && atual.monthKey(new Date(pendente.at)) === r.mes;
+  const variacao = r.indicadores["treeChangePct"];
+  const alertaDeVariacao = !pendenteDoMes && variacao !== undefined && (variacao.situacao === "warn" || variacao.situacao === "bad");
+  const cd = r.quedaConfirmada as { dropMonth: string; pct: number } | null;
+  return { doMes: alertaDeVariacao || pendenteDoMes, confirmada: cd && cd.pct < -2 ? { dropMonth: cd.dropMonth, critica: cd.pct < -5 } : null };
+}
 for (const regs of porTalhao.values()) {
   regs.forEach((r) => {
     if (r.valorLido !== null && r.basis === "measured") errosContagem.push(((r.valorLido - r.vivas) / r.vivas) * 100);
   });
-  const quedas = regs.map((r) => alertasDeQueda(r.alertas.map((a) => ({ level: a.nivel, message: a.texto }))));
-  e2.barradas = Math.max(e2.barradas, 0) + regs[regs.length - 1]!.barradas;
-  if (regs[0]!.cenario === "gradual") {
-    e2.gradualSeries++;
-    if (quedas.some((q) => q.length > 0)) e2.gradualComAlerta++;
+  barradasE2 += regs[regs.length - 1]!.barradas;
+  const gradual = regs[0]!.cenario === "gradual";
+  somar(e2, regs.map(quedaDoRegistro), regs.map((r) => r.perdaNoMes), gradual);
+  if (gradual) {
     const i = regs.findIndex((r) => ["warn", "bad"].includes(r.indicadores["plantingGapPct"]?.situacao ?? "ok"));
     mesFalhaAlgoritmo.push(i >= 0 ? regs[i]!.mes : null);
-    continue;
   }
-  regs.forEach((r, i) => {
-    if (i === 0) return;
-    const alerta = quedas[i]!.length > 0;
-    if (r.perdaNoMes === 0) {
-      e2.semPerda++;
-      if (alerta) e2.falso++;
-    } else if (r.perdaNoMes === 0.02) {
-      e2.n2++;
-      if (alerta) e2.d2++;
-    } else if (r.perdaNoMes === 0.05) {
-      e2.n5++;
-      if (alerta) e2.d5++;
-    } else {
-      e2.n10++;
-      if (alerta) e2.d10++;
-      if (quedas[i + 1]?.some((a) => a.level === "bad")) e2.crit10Seguinte++;
-    }
-  });
 }
-escrever(
-  `espalhada: alarme falso ${pct(e2.falso, e2.semPerda)}; alerta no mês da perda de 2% ${pct(e2.d2, e2.n2)}, de 5% ${pct(e2.d5, e2.n5)}, de 10% ${pct(e2.d10, e2.n10)}; ` +
-    `crítico confirmado no mês seguinte à de 10%: ${pct(e2.crit10Seguinte, e2.n10)}`,
-);
-escrever(`gradual: séries com algum alerta de queda ${pct(e2.gradualComAlerta, e2.gradualSeries)}; mês em que o alerta de falhas aparece: ${mesFalhaAlgoritmo.join(", ")}`);
+relatar("espalhada e gradual, algoritmo real", e2);
+escrever(`gradual: mês em que o alerta de falhas aparece: ${mesFalhaAlgoritmo.join(", ")}`);
 const absErro = errosContagem.map(Math.abs);
 escrever(`erro da contagem do algoritmo nas ${errosContagem.length} leituras: mediana ${br(mediana(errosContagem))}%, absoluto mediano ${br(mediana(absErro))}%, máximo absoluto ${br(Math.max(...absErro))}%`);
-escrever(`leituras barradas ao fim das séries: ${e2.barradas}`);
-numeros.e2 = { ...e2, erroMedianoPct: mediana(errosContagem), erroAbsMaxPct: Math.max(...absErro), mesFalhaAlgoritmo };
+escrever(`leituras barradas ao fim das séries: ${barradasE2}`);
+// Ruído do algoritmo entre meses: variação lida menos variação verdadeira, em pontos percentuais
+const ruidoEntreMeses: number[] = [];
+for (const regs of porTalhao.values()) {
+  regs.forEach((r, i) => {
+    const ant = regs[i - 1];
+    if (!ant || r.valorLido === null || ant.valorLido === null) return;
+    ruidoEntreMeses.push((r.valorLido / ant.valorLido - r.vivas / ant.vivas) * 100);
+  });
+}
+const mediaRuido = ruidoEntreMeses.reduce((a, b) => a + b, 0) / ruidoEntreMeses.length;
+const dpRuido = Math.sqrt(ruidoEntreMeses.reduce((a, b) => a + (b - mediaRuido) ** 2, 0) / (ruidoEntreMeses.length - 1));
+escrever(`ruído do algoritmo entre meses (variação lida − verdadeira) em ${ruidoEntreMeses.length} comparações: desvio-padrão ${br(dpRuido, 2)} p.p., de ${br(Math.min(...ruidoEntreMeses), 2)} a ${br(Math.max(...ruidoEntreMeses), 2)} p.p.; equivale a σ ≈ ${br(dpRuido / Math.SQRT2, 2)}% por leitura`);
+numeros.e2RuidoEntreMeses = { n: ruidoEntreMeses.length, dp: dpRuido, min: Math.min(...ruidoEntreMeses), max: Math.max(...ruidoEntreMeses) };
+numeros.e2 = { ...e2, barradas: barradasE2, erroMedianoPct: mediana(errosContagem), erroAbsMaxPct: Math.max(...absErro), mesFalhaAlgoritmo };
 
 // ---------------------------------------------------------------- E3: data de esvaziamento
 
@@ -410,6 +433,7 @@ for (const caso of casosE5) {
       let aConfirmar = 0;
       let aceita = 0;
       let retidas = 0;
+      let retidasNoPrimeiroMes = 0;
       let criticosNoMes = 0;
       let elegiveis = 0;
       for (const s of caso.series) {
@@ -425,23 +449,29 @@ for (const caso of casosE5) {
           else aceita++;
           // A leitura correta seguinte ficou retida (barrada) por causa da injetada?
           const seguinte = s[i + 1];
-          if (!inj.persiste && seguinte && !basais.has(seguinte.analysisId) && barradas.has(seguinte.analysisId)) retidas++;
-          // Alerta crítico no mês da injeção, com a série vista até ele (só a regra deste ciclo tem buildAlerts com quedas a confirmar)
+          if (!inj.persiste && seguinte && !basais.has(seguinte.analysisId) && barradas.has(seguinte.analysisId)) {
+            retidas++;
+            if (i === 0) retidasNoPrimeiroMes++;
+          }
+          // Alerta crítico de queda que a injeção criou no mês dela, com a série vista até ele: o que já existia
+          // sem a injeção (uma perda verdadeira confirmada naquele mês) não conta
           if (caso.tipo === "eucalyptus_count") {
-            const ate = injetada.slice(0, i + 1);
-            const insight = mod.buildTypeInsight({ type: caso.tipo, areaHa: AREA_HA, settings: caso.settings, series: ate });
-            const alertas = mod.buildAlerts({ name: "T", type: caso.tipo, insight: insight as never, settings: caso.settings });
-            if (alertasDeQueda(alertas).some((a) => a.level === "bad")) criticosNoMes++;
+            const critico = (serie: atual.SeriesPoint[]): boolean => {
+              const insight = mod.buildTypeInsight({ type: caso.tipo, areaHa: AREA_HA, settings: caso.settings, series: serie.slice(0, i + 1) });
+              const alertas = mod.buildAlerts({ name: "T", type: caso.tipo, insight: insight as never, settings: caso.settings });
+              return alertasDeQueda(alertas).some((a) => a.level === "bad");
+            };
+            if (critico(injetada) && !critico(s)) criticosNoMes++;
           }
         });
       }
       const certo = inj.erro ? barrada : aceita + aConfirmar;
       escrever(
         `  ${inj.nome} [regra do ${regra} ciclo]: barrada ${barrada}, a confirmar ${aConfirmar}, aceita ${aceita} de ${elegiveis}; ` +
-          `${inj.erro ? "erro barrado" : "verdadeira não barrada"} ${pct(certo, elegiveis)}; leituras corretas seguintes retidas: ${retidas}` +
+          `${inj.erro ? "erro barrado" : "verdadeira não barrada"} ${pct(certo, elegiveis)}; leituras corretas seguintes retidas: ${retidas} (${retidasNoPrimeiroMes} com a injeção no primeiro mês)` +
           (caso.tipo === "eucalyptus_count" ? `; alerta crítico de queda no mês: ${criticosNoMes}` : ""),
       );
-      e5[`${caso.rotulo} | ${inj.nome} | ${regra}`] = { barrada, aConfirmar, aceita, elegiveis, retidas, criticosNoMes };
+      e5[`${caso.rotulo} | ${inj.nome} | ${regra}`] = { barrada, aConfirmar, aceita, elegiveis, retidas, retidasNoPrimeiroMes, criticosNoMes };
     }
   }
 }

@@ -34,7 +34,7 @@ export function Sidebar({ view, onChange }: SidebarProps) {
           </button>
         ))}
       </nav>
-      <div className="sidebar-foot">Imagens Esri World Imagery. TCC de Engenharia de Sistemas.</div>
+      <div className="sidebar-foot">Mapa © OpenStreetMap; imagem CBERS-4A © INPE. TCC de Engenharia de Sistemas.</div>
     </aside>
   );
 }

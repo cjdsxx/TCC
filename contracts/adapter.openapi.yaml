@@ -37,8 +37,8 @@ paths:
                     $ref: "#/components/schemas/AnalyzeParams"
                   description: |
                     Texto JSON com os dados da área e da imagem. A plataforma envia todos os campos de
-                    AnalyzeParams em toda análise de uma área, pela captura por satélite ou pela imagem
-                    que o usuário envia. Na análise avulsa, sem área, a interface web não envia o campo. O adaptador
+                    AnalyzeParams em toda análise de uma área, na imagem que o usuário envia para ela.
+                    Na análise avulsa, sem área, a interface web não envia o campo. O adaptador
                     usa o que precisa e ignora o resto.
       responses:
         "200":
@@ -167,9 +167,6 @@ components:
             prefixItems: [{ type: number }, { type: number }]
             minItems: 2
             maxItems: 2
-        captureMs:
-          type: number
-          description: Só na captura por satélite. Tempo que a captura levou, em milissegundos
         expectedTreesPerHa:
           type: number
           description: Talhão. Densidade planejada, em árvores por hectare

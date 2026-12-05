@@ -18,11 +18,12 @@ export type PlotSettings = z.infer<typeof plotSettingsSchema>;
 /** Espaçamento 3×2 m: 10000 / 6 ≈ 1667 árvores por hectare. */
 export const DEFAULT_TREES_PER_HA = 1667;
 /**
- * Volume médio de madeira por árvore de eucalipto na idade de corte (~7 anos), em m³.
- * Derivado: produtividade média brasileira de 34,4 m³/ha/ano (IBÁ, 2026,
- * https://iba.org/comunicacao/iba-na-midia/noticias/) × 7 anos de ciclo ≈ 241 m³/ha, dividido por
- * 1667 árvores/ha (espaçamento 3×2 m, o mais adotado segundo a Embrapa Florestas,
- * https://www.embrapa.br/web/florestas/eucalipto/perguntas-e-respostas) ≈ 0,14 m³. Ordem de grandeza; configurável por talhão.
+ * Volume médio de madeira com casca por árvore plantada de eucalipto na idade de corte, em m³. Derivado:
+ * produtividade média brasileira de 34,5 m³/ha/ano na idade média de 7 anos (Ibá, Relatório Anual 2026,
+ * p. 42, https://iba.org/wp-content/uploads/2026/10/IBA_relatorio_2026_digital.pdf) ≈ 242 m³/ha, dividido
+ * por 1667 árvores/ha (espaçamento 3×2 m, um dos mais adotados segundo a Embrapa Florestas,
+ * https://www.embrapa.br/en/web/florestas/eucalipto/perguntas-e-respostas) ≈ 0,14 m³. Não é modelo
+ * volumétrico: é ordem de grandeza, configurável por talhão.
  */
 export const DEFAULT_WOOD_VOLUME_PER_TREE_M3 = 0.14;
 const MS_PER_DAY = 86_400_000;
@@ -595,9 +596,12 @@ export function refillEvents(series: readonly SeriesPoint[], consumptionM3PerDay
 
 type AlertLevel = PlotAlert["level"];
 
-/** Uma ação por (indicador, status). Indicador sem entrada aqui não vira alerta. */
+/**
+ * Uma ação por (indicador, status). Indicador sem entrada aqui não vira alerta. Replantio só vale até
+ * cerca de 30 dias depois do plantio (Embrapa Florestas); num talhão já formado, a falha se confere em campo.
+ */
 const ALERT_ACTIONS: Readonly<Record<string, Readonly<Record<AlertLevel, string>>>> = {
-  plantingGapPct: { warn: "Avaliar replantio nas falhas", bad: "Planejar replantio do talhão" },
+  plantingGapPct: { warn: "Verificar as falhas em campo; replantio só até 30 dias do plantio", bad: "Verificar as falhas em campo com urgência" },
   treeChangePct: { warn: "Verificar em campo", bad: "Verificar em campo com urgência" },
   fillPct: { warn: "Acompanhar o nível e priorizar a irrigação", bad: "Reduzir irrigação ou planejar captação" },
   autonomyDays: { warn: "Revisar o consumo diário", bad: "Reduzir irrigação imediatamente" },

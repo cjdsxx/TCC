@@ -1,6 +1,6 @@
 # Guia rápido: o seu trabalho em linguagem simples
 
-Leia isto antes de qualquer outra coisa. Se você souber dizer com as suas palavras o que está aqui, consegue defender o artigo. Versão de 5 de dezembro de 2026, depois da sexta etapa.
+Leia isto antes de qualquer outra coisa. Se você souber dizer com as suas palavras o que está aqui, consegue defender o artigo. Versão de 5 de dezembro de 2026, depois do sétimo ciclo.
 
 ## O trabalho em três frases
 
@@ -10,83 +10,116 @@ Leia isto antes de qualquer outra coisa. Se você souber dizer com as suas palav
 
 ## As quatro ideias que dão nome ao trabalho
 
-- **Contrato de duas rotas.** Todo programa fala com a plataforma do mesmo jeito: `GET /health` responde "quem é você?" e `POST /analyze` recebe uma imagem e devolve o resultado, sempre no mesmo formato. O pedaço que traduz cada programa para esse formato é o adaptador.
-- **Leitura mensal.** Vale uma leitura por área por mês. O mês é o da data da imagem, que a pessoa informa ao enviar.
-- **Sanidade mensal.** Antes de virar indicador, a leitura é conferida. Volume acima da capacidade do reservatório, contagem acima do que foi plantado, ou contagem que sobe de um mês para o outro (árvore não brota sozinha) ficam de fora, com o motivo na tela. Queda nunca é barrada, porque é justamente o que o alerta precisa mostrar.
+- **Contrato de duas operações.** Todo programa fala com a plataforma do mesmo jeito. `GET /health` responde "quem é você?", e `POST /analyze` recebe uma imagem e devolve o resultado, sempre no mesmo formato. O pedaço que traduz cada programa para esse formato é o adaptador.
+- **Leitura mensal.** Vale uma leitura por área por mês. O mês é o da data da imagem, e essa data agora é obrigatória no envio.
+- **Verificação de plausibilidade.** É o novo nome da antiga "sanidade mensal": o parecer disse que "sanidade" é tradução ao pé da letra do inglês. Antes de virar indicador, a leitura é conferida:
+  - volume acima de 110% da capacidade fica de fora;
+  - contagem acima de 120% do plantado também;
+  - contagem que sobe mais de 5% de um mês para o outro também, porque árvore não brota sozinha.
 - **Tipo de área.** Toda área é um talhão ou um reservatório. O tipo decide qual programa analisa e quais indicadores aparecem.
+
+## A regra nova da queda: "a confirmar"
+
+Uma queda de mais de 5% na contagem pode ser perda de verdade ou uma nuvem que escondeu árvores. Agora a plataforma faz assim:
+
+- No mês da queda, ela mostra um aviso amarelo: "a contagem caiu X% e aguarda confirmação; envie nova imagem ou verifique em campo".
+- No mês seguinte, ela decide pela leitura nova:
+  - se a leitura nova ficar mais perto do nível de antes, foi a nuvem, e a queda sai da série;
+  - se ficar mais perto do nível da queda, a perda é verdadeira, e sai o alerta vermelho.
+
+Antes, uma nuvem dava alerta vermelho na hora e ainda "prendia" a leitura certa do mês seguinte. Resultado novo: nuvem de um mês gerou 0 alertas vermelhos em 80 testes, contra 64 com a regra antiga.
+
+## O que mudou depois do último parecer (sétimo ciclo)
+
+- **Projeção.** Usa o ritmo dos três últimos meses, ou o consumo configurado do reservatório. Antes era uma reta de todos os meses, que continuava descendo depois da chuva.
+- **Recarga.** A conta da chuva agora soma o consumo do intervalo. O erro dessa conta caiu de 60% para 5%.
+- **Imagem.** A plataforma não baixa mais imagem da Esri, porque os termos pedem conta paga até para exibir. O mapa de fundo é o OpenStreetMap, com uma imagem CBERS-4A do INPE.
+- **Falhas de plantio.** A ação do alerta mudou para "verificar em campo". Segundo a Embrapa, replantio só vale até uns 30 dias depois de plantar.
+- **Painel.** A média das falhas agora pondera cada talhão pelo tamanho dele.
+- **Critérios.** Os critérios dos experimentos novos foram gravados no Git antes de rodar, no commit `5597ef3`, para ninguém dizer que você escolheu a régua depois de ver o resultado. Os critérios antigos tinham sido escritos depois, e o artigo diz isso.
 
 ## Como você provou que funciona, sem testar com pessoas
 
-Você criou imagens de teste em que já se sabe a resposta certa e passou cada uma pelo programa de verdade do colega, mês a mês, como um usuário faria. Depois comparou o que a plataforma mostrou com a verdade.
+Você criou imagens e séries de teste em que já se sabe a resposta certa e comparou com o que a plataforma mostrou.
 
-1. **Talhão desfalcado.** Cinco talhões de teste, oito meses cada. Em junho, agosto e outubro, um pedaço do talhão perdeu 2%, 5% e 10% das árvores. Resultado: nos 20 meses sem perda, nenhum alerta falso; nas perdas de 5% e 10%, alerta em todos os 10 meses; a perda de 2% fica no limite e só deu alerta uma vez. Em 94% das árvores perdidas, o programa marcou a falha no lugar certo.
-2. **Reservatório secando.** Quatro reservatórios de teste; dois só secam, dois recebem chuva em outubro. Resultado: a data em que a água acaba, calculada pelo consumo, errou 22 dias na mediana; a reta de todos os meses errou 262 dias depois da chuva. Por isso a reta é a parte mais fraca da tela.
-3. **Erros de propósito.** Você colocou erros nos números reais: contagem dobrada, unidade trocada (litros no lugar de m³), número negativo. A conferência barrou todos eles (a unidade trocada, quando a capacidade do reservatório está configurada) e não barrou nenhuma perda verdadeira.
+1. **As regras sozinhas (E1).** Você deu à plataforma a contagem certa.
+   - Ela avisou toda perda de 5% e de 10% no mês certo, e nenhum alarme falso em 20 meses sem perda.
+   - Depois você pôs erro de propósito na contagem. Com erro de 0,5% por mês, quase nenhum alarme falso (0,1%); com 1%, 7,5% de alarme falso.
+   - O programa do Marcelo erra só 0,3 ponto de um mês para o outro, porque o erro dele se repete. Por isso a regra funciona com ele.
+2. **Com o programa do Marcelo de verdade (E2).** Perdas espalhadas: alerta em todas as de 5% e 10%, nenhum alarme falso. Perda lenta, de 1,5% ao mês: o alerta de queda nunca dispara, porque fica abaixo de 2%, e quem avisa é o indicador de falhas, em julho ou agosto.
+3. **Reservatórios num mundo realista (E3).** Doze reservatórios com consumo que muda, evaporação e chuva depois da previsão.
+   - A data de esvaziamento pelo consumo errou 84 dias na mediana, e o critério era 30. **Não passou, e o artigo diz isso.**
+   - Mas nenhum reservatório crítico apareceu como "em dia".
+4. **Erros de propósito (E5).** Contagem dobrada, número negativo, litros no lugar de m³ (quando a capacidade está configurada): todos barrados. Nenhuma perda verdadeira barrada.
 
-Dois achados que vale contar na banca:
+## O achado sobre o programa do Orlando
 
-- O programa de volume deu sempre um volume maior que o real nas imagens de teste (13,8% na mediana). Por isso a data prevista saiu sempre um pouco depois da real, e uma vez a plataforma mostrou "em dia" um reservatório que estava em atenção. A plataforma não corrige o programa: ela só barra o que passa do possível, como as três leituras acima da capacidade.
-- O programa de contagem conta um pouco a menos no talhão fechado e um pouco a mais depois que abre clareira. Por isso a perda de 10% apareceu como 7,7%. O alerta saiu no mês certo, mas o tamanho da perda ficou menor.
+O volume saiu sempre maior que o real: cerca de 1% a mais com pouca água e até 18% com o tanque cheio. A causa está no cálculo dele: a profundidade usa o talude certo, mas o fundo do tanque é calculado como se o talude fosse 1. Com talude 1 o erro some.
+
+**Você já avisou o Orlando.** A correção é no código dele, e não na plataforma. Dois erros pequenos eram seus, do gerador de imagens e do adaptador, e já foram corrigidos.
 
 ## Os números que você precisa saber de cor
 
 | O que | Número |
 |---|---|
-| Tamanho dos dois adaptadores | 190 linhas (contagem) e 181 linhas (volume) |
-| O que mudou na plataforma para receber cada programa | 47 linhas no primeiro, 7 no segundo |
-| Terceiro programa, de um tipo desconhecido | entrou sem mudar o código, mas ficou sem indicadores |
-| Talhões de teste | 0 alertas falsos em 20 meses; alerta em 10 de 10 meses com perda de 5% ou mais; 94% das árvores perdidas marcadas |
-| Reservatórios de teste | data pelo consumo: 22 dias de erro; reta depois da chuva: 262 dias |
-| Conferência de sanidade | barrou 100% das contagens dobradas e das trocas de unidade (com capacidade); 0 perdas verdadeiras barradas |
-| Etapas do trabalho (ciclos) | 6 |
-| Testes automáticos | 108 pequenos e 9 que usam o site inteiro no navegador |
-| Tempo de uma análise | de 0,7 a 2,0 s na mediana |
+| Tamanho dos adaptadores | 190 linhas (contagem) e 181 (volume) |
+| O que mudou na plataforma por programa | 47 e 7 linhas na primeira vez; até 377 contando as correções depois |
+| Alerta com a contagem certa | toda perda de 5% e 10% no mês certo; 0 alarmes falsos em 20 meses |
+| Erro do Marcelo de um mês para o outro | 0,3 ponto percentual |
+| Nuvem de um mês | 0 alertas vermelhos em 80 (antes: 64) |
+| Data de esvaziamento | 84 dias de erro (critério: 30); 48 com o volume verdadeiro |
+| Reservatório crítico mostrado "em dia" | nenhum |
+| Critérios | 8 gravados antes; 6 atendidos, 2 não (data e nuvem na 1ª leitura) |
+| Testes automáticos | 103 pequenos e 10 que usam o site inteiro |
+| Ciclos | 7 |
 
 ## Como mostrar funcionando, em três minutos
 
-1. Abra `http://localhost:5174`. A primeira tela já mostra os alertas do Talhão 7: falhas de plantio e queda de 3% no mês, cada um com a ação recomendada.
-2. Clique na aba **Reservatórios**. O Reservatório Córrego Fundo aparece como crítico, com "esvazia em 0,9 mês".
-3. Para mostrar a sanidade: clique em **Ver área** no Córrego Fundo, abra **Configurações da área** e ponha uma capacidade bem pequena, como 100 m³. Salve. A tela passa a avisar que as leituras não passaram na conferência e por quê. Depois volte a capacidade para 6.000.
-4. Para mostrar o envio de imagem com data: na tela de uma área, use **Imagem do mês** e preencha **Data da imagem**.
-
-Antes e depois de uma apresentação, rode este comando para deixar os dados iguais aos do artigo:
+1. Rode o comando abaixo para deixar os dados iguais aos do artigo.
+2. Abra `http://localhost:5174`. A primeira tela já mostra os alertas do Talhão 7.
+3. Clique na aba **Reservatórios**. O Córrego Fundo aparece como crítico.
+4. **Verificação:** clique em **Ver área** no Córrego Fundo, abra **Configurações da área** e ponha capacidade de 100 m³. A tela passa a avisar que as leituras não passaram na verificação e por quê. Depois volte a capacidade para 6.000.
+5. **Envio:** na tela de uma área, use **Imagem do mês** e preencha a **Data da imagem**; sem a data, o envio não sai.
 
 ```
 docker compose exec api npm run seed -- --reset --hoje=2026-11-25
 ```
 
-## Dez perguntas prováveis, com resposta curta
+## Perguntas prováveis, com resposta curta
 
 **1. Qual é a sua contribuição, se os programas são dos colegas?**
-A plataforma. Ela recebe o número bruto de qualquer programa pelo mesmo contrato, confere se faz sentido e transforma em indicador, alerta e ação. Analisar a imagem é o trabalho deles.
+A plataforma. Ela recebe o número de qualquer programa pelo mesmo contrato, confere se faz sentido e transforma em indicador, alerta e ação.
 
-**2. Como você sabe que os alertas estão certos?**
-Pelos experimentos com imagens de teste, em que a resposta certa é conhecida. Nenhum alarme falso em 20 meses sem perda, alerta em todos os meses com perda de 5% ou mais.
+**2. Quando você escreveu os critérios?**
+Os do sexto ciclo, depois dos experimentos, e o artigo diz isso. Os do sétimo, antes: estão no commit `5597ef3`, feito antes de rodar.
 
-**3. As imagens são de teste. Isso vale para a vida real?**
-Mostra o que a plataforma faz com o número que recebe. O que o programa faria numa imagem real é assunto do trabalho de cada colega. O artigo diz isso nas limitações.
+**3. O que é da plataforma e o que é do programa?**
+O experimento E1 testa só as regras, com a contagem certa. O E2 testa com o programa real. As regras acertam sozinhas; com o programa, acertam porque o erro dele se repete de um mês para o outro.
 
-**4. Por que um contrato, e não chamar o código de cada um direto?**
-Cada programa é de uma pessoa, fica pronto em outra data e foi escrito em outra linguagem. Com o contrato, a plataforma ficou pronta e testada antes. Depois, cada programa entrou com um adaptador de menos de 200 linhas.
+**4. Uma nuvem derruba 30% da contagem. O que o gestor vê?**
+Um aviso amarelo, "a confirmar". No mês seguinte, se a contagem voltar, a queda some; se não voltar, vira alerta vermelho.
 
-**5. O que tem de diferente dos sistemas que já existem?**
-Clipper, DLHub e openEO põem programas de terceiros atrás de uma interface comum, mas devolvem o resultado a outro programa. Painéis como o TerraBrasilis mostram dados só do próprio projeto. A plataforma junta as duas coisas e ainda confere o número antes de mostrar.
+**5. Por que a data de esvaziamento erra tanto?**
+Porque a conta não sabe o futuro: o consumo muda, a água evapora e a chuva pode vir. O artigo mostra que a data não passou no critério, e que a situação (em dia, atenção, crítico) é mais confiável que a data.
 
-**6. Por que a projeção erra tanto depois da chuva?**
-Porque é uma reta que usa todos os meses, inclusive a seca de antes. Quando o reservatório enche, a reta continua descendo. Calcular pelo consumo deu certo; trocar a reta é o próximo passo.
+**6. Por que o volume do Orlando sai maior?**
+Por um cálculo do fundo do tanque no programa dele. O artigo explica onde está e quanto dá, e a correção é do autor, que você já avisou.
 
-**7. De onde vêm os limites, como 10% de falhas ou 110% da capacidade?**
-São escolhas de projeto. Os da sanidade são folgados de propósito, para não barrar leitura boa. Nenhum especialista calibrou, e o artigo diz isso.
+**7. De onde vêm os limites?**
+- 10% de falhas: Embrapa.
+- 50% de nível: COGERH (Ceará).
+- 25% de nível: fica na faixa de restrição da ANA.
+- Os outros (25% de falhas, 3 e 1 mês): escolha de projeto, e a Tabela VI diz quais não têm fonte.
 
 **8. Você testou com usuários?**
-Não. A avaliação mostra que os alertas estão certos, não que as pessoas os entendem. O teste com pessoas é o trabalho futuro mais urgente, e o roteiro e o questionário já estão escritos.
+Não. A avaliação mostra que os alertas estão certos, não que as pessoas os entendem. É o trabalho futuro mais urgente, e o protocolo está escrito.
 
-**9. A imagem de satélite serve?**
-Para a demonstração. Ela não tem data, não é nítida o bastante para contar árvores e os termos da Esri pedem assinatura. Por isso a leitura mensal de verdade depende de a pessoa enviar a imagem com a data.
+**9. Por que não usar a imagem da Esri?**
+Os termos da Esri pedem conta até para exibir. A plataforma recebe a imagem que o usuário envia: drone (cerca de R$ 35 por hectare) ou satélite comercial de 0,5 m (US$ 12 a 40 por km² sob encomenda, pedido mínimo de 25 km²).
 
 **10. Onde está o código?**
-O artigo não traz o endereço do código. Se a banca quiser ver, mostre no seu computador: a plataforma rodando e os roteiros, em `docs/artigo/apoio`, que geram cada número.
+No GitHub (github.com/cjdsxx/TCC), na versão `artigo-2026-12`, com o pré-registro, os geradores e os dados brutos de cada tabela.
 
 ## Se perguntarem sobre inteligência artificial
 
-Diga o que aconteceu, sem enfeitar e sem esconder: você usou um assistente de IA para escrever o código e o texto, sob a sua direção. Você definiu o que o sistema faz, acompanhou cada etapa e conferiu os resultados, e todo número do artigo sai de um roteiro que você pode rodar. Negar o uso é o único jeito de transformar isso em problema.
+Diga o que aconteceu, sem enfeitar e sem esconder. Você usou um assistente de IA para escrever o código e o texto, sob a sua direção. Você definiu o que o sistema faz, acompanhou cada etapa e conferiu os resultados, e todo número do artigo sai de um comando que está no repositório. A declaração está numa seção própria, no fim do artigo. Negar o uso é o único jeito de transformar isso em problema.

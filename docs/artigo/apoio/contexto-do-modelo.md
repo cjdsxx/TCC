@@ -1,6 +1,49 @@
 # Contexto do artigo-modelo: Talhão Vista
 
-Este é o contexto do projeto que a skill `paper-writing` exige antes de qualquer seção. Ele fixa o que o artigo-modelo afirma, com que evidência e com que palavras. Vale para o `artigo.tex` de 4/12/2026: a primeira seção abaixo diz o que mudou nessa data, e as demais descrevem a versão de 25/11/2026.
+Este é o contexto do projeto que a skill `paper-writing` exige antes de qualquer seção. Ele fixa o que o artigo-modelo afirma, com que evidência e com que palavras. A primeira seção abaixo descreve o `artigo.tex` de 5/12/2026, do sétimo ciclo. As seguintes descrevem as versões de 4/12 e de 25/11/2026 e valem como histórico onde divergirem.
+
+## O que mudou em 5/12/2026 (sétimo ciclo) e por quê
+
+Um parecer de banca sobre a versão de 12 páginas deu 56 em 100. O texto está em `C:\Projetos Joabe\TCC2\parecer-banca.md`, fora do repositório. A versão de 5/12 responde a ele:
+
+- **Critérios.** Os da Tabela III de 4/12 tinham sido escritos depois dos experimentos: o registro da sessão mostra os experimentos das 22h22 às 22h37 e a tabela às 22h43. O artigo diz isso. Os experimentos do sétimo ciclo seguem `preregistro-setimo-ciclo.md`, gravado no commit `5597ef3` antes de rodar, com os desvios anotados no fim.
+- **Sistema.**
+  - queda de contagem acima de 5% fica "a confirmar";
+  - projeção e dias até esvaziar no ritmo dos três últimos meses, ou no consumo;
+  - recarga somando o consumo;
+  - data da imagem obrigatória;
+  - captura da Esri retirada e mapa no OpenStreetMap + CBERS-4A;
+  - moldura de 8 px no adaptador de volume;
+  - média ponderada das falhas;
+  - adiamento pela chuva em dias inteiros;
+  - ação do alerta de falhas segundo a Embrapa (replantio só até 30 dias do plantio).
+- **Experimentos E1 a E5.**
+  - E1: regras sobre a contagem verdadeira e com ruído;
+  - E2: dez talhões com o algoritmo real, perdas espalhadas e graduais;
+  - E3: doze reservatórios num mundo diário com consumo variável, evaporação e chuva;
+  - E4: projeção em 1, 2 e 3 meses;
+  - E5: erros injetados, comparando com a regra antiga (`insights-sexto-ciclo.ts`).
+- **Diagnóstico do volume.** O excesso vem do algoritmo de volume: o fundo do tronco é calculado sem o talude. Duas contribuições pequenas eram nossas e foram corrigidas: o gerador desenhava a lâmina com 0,3 m numa imagem lida com 0,3003 m, e o adaptador deixava a morfologia encher a faixa junto à borda.
+- **Fundamentação.** Entraram:
+  - controle de qualidade de dados: QARTOD e El Hachem et al.;
+  - os comparáveis IPM Decisions, OpenET e AgroDSS, na Tabela I nova;
+  - o erro dos algoritmos: Li et al., Fantinel et al., Zhang et al. e Teixeira et al.;
+  - as fontes dos limiares (Embrapa, COGERH, ANA/DAEE) e da madeira (Ibá 2026);
+  - a frase da OGC corrigida.
+- **Referências.** O estilo passou a ser `IEEEtran-pt.bst`, uma cópia do IEEEtran com "e", "em", "n." e "ed." em português.
+- **Saíram:**
+  - a latência como seção, que virou uma frase;
+  - a tabela de testes e a do geral contra específico, que viraram texto;
+  - a tabela da demonstração;
+  - a leitura sobre imagem real da Esri;
+  - a Equação do tamanho do pixel pelo nível de aproximação.
+
+Numeração de 5/12/2026:
+- **Tabelas:** I comparáveis; II ciclos; III objetivos e critérios; IV campos do contrato; V regras de plausibilidade; VI indicadores, ações e fontes dos limiares; VII integrações; VIII alertas com ruído (E1 e E2); IX reservatórios (E3); X erros injetados (E5); XI parâmetros (apêndice).
+- **Figuras:** 1 partes do sistema; 2 topo do painel; 3 gráfico de um reservatório; 4 detalhe de uma contagem.
+- **Equações:** 1 projeção; 2 dias até esvaziar; 3 razão entre recarga e chuva.
+
+Origem dos números novos: `setimo-resultado-2026-12-05.txt` e `setimo-numeros-2026-12-05.json` (saída de `setimo-analisar.ts`), com os brutos em `setimo-talhoes-2026-12-05.json` e `setimo-reservatorios-2026-12-05.json`. A conta do custo total das integrações (54 a 377 linhas) soma as 47 + 7 linhas da primeira passagem e as 323 do quinto ciclo (`git show --numstat edd9133`).
 
 No passo 4 do roteiro você escreve o seu, em `docs/artigo/project_context.md`, com as suas palavras. Leia este arquivo só depois, para comparar os fatos.
 

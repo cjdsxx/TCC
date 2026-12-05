@@ -323,9 +323,9 @@ XML_SPACE = "{http://www.w3.org/XML/1998/namespace}space"
 # Figura ou tabela que não cabe no resto da página: o Word leva junto o parágrafo em que ela está presa
 # e deixa a coluna em branco, onde o LaTeX seguiria com o texto. Aqui se diz quantos parágrafos de texto
 # cada uma desce, para ficar presa a um parágrafo que já começa na página seguinte.
-# ponytail: ajuste manual, válido para o texto de 04/12/2026. Se o texto mudar e aparecer um vão,
+# ponytail: ajuste manual, válido para o texto de 05/12/2026. Se o texto mudar e aparecer um vão,
 # rode com --conferir e reajuste; automatizar pede ler a paginação do Word a cada tentativa.
-ADIAR: dict[str, int] = {"Tabela VII": 1, "Figura 3": 2}
+ADIAR: dict[str, int] = {"Tabela V": 2, "Figura 4": 5, "Tabela X": 3}
 
 
 def formatar(bruto: Path, plano: Plano, destino: Path) -> None:

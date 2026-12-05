@@ -118,4 +118,14 @@ O tempo no servidor, do pedido à conclusão, de cada análise de E2 e E3, por t
 
 ## Desvios
 
-Registrados aqui depois de rodar, com o motivo.
+Registrados depois de rodar, em 5/dez, com o motivo. Nenhum muda parâmetro, critério ou dado; os três primeiros corrigem ou completam a contagem feita em `setimo-analisar.ts`.
+
+1. **Alarme falso (E1 e E2).** O alerta de queda confirmada sai, por desenho, no mês seguinte à perda, e esse mês não tem perda. A primeira versão da análise contou esse alerta como alarme falso: deu 7 de 20 com a contagem verdadeira, e os 7 eram confirmações de perdas verdadeiras. Na versão corrigida, conta como alarme falso o alerta de variação do próprio mês, a queda do próprio mês a confirmar, e a confirmação de uma queda num mês em que não houve perda.
+2. **Alerta crítico no mês da subcontagem (E5, C7).** A primeira versão contou também os alertas críticos que já existiam sem a injeção, isto é, perdas verdadeiras confirmadas naquele mês. A versão corrigida conta só os alertas que a injeção criou.
+3. **Números descritivos acrescentados**, que o pré-registro não previa:
+   - o ruído do algoritmo entre meses em E2, para situá-lo na curva de E1;
+   - as leituras retidas no E5, separadas pelo mês em que o erro foi injetado.
+4. **Resultado contra os critérios.**
+   - **Atendidos:** C1, C2, C4, C5, C7 e C8.
+   - **C3 não atendido:** com o consumo certo, a mediana do erro da data foi de 84 dias com o volume lido, e de 48 dias com o volume verdadeiro.
+   - **C6 não atendido em 10 de 80 casos:** em todos eles o erro foi injetado na primeira leitura, que não tem leitura anterior com que comparar. Com a regra do sexto ciclo foram 37 casos.

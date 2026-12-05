@@ -1,0 +1,117 @@
+EXPERIMENTOS DO SÉTIMO CICLO (registros de 2026-12-05; commit dos envios 5597ef3 e 5597ef3)
+
+E1. REGRAS DA PLATAFORMA SOBRE A CONTAGEM VERDADEIRA E COM RUÍDO CONHECIDO (10 talhões; 2.000 réplicas por talhão e σ)
+σ = 0,0%: alarme falso 0/20 (0%; IC95% 0–16%); alerta no mês da perda de 2% 0/5 (0%; IC95% 0–43%), de 5% 5/5 (100%; IC95% 57–100%), de 10% 5/5 (100%; IC95% 57–100%) (crítico confirmado no mês seguinte à de 10% em 5/5 (100%; IC95% 57–100%)); perda gradual com algum alerta de queda: 0/5 (0%; IC95% 0–43%)
+σ = 0,5%: alarme falso 52/40000 (0%; IC95% 0–0%); alerta no mês da perda de 2% 4778/10000 (48%; IC95% 47–49%), de 5% 10000/10000 (100%; IC95% 100–100%), de 10% 10000/10000 (100%; IC95% 100–100%) (crítico confirmado no mês seguinte à de 10% em 10000/10000 (100%; IC95% 100–100%)); perda gradual com algum alerta de queda: 8814/10000 (88%; IC95% 87–89%)
+σ = 1,0%: alarme falso 2981/40000 (7%; IC95% 7–8%); alerta no mês da perda de 2% 4901/10000 (49%; IC95% 48–50%), de 5% 9838/10000 (98%; IC95% 98–99%), de 10% 10000/10000 (100%; IC95% 100–100%) (crítico confirmado no mês seguinte à de 10% em 9998/10000 (100%; IC95% 100–100%)); perda gradual com algum alerta de queda: 9909/10000 (99%; IC95% 99–99%)
+σ = 2,0%: alarme falso 9953/40000 (25%; IC95% 24–25%); alerta no mês da perda de 2% 4672/10000 (47%; IC95% 46–48%), de 5% 8492/10000 (85%; IC95% 84–86%), de 10% 9986/10000 (100%; IC95% 100–100%) (crítico confirmado no mês seguinte à de 10% em 9523/10000 (95%; IC95% 95–96%)); perda gradual com algum alerta de queda: 9993/10000 (100%; IC95% 100–100%)
+σ = 3,0%: alarme falso 13777/40000 (34%; IC95% 34–35%); alerta no mês da perda de 2% 4271/10000 (43%; IC95% 42–44%), de 5% 7395/10000 (74%; IC95% 73–75%), de 10% 9732/10000 (97%; IC95% 97–98%) (crítico confirmado no mês seguinte à de 10% em 8221/10000 (82%; IC95% 81–83%)); perda gradual com algum alerta de queda: 9997/10000 (100%; IC95% 100–100%)
+σ = 5,0%: alarme falso 16617/40000 (42%; IC95% 41–42%); alerta no mês da perda de 2% 4017/10000 (40%; IC95% 39–41%), de 5% 6261/10000 (63%; IC95% 62–64%), de 10% 8719/10000 (87%; IC95% 87–88%) (crítico confirmado no mês seguinte à de 10% em 5955/10000 (60%; IC95% 59–61%)); perda gradual com algum alerta de queda: 9973/10000 (100%; IC95% 100–100%)
+perda gradual, contagem verdadeira: indicador de falhas passa de 10% em 2026-08, 2026-08, 2026-08, 2026-08, 2026-08
+
+E2. TALHÕES COM O ALGORITMO REAL (perdas espalhadas e graduais)
+espalhada e gradual, algoritmo real: alarme falso 0/20 (0%; IC95% 0–16%); alerta no mês da perda de 2% 3/5 (60%; IC95% 23–88%), de 5% 5/5 (100%; IC95% 57–100%), de 10% 5/5 (100%; IC95% 57–100%) (crítico confirmado no mês seguinte à de 10% em 5/5 (100%; IC95% 57–100%)); perda gradual com algum alerta de queda: 0/5 (0%; IC95% 0–43%)
+gradual: mês em que o alerta de falhas aparece: 2026-07, 2026-08, 2026-07, 2026-07, 2026-08
+erro da contagem do algoritmo nas 80 leituras: mediana -1,9%, absoluto mediano 1,9%, máximo absoluto 2,9%
+leituras barradas ao fim das séries: 0
+ruído do algoritmo entre meses (variação lida − verdadeira) em 70 comparações: desvio-padrão 0,30 p.p., de -0,55 a 0,88 p.p.; equivale a σ ≈ 0,21% por leitura
+
+E3. RESERVATÓRIOS: DATA DE ESVAZIAMENTO E SITUAÇÃO NUM MUNDO QUE O MÉTODO NÃO CONHECE
+
+[volume lido pelo algoritmo] 79 previsões, de maio a novembro; meses sem leitura (lâmina não identificada ou reservatório vazio): 5
+  consumo configurado -25%: erro da data em 51 previsões: mediana 121 dias (IC95% 85–157), máximo 278; esvazia sem previsão: 0; previu esvaziamento que não houve até 2027-12-31: 28; situação certa 57/79 (72%; IC95% 61–81%)
+    matriz (verdade → mostrado): em dia 48/11/2; atenção 6/4/0; crítico 0/3/5 (colunas: em dia/atenção/crítico); crítico mostrado em dia: 0
+  consumo configurado -10%: erro da data em 51 previsões: mediana 108 dias (IC95% 59–192), máximo 290; esvazia sem previsão: 0; previu esvaziamento que não houve até 2027-12-31: 28; situação certa 55/79 (70%; IC95% 59–79%)
+    matriz (verdade → mostrado): em dia 45/12/4; atenção 5/4/1; crítico 0/2/6 (colunas: em dia/atenção/crítico); crítico mostrado em dia: 0
+  consumo configurado certo: erro da data em 51 previsões: mediana 84 dias (IC95% 42–207), máximo 296; esvazia sem previsão: 0; previu esvaziamento que não houve até 2027-12-31: 28; situação certa 54/79 (68%; IC95% 57–78%)
+    matriz (verdade → mostrado): em dia 44/13/4; atenção 5/4/1; crítico 0/2/6 (colunas: em dia/atenção/crítico); crítico mostrado em dia: 0
+  consumo configurado +10%: erro da data em 51 previsões: mediana 64 dias (IC95% 28–211), máximo 301; esvazia sem previsão: 0; previu esvaziamento que não houve até 2027-12-31: 28; situação certa 54/79 (68%; IC95% 57–78%)
+    matriz (verdade → mostrado): em dia 42/14/5; atenção 4/5/1; crítico 0/1/7 (colunas: em dia/atenção/crítico); crítico mostrado em dia: 0
+  consumo configurado +25%: erro da data em 51 previsões: mediana 40 dias (IC95% 16–221), máximo 306; esvazia sem previsão: 0; previu esvaziamento que não houve até 2027-12-31: 28; situação certa 53/79 (67%; IC95% 56–76%)
+    matriz (verdade → mostrado): em dia 39/14/8; atenção 2/7/1; crítico 0/1/7 (colunas: em dia/atenção/crítico); crítico mostrado em dia: 0
+  três últimos meses (sétimo ciclo): erro da data em 49 previsões: mediana 33 dias (IC95% 14–218), máximo 434; esvazia sem previsão: 2; previu esvaziamento que não houve até 2027-12-31: 24; situação certa 56/79 (71%; IC95% 60–80%)
+    matriz (verdade → mostrado): em dia 40/18/3; atenção 1/8/1; crítico 0/0/8 (colunas: em dia/atenção/crítico); crítico mostrado em dia: 0
+  reta de todas as análises (sexto ciclo): erro da data em 51 previsões: mediana 31 dias (IC95% 19–231), máximo 320; esvazia sem previsão: 0; previu esvaziamento que não houve até 2027-12-31: 28; situação certa 48/79 (61%; IC95% 50–71%)
+    matriz (verdade → mostrado): em dia 32/21/8; atenção 1/8/1; crítico 0/0/8 (colunas: em dia/atenção/crítico); crítico mostrado em dia: 0
+
+[volume verdadeiro (algoritmo perfeito)] 81 previsões, de maio a novembro; meses sem leitura (lâmina não identificada ou reservatório vazio): 3
+  consumo configurado -25%: erro da data em 53 previsões: mediana 109 dias (IC95% 71–165), máximo 278; esvazia sem previsão: 0; previu esvaziamento que não houve até 2027-12-31: 28; situação certa 59/81 (73%; IC95% 62–81%)
+    matriz (verdade → mostrado): em dia 48/11/2; atenção 6/4/0; crítico 0/3/7 (colunas: em dia/atenção/crítico); crítico mostrado em dia: 0
+  consumo configurado -10%: erro da data em 53 previsões: mediana 66 dias (IC95% 42–192), máximo 290; esvazia sem previsão: 0; previu esvaziamento que não houve até 2027-12-31: 28; situação certa 57/81 (70%; IC95% 60–79%)
+    matriz (verdade → mostrado): em dia 45/12/4; atenção 5/4/1; crítico 0/2/8 (colunas: em dia/atenção/crítico); crítico mostrado em dia: 0
+  consumo configurado certo: erro da data em 53 previsões: mediana 48 dias (IC95% 28–210), máximo 296; esvazia sem previsão: 0; previu esvaziamento que não houve até 2027-12-31: 28; situação certa 55/81 (68%; IC95% 57–77%)
+    matriz (verdade → mostrado): em dia 42/15/4; atenção 4/5/1; crítico 0/2/8 (colunas: em dia/atenção/crítico); crítico mostrado em dia: 0
+  consumo configurado +10%: erro da data em 53 previsões: mediana 32 dias (IC95% 21–216), máximo 301; esvazia sem previsão: 0; previu esvaziamento que não houve até 2027-12-31: 28; situação certa 56/81 (69%; IC95% 58–78%)
+    matriz (verdade → mostrado): em dia 41/15/5; atenção 3/6/1; crítico 0/1/9 (colunas: em dia/atenção/crítico); crítico mostrado em dia: 0
+  consumo configurado +25%: erro da data em 53 previsões: mediana 20 dias (IC95% 13–225), máximo 306; esvazia sem previsão: 0; previu esvaziamento que não houve até 2027-12-31: 28; situação certa 53/81 (65%; IC95% 55–75%)
+    matriz (verdade → mostrado): em dia 37/16/8; atenção 2/7/1; crítico 0/1/9 (colunas: em dia/atenção/crítico); crítico mostrado em dia: 0
+  três últimos meses (sétimo ciclo): erro da data em 51 previsões: mediana 25 dias (IC95% 8–211), máximo 1.292; esvazia sem previsão: 2; previu esvaziamento que não houve até 2027-12-31: 24; situação certa 59/81 (73%; IC95% 62–81%)
+    matriz (verdade → mostrado): em dia 41/18/2; atenção 1/8/1; crítico 0/0/10 (colunas: em dia/atenção/crítico); crítico mostrado em dia: 0
+  reta de todas as análises (sexto ciclo): erro da data em 53 previsões: mediana 27 dias (IC95% 16–224), máximo 314; esvazia sem previsão: 0; previu esvaziamento que não houve até 2027-12-31: 28; situação certa 55/81 (68%; IC95% 57–77%)
+    matriz (verdade → mostrado): em dia 37/17/7; atenção 1/8/1; crítico 0/0/10 (colunas: em dia/atenção/crítico); crítico mostrado em dia: 0
+conferência pela API (consumo certo, todas as leituras): 12 de 12 reservatórios com a mesma data da conta local
+
+E4. PROJEÇÃO DOS TRÊS MESES: ERRO ABSOLUTO MEDIANO
+  reservatórios, três últimos meses: k = 1, 2, 3 meses: 4,8% da capacidade (n = 79); 8,1% da capacidade (n = 79); 14,1% da capacidade (n = 79)
+  reservatórios, consumo certo: k = 1, 2, 3 meses: 8,7% da capacidade (n = 79); 14,5% da capacidade (n = 79); 19,7% da capacidade (n = 79)
+  reservatórios, reta de todas (sexto ciclo): k = 1, 2, 3 meses: 5,9% da capacidade (n = 79); 10,1% da capacidade (n = 79); 14,8% da capacidade (n = 79)
+  talhões, três últimos meses: k = 1, 2, 3 meses: 2,1% (n = 60); 1,7% (n = 50); 2,1% (n = 40)
+  talhões, reta de todas (sexto ciclo): k = 1, 2, 3 meses: 1,8% (n = 60); 1,7% (n = 50); 2,9% (n = 40)
+
+E5. VERIFICAÇÃO DE PLAUSIBILIDADE COM ERROS INJETADOS NAS LEITURAS DO ALGORITMO
+[talhão] 10 séries, 80 leituras
+  contagem dobrada [regra do sétimo ciclo]: barrada 80, a confirmar 0, aceita 0 de 80; erro barrado 80/80 (100%; IC95% 95–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês); alerta crítico de queda no mês: 0
+  contagem dobrada [regra do sexto ciclo]: barrada 80, a confirmar 0, aceita 0 de 80; erro barrado 80/80 (100%; IC95% 95–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês); alerta crítico de queda no mês: 6
+  contagem 20% maior [regra do sétimo ciclo]: barrada 70, a confirmar 0, aceita 10 de 80; erro barrado 70/80 (88%; IC95% 78–93%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês); alerta crítico de queda no mês: 0
+  contagem 20% maior [regra do sexto ciclo]: barrada 70, a confirmar 0, aceita 10 de 80; erro barrado 70/80 (88%; IC95% 78–93%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês); alerta crítico de queda no mês: 6
+  contagem 10% maior [regra do sétimo ciclo]: barrada 55, a confirmar 0, aceita 25 de 80; erro barrado 55/80 (69%; IC95% 58–78%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês); alerta crítico de queda no mês: 0
+  contagem 10% maior [regra do sexto ciclo]: barrada 61, a confirmar 0, aceita 19 de 80; erro barrado 61/80 (76%; IC95% 66–84%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês); alerta crítico de queda no mês: 6
+  contagem 4% maior [regra do sétimo ciclo]: barrada 0, a confirmar 0, aceita 80 de 80; erro barrado 0/80 (0%; IC95% 0–5%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês); alerta crítico de queda no mês: 0
+  contagem 4% maior [regra do sexto ciclo]: barrada 0, a confirmar 0, aceita 80 de 80; erro barrado 0/80 (0%; IC95% 0–5%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês); alerta crítico de queda no mês: 0
+  subcontagem de 30% num mês [regra do sétimo ciclo]: barrada 60, a confirmar 10, aceita 10 de 80; erro barrado 60/80 (75%; IC95% 65–83%); leituras corretas seguintes retidas: 10 (10 com a injeção no primeiro mês); alerta crítico de queda no mês: 0
+  subcontagem de 30% num mês [regra do sexto ciclo]: barrada 33, a confirmar 0, aceita 47 de 80; erro barrado 33/80 (41%; IC95% 31–52%); leituras corretas seguintes retidas: 37 (10 com a injeção no primeiro mês); alerta crítico de queda no mês: 64
+  valor negativo [regra do sétimo ciclo]: barrada 80, a confirmar 0, aceita 0 de 80; erro barrado 80/80 (100%; IC95% 95–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês); alerta crítico de queda no mês: 0
+  valor negativo [regra do sexto ciclo]: barrada 80, a confirmar 0, aceita 0 de 80; erro barrado 80/80 (100%; IC95% 95–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês); alerta crítico de queda no mês: 6
+  controle: perda verdadeira de 5% [regra do sétimo ciclo]: barrada 0, a confirmar 7, aceita 73 de 80; verdadeira não barrada 80/80 (100%; IC95% 95–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês); alerta crítico de queda no mês: 0
+  controle: perda verdadeira de 5% [regra do sexto ciclo]: barrada 0, a confirmar 0, aceita 80 de 80; verdadeira não barrada 80/80 (100%; IC95% 95–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês); alerta crítico de queda no mês: 51
+  controle: perda verdadeira de 10% [regra do sétimo ciclo]: barrada 0, a confirmar 10, aceita 70 de 80; verdadeira não barrada 80/80 (100%; IC95% 95–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês); alerta crítico de queda no mês: 0
+  controle: perda verdadeira de 10% [regra do sexto ciclo]: barrada 0, a confirmar 0, aceita 80 de 80; verdadeira não barrada 80/80 (100%; IC95% 95–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês); alerta crítico de queda no mês: 64
+  controle: perda verdadeira de 30% [regra do sétimo ciclo]: barrada 0, a confirmar 10, aceita 70 de 80; verdadeira não barrada 80/80 (100%; IC95% 95–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês); alerta crítico de queda no mês: 0
+  controle: perda verdadeira de 30% [regra do sexto ciclo]: barrada 0, a confirmar 0, aceita 80 de 80; verdadeira não barrada 80/80 (100%; IC95% 95–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês); alerta crítico de queda no mês: 64
+[reservatório com capacidade] 12 séries, 91 leituras
+  unidade trocada (×1.000, litros) [regra do sétimo ciclo]: barrada 91, a confirmar 0, aceita 0 de 91; erro barrado 91/91 (100%; IC95% 96–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  unidade trocada (×1.000, litros) [regra do sexto ciclo]: barrada 91, a confirmar 0, aceita 0 de 91; erro barrado 91/91 (100%; IC95% 96–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  volume 50% maior [regra do sétimo ciclo]: barrada 19, a confirmar 0, aceita 72 de 91; erro barrado 19/91 (21%; IC95% 14–30%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  volume 50% maior [regra do sexto ciclo]: barrada 19, a confirmar 0, aceita 72 de 91; erro barrado 19/91 (21%; IC95% 14–30%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  valor negativo [regra do sétimo ciclo]: barrada 91, a confirmar 0, aceita 0 de 91; erro barrado 91/91 (100%; IC95% 96–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  valor negativo [regra do sexto ciclo]: barrada 91, a confirmar 0, aceita 0 de 91; erro barrado 91/91 (100%; IC95% 96–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  controle: queda verdadeira de 50% [regra do sétimo ciclo]: barrada 0, a confirmar 0, aceita 91 de 91; verdadeira não barrada 91/91 (100%; IC95% 96–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  controle: queda verdadeira de 50% [regra do sexto ciclo]: barrada 0, a confirmar 0, aceita 91 de 91; verdadeira não barrada 91/91 (100%; IC95% 96–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  controle: reservatório vazio [regra do sétimo ciclo]: barrada 0, a confirmar 0, aceita 91 de 91; verdadeira não barrada 91/91 (100%; IC95% 96–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  controle: reservatório vazio [regra do sexto ciclo]: barrada 0, a confirmar 0, aceita 91 de 91; verdadeira não barrada 91/91 (100%; IC95% 96–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+[reservatório sem capacidade] 12 séries, 91 leituras
+  unidade trocada (×1.000, litros) [regra do sétimo ciclo]: barrada 0, a confirmar 0, aceita 91 de 91; erro barrado 0/91 (0%; IC95% 0–4%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  unidade trocada (×1.000, litros) [regra do sexto ciclo]: barrada 0, a confirmar 0, aceita 91 de 91; erro barrado 0/91 (0%; IC95% 0–4%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  volume 50% maior [regra do sétimo ciclo]: barrada 0, a confirmar 0, aceita 91 de 91; erro barrado 0/91 (0%; IC95% 0–4%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  volume 50% maior [regra do sexto ciclo]: barrada 0, a confirmar 0, aceita 91 de 91; erro barrado 0/91 (0%; IC95% 0–4%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  valor negativo [regra do sétimo ciclo]: barrada 91, a confirmar 0, aceita 0 de 91; erro barrado 91/91 (100%; IC95% 96–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  valor negativo [regra do sexto ciclo]: barrada 91, a confirmar 0, aceita 0 de 91; erro barrado 91/91 (100%; IC95% 96–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  controle: queda verdadeira de 50% [regra do sétimo ciclo]: barrada 0, a confirmar 0, aceita 91 de 91; verdadeira não barrada 91/91 (100%; IC95% 96–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  controle: queda verdadeira de 50% [regra do sexto ciclo]: barrada 0, a confirmar 0, aceita 91 de 91; verdadeira não barrada 91/91 (100%; IC95% 96–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  controle: reservatório vazio [regra do sétimo ciclo]: barrada 0, a confirmar 0, aceita 91 de 91; verdadeira não barrada 91/91 (100%; IC95% 96–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+  controle: reservatório vazio [regra do sexto ciclo]: barrada 0, a confirmar 0, aceita 91 de 91; verdadeira não barrada 91/91 (100%; IC95% 96–100%); leituras corretas seguintes retidas: 0 (0 com a injeção no primeiro mês)
+
+RAZÃO ENTRE RECARGA E CHUVA (m³ por mm), com as leituras do algoritmo e a chuva simulada
+reservatórios com recarga e chuva entre leituras: 7 de 12
+  R101: verdadeira 35,8; sem o consumo 3,3; com o consumo 40,1
+  R102: verdadeira 36,9; sem o consumo 19,7; com o consumo 37,2
+  R103: verdadeira 36,5; sem o consumo 19,2; com o consumo 34,9
+  R109: verdadeira 37,1; sem o consumo 15,0; com o consumo 35,3
+  R110: verdadeira 36,2; sem o consumo 6,2; com o consumo 37,1
+  R111: verdadeira 36,7; sem o consumo 19,7; com o consumo 33,9
+  R112: verdadeira 37,5; sem o consumo 5,3; com o consumo 33,1
+erro relativo mediano: sem o consumo 59,6%, com o consumo 4,9%
+
+LATÊNCIA NO SERVIDOR (pedido -> conclusão)
+  contagem (talhão, 0,3 m): n = 80; mediana 1,61 s; máximo 1,87 s
+  volume (reservatório, 0,3 m): n = 96; mediana 0,89 s; máximo 1,04 s

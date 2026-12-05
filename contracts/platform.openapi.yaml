@@ -19,8 +19,9 @@ paths:
       summary: Envia uma imagem para análise. Retorna imediatamente com o id do job.
       description: |
         Com `plotId`, a análise fica vinculada à área e entra no histórico mensal dela (a leitura do mês é a
-        última análise concluída no mês). Nesse caso `type` tem que ser o tipo aceito pelo kind da área
-        (eucalyptus → eucalyptus_count; reservoir → pool_capacity).
+        última análise concluída no mês da imagem). Nesse caso `type` tem que ser o tipo aceito pelo kind da
+        área (eucalyptus → eucalyptus_count; reservoir → pool_capacity), `takenAt` é obrigatório, e a imagem
+        tem que cobrir o retângulo envolvente da área: o servidor deduz dela o tamanho do pixel.
       requestBody:
         content:
           multipart/form-data:
@@ -31,7 +32,8 @@ paths:
                 type: { type: string }
                 image: { type: string, format: binary }
                 plotId: { type: string, format: uuid, description: Área à qual a leitura pertence (opcional) }
-                params: { type: string }
+                takenAt: { type: string, format: date, description: "Data da imagem (YYYY-MM-DD), obrigatória com plotId; decide o mês da leitura e não pode ser depois de hoje" }
+                params: { type: string, description: Só na análise avulsa; com plotId o servidor monta os parâmetros da área }
       responses:
         "202":
           content:
@@ -39,7 +41,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Analysis"
         "400":
-          description: Campos inválidos, imagem ausente, tipo desconhecido ou incompatível com o kind da área
+          description: Campos inválidos, imagem ausente, tipo desconhecido ou incompatível com o kind da área, data ausente ou futura com plotId, ou imagem fora da proporção da área
         "404":
           description: plotId informado mas a área não existe
     get:
@@ -168,33 +170,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PlotInsights"
-        "404":
-          description: Área não encontrada
-  /plots/{id}/analyses:
-    post:
-      summary: Captura a imagem de satélite da área e enfileira a análise
-      description: "Tipo aceito por kind: eucalyptus → eucalyptus_count; reservoir → pool_capacity."
-      parameters:
-        - in: path
-          name: id
-          required: true
-          schema: { type: string, format: uuid }
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [type]
-              properties:
-                type: { type: string }
-      responses:
-        "202":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Analysis"
-        "400":
-          description: Tipo desconhecido, incompatível com o kind da área, ou área grande demais para captura
         "404":
           description: Área não encontrada
   /plots/{id}/weather:
@@ -453,14 +428,13 @@ components:
     AnalysisParams:
       type: object
       nullable: true
-      description: Gravado pela captura por tiles. Upload manual pode trazer chaves livres; params inválido vira null.
+      description: Gravado no envio para uma área. A análise avulsa pode trazer chaves livres; params inválido vira null.
       additionalProperties: true
       properties:
         metersPerPixel: { type: number }
         width: { type: integer }
         height: { type: integer }
         areaHa: { type: number }
-        captureMs: { type: number, description: Tempo de download e montagem dos tiles, em ms }
         bbox:
           type: object
           required: [west, south, east, north]

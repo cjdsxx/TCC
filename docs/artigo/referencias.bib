@@ -1,107 +1,18 @@
 % =========================================================================
-%  Referências do artigo (modelo IEEEtran, estilo IEEEtran.bst)
+%  Referências do artigo (modelo IEEEtran, estilo IEEEtran-pt.bst: o
+%  IEEEtran.bst com os termos em português)
 %
-%  REGRA: nada entra aqui sem ter sido conferido na fonte. O que foi
-%  conferido, onde e quando está em apoio/referencias-verificadas.md.
-%  Antes de citar na versão final, LEIA cada uma (roteiro, passo 7).
+%  REGRA: nada entra aqui sem ter sido conferido na fonte. As anteriores a
+%  5/12/2026 estão registradas em apoio/referencias-verificadas.md; as de
+%  5/12/2026 tiveram o DOI conferido no Crossref (ou no DataCite) e o trecho
+%  citado lido na página da fonte.
 %
 %  Acentos estão em escapes LaTeX ({\'e}, {\~a}...) de propósito: o BibTeX
 %  de 8 bits quebra UTF-8 ao abreviar nomes. Chaves em volta de uma palavra
-%  do título ({SUS}, {Brasil}) impedem o estilo de passá-la para minúscula.
-%  Páginas web sem data de publicação ficam sem o campo year.
+%  do título impedem o estilo de passá-la para minúscula. Página web sem data
+%  de publicação fica sem o campo year. Mais de seis autores: o primeiro e
+%  "and others", que o estilo escreve "et al.".
 % =========================================================================
-
-% --------------------------------------------------------------- Usabilidade
-
-@article{bangor2008,
-  author  = {Bangor, A. and Kortum, P. T. and Miller, J. T.},
-  title   = {An empirical evaluation of the {System Usability Scale}},
-  journal = {International Journal of Human-Computer Interaction},
-  volume  = {24},
-  number  = {6},
-  pages   = {574--594},
-  year    = {2008},
-  doi     = {10.1080/10447310802205776}
-}
-
-@article{bangor2009,
-  author  = {Bangor, A. and Kortum, P. T. and Miller, J. T.},
-  title   = {Determining what individual {SUS} scores mean: adding an
-             adjective rating scale},
-  journal = {Journal of Usability Studies},
-  volume  = {4},
-  number  = {3},
-  pages   = {114--123},
-  year    = {2009}
-}
-
-@incollection{brooke1996,
-  author    = {Brooke, J.},
-  title     = {{SUS}: a ``quick and dirty'' usability scale},
-  booktitle = {Usability Evaluation in Industry},
-  editor    = {Jordan, P. W. and others},
-  publisher = {Taylor \& Francis},
-  address   = {London},
-  year      = {1996},
-  pages     = {189--194}
-}
-
-@article{card1980,
-  author  = {Card, S. K. and Moran, T. P. and Newell, A.},
-  title   = {The keystroke-level model for user performance time with
-             interactive systems},
-  journal = {Communications of the ACM},
-  volume  = {23},
-  number  = {7},
-  pages   = {396--410},
-  year    = {1980},
-  doi     = {10.1145/358886.358895}
-}
-
-@manual{iso9241,
-  organization = {{International Organization for Standardization}},
-  title        = {{ISO} 9241-11:2018: Ergonomics of human-system
-                  interaction: Part 11: Usability: Definitions and concepts},
-  address      = {Geneva},
-  year         = {2018}
-}
-
-@article{lourenco2022,
-  author  = {Louren{\c{c}}o, D. F. and Carmona, E. V. and Lopes, M. H. B. M.},
-  title   = {Tradu{\c{c}}{\~a}o e adapta{\c{c}}{\~a}o transcultural da
-             {System Usability Scale} para o portugu{\^e}s do {Brasil}},
-  journal = {Aquichan},
-  volume  = {22},
-  number  = {2},
-  pages   = {e2228},
-  year    = {2022},
-  doi     = {10.5294/aqui.2022.22.2.8}
-}
-
-@book{nielsen1993,
-  author    = {Nielsen, J.},
-  title     = {Usability Engineering},
-  publisher = {Academic Press},
-  address   = {Boston},
-  year      = {1993}
-}
-
-@misc{nielsen2000,
-  author       = {Nielsen, J.},
-  title        = {Why you only need to test with 5 users},
-  howpublished = {\url{https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/}},
-  year         = {2000},
-  note         = {{Nielsen Norman Group}, 18 mar. 2000. Acesso em: 20 out. 2026}
-}
-
-@book{sauro2011,
-  author    = {Sauro, J.},
-  title     = {A Practical Guide to the System Usability Scale: Background,
-               Benchmarks \& Best Practices},
-  publisher = {Measuring Usability LLC},
-  address   = {Denver},
-  year      = {2011}
-}
 
 % -------------------------------------------- Método e projeto de software
 
@@ -158,29 +69,39 @@
 }
 
 @article{paleyes2023,
-  author    = {Paleyes, Andrei and Urma, Raoul-Gabriel and Lawrence, Neil D.},
-  title     = {Challenges in deploying machine learning: a survey of case studies},
-  journal   = {ACM Computing Surveys},
-  volume    = {55},
-  number    = {6},
-  pages     = {1--29},
-  year      = {2023},
-  doi       = {10.1145/3533378}
+  author  = {Paleyes, A. and Urma, R.-G. and Lawrence, N. D.},
+  title   = {Challenges in deploying machine learning: a survey of case studies},
+  journal = {ACM Computing Surveys},
+  volume  = {55},
+  number  = {6},
+  note    = {Art. 114},
+  year    = {2023},
+  doi     = {10.1145/3533378}
 }
 
 @inproceedings{polyzotis2019,
-  author    = {Polyzotis, Neoklis and Zinkevich, Martin and Roy, Sudip and
-               Breck, Eric and Whang, Steven},
+  author    = {Polyzotis, N. and Zinkevich, M. and Roy, S. and Breck, E. and
+               Whang, S.},
   title     = {Data validation for machine learning},
   booktitle = {Proceedings of Machine Learning and Systems 1 ({MLSys} 2019)},
   year      = {2019}
+}
+
+@inproceedings{shankar2023,
+  author    = {Shankar, S. and Fawaz, L. and Gyllstrom, K. and Parameswaran, A.},
+  title     = {Automatic and precise data validation for machine learning},
+  booktitle = {Proceedings of the 32nd {ACM} International Conference on
+               Information and Knowledge Management ({CIKM} '23)},
+  pages     = {2198--2207},
+  year      = {2023},
+  doi       = {10.1145/3583780.3614786}
 }
 
 @misc{kserve_oip,
   author       = {{KServe}},
   title        = {{Open Inference Protocol}},
   howpublished = {\url{https://github.com/kserve/open-inference-protocol}},
-  note         = {Especifica{\c{c}}{\~a}o. Acesso em: 25 nov. 2026}
+  note         = {Especifica{\c{c}}{\~a}o. Acessado em 25 nov. 2026}
 }
 
 @misc{openapi2021,
@@ -188,7 +109,7 @@
   title        = {{OpenAPI Specification} v3.1.0},
   howpublished = {\url{https://spec.openapis.org/oas/v3.1.0.html}},
   year         = {2021},
-  note         = {15 fev. 2021. Acesso em: 16 out. 2026}
+  note         = {Acessado em 16 out. 2026}
 }
 
 @misc{ogc_processes,
@@ -196,20 +117,20 @@
   title        = {{OGC API - Processes - Part 1: Core}},
   howpublished = {\url{https://docs.ogc.org/is/18-062r2/18-062r2.html}},
   year         = {2021},
-  note         = {{Padr{\~a}o} {OGC} 18-062r2, vers{\~a}o 1.0.0, editado por B. Pross e P. A. Vretanos. Acesso em: 24 nov. 2026}
+  note         = {Padr{\~a}o {OGC} 18-062r2, vers{\~a}o 1.0.0. Acessado em 5 dez. 2026}
 }
 
 @misc{postgres_select,
   author       = {{PostgreSQL Global Development Group}},
   title        = {{SELECT}: the locking clause},
   howpublished = {\url{https://www.postgresql.org/docs/current/sql-select.html}},
-  note         = {{PostgreSQL} documentation. Acesso em: 16 out. 2026}
+  note         = {Acessado em 16 out. 2026}
 }
 
 @book{montgomery2021,
   author    = {Montgomery, D. C. and Runger, G. C.},
-  title     = {Estat{\'i}stica aplicada e probabilidade para engenheiros},
-  edition   = {7.},
+  title     = {Estat{\'i}stica Aplicada e Probabilidade para Engenheiros},
+  edition   = {7},
   publisher = {LTC},
   address   = {Rio de Janeiro},
   year      = {2021}
@@ -222,7 +143,7 @@
   title        = {Dashboard confusion},
   howpublished = {\url{https://www.perceptualedge.com/articles/ie/dashboard_confusion.pdf}},
   year         = {2004},
-  note         = {{Intelligent Enterprise}, 20 mar. 2004. Acesso em: 25 nov. 2026}
+  note         = {{Intelligent Enterprise}. Acessado em 25 nov. 2026}
 }
 
 @inproceedings{shneiderman1996,
@@ -270,6 +191,78 @@
   doi     = {10.1016/j.agsy.2016.09.009}
 }
 
+@article{gutierrez2019,
+  author  = {Guti{\'e}rrez, F. and Htun, N. N. and Schlenz, F. and
+             Kasimati, A. and Verbert, K.},
+  title   = {A review of visualisations in agricultural decision support
+             systems: an {HCI} perspective},
+  journal = {Computers and Electronics in Agriculture},
+  volume  = {163},
+  pages   = {104844},
+  year    = {2019},
+  doi     = {10.1016/j.compag.2019.05.053}
+}
+
+@article{tummers2019,
+  author  = {Tummers, J. and Kassahun, A. and Tekinerdogan, B.},
+  title   = {Obstacles and features of farm management information systems:
+             a systematic literature review},
+  journal = {Computers and Electronics in Agriculture},
+  volume  = {157},
+  pages   = {189--204},
+  year    = {2019},
+  doi     = {10.1016/j.compag.2018.12.044}
+}
+
+@article{htun2022,
+  author  = {Htun, N.-N. and Rojo, D. and Ooge, J. and {De Croon}, R. and
+             Kasimati, A. and Verbert, K.},
+  title   = {Developing visual-assisted decision support systems across
+             diverse agricultural use cases},
+  journal = {Agriculture},
+  volume  = {12},
+  number  = {7},
+  pages   = {1027},
+  year    = {2022},
+  doi     = {10.3390/agriculture12071027}
+}
+
+@article{ramsden2025,
+  author  = {Ramsden, M. W. and others},
+  title   = {{IPM Decisions Platform} -- a {Pan-European} online platform
+             hosting decision support systems and associated resources for
+             integrated pest management},
+  journal = {Open Research Europe},
+  volume  = {5},
+  pages   = {320},
+  year    = {2025},
+  doi     = {10.12688/openreseurope.21411.1}
+}
+
+@article{melton2022,
+  author  = {Melton, F. S. and others},
+  title   = {{OpenET}: filling a critical data gap in water management for
+             the western {United States}},
+  journal = {Journal of the American Water Resources Association},
+  volume  = {58},
+  number  = {6},
+  pages   = {971--994},
+  year    = {2022},
+  doi     = {10.1111/1752-1688.12956}
+}
+
+@article{rupnik2019,
+  author  = {Rupnik, R. and Kukar, M. and Vra{\v{c}}ar, P. and
+             Ko{\v{s}}ir, D. and Pevec, D. and Bosni{\'c}, Z.},
+  title   = {{AgroDSS}: a decision support system for agriculture and
+             farming},
+  journal = {Computers and Electronics in Agriculture},
+  volume  = {161},
+  pages   = {260--271},
+  year    = {2019},
+  doi     = {10.1016/j.compag.2018.04.001}
+}
+
 @article{pekel2016,
   author  = {Pekel, J.-F. and Cottam, A. and Gorelick, N. and Belward, A. S.},
   title   = {High-resolution mapping of global surface water and its
@@ -282,70 +275,19 @@
   doi     = {10.1038/nature20584}
 }
 
-@article{souza2020,
-  author  = {Souza, Jr., C. M. and others},
-  title   = {Reconstructing three decades of land use and land cover changes
-             in {Brazilian} biomes with {Landsat} archive and {Earth Engine}},
-  journal = {Remote Sensing},
-  volume  = {12},
-  number  = {17},
-  pages   = {2735},
-  year    = {2020},
-  doi     = {10.3390/rs12172735}
+@article{assis2019,
+  author  = {Assis, L. F. F. G. and others},
+  title   = {{TerraBrasilis}: a spatial data analytics infrastructure for
+             large-scale thematic mapping},
+  journal = {ISPRS International Journal of Geo-Information},
+  volume  = {8},
+  number  = {11},
+  pages   = {513},
+  year    = {2019},
+  doi     = {10.3390/ijgi8110513}
 }
 
-% ------------------------------------------------ Trabalhos dos colegas do grupo
-% Os dois ainda não foram publicados. Título do Marcelo e nome do Gabriel
-% informados pelo autor em 25/11/2026.
-
-@misc{freitas_tcc,
-  author = {de Freitas, M. H.},
-  title  = {Contagem de {\'a}rvores e localiza{\c{c}}{\~a}o de falhas em plantios
-            de eucalipto por imagem de sat{\'e}lite},
-  year   = {2026},
-  note   = {Trabalho de Conclus{\~a}o de Curso (Engenharia de Sistemas),
-            Universidade Estadual de Montes Claros, Montes Claros. N{\~a}o publicado}
-}
-
-@misc{acudevisao,
-  author       = {Menezes, O. G. B.},
-  title        = {{A{\c{c}}udeVis{\~a}o}: prot{\'o}tipo de {TCC}},
-  howpublished = {\url{https://github.com/gabrielborem-source/TCC-acudeVis-o}},
-  year         = {2026},
-  note         = {Reposit{\'o}rio de c{\'o}digo. Acesso em: 25 nov. 2026}
-}
-
-% ------------------------------------------------ Serviços que a plataforma consulta
-% Saíram em 25/11/2026, quando o artigo deixou de tratar do domínio florestal:
-% ke2011, iba2026, embrapa_eucalipto, inpe_cameras e inpe_stac. Continuam
-% registradas em apoio/referencias-verificadas.md, se você precisar delas.
-
-@misc{esri_imagery,
-  author       = {{Esri}},
-  title        = {{World Imagery}},
-  howpublished = {\url{https://hub.arcgis.com/datasets/esri::world-imagery/about}},
-  note         = {{ArcGIS Hub}. Acesso em: 16 out. 2026}
-}
-
-@misc{osm_zoom,
-  author       = {{OpenStreetMap Wiki}},
-  title        = {Zoom levels},
-  howpublished = {\url{https://wiki.openstreetmap.org/wiki/Zoom_levels}},
-  note         = {Acesso em: 16 out. 2026}
-}
-
-@misc{openmeteo,
-  author       = {{Open-Meteo}},
-  title        = {{Weather Forecast API}},
-  howpublished = {\url{https://open-meteo.com/en/docs}},
-  note         = {Acesso em: 20 out. 2026}
-}
-
-% ------------------------------------------------ Entraram em 4/12/2026
-% Sistemas que põem algoritmos de terceiros atrás de uma interface comum,
-% painéis e sistemas de apoio à decisão no campo, e o modelo de usuário.
-% Conferência na fonte registrada em apoio/referencias-verificadas.md.
-% Mais de seis autores: só o primeiro, com "and others", como pede o IEEE.
+% ------------------------------------ Algoritmos de terceiros atrás de uma interface
 
 @inproceedings{crankshaw2017,
   author    = {Crankshaw, D. and Wang, X. and Zhou, G. and Franklin, M. J. and
@@ -380,71 +322,224 @@
   doi     = {10.3390/rs13061125}
 }
 
-@article{gutierrez2019,
-  author  = {Guti{\'e}rrez, F. and Htun, N. N. and Schlenz, F. and
-             Kasimati, A. and Verbert, K.},
-  title   = {A review of visualisations in agricultural decision support
-             systems: an {HCI} perspective},
-  journal = {Computers and Electronics in Agriculture},
-  volume  = {163},
-  pages   = {104844},
-  year    = {2019},
-  doi     = {10.1016/j.compag.2019.05.053}
+% ------------------------------------------------ Controle de qualidade de dados
+
+@techreport{qartod2021,
+  author      = {Bushnell, M. and Worthington, H.},
+  title       = {Manual for Real-Time Quality Control of Water Level Data,
+                 Version 2.1: A Guide to Quality Control and Quality Assurance
+                 for Water Level Observations},
+  institution = {U.S. Integrated Ocean Observing System},
+  address     = {Silver Spring},
+  year        = {2021},
+  doi         = {10.25923/vpsx-dc82}
 }
 
-@article{tummers2019,
-  author  = {Tummers, J. and Kassahun, A. and Tekinerdogan, B.},
-  title   = {Obstacles and features of farm management information systems:
-             a systematic literature review},
-  journal = {Computers and Electronics in Agriculture},
-  volume  = {157},
-  pages   = {189--204},
-  year    = {2019},
-  doi     = {10.1016/j.compag.2018.12.044}
+@article{elhachem2024,
+  author  = {{El Hachem}, A. and Seidel, J. and O'Hara, T. and
+             {Villalobos Herrera}, R. and Overeem, A. and Uijlenhoet, R. and
+             B{\'a}rdossy, A. and {de Vos}, L.},
+  title   = {Technical note: a guide to using three open-source quality
+             control algorithms for rainfall data from personal weather
+             stations},
+  journal = {Hydrology and Earth System Sciences},
+  volume  = {28},
+  number  = {20},
+  pages   = {4715--4731},
+  year    = {2024},
+  doi     = {10.5194/hess-28-4715-2024}
 }
 
-@article{assis2019,
-  author  = {Assis, L. F. F. G. and others},
-  title   = {{TerraBrasilis}: a spatial data analytics infrastructure for
-             large-scale thematic mapping},
-  journal = {ISPRS International Journal of Geo-Information},
-  volume  = {8},
-  number  = {11},
-  pages   = {513},
-  year    = {2019},
-  doi     = {10.3390/ijgi8110513}
+% ------------------------------- Erro de algoritmos de contagem e de volume por imagem
+
+@article{li2023,
+  author  = {Li, S. and others},
+  title   = {Deep learning enables image-based tree counting, crown
+             segmentation, and height prediction at national scale},
+  journal = {PNAS Nexus},
+  volume  = {2},
+  number  = {4},
+  pages   = {pgad076},
+  year    = {2023},
+  doi     = {10.1093/pnasnexus/pgad076}
 }
 
-@article{esquerdo2020,
-  author  = {Esquerdo, J. C. D. M. and Antunes, J. F. G. and Coutinho, A. C. and
-             Speranza, E. A. and Kondo, A. A. and dos Santos, J. L.},
-  title   = {{SATVeg}: a web-based tool for visualization of {MODIS}
-             vegetation indices in {South America}},
-  journal = {Computers and Electronics in Agriculture},
-  volume  = {175},
-  pages   = {105516},
-  year    = {2020},
-  doi     = {10.1016/j.compag.2020.105516}
+@article{fantinel2026,
+  author  = {Fantinel, R. A. and others},
+  title   = {Remote sensing for precision forestry: detection and counting of
+             \emph{Eucalyptus saligna} trees using multispectral {RPAS}
+             imaging and the {YOLOv8n} computer vision algorithm},
+  journal = {New Forests},
+  volume  = {57},
+  number  = {5},
+  pages   = {69},
+  year    = {2026},
+  doi     = {10.1007/s11056-026-10215-z}
 }
 
-@inproceedings{katsanos2013,
-  author    = {Katsanos, C. and Karousos, N. and Tselios, N. and Xenos, M. and
-               Avouris, N.},
-  title     = {{KLM Form Analyzer}: automated evaluation of web form filling
-               tasks using human performance models},
-  booktitle = {Human-Computer Interaction -- {INTERACT} 2013},
-  publisher = {Springer},
-  address   = {Berlin},
-  year      = {2013},
-  pages     = {530--537},
-  doi       = {10.1007/978-3-642-40480-1_36}
+@article{zhang2021,
+  author  = {Zhang, S. and Foerster, S. and Medeiros, P. and {de Ara{\'u}jo}, J. C.
+             and Duan, Z. and Bronstert, A. and Waske, B.},
+  title   = {Mapping regional surface water volume variation in reservoirs in
+             northeastern {Brazil} during 2009--2017 using high-resolution
+             satellite images},
+  journal = {Science of the Total Environment},
+  volume  = {789},
+  pages   = {147711},
+  year    = {2021},
+  doi     = {10.1016/j.scitotenv.2021.147711}
 }
 
-@misc{kieras2001,
-  author       = {Kieras, D.},
-  title        = {Using the {Keystroke-Level Model} to estimate execution times},
-  howpublished = {\url{https://web.eecs.umich.edu/~kieras/docs/GOMS/KLM.pdf}},
-  year         = {2001},
-  note         = {Material did{\'a}tico, {University of Michigan}. Acesso em:
-                  4 dez. 2026}
+@article{teixeira2024,
+  author  = {Teixeira, A. M. A. and Batista, L. V. and da Silva, R. M. and
+             Freitas, L. M. T. and Santos, C. A. G.},
+  title   = {Dynamic monitoring of surface area and water volume of reservoirs
+             using satellite imagery, computer vision and deep learning},
+  journal = {Remote Sensing Applications: Society and Environment},
+  volume  = {35},
+  pages   = {101205},
+  year    = {2024},
+  doi     = {10.1016/j.rsase.2024.101205}
+}
+
+% ----------------------------------------------- Fontes dos limiares e da madeira
+
+@incollection{sturion2000,
+  author    = {Sturion, J. A. and Bellote, A. F. J.},
+  title     = {Implanta{\c{c}}{\~a}o de povoamentos florestais com esp{\'e}cies
+               de r{\'a}pido crescimento},
+  booktitle = {Reflorestamento de Propriedades Rurais para Fins Produtivos e
+               Ambientais},
+  editor    = {Galv{\~a}o, A. P. M.},
+  publisher = {Embrapa Florestas},
+  address   = {Colombo},
+  year      = {2000},
+  pages     = {209--218}
+}
+
+@misc{embrapa2019,
+  author       = {{Embrapa Florestas}},
+  title        = {Eucalipto: perguntas e respostas},
+  howpublished = {\url{https://www.embrapa.br/en/web/florestas/eucalipto/perguntas-e-respostas}},
+  year         = {2019},
+  note         = {Acessado em 5 dez. 2026}
+}
+
+@misc{cogerh2015,
+  author       = {Lima, G. and Sales, C.},
+  title        = {Oficina de aloca{\c{c}}{\~a}o de {\'a}gua no semi{\'a}rido:
+                  apresenta{\c{c}}{\~a}o da {COGERH}},
+  howpublished = {\url{https://www.gov.br/ana/pt-br/todos-os-documentos-do-portal/documentos-sre/alocacao-de-agua/oficina-alocacao-de-agua-1/apresentacao-cogerh.pdf}},
+  year         = {2015},
+  note         = {Slides. Acessado em 5 dez. 2026}
+}
+
+@misc{ana2017,
+  author       = {{Ag{\^e}ncia Nacional de {\'A}guas} and {Departamento de {\'A}guas e Energia El{\'e}trica}},
+  title        = {Resolu{\c{c}}{\~a}o Conjunta {ANA/DAEE} n. 925, de 29 de maio de 2017},
+  howpublished = {\url{https://www.gov.br/ana/pt-br/legislacao/resolucoes/resolucoes-regulatorias/2017/925}},
+  year         = {2017},
+  note         = {Acessado em 5 dez. 2026}
+}
+
+@techreport{iba2026,
+  author      = {{Ind{\'u}stria Brasileira de {\'A}rvores}},
+  title       = {Relat{\'o}rio Anual 2026},
+  institution = {Ib{\'a}},
+  address     = {S{\~a}o Paulo},
+  year        = {2026},
+  note        = {\url{https://iba.org/wp-content/uploads/2026/10/IBA_relatorio_2026_digital.pdf}.
+                 Acessado em 5 dez. 2026}
+}
+
+% ------------------------------------------------ Imagens e serviços externos
+
+@misc{esri_basemap,
+  author       = {{Esri}},
+  title        = {Map: {ArcGIS} Maps {SDK} for {JavaScript}},
+  howpublished = {\url{https://developers.arcgis.com/javascript/latest/references/core/Map/}},
+  note         = {Acessado em 5 dez. 2026}
+}
+
+@misc{planet2026,
+  author       = {{Planet Labs}},
+  title        = {Satellite tasking pricing},
+  howpublished = {\url{https://www.planet.com/pricing/satellite-tasking/}},
+  note         = {Acessado em 5 dez. 2026}
+}
+
+@misc{maps4me2026,
+  author       = {{Maps4me Connect}},
+  title        = {{\'I}ndice de pre{\c{c}}os para mapeamentos cobrados por estado},
+  howpublished = {\url{https://maps4meconnect.com.br/noticias/indice-de-precospara-mapeamentos-cobrados-por-estado-atualizado-12-05-2026}},
+  year         = {2026},
+  note         = {Acessado em 5 dez. 2026}
+}
+
+@misc{inpe2026,
+  author       = {{Instituto Nacional de Pesquisas Espaciais}},
+  title        = {Sat{\'e}lite {CBERS-4A}},
+  howpublished = {\url{https://data.inpe.br/dados/satelite-cbers-4a/}},
+  note         = {Acessado em 5 dez. 2026}
+}
+
+@misc{openmeteo,
+  author       = {{Open-Meteo}},
+  title        = {{Weather Forecast API}},
+  howpublished = {\url{https://open-meteo.com/en/docs}},
+  note         = {Acessado em 20 out. 2026}
+}
+
+% ------------------------------------------------ Trabalhos dos colegas do grupo
+% O do Marcelo não foi publicado. Título do Marcelo e nome do Gabriel
+% informados pelo autor em 25/11/2026.
+
+@misc{freitas_tcc,
+  author = {de Freitas, M. H.},
+  title  = {Contagem de {\'a}rvores e localiza{\c{c}}{\~a}o de falhas em plantios
+            de eucalipto por imagem de sat{\'e}lite},
+  year   = {2026},
+  note   = {{Trabalho} de conclus{\~a}o de curso (Engenharia de Sistemas),
+            Universidade Estadual de Montes Claros. N{\~a}o publicado}
+}
+
+@misc{acudevisao,
+  author       = {Menezes, O. G. B.},
+  title        = {{A{\c{c}}udeVis{\~a}o}: prot{\'o}tipo de {TCC}},
+  howpublished = {\url{https://github.com/gabrielborem-source/TCC-acudeVis-o}},
+  year         = {2026},
+  note         = {Reposit{\'o}rio de c{\'o}digo. Acessado em 25 nov. 2026}
+}
+
+% --------------------------------------------------------------- Usabilidade
+
+@manual{iso9241,
+  organization = {{International Organization for Standardization}},
+  title        = {{ISO} 9241-11:2018: Ergonomics of human-system
+                  interaction: Part 11: Usability: Definitions and concepts},
+  address      = {Geneva},
+  year         = {2018}
+}
+
+@incollection{brooke1996,
+  author    = {Brooke, J.},
+  title     = {{SUS}: a ``quick and dirty'' usability scale},
+  booktitle = {Usability Evaluation in Industry},
+  editor    = {Jordan, P. W. and others},
+  publisher = {Taylor \& Francis},
+  address   = {London},
+  year      = {1996},
+  pages     = {189--194}
+}
+
+@article{lourenco2022,
+  author  = {Louren{\c{c}}o, D. F. and Carmona, E. V. and Lopes, M. H. B. M.},
+  title   = {Tradu{\c{c}}{\~a}o e adapta{\c{c}}{\~a}o transcultural da
+             {System Usability Scale} para o portugu{\^e}s do {Brasil}},
+  journal = {Aquichan},
+  volume  = {22},
+  number  = {2},
+  pages   = {e2228},
+  year    = {2022},
+  doi     = {10.5294/aqui.2022.22.2.8}
 }
