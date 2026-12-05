@@ -4,7 +4,7 @@ Instrumento do objetivo específico OE5 (avaliar a usabilidade do painel com SUS
 
 ## 1. Objetivo
 
-Avaliar se uma pessoa sem treinamento prévio consegue, usando o Talhão Vista, interpretar a situação das áreas num painel, ler os indicadores de um talhão no mapa, ajustar uma referência de cálculo, cadastrar um talhão por CSV, disparar uma análise e localizar resultados no histórico. A usabilidade é entendida conforme a ISO 9241-11 (2018): eficácia (a tarefa foi concluída?), eficiência (quanto tempo e quantos erros?) e satisfação (como a pessoa avalia a experiência?).
+Avaliar se uma pessoa sem treinamento prévio consegue, usando o Talhão Vista, ver no resumo qual área exige ação e o que fazer, nos dois tipos de área, mudar uma configuração de talhão e uma de reservatório, pedir uma leitura em cada tipo, cadastrar uma área por planilha e localizar um resultado no histórico. São as oito tarefas do modelo de usuário do artigo, para o tempo observado ficar ao lado do previsto. A usabilidade é entendida conforme a ISO 9241-11 (2018): eficácia (a tarefa foi concluída?), eficiência (quanto tempo e quantos erros?) e satisfação (como a pessoa avalia a experiência?).
 
 Perguntas que a avaliação responde:
 
@@ -49,31 +49,31 @@ O que a avaliação não responde: se o sistema é adequado para produtores rura
 | Máquina | Notebook do autor, mouse externo disponível (o participante escolhe mouse ou touchpad; anotar a escolha) |
 | Navegador | Mesmo navegador em todas as sessões (Chrome ou Edge atual), janela maximizada, zoom 100%, sem extensões visíveis, sem outras abas |
 | Sistema | `docker compose up -d` com API, worker, PostGIS e os dois adaptadores (eucalipto e reservatório) no ar; frontend em http://localhost:5174 |
-| Dados | `docker compose exec api npm run seed -- --reset` carrega 2 talhões de eucalipto (Talhão 12 e Talhão 7) e 4 reservatórios (Sede, Pivô 2, Baixada e Córrego Fundo), ao norte de Itamarandiba, MG, com 10 semanas de histórico e datas relativas ao dia |
-| Arquivo da T4 | `talhao-teste.csv` copiado para a área de trabalho do notebook |
-| Internet | Necessária: a T4 baixa tiles do Esri World Imagery e os reservatórios consultam a chuva na Open-Meteo. Testar a conexão antes de cada sessão |
+| Dados | `docker compose exec api npm run seed -- --reset --hoje=2026-11-25` carrega 2 talhões de eucalipto (Talhão 12 e Talhão 7) e 4 reservatórios (Sede, Pivô 2, Baixada e Córrego Fundo), ao norte de Itamarandiba, MG, com oito leituras mensais por área, de abril a novembro de 2026 |
+| Arquivo da T7 | `talhao-teste.csv` copiado para a área de trabalho do notebook |
+| Internet | Necessária: a T5 e a T6 baixam ladrilhos do Esri World Imagery e os reservatórios consultam a chuva na Open-Meteo. Testar a conexão antes de cada sessão |
 | Local | Sala silenciosa, participante sentado à frente do notebook, moderador ao lado (não atrás) |
 
 **Reset entre sessões (obrigatório):**
 
-1. Rodar `docker compose exec api npm run seed -- --reset`: apaga todas as áreas e análises (inclusive o Talhão Teste, se a T6 não o excluiu) e recria as 6 áreas de demonstração com as configurações padrão (a T3 muda a densidade do Talhão 7 para 1.450).
+1. Rodar `docker compose exec api npm run seed -- --reset --hoje=2026-11-25`: apaga todas as áreas e análises (inclusive o Talhão Teste da T7 e as leituras da T5 e da T6) e recria as 6 áreas de demonstração no estado do artigo, com as configurações padrão (a T3 e a T4 mudam a densidade do Talhão 7 e o consumo do Reservatório Baixada).
 2. Recarregar a página e conferir que o painel mostra os 2 talhões e os 4 reservatórios com o mesmo estado da sessão anterior (Talhão 7 em atenção; Baixada em atenção; Córrego Fundo crítico). Registrar na folha qualquer diferença.
 3. Conferir que `talhao-teste.csv` está na área de trabalho.
 4. Abrir o sistema na vista Painel, que é o ponto de partida da T1.
-5. Fazer uma passagem rápida pelas seis tarefas antes da primeira sessão do dia (piloto do moderador), para garantir que o worker e os adaptadores estão respondendo e que o tempo de uma análise de eucalipto está dentro do esperado.
+5. Fazer uma passagem rápida pelas oito tarefas antes da primeira sessão do dia (piloto do moderador), para garantir que o worker e os adaptadores estão respondendo e que o tempo de uma análise de eucalipto está dentro do esperado.
 
 **Sessão piloto:** antes do primeiro participante real, rodar a sessão inteira com uma pessoa de confiança (não conta na amostra). Serve para calibrar os enunciados e os tempos esperados. Ajustes feitos depois do piloto devem ser anotados.
 
 ## 5. Procedimento
 
-Duração alvo: 25 minutos. O moderador segue a ordem abaixo em todas as sessões.
+Duração alvo: 30 minutos. O moderador segue a ordem abaixo em todas as sessões.
 
 | Etapa | Duração | O que acontece |
 |---|---|---|
 | 1. Recepção e termo | 3 min | Explicar o objetivo em uma frase ("avaliamos o sistema, não você"), entregar o termo, esperar leitura e assinatura. Perguntar sobre gravação de tela. |
 | 2. Perfil | 1 min | Participante responde às três perguntas de perfil (no fim do questionário SUS, mas preenchidas agora, pois ajudam o moderador a interpretar as observações). |
-| 3. Contextualização | 2 min | Ler o texto padrão: "O Talhão Vista é um sistema para acompanhar uma fazenda por imagem de satélite. Ele já tem áreas cadastradas: dois talhões de eucalipto e quatro reservatórios de irrigação. Vou pedir seis tarefas. Fale em voz alta o que está pensando enquanto faz. Se travar, tente sozinho por um tempo; se não der, me avise e seguimos para a próxima. Não tem resposta errada." Não mostrar nenhuma tela além do painel inicial. |
-| 4. Tarefas T1 a T6 | 13 a 15 min | Moderador lê o enunciado de cada tarefa (texto exato do roteiro), inicia o cronômetro ao terminar de ler, para quando o participante anuncia que terminou ou desiste, e preenche a folha de observação. |
+| 3. Contextualização | 2 min | Ler o texto padrão: "O Talhão Vista é um sistema para acompanhar uma fazenda por imagem de satélite. Ele já tem áreas cadastradas: dois talhões de eucalipto e quatro reservatórios de irrigação. Vou pedir oito tarefas. Fale em voz alta o que está pensando enquanto faz. Se travar, tente sozinho por um tempo; se não der, me avise e seguimos para a próxima. Não tem resposta errada." Não mostrar nenhuma tela além do painel inicial. |
+| 4. Tarefas T1 a T8 | 15 a 18 min | Moderador lê o enunciado de cada tarefa (texto exato do roteiro), inicia o cronômetro ao terminar de ler, para quando o participante anuncia que terminou ou desiste, e preenche a folha de observação. |
 | 5. Questionário SUS | 3 min | Participante responde sozinho, em papel, sem o moderador olhar. |
 | 6. Perguntas abertas | 3 min | Moderador faz as três perguntas abertas em voz alta e anota as respostas (ou o participante escreve, à escolha). Pode aprofundar: "Você mencionou X durante a tarefa 3, pode falar mais?" |
 | 7. Encerramento | 1 min | Agradecer, perguntar se tem algo a acrescentar, desligar gravação. |
@@ -110,7 +110,7 @@ Duração alvo: 25 minutos. O moderador segue a ordem abaixo em todas as sessõe
 | Comentários | Falas espontâneas durante as tarefas e respostas às três perguntas abertas | Folha de observação e questionário | Diagnóstico qualitativo |
 | Perfil | Ocupação, familiaridade com mapas digitais, familiaridade com agricultura | Questionário | Segmentação da análise |
 
-Desempenho do sistema (latência por etapa) é medido separadamente pelo script `npm run bench` da API e não faz parte da sessão com participantes. Se uma análise demorar de forma visível durante a T4, anotar o tempo percebido na folha, pois isso afeta a experiência relatada.
+Desempenho do sistema (latência por etapa) é medido separadamente pelo script `npm run bench` da API e não faz parte da sessão com participantes. Se uma leitura demorar de forma visível durante a T5 ou a T6, anotar o tempo percebido na folha, pois isso afeta a experiência relatada.
 
 ## 8. Análise prevista
 
@@ -124,8 +124,8 @@ Desempenho do sistema (latência por etapa) é medido separadamente pelo script 
 
 - **Amostra pequena e de conveniência.** 5 a 8 pessoas recrutadas no círculo do autor. A pontuação SUS é um indicativo e não suporta generalização estatística; os achados qualitativos são o resultado principal.
 - **Participantes não são o usuário final.** A maioria são estudantes e professores de computação. Produtores e agrônomos, se presentes, são 1 ou 2 e seus resultados são relatados como casos, não como estatística.
-- **Dados de demonstração.** O histórico das 6 áreas é gerado pelo seed; os reservatórios usam um adaptador simulado com resultado sintético determinístico e a contagem de eucalipto da T4 vem do contador baseline próprio (ou do modelo do colega, se integrado até 12/11). O participante avalia a interface e o fluxo, não a qualidade das análises. Isso deve estar claro no texto para não sugerir validação agronômica.
-- **Imagem de demonstração.** Os tiles vêm do Esri World Imagery, com data e resolução não controladas; a imagem CBERS-4A é a fonte científica do trabalho, mas não é a usada na sessão.
+- **Dados de demonstração.** O histórico das 6 áreas é gerado pelo seed. Na T5, a imagem de satélite não tem resolução para o algoritmo de contagem, e o sistema devolve uma referência, que não é medida; na T6, o volume vem do algoritmo do colega sobre um reservatório real, com profundidade sem medida de campo. O participante avalia a interface e o fluxo, não a qualidade das análises. Isso deve estar claro no texto para não sugerir validação agronômica.
+- **Imagem de demonstração.** Os ladrilhos vêm do Esri World Imagery, com data não controlada e 0,57 m por pixel na região.
 - **Moderador é o autor.** Há risco de viés de cortesia (participante avalia melhor para não desagradar) e de viés na observação. Mitigação: o SUS é respondido em papel, sem o moderador olhar, e as regras da seção 6 limitam intervenção.
 - **Sessão única e curta.** Mede primeira impressão e aprendizado inicial, não uso continuado.
 - **Ambiente controlado.** Notebook do autor, conexão estável, sem interrupções. Não representa uso em campo.

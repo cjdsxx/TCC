@@ -6,7 +6,7 @@ Uso:
     python calcular_sus.py --selftest
 
 Colunas esperadas (cabeçalho do CSV):
-    participante, perfil, exemplo, q1..q10, t1_ok, t1_seg, ..., t6_ok, t6_seg
+    participante, perfil, exemplo, q1..q10, t1_ok, t1_seg, ..., t8_ok, t8_seg
 
 Linhas ignoradas: coluna `exemplo` = 1 OU participante começando com "EXEMPLO".
 Respostas q1..q10 devem ser inteiros de 1 a 5. Linha inválida é avisada e pulada.
@@ -24,7 +24,7 @@ import statistics
 import sys
 from pathlib import Path
 
-N_TAREFAS = 6
+N_TAREFAS = 8
 COLUNAS_SUS = [f"q{i}" for i in range(1, 11)]
 
 

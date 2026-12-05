@@ -1,0 +1,18 @@
+imagem do mês: 400 x 400 px, zona plantada de 120 x 120 m; verdade do gerador: 2403 covas, 2280 árvores, 5.1% de falhas
+talhão cadastrado: 1.432 ha, densidade planejada padrão de 1.667 árvores/ha
+imagem de 440 x 220 px: HTTP 400; A imagem enviada (440 × 220 px) não tem a proporção do retângulo da área (120 × 120 m). Envie a imagem recortada no retângulo envolvente da área.
+imagem de 400 x 400 px: done em 1.6 s; erro: None
+parâmetros que o servidor montou: 0.3000 m por pixel, 400 x 400 px, 1.432 ha
+resumo: {"unit": "árvores", "error": 266, "value": 2233, "metric": "tree_count"}
+diferença para as 2280 árvores do gerador: -2.1%
+origem: contagem direta na imagem de 0,30 m/px · plantio medido 3,01 × 2,01 m
+avisos: []
+falhas localizadas: 134
+leitura mensal: [('2026-12', 2233)]; referência pendente: None
+  Árvores por hectare: 1559.2 árvores/ha (info)
+  Densidade planejada: 1667 árvores/ha (info)
+  Falhas de plantio: 6.5 % (ok)
+  Produção estimada de madeira: 312.6 m³ (info)
+  Madeira por hectare: 218.3 m³/ha (info)
+alertas: []
+talhão de teste mantido: 2efe52d4-9cda-434b-a3db-99e94d42388a; análise 60f8f233-d4a7-4c95-a772-fb16114166a9

@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 
 import type pg from "pg";
 import sharp from "sharp";
+import { z } from "zod";
 
 import type { AnalysisResult } from "./adapters.js";
 import { migrate, pool } from "./db.js";
@@ -16,6 +17,14 @@ const MONTHS = 8;
 /** 10h em America/Sao_Paulo (UTC−3, sem horário de verão desde 2019). */
 const READING_HOUR_UTC = 13;
 const shouldReset = process.argv.includes("--reset");
+/** `--hoje=AAAA-MM-DD` gera as séries como se o seed rodasse nesse dia: repõe os meses de uma demonstração anterior. */
+const todayArg = process.argv.find((arg) => arg.startsWith("--hoje="))?.slice("--hoje=".length);
+
+function seedNow(): Date {
+  if (todayArg === undefined) return new Date();
+  // 15h UTC é meio-dia em America/Sao_Paulo: o dia pedido é o mesmo nos dois fusos
+  return new Date(`${z.iso.date().parse(todayArg)}T15:00:00Z`);
+}
 
 type PlotKind = "eucalyptus" | "reservoir";
 
@@ -226,7 +235,7 @@ const uploadDir = resolve(env.UPLOAD_DIR);
 await mkdir(uploadDir, { recursive: true });
 await migrate();
 if (shouldReset) await resetAll();
-const dates = readingDates(new Date());
+const dates = readingDates(seedNow());
 console.log(`[seed] leituras em ${dates.map((d) => d.toISOString().slice(0, 10)).join(", ")}`);
 for (const seed of SEED_PLOTS) {
   await seedPlot(seed, uploadDir, dates);

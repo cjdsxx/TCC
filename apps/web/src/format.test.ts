@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { fmtDelta, fmtDeltaLine, fmtMetric } from "./format";
+import { fmtDayMonth, fmtDelta, fmtDeltaLine, fmtMetric, metricLabel, rainDayTime } from "./format";
 import { fmtMonth, fmtMonthLong, fmtMonthShort, monthName, monthOf, nextMonth } from "./months";
 
 test("meses: curto, com ano, por extenso, seguinte", () => {
@@ -34,4 +34,16 @@ test("fmtDeltaLine junta o percentual e o mês de referência", () => {
   assert.equal(fmtDeltaLine({ value: -310, unit: "m³", pct: -5.21, vsMonth: "set." }), "▼ −310 m³ (−5,2%) vs set.");
   assert.equal(fmtDeltaLine({ value: 2.1, unit: "%", pct: null, vsMonth: "set." }), "▲ +2,1% vs set.");
   assert.equal(fmtDeltaLine({ value: 0, unit: "m³", pct: 0, vsMonth: "set." }), "sem mudança vs set.");
+});
+
+test("metricLabel: a referência não leva o nome da métrica", () => {
+  assert.equal(metricLabel("tree_count"), "Árvores contadas");
+  assert.equal(metricLabel("tree_count", "measured"), "Árvores contadas");
+  assert.equal(metricLabel("tree_count", "reference"), "Referência (não é medida)");
+  assert.equal(metricLabel("green_fraction"), "green_fraction");
+});
+
+test("dia da chuva: a data sem hora é lida ao meio-dia local e mostra o próprio dia", () => {
+  assert.equal(fmtDayMonth(rainDayTime("2026-12-05")), "05/12");
+  assert.equal(fmtDayMonth(rainDayTime("2027-01-01")), "01/01");
 });

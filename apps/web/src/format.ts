@@ -10,8 +10,11 @@ export const METRIC_LABEL: Record<string, string> = {
   volume_m3: "Volume estimado",
 };
 
-export function metricLabel(metric: string): string {
-  return METRIC_LABEL[metric] ?? metric;
+export const REFERENCE_LABEL = "Referência (não é medida)";
+
+/** Rótulo do número de uma análise; a referência nunca leva o nome da métrica, para não passar por medida. */
+export function metricLabel(metric: string, basis?: "measured" | "reference"): string {
+  return basis === "reference" ? REFERENCE_LABEL : (METRIC_LABEL[metric] ?? metric);
 }
 
 export const STATUS_LABEL: Record<AnalysisStatus, string> = {

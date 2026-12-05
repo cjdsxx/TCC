@@ -13,9 +13,10 @@ import {
   compareAlerts,
   plotSettingsSchema,
   refillEvents,
+  seriesByType,
+  type DoneAnalysis,
   type PlotAlert,
   type PlotSettings,
-  type SeriesPoint,
   type TypeInsight,
 } from "./insights.js";
 import { CaptureError, captureBbox, type Bbox, type TileFetcher } from "./tiles.js";
@@ -42,6 +43,62 @@ const createPlotSchema = z.object({
 });
 const analyzePlotSchema = z.object({ type: z.string().min(1) });
 const idParamSchema = z.object({ id: z.uuid() });
+
+/**
+ * O que a plataforma envia ao adaptador, no campo `params`, em toda análise de uma área: as
+ * configurações da área e os dados da imagem. Descrito em contracts/adapter.openapi.yaml (AnalyzeParams).
+ */
+const analyzeParamsSchema = plotSettingsSchema.extend({
+  metersPerPixel: z.number().positive(),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  areaHa: z.number().nonnegative(),
+  bbox: z.object({ west: z.number(), south: z.number(), east: z.number(), north: z.number() }),
+  /** Contorno da área em [lng, lat], para adaptadores que analisam só dentro dela. */
+  polygon: z.array(positionSchema).min(3),
+  /** Só na captura por satélite: quanto ela levou. */
+  captureMs: z.number().nonnegative().optional(),
+});
+export type AnalyzeParams = z.infer<typeof analyzeParamsSchema>;
+
+export interface AnalysisArea {
+  readonly kind: PlotKind;
+  readonly bbox: Bbox;
+  readonly areaHa: number;
+  readonly polygon: AnalyzeParams["polygon"];
+  readonly settings: PlotSettings;
+}
+
+interface AnalysisImage {
+  readonly metersPerPixel: number;
+  readonly width: number;
+  readonly height: number;
+  readonly captureMs?: number;
+}
+
+/** A área como a análise precisa dela, ou `null` se não existe. */
+export async function loadAnalysisArea(plotId: string): Promise<AnalysisArea | null> {
+  const { rows } = await pool.query<Bbox & { area_ha: number; kind: string; settings: unknown; geometry: string }>(
+    `SELECT ST_XMin(geom) AS west, ST_YMin(geom) AS south, ST_XMax(geom) AS east, ST_YMax(geom) AS north,
+            ST_Area(geom::geography) / 10000 AS area_ha, kind, settings, ST_AsGeoJSON(geom) AS geometry
+     FROM plots WHERE id = $1`,
+    [plotId],
+  );
+  const row = rows[0];
+  if (!row) return null;
+  return {
+    kind: plotKindSchema.parse(row.kind),
+    bbox: { west: row.west, south: row.south, east: row.east, north: row.north },
+    areaHa: Number(row.area_ha),
+    polygon: polygonSchema.parse(JSON.parse(row.geometry)).coordinates[0]!,
+    settings: plotSettingsSchema.parse(row.settings ?? {}),
+  };
+}
+
+/** Os mesmos parâmetros para a imagem capturada e para a imagem que o usuário envia. */
+export function buildAnalyzeParams(area: AnalysisArea, image: AnalysisImage): AnalyzeParams {
+  return analyzeParamsSchema.parse({ ...area.settings, ...image, areaHa: area.areaHa, bbox: area.bbox, polygon: area.polygon });
+}
 
 interface PlotRow {
   readonly id: string;
@@ -72,8 +129,6 @@ interface PlotInsightsDto {
   readonly alerts: readonly PlotAlert[];
 }
 
-type DoneAnalysisRow = Pick<AnalysisRow, "id" | "type" | "result" | "created_at">;
-
 const PLOT_SELECT = `id, name, kind, ST_AsGeoJSON(geom) AS geometry, ST_Area(geom::geography) / 10000 AS area_ha, settings, created_at`;
 
 function toPlotDto(row: PlotRow): PlotDto {
@@ -88,26 +143,11 @@ function toPlotDto(row: PlotRow): PlotDto {
   };
 }
 
-function groupSeriesByType(rows: readonly DoneAnalysisRow[]): ReadonlyMap<string, SeriesPoint[]> {
-  const byType = new Map<string, SeriesPoint[]>();
-  for (const row of rows) {
-    if (!row.result) continue;
-    const point: SeriesPoint = {
-      analysisId: row.id,
-      at: row.created_at,
-      value: row.result.summary.value,
-      unit: row.result.summary.unit,
-    };
-    byType.set(row.type, [...(byType.get(row.type) ?? []), point]);
-  }
-  return byType;
-}
-
-function buildPlotInsights(plot: PlotDto, rows: readonly DoneAnalysisRow[]): PlotInsightsDto {
+function buildPlotInsights(plot: PlotDto, rows: readonly DoneAnalysis[]): PlotInsightsDto {
   const byType: Record<string, TypeInsight> = {};
   const alerts: PlotAlert[] = [];
-  for (const [type, series] of groupSeriesByType(rows)) {
-    const insight = buildTypeInsight({ type, areaHa: plot.areaHa, settings: plot.settings, series });
+  for (const [type, { series, latestReference }] of seriesByType(rows)) {
+    const insight = buildTypeInsight({ type, areaHa: plot.areaHa, settings: plot.settings, series, latestReference });
     byType[type] = insight;
     alerts.push(...buildAlerts({ name: plot.name, type, insight, settings: plot.settings }));
   }
@@ -199,7 +239,7 @@ export async function registerPlotRoutes(app: FastifyInstance, deps: PlotRoutesD
     const plot = plots.rows[0];
     if (!plot) return reply.code(404).send({ error: "Área não encontrada" });
 
-    const { rows } = await pool.query<DoneAnalysisRow>(
+    const { rows } = await pool.query<DoneAnalysis>(
       `SELECT id, type, result, created_at FROM analyses
        WHERE plot_id = $1 AND status = 'done' ORDER BY created_at ASC`,
       [params.data.id],
@@ -219,12 +259,12 @@ export async function registerPlotRoutes(app: FastifyInstance, deps: PlotRoutesD
     if (!plot) return reply.code(404).send({ error: "Área não encontrada" });
     if (plot.kind !== "reservoir") return reply.code(400).send({ error: "Chuva só está disponível para reservatórios" });
 
-    const { rows } = await pool.query<DoneAnalysisRow>(
+    const { rows } = await pool.query<DoneAnalysis>(
       `SELECT id, type, result, created_at FROM analyses
        WHERE plot_id = $1 AND status = 'done' AND type = $2 ORDER BY created_at ASC`,
       [params.data.id, ANALYSIS_TYPE_BY_KIND.reservoir],
     );
-    const series = groupSeriesByType(rows).get(ANALYSIS_TYPE_BY_KIND.reservoir) ?? [];
+    const series = seriesByType(rows).get(ANALYSIS_TYPE_BY_KIND.reservoir)?.series ?? [];
 
     try {
       const rain = await fetchDailyRain(params.data.id, Number(plot.lat), Number(plot.lng));
@@ -245,46 +285,33 @@ export async function registerPlotRoutes(app: FastifyInstance, deps: PlotRoutesD
       return reply.code(400).send({ error: `Tipo de análise desconhecido: ${body.data.type}` });
     }
 
-    const { rows } = await pool.query<Bbox & { area_ha: number; kind: string; settings: unknown; geometry: string }>(
-      `SELECT ST_XMin(geom) AS west, ST_YMin(geom) AS south, ST_XMax(geom) AS east, ST_YMax(geom) AS north,
-              ST_Area(geom::geography) / 10000 AS area_ha, kind, settings, ST_AsGeoJSON(geom) AS geometry
-       FROM plots WHERE id = $1`,
-      [params.data.id],
-    );
-    const plot = rows[0];
-    if (!plot) return reply.code(404).send({ error: "Área não encontrada" });
-    const expectedType = ANALYSIS_TYPE_BY_KIND[plotKindSchema.parse(plot.kind)];
+    const area = await loadAnalysisArea(params.data.id);
+    if (!area) return reply.code(404).send({ error: "Área não encontrada" });
+    const expectedType = ANALYSIS_TYPE_BY_KIND[area.kind];
     if (body.data.type !== expectedType) {
       return reply
         .code(400)
-        .send({ error: `Área do tipo ${plot.kind} só aceita análise ${expectedType}, recebido ${body.data.type}` });
+        .send({ error: `Área do tipo ${area.kind} só aceita análise ${expectedType}, recebido ${body.data.type}` });
     }
 
     let capture;
     const captureStart = performance.now();
     try {
-      capture = await captureBbox(plot, CAPTURE_ZOOM, deps.fetchTile);
+      capture = await captureBbox(area.bbox, CAPTURE_ZOOM, deps.fetchTile);
     } catch (err) {
       if (err instanceof CaptureError) return reply.code(400).send({ error: err.message });
       throw err;
     }
     const captureMs = Math.round(performance.now() - captureStart);
 
-    const imagePath = join(deps.uploadDir, `${randomUUID()}.png`);
-    await writeFile(imagePath, capture.png);
-
-    const analysisParams = {
+    const analysisParams = buildAnalyzeParams(area, {
       metersPerPixel: capture.metersPerPixel,
       width: capture.width,
       height: capture.height,
-      areaHa: Number(plot.area_ha),
       captureMs,
-      bbox: { west: plot.west, south: plot.south, east: plot.east, north: plot.north },
-      // Contorno da área em [lng, lat], para adaptadores que contam só dentro dela
-      polygon: polygonSchema.parse(JSON.parse(plot.geometry)).coordinates[0],
-      // Referências da área, para adaptadores que estimam por hectare (ex. o do Marcelo)
-      ...plotSettingsSchema.parse(plot.settings ?? {}),
-    };
+    });
+    const imagePath = join(deps.uploadDir, `${randomUUID()}.png`);
+    await writeFile(imagePath, capture.png);
     const inserted = await pool.query<AnalysisRow>(
       `INSERT INTO analyses (type, plot_id, image_path, params) VALUES ($1, $2, $3, $4) RETURNING *`,
       [body.data.type, params.data.id, imagePath, JSON.stringify(analysisParams)],

@@ -1,8 +1,44 @@
 # Contexto do artigo-modelo: Talhão Vista
 
-Este é o contexto do projeto que a skill `paper-writing` exige antes de qualquer seção. Ele fixa o que o artigo-modelo afirma, com que evidência e com que palavras. Vale para o `artigo.tex` de 25/11/2026, reescrito com o foco na plataforma e com os dois algoritmos dos colegas ligados.
+Este é o contexto do projeto que a skill `paper-writing` exige antes de qualquer seção. Ele fixa o que o artigo-modelo afirma, com que evidência e com que palavras. Vale para o `artigo.tex` de 4/12/2026: a primeira seção abaixo diz o que mudou nessa data, e as demais descrevem a versão de 25/11/2026.
 
 No passo 4 do roteiro você escreve o seu, em `docs/artigo/project_context.md`, com as suas palavras. Leia este arquivo só depois, para comparar os fatos.
+
+## O que mudou em 4/12/2026 e por quê
+
+O autor pediu uma avaliação do artigo como se fosse uma banca. O parecer deu 72 em 100 e apontou erros de texto e fraquezas de avaliação. A versão de 4/12/2026 responde assim:
+
+- **Quinto ciclo.** Os seis defeitos que tinham ficado em aberto na avaliação foram corrigidos no código: envio de imagem a uma área, referência tomada por contagem, projeção pela ordem das leituras, limiares divergentes da autonomia, parâmetros do pedido fora do contrato e falta de aviso do contorno do reservatório. O artigo ganhou a sexta contribuição ("Retorno da avaliação ao projeto"), a Seção V-I e a Tabela XII.
+- **Trabalhos relacionados.** Entraram nove referências conferidas na fonte (registro em `referencias-verificadas.md`) e a Tabela I, que põe o Talhão Vista ao lado do Clipper, do DLHub, do openEO e da TerraBrasilis.
+- **Objetivos.** A introdução passou a trazer o objetivo geral e os três específicos.
+- **Rotas nomeadas.** O texto diz `GET /health` e `POST /analyze`.
+- **Modelo de usuário.** O texto passou a dizer a regra da opção de lista e do arquivo (sem preparação mental), a margem de erro de 21% do modelo e que não há outro desenho para comparar. O valor de 0,20 s do botão do mouse estava certo: está na Figura 1 de Card, Moran e Newell, na nota do operador de apontar.
+- **Figuras.** Refeitas em janela mais estreita, com o dobro de pixels por pixel de tela, para o texto da tela ficar legível: o topo das duas abas do resumo lado a lado (Figura 3), três trechos da seção de um reservatório (Figura 4) e três detalhes de análise (Figura 5). Roteiro: `apps/web/e2e/_figuras.ts`.
+- **Tamanho: 15 páginas.** Uma primeira versão do dia cortou, para caber em 14, a figura do comando SQL, a tabela das ações dos alertas, o mapa do artigo no fim da introdução e o parágrafo de abertura da Seção IV. O autor aceitou 15 páginas no mesmo dia, e os quatro voltaram. Seguem fora só frases repetidas. O Word sai com 14 páginas, porque pagina de outro modo.
+
+Numeração de 4/12/2026. Tabelas: I sistemas comparados, II ciclos, III campos do contrato, IV geral e por tipo de área, V indicadores com limiar, VI ações dos alertas, VII as duas integrações, VIII as seis áreas de demonstração, IX testes por módulo, X latência, XI modelo de usuário, XII correções do quinto ciclo. Figuras: 1 blocos do sistema, 2 comando da fila, 3 topo do resumo, 4 seção de um reservatório, 5 detalhes de três análises. Subseções da Seção V: A integrações, B terceiro tipo, C leitura real, D demonstração, E testes, F latência, G modelo de usuário, H discussão, I correções, J limitações.
+
+Números novos e de onde vêm:
+
+| Número no artigo | Valor | Como refazer | Arquivo bruto |
+|---|---|---|---|
+| Testes unitários | 89 (58 no servidor: 37 `insights`, 10 `tiles`, 6 `weather`, 5 `bench`; 31 na interface web: 10 `csv`, 6 `summary`, 5 `forecast`, 4 `monthlyRows`, 6 `format`); treze entraram no quinto ciclo | os comandos no começo de cada bloco do arquivo bruto | `apoio/testes-2026-12-04.txt` |
+| Testes de ponta a ponta | 9, em sete arquivos de `apps/web/e2e`; um novo e três alterados no quinto ciclo | `npx playwright test` em `apps/web` | `apoio/testes-2026-12-04.txt` |
+| Linhas alteradas no quinto ciclo | 323 em 14 arquivos da plataforma (servidor e interface web, sem testes); 99 no contrato; 1 de código no adaptador de contagem; 11 em `seed.ts`; um comentário no adaptador de volume | `git diff --numstat -- apps adapters contracts`, somando inserções e remoções, enquanto as mudanças não forem commitadas; depois, `git show --numstat` do commit | histórico do Git |
+| Contagem pela imagem enviada | talhão de 1,43 ha; 400 x 400 px; 0,30 m por pixel deduzido; 2.233 árvores para 2.280 do gerador (2,1% abaixo); 134 falhas; indicador de 6,5% para 5,1% no gerador; recusa da imagem de 440 x 220 | `python docs/artigo/apoio/envio-de-imagem-talhao.py` | `apoio/envio-de-imagem-talhao-2026-12-04.txt` |
+| Leitura real do reservatório, repetida | os mesmos 28.416 m³, 9.910 m², 98%, 3,05 m e 85 em 100 | "Nova leitura" num reservatório com o contorno do Reservatório Sede, 3,5 m e talude 1 | Figura 5, à esquerda |
+| Nível 19 sem imagem | o serviço devolve um ladrilho com o aviso "Map data not yet available" | `python docs/artigo/apoio/niveis-de-aproximacao.py` | `apoio/niveis-de-aproximacao-2026-11-24.txt` |
+| Quarta rodada de latência | medianas no servidor de 2,0 s (talhão) e 0,8 s (reservatório); adaptador de contagem em 1,2 s; a mais lenta chegou ao roteiro em 4,2 s; computador na bateria e contêineres de outros projetos em execução | `docker compose exec -T -e BENCH_RUNS=10 api npm run bench` | `apoio/medicao-latencia-2026-12-04.json` |
+| Modelo de usuário, repetido | as mesmas ações nas oito tarefas; esperas de 5,2 s e 4,0 s | `node ../../docs/artigo/apoio/tarefas-klm.mjs`, a partir de `apps/web` | `apoio/tarefas-klm-2026-12-04.txt` |
+| Espera na tela, decomposta | três leituras de reservatório chegaram à tela em 2,1 a 4,4 s; a captura levou de 0,5 a 1,8 s | `npx tsx e2e/_espera.ts`, a partir de `apps/web` | `apoio/espera-na-tela-2026-12-04.txt` |
+| Sétimo defeito | a previsão de chuva mostrava cada dia com a data da véspera; achado na conferência das figuras, corrigido em `RainForecast.tsx` com um teste em `format.test.ts` | abrir a seção de um reservatório e comparar os dias com `GET /api/plots/:id/weather` | Figura 4, ao centro |
+| Projeção contra o último mês | cinco das seis áreas: os quatro reservatórios subiram em novembro e a projeção de dezembro fica abaixo da leitura; o Talhão 7 caiu e a projeção fica acima | `GET /api/plots/:id/insights`, campo `forecast`, com os dados de demonstração | resposta da API |
+| Limiares da autonomia | 91 e 30 dias, que são 3 e 1 mês de 30,44 dias | `emptyingStatus` em `apps/api/src/insights.ts` | o próprio arquivo |
+| Parâmetros do pedido | catorze campos: seis da imagem e da área, o tempo da captura e sete configurações | `AnalyzeParams` em `contracts/adapter.openapi.yaml` e `analyzeParamsSchema` em `apps/api/src/plots.ts` | os próprios arquivos |
+
+Para repor os dados de demonstração do artigo em qualquer dia: `docker compose exec api npm run seed -- --reset --hoje=2026-11-25`.
+
+Defeitos que continuam declarados como limitação: a imagem enviada precisa vir recortada no retângulo da área, e o servidor confere só a proporção; a análise avulsa, sem área, continua recusada pelos dois adaptadores; o mosaico não tem data e tem 0,57 m por pixel; a regra do adaptador de contagem deixou passar 3 de 20 contagens com erro de até 33%; três dos quatro reservatórios de demonstração são retângulos sobre terra; a razão entre recarga e chuva ignora o consumo; a data de esvaziamento e o adiamento pela chuva vêm de contas diferentes; não há usuário nem autenticação. As seções abaixo descrevem a versão de 25/11/2026 e valem como histórico onde divergirem desta.
 
 ## O que mudou em 25/11/2026 e por quê
 
@@ -28,7 +64,7 @@ O autor leu a versão anterior e apontou três problemas: o texto falava demais 
 
 - **Onde:** artigo de TCC de Engenharia de Sistemas, Universidade Estadual de Montes Claros, do tipo desenvolvimento de sistema. Orientador: Allysson Steve Mota Lacerda, o mesmo dos dois colegas, que apresentam os trabalhos deles na mesma ocasião.
 - **Prazo:** 1º/12/2026.
-- **Limite:** no mínimo 10 páginas sem contar as referências (informado pelo autor em 25/11/2026). O curso não fixa máximo; o autor fixou 14 páginas. O artigo-modelo tem 14 páginas: o texto ocupa as doze primeiras, a conclusão fica na página 13 e os agradecimentos e as referências, na 14.
+- **Limite:** no mínimo 10 páginas sem contar as referências (informado pelo autor em 25/11/2026). O curso não fixa máximo; o autor fixou 14 páginas em 25/11/2026 e aceitou 15 em 4/12/2026. O artigo-modelo tem 15 páginas: a conclusão começa na página 13 e termina na 14, os agradecimentos e o começo das referências ficam na 14 e o resto das referências, na 15.
 - **Formato:** IEEEtran, conferência, A4, duas colunas, em português, com resumo e abstract.
 - **Tipo de artigo:** construção de um sistema. A avaliação precisa mostrar que o sistema funciona, quanto custa e onde para de funcionar.
 
@@ -151,7 +187,7 @@ Subseções. IV: A duas rotas, B tipo de área, C fila, D leitura mensal, E chuv
 8. Os números de erro dos algoritmos dos colegas, ainda não publicados, ficam fora do texto. Do algoritmo de contagem o artigo usa o limite de 0,5 m, que aparece no aviso mostrado ao usuário. Do de volume, o que a tela mostra: a área da lâmina, a profundidade estimada e o índice de confiabilidade.
 9. O adaptador de volume não devolve número substituto: quando o algoritmo não mede, a análise é recusada. Foi a lição do adaptador de contagem, que devolve a referência.
 10. Decisão do autor em 25/11/2026: este é o artigo que ele entrega, sem reescrita. O curso permite o uso de IA. À tarde o autor pediu o texto sem declaração de uso de IA; à noite, no mesmo dia, aceitou recolocar uma declaração de duas frases nos agradecimentos, que é a que está no artigo. O parágrafo mais longo, da versão anterior, está no commit `b97a16e`, se o curso pedir mais detalhe (nome do sistema, seções).
-11. Teto de 14 páginas.
+11. Teto de 15 páginas (era 14 até 4/12/2026).
 
 ## Perguntas em aberto
 

@@ -17,7 +17,6 @@ test.describe("Configurações da área", () => {
     await page.goto("/");
     await gotoView(page, "Mapa e áreas");
     const panel = await selectPlotChip(page, plot.name);
-    await runPlotAnalysis(panel, "Eucalipto", 90_000);
 
     const toggle = panel.getByRole("button", { name: "Configurações da área" });
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -31,7 +30,11 @@ test.describe("Configurações da área", () => {
     await expect
       .poll(async () => (await listPlots(request)).find((p) => p.id === plot.id)?.settings?.expectedTreesPerHa)
       .toBe(1000);
-    await expect(panel.getByRole("group", { name: "Falhas de plantio" })).toBeVisible();
-    await expect(panel.getByRole("group", { name: "Densidade planejada" })).toContainText("1.000 árvores/ha");
+
+    // A configuração salva segue para o adaptador na leitura seguinte. Na imagem de satélite o algoritmo não
+    // conta e o adaptador devolve a referência, que é a densidade recém-salva multiplicada pela área.
+    await runPlotAnalysis(panel, "Eucalipto", 90_000);
+    const reference = Math.round(1000 * plot.areaHa).toLocaleString("pt-BR");
+    await expect(panel.getByRole("note")).toContainText(`referência de ${reference} árvores`);
   });
 });

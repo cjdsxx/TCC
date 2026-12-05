@@ -3,7 +3,7 @@ import { useId, useState } from "react";
 import type { Analysis, Plot, PlotInsights, PlotSettings } from "./api";
 import { ConfirmButton } from "./components/ConfirmButton";
 import { EmptyState } from "./components/EmptyState";
-import { fmtNumber } from "./format";
+import { fmtDateTime, fmtNumber, fmtValue } from "./format";
 import { ANALYSIS_TYPE_BY_KIND, KIND_LABEL } from "./kinds";
 import { PlotAnalysesList, type OverlayControl } from "./PlotAnalysesList";
 import { PlotSettingsForm } from "./PlotSettingsForm";
@@ -41,6 +41,7 @@ export function PlotPanel(props: PlotPanelProps) {
   const analysisType = ANALYSIS_TYPE_BY_KIND[plot.kind];
   const typeInsights = insights?.byType[analysisType];
   const hasData = (typeInsights?.series.length ?? 0) > 0;
+  const reference = typeInsights?.latestReference;
 
   return (
     <section className="card" aria-label={`Área ${plot.name}`} data-kind={plot.kind}>
@@ -75,6 +76,13 @@ export function PlotPanel(props: PlotPanelProps) {
 
       {insightsError && (
         <EmptyState title="Indicadores indisponíveis">Não foi possível carregar a série desta área: {insightsError.message}</EmptyState>
+      )}
+
+      {reference && (
+        <p className="notice" role="note">
+          A análise de {fmtDateTime(reference.at)} devolveu uma referência de {fmtValue(reference.value, reference.unit)}, que não é medida. Ela fica no
+          histórico, fora da leitura mensal e dos indicadores. Abra a análise para ver o motivo.
+        </p>
       )}
 
       {insights && !hasData && (

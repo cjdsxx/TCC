@@ -119,3 +119,44 @@ CARD, S. K.; MORAN, T. P.; NEWELL, A. The keystroke-level model for user perform
 Conferido: os dados bibliográficos na página da revista (https://cacm.acm.org/research/the-keystroke-level-model-for-user-performance-time-with-interactive-systems/). A tabela dos operadores e as regras do operador M foram lidas na versão em relatório do mesmo trabalho (Xerox PARC, SSL-79-1, março de 1979), no arquivo de Allen Newell da Carnegie Mellon (https://iiif.library.cmu.edu/file/Newell_box00072_fld05090_doc0005/Newell_box00072_fld05090_doc0005.pdf): Figura 1, com 0,28 s por tecla para o digitador médio que não é secretário, 1,10 s para apontar com o mouse (sem o aperto do botão, de 0,2 s), 0,40 s para levar a mão ao teclado, 1,35 s de preparação mental e a resposta do sistema contada só quando o usuário espera; Figura 2, com as regras 0 a 4 para colocar o operador M. O artigo usa esta fonte para os tempos da Tabela X. Leia a seção 2 do trabalho antes da banca.
 
 Deixaram de ser citadas com a troca da avaliação: SAURO (2011), BANGOR, KORTUM e MILLER (2008 e 2009) e NIELSEN (2000). Continuam citadas ISO 9241-11, BROOKE (1996) e LOURENÇO, CARMONA e LOPES (2022).
+
+## Acrescentadas em 4 de dezembro de 2026, com os trabalhos relacionados e a conferência do modelo de usuário
+
+Para cada DOI, os dados bibliográficos foram conferidos no registro do Crossref (`https://api.crossref.org/works/<DOI>`), e o resumo, na página do editor ou, quando ela barrou o acesso automático, no repositório dos autores. Onde só o resumo foi lido, o artigo afirma só o que o resumo diz.
+
+ASSIS, L. F. F. G. et al. TerraBrasilis: a spatial data analytics infrastructure for large-scale thematic mapping. **ISPRS International Journal of Geo-Information**, v. 8, n. 11, art. 513, 2019. DOI: 10.3390/ijgi8110513.
+Conferido: página do editor (https://www.mdpi.com/2220-9964/8/11/513), resumo e trechos do corpo. O INPE projetou a plataforma para disseminar os mapas do PRODES e do DETER a usuários sem domínio de interfaces espaciais, com painéis de filtragem. O artigo do TCC usa esta fonte para dizer que a plataforma publica dados do próprio instituto.
+
+CHARD, R. et al. DLHub: model and data serving for science. In: IEEE INTERNATIONAL PARALLEL AND DISTRIBUTED PROCESSING SYMPOSIUM (IPDPS), 2019. **Proceedings** [...]. IEEE, 2019. p. 283-292. DOI: 10.1109/IPDPS.2019.00038.
+Conferido: resumo na página do editor (https://ieeexplore.ieee.org/document/8821027) e seções de arquitetura na cópia do arXiv (https://arxiv.org/pdf/1811.11213). Repositório e serviço de modelos para a ciência; todo modelo publicado vira uma unidade executável ("servable"), invocada por API REST, linha de comando ou SDK.
+
+CRANKSHAW, D.; WANG, X.; ZHOU, G.; FRANKLIN, M. J.; GONZALEZ, J. E.; STOICA, I. Clipper: a low-latency online prediction serving system. In: USENIX SYMPOSIUM ON NETWORKED SYSTEMS DESIGN AND IMPLEMENTATION (NSDI), 14., 2017, Boston. **Proceedings** [...]. USENIX Association, 2017. p. 613-627.
+Conferido: página do evento e PDF (https://www.usenix.org/conference/nsdi17/technical-sessions/presentation/crankshaw). Cada modelo roda num contêiner, e a camada de abstração de modelos expõe uma interface comum de predição.
+
+ESQUERDO, J. C. D. M.; ANTUNES, J. F. G.; COUTINHO, A. C.; SPERANZA, E. A.; KONDO, A. A.; DOS SANTOS, J. L. SATVeg: a web-based tool for visualization of MODIS vegetation indices in South America. **Computers and Electronics in Agriculture**, v. 175, art. 105516, 2020. DOI: 10.1016/j.compag.2020.105516.
+Conferido: metadados no Crossref e resumo no índice ADS/SciX (a página do editor barrou o acesso). Ferramenta web de acesso a perfis temporais de índices de vegetação MODIS na América do Sul. O artigo do TCC não atribui a ferramenta a uma instituição, porque o resumo lido não a nomeia.
+
+GUTIÉRREZ, F.; HTUN, N. N.; SCHLENZ, F.; KASIMATI, A.; VERBERT, K. A review of visualisations in agricultural decision support systems: an HCI perspective. **Computers and Electronics in Agriculture**, v. 163, art. 104844, 2019. DOI: 10.1016/j.compag.2019.05.053.
+Conferido: metadados no Crossref e resumo no repositório da KU Leuven (https://lirias.kuleuven.be/2825732), relido em 4/12: "The search identified 61 eligible articles"; "the majority of DSSs utilise maps, together with satellite imagery, as the central visualisation"; "there is an excellent opportunity for dashboards to enable end-users with better interaction support".
+
+KATSANOS, C.; KAROUSOS, N.; TSELIOS, N.; XENOS, M.; AVOURIS, N. KLM Form Analyzer: automated evaluation of web form filling tasks using human performance models. In: HUMAN-COMPUTER INTERACTION – INTERACT 2013. Berlin: Springer, 2013. (Lecture Notes in Computer Science, v. 8118). p. 530-537. DOI: 10.1007/978-3-642-40480-1_36.
+Conferido: resumo na página do editor (https://link.springer.com/chapter/10.1007/978-3-642-40480-1_36), relido em 4/12: a ferramenta "produced highly accurate predictions (89.1% agreement with user data)", em seis tarefas de preenchimento de formulário em redes sociais.
+
+KIERAS, D. **Using the Keystroke-Level Model to estimate execution times**. University of Michigan, 2001. Material didático. Disponível em: https://web.eecs.umich.edu/~kieras/docs/GOMS/KLM.pdf. Acesso em: 4 dez. 2026.
+Conferido: PDF inteiro, 11 páginas, com "© David Kieras, 2001". Página 2: "BB - Click mouse button (.2 sec). Pushing and releasing the mouse button rapidly, as in a selection click, counts as two B operators, for a total of .2 sec." O guia recomenda 1,2 s para o operador mental; o artigo do TCC usa o 1,35 s de Card, Moran e Newell e cita Kieras só para o valor do clique.
+
+SCHRAMM, M. et al. The openEO API: harmonising the use of Earth observation cloud services using virtual data cube functionalities. **Remote Sensing**, v. 13, n. 6, art. 1125, 2021. DOI: 10.3390/rs13061125.
+Conferido: página do editor (https://www.mdpi.com/2072-4292/13/6/1125), resumo e trechos do corpo. A interface padroniza os contratos entre clientes em R, Python e JavaScript e provedores de nuvem para acesso e processamento de dados de observação da Terra.
+
+TUMMERS, J.; KASSAHUN, A.; TEKINERDOGAN, B. Obstacles and features of farm management information systems: a systematic literature review. **Computers and Electronics in Agriculture**, v. 157, p. 189-204, 2019. DOI: 10.1016/j.compag.2018.12.044.
+Conferido: metadados no Crossref e resumo no portal de pesquisa da Wageningen (a página do editor barrou o acesso). Revisão de 2008 a 2018 com 38 estudos primários; o resumo cita entre os obstáculos a falta de dados padronizados e a usabilidade.
+
+### Card, Moran e Newell (1980), relido na versão publicada
+
+Em 4/12/2026 a Figura 1 e o resumo foram lidos na versão da revista, numa cópia digitalizada (https://www.cs.cmu.edu/~cga/behavior/card1980.pdf, páginas 396, 398 e 399). Três pontos que o artigo do TCC usa:
+
+- Figura 1, operador P: "Pointing to a target on a display with a mouse. [...] This operator does not include the button press that often follows (.2 sec)." É a origem do 0,20 s do botão do mouse.
+- Figura 1, operador K: "Average non-secretary typist (40 wpm) .28"; H .40; M 1.35.
+- Resumo: "When tested against data on 10 different systems, the model's prediction error is 21 percent for individual tasks."
+
+Reservas conferidas e não citadas: Kreuzberger, Kühl e Hirschl (2023, IEEE Access, DOI 10.1109/ACCESS.2023.3262138), Paton et al. (2021, JMIR, DOI 10.2196/25281), Gomes, Queiroz e Ferreira (2020, Remote Sensing, DOI 10.3390/rs12081253) e Zaharia et al. (2018, boletim da IEEE Computer Society). Candidatos sem fonte revisada encontrada: Global Forest Watch e AgroAPI.

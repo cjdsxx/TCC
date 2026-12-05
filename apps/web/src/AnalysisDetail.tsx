@@ -38,7 +38,7 @@ export function AnalysisDetail({ analysis, plot, onDelete, deleteState }: Analys
       {summary && (
         <dl className="detail-meta">
           <div>
-            <dt>{metricLabel(summary.metric)}</dt>
+            <dt>{metricLabel(summary.metric, summary.basis)}</dt>
             <dd>
               {fmtValue(summary.value, summary.unit)}
               {summary.error !== undefined && <span className="muted small"> ± {fmtNumber(summary.error)}</span>}

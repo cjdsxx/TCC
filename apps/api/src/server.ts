@@ -11,8 +11,8 @@ import { z } from "zod";
 import { AdapterRegistry } from "./adapters.js";
 import { migrate, pool, toDto, type AnalysisRow } from "./db.js";
 import { adapterUrls, env } from "./env.js";
-import { ANALYSIS_TYPE_BY_KIND, plotKindSchema, registerPlotRoutes, removeImage } from "./plots.js";
-import { makeHttpTileFetcher } from "./tiles.js";
+import { ANALYSIS_TYPE_BY_KIND, buildAnalyzeParams, loadAnalysisArea, registerPlotRoutes, removeImage } from "./plots.js";
+import { CaptureError, imageSize, makeHttpTileFetcher, uploadedImageScale } from "./tiles.js";
 import { startWorker } from "./worker.js";
 
 const MAX_IMAGE_BYTES = 50 * 1024 * 1024;
@@ -73,16 +73,26 @@ app.post("/api/analyses", async (req, reply) => {
   if (!registry.has(parsed.data.type)) {
     return reply.code(400).send({ error: `Tipo de análise desconhecido: ${parsed.data.type}` });
   }
+  let params = parsed.data.params ?? null;
   if (parsed.data.plotId !== undefined) {
     // Vinculada a uma área, a análise entra no histórico mensal dela: o tipo tem que bater com o kind
-    const plots = await pool.query<{ kind: string }>(`SELECT kind FROM plots WHERE id = $1`, [parsed.data.plotId]);
-    const plot = plots.rows[0];
-    if (!plot) return reply.code(404).send({ error: "Área não encontrada" });
-    const expectedType = ANALYSIS_TYPE_BY_KIND[plotKindSchema.parse(plot.kind)];
+    const area = await loadAnalysisArea(parsed.data.plotId);
+    if (!area) return reply.code(404).send({ error: "Área não encontrada" });
+    const expectedType = ANALYSIS_TYPE_BY_KIND[area.kind];
     if (parsed.data.type !== expectedType) {
       return reply
         .code(400)
-        .send({ error: `Área do tipo ${plot.kind} só aceita análise ${expectedType}, recebido ${parsed.data.type}` });
+        .send({ error: `Área do tipo ${area.kind} só aceita análise ${expectedType}, recebido ${parsed.data.type}` });
+    }
+    // A imagem do mês cobre o retângulo da área: daí saem o tamanho do pixel e os mesmos parâmetros da
+    // captura. O `params` do cliente não vale aqui, para a área não ser descrita por quem envia.
+    try {
+      const size = await imageSize(image.buffer);
+      const metersPerPixel = uploadedImageScale(area.bbox, size.width, size.height);
+      params = JSON.stringify(buildAnalyzeParams(area, { metersPerPixel, ...size }));
+    } catch (err) {
+      if (err instanceof CaptureError) return reply.code(400).send({ error: err.message });
+      throw err;
     }
   }
 
@@ -91,7 +101,7 @@ app.post("/api/analyses", async (req, reply) => {
 
   const { rows } = await pool.query<AnalysisRow>(
     `INSERT INTO analyses (type, plot_id, image_path, params) VALUES ($1, $2, $3, $4) RETURNING *`,
-    [parsed.data.type, parsed.data.plotId ?? null, imagePath, parsed.data.params ?? null],
+    [parsed.data.type, parsed.data.plotId ?? null, imagePath, params],
   );
   const row = rows[0];
   if (!row) throw new Error("INSERT não retornou linha");

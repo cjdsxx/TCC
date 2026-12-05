@@ -1,0 +1,139 @@
+# Testes rodados em 04/12/2026, na versão descrita no artigo (quinto ciclo, mudanças ainda fora do histórico do Git)
+
+## Servidor: cd apps/api && npx tsx --test src/*.test.ts
+✔ median: ímpar, par e vazio (1.8394ms)
+✔ percentile: p95 por nearest-rank (0.3951ms)
+✔ computeStages: etapas a partir das datas do DTO e soma captureMs no total (1.147ms)
+✔ computeStages: sem params usa captureMs 0; sem finishedAt lança (3.2273ms)
+✔ summarize: n, mediana e p95 por etapa (0.6009ms)
+✔ linearTrend: pontos exatamente numa reta recuperam inclinação e intercepto (12.2379ms)
+✔ linearTrend: null com menos de 2 pontos ou todos no mesmo instante (0.4526ms)
+✔ projectWhen: cruza o alvo no futuro pela inclinação (0.5717ms)
+✔ projectWhen: null quando a inclinação não leva ao alvo (0.5821ms)
+✔ buildTypeInsight: série vazia devolve tudo nulo e sem indicadores (2.7926ms)
+✔ buildTypeInsight: série com 1 ponto tem latest e indicadores, mas sem tendência (1.4248ms)
+✔ eucalyptus_count: densidade, esperado padrão e falha de plantio (0.9371ms)
+✔ eucalyptus_count: settings.expectedTreesPerHa sobrescreve o padrão (0.5586ms)
+✔ eucalyptus_count: madeira estimada usa volume padrão por árvore (0.522ms)
+✔ eucalyptus_count: settings.woodVolumePerTreeM3 sobrescreve o padrão (1.8928ms)
+✔ eucalyptus_count: área zero não gera indicadores (sem divisão por zero) (0.4909ms)
+✔ refillEvents: só intervalos consecutivos em que o volume subiu (0.4683ms)
+✔ eucalyptus_count: não tem events (0.4878ms)
+✔ pool_capacity: nível, autonomia e esvaziamento pelo consumo configurado (mesma base) (0.6141ms)
+✔ pool_capacity: autonomia e meses até esvaziar nunca divergem de situação (0.7096ms)
+✔ pool_capacity: sem consumo configurado, esvaziamento e monthsToEmpty seguem a tendência (0.4385ms)
+✔ pool_capacity: capacidade padrão é o maior valor da série; tendência positiva não projeta nem estima esvaziamento (0.2932ms)
+✔ pool_capacity: levelChangePct é informativo e vem da comparação mensal (2.2804ms)
+✔ monthKey: mês civil em America/Sao_Paulo, não em UTC (0.3124ms)
+✔ addMonths: vira o ano nos dois sentidos (0.2019ms)
+✔ monthlySeries: duas leituras no mesmo mês, a última vence; meses sem leitura não aparecem (0.2602ms)
+✔ compareMonths: com mês anterior traz delta e deltaPct com 1 decimal (0.3006ms)
+✔ compareMonths: sem mês anterior deltas são null; sem leituras é null (0.3021ms)
+✔ compareMonths: previous.value = 0 deixa deltaPct null (0.1945ms)
+✔ forecastMonths: reta conhecida projeta os 3 meses seguintes (0.3566ms)
+✔ forecastMonths: mês sem leitura fica como lacuna na reta, não como mês consecutivo (0.2854ms)
+✔ forecastMonths: nunca negativo e [] com menos de 2 meses (0.2594ms)
+✔ eucalyptus_count: treeChangePct nos três status e ausente sem mês anterior (0.529ms)
+✔ buildTypeInsight: monthly tem um item por mês lido e forecast 3 meses após o último (0.3363ms)
+✔ seriesByType: referência fica fora da série e é avisada enquanto nenhuma medida vier depois (0.4246ms)
+✔ buildTypeInsight: área só com referência não tem leitura mensal nem indicadores, e leva o aviso (0.2874ms)
+✔ buildAlerts: frase de ação para queda de árvores, nível crítico e esvaziamento (1.3988ms)
+✔ buildAlerts: indicador info ou ok não gera alerta (0.6561ms)
+✔ compareAlerts: bad antes de warn, ordem original dentro do mesmo nível (0.7346ms)
+✔ tipo desconhecido: só série, latest e tendência (0.2134ms)
+✔ seriesByType: cada tipo tem a própria série, e uma referência nova volta a ser avisada depois de uma medida (0.5631ms)
+✔ forecastMonths: a lacuna de meses atravessa a virada do ano (3.1585ms)
+✔ lngLatToTile: origem do mapa cai no tile 0,0 em zoom 0 (1.2395ms)
+✔ lngLatToTile: Greenwich/equador é o centro em zoom 1 (0.2245ms)
+✔ metersPerPixel: zoom 18 no equador ~0,6 m (0.1616ms)
+✔ captureBbox: recorta exatamente o bbox e passa metersPerPixel (34.9465ms)
+✔ captureBbox: rejeita área grande demais (2.2809ms)
+✔ uploadedImageScale: imagem que cobre o retângulo da área dá o tamanho do pixel (0.3949ms)
+✔ uploadedImageScale: imagem fora da proporção do retângulo é recusada com o motivo (0.3778ms)
+✔ imageSize: lê as dimensões e recusa arquivo que não é imagem (8.6645ms)
+✔ uploadedImageScale: o recorte que a própria captura grava passa, de área mínima a área grande (257.7466ms)
+✔ imageSize: recusa imagem com rotação nos metadados e imagem acima do teto de pixels (20.3012ms)
+✔ parseOpenMeteo: descarta dias nulos e marca previsão pelo dia local (9.0063ms)
+✔ parseOpenMeteo: resposta fora do formato vira WeatherError (3.9553ms)
+✔ rainBetween: soma dias depois da primeira análise até o dia da segunda (0.6255ms)
+✔ buildWeather: acumulados, eventos cruzados com chuva, m³/mm e ganho esperado (3.5103ms)
+✔ buildWeather: sem recarga com chuva, m³/mm e ganho esperado são null (1.1693ms)
+✔ buildWeather: sem dados de chuva não inventa eventos (0.9687ms)
+ℹ tests 58
+ℹ suites 0
+ℹ pass 58
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 881.456
+
+## Interface web: cd apps/web && npx tsx --test src/*.test.ts src/components/*.test.ts src/dashboard/*.test.ts
+✔ buildMonthRows une os meses e repete o último medido na projeção (3.0759ms)
+✔ currentMonthOf e forecastRange (0.8314ms)
+✔ niceTicks cobre a faixa com passos redondos (0.6027ms)
+✔ seriesColor: primeira é a cor do tipo, depois a paleta categórica (0.5171ms)
+✔ formato do Excel brasileiro: ponto e vírgula, decimal com vírgula, tipo com acento (8.2068ms)
+✔ vírgula como separador, decimal com ponto, colunas em outra ordem, maiúsculas sem acento (1.3333ms)
+✔ cabeçalho é obrigatório (1.1449ms)
+✔ arquivo vazio (0.5764ms)
+✔ menos de 3 vértices vira erro da área (2.0563ms)
+✔ vértice final repetido (contorno fechado) não conta duas vezes (1.0634ms)
+✔ erros por linha: tipo desconhecido, coordenada fora do limite, número inválido (0.9071ms)
+✔ tipo diferente para o mesmo nome é erro da linha (0.4102ms)
+✔ linha sem nome ou com colunas faltando é erro geral (1.6773ms)
+✔ toPolygon fecha o anel em [lng, lat] (0.9569ms)
+✔ sumComparisons soma o mês atual de todos e o Δ só de quem tem mês anterior (1.8724ms)
+✔ sumComparisons aplica o fator (madeira = árvores × m³ por árvore) (0.2143ms)
+✔ sumComparisons sem leituras devolve tudo null (1.2795ms)
+✔ plotStatus: pior alerta vence, sem alerta é ok (0.3377ms)
+✔ toReservoirRow usa a capacidade configurada ou o maior volume medido (0.5198ms)
+✔ average ignora null; latestMonth pega o mês mais recente entre as áreas (0.3971ms)
+✔ só dias de previsão entram, com ganho por mm e totais (4.5025ms)
+✔ chuva prevista adia o esvaziamento pelo ganho dividido pelo consumo diário (0.8439ms)
+✔ sem taxa m³/mm não há ganho nem adiamento (0.671ms)
+✔ sem projeção de esvaziamento, ou com volume subindo, não há adiamento (0.5253ms)
+✔ sumRainByMonth soma só a chuva medida, por mês, em ordem (22.4174ms)
+✔ meses: curto, com ano, por extenso, seguinte (1.7561ms)
+✔ fmtMetric: inteiro para árvores e m³, 1 decimal para % e meses (0.4692ms)
+✔ fmtDelta: seta, sinal e 'sem mudança' quando arredonda a zero (0.3737ms)
+✔ fmtDeltaLine junta o percentual e o mês de referência (0.3019ms)
+✔ metricLabel: a referência não leva o nome da métrica (0.227ms)
+✔ dia da chuva: a data sem hora é lida ao meio-dia local e mostra o próprio dia (0.23ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 415.1894
+
+## Adaptador de volume: docker compose run --rm --no-deps adapter-pool python test_adapter.py
+ Container tcc-adapter-pool-run-674ccfd15eca Creating 
+ Container tcc-adapter-pool-run-674ccfd15eca Created 
+ok: o adaptador devolve o volume do algoritmo e recusa com motivo
+
+## Adaptador de contagem: docker compose run --rm --no-deps adapter-eucalyptus python test_adapter.py
+ Container tcc-adapter-eucalyptus-run-a3bf2cb6dd57 Creating 
+ Container tcc-adapter-eucalyptus-run-a3bf2cb6dd57 Created 
+   as copas não se alinham em linhas (confiança 0.01, mínimo 0.15). Vale só a contagem das copas; as falhas não foram procuradas.
+0,3 m/px: 2248 contadas, 2280 reais, 137 falhas; contagem direta na imagem de 0,30 m/px · plantio medido 3,01 × 2,01 m
+1,5 m/px: caiu na referência. A imagem não tem resolução para contar árvore por árvore: com 1,50 m por pixel as copas não se separam e as linhas de plantio não foram encontradas (confiança 0,01; mínimo 0,15). O modelo precisa de imagem com 0,5 m por pixel ou menos.
+ok: adaptador do Marcelo
+
+## De ponta a ponta: cd apps/web && npx playwright test --reporter=list
+
+Running 9 tests using 1 worker
+
+  ✓  1 [chromium] › e2e\dashboard.spec.ts:19:3 › Painel › uma aba por tipo de área, cada uma com seus alertas e uma linha por área (2.3s)
+  ✓  2 [chromium] › e2e\dashboard.spec.ts:46:3 › Painel › Ver área abre o mapa com a área selecionada (2.3s)
+  ✓  3 [chromium] › e2e\draw-plot.spec.ts:13:1 › desenha um reservatório no mapa e o salva com o tipo escolhido (2.8s)
+  ✓  4 [chromium] › e2e\import-csv.spec.ts:16:3 › Importar áreas por CSV › pré-visualiza, cadastra as áreas válidas e mostra o resultado por área (2.4s)
+  ✓  5 [chromium] › e2e\plot-analysis.spec.ts:19:3 › Análise de área pela imagem de satélite › cada área roda a análise do seu tipo, sem seletor, e aparece no histórico (8.9s)
+  ✓  6 [chromium] › e2e\plot-settings.spec.ts:16:3 › Configurações da área › talhão mostra só os campos de eucalipto e salva a densidade planejada (6.3s)
+  ✓  7 [chromium] › e2e\plot-upload.spec.ts:27:3 › Imagem do mês enviada para a área › imagem fora da proporção do retângulo da área é recusada no envio, com o motivo (2.2s)
+  ✓  8 [chromium] › e2e\plot-upload.spec.ts:45:3 › Imagem do mês enviada para a área › imagem que cobre o retângulo da área conclui e vira a leitura mensal (5.5s)
+  ✓  9 [chromium] › e2e\upload.spec.ts:14:3 › Upload de imagem própria › envia uma imagem própria de Reservatório e vê a recusa do adaptador com o motivo (4.3s)
+
+  9 passed (38.8s)

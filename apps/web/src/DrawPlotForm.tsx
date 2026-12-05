@@ -40,6 +40,10 @@ export function DrawPlotForm({ vertexCount, isCreating, onSave, onCancel }: Draw
             {KIND_LABEL[kind]}
           </label>
         ))}
+        <p className="muted small">
+          Em reservatório, trace o contorno pela borda. A área do contorno entra na conta do volume, e um contorno bem mais largo que a água faz a
+          leitura ser recusada.
+        </p>
       </fieldset>
       <div className="form-actions">
         <button type="submit" className="btn btn--primary btn--small" disabled={vertexCount < 3 || isCreating}>

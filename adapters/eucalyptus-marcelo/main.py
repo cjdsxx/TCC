@@ -180,6 +180,7 @@ async def analyze(image: UploadFile = File(...), params: str | None = Form(None)
                 "value": round(densidade * area_ha),
                 "unit": "árvores",
                 "error": round(densidade * REFERENCE_ERROR_RATIO * area_ha),
+                "basis": "reference",
             },
             "detections": [],
             "source": "densidade de plantio de referência",

@@ -183,10 +183,10 @@ def tratar_tabela(miolo: str, larga: bool, numero: int, plano: Plano) -> str:
 
 def tratar_figura(miolo: str, larga: bool, numero: int, plano: Plano) -> str:
     miolo = re.sub(
-        r"\\begin\{minipage\}\[t\]\{([0-9.]+)\\textwidth\}\s*\\centering\s*"
+        r"\\begin\{minipage\}\[t\]\{([0-9.]+)\\textwidth\}\s*\\centering\s*(?:\\vspace\{0pt\}\s*)?"
         r"\\includegraphics\[width=\\linewidth\]\{([^}]+)\}\s*\\end\{minipage\}",
         r"\\includegraphics[width=\1\\textwidth]{\2}", miolo)
-    miolo = re.sub(r"\\hspace\{[^}]*\}", "~~", miolo)
+    miolo = re.sub(r"\\hspace\{[^}]*\}|\\hfill\b", "~~", miolo)
     imagens: list[float] = []
 
     def imagem(m: re.Match[str]) -> str:
@@ -323,9 +323,9 @@ XML_SPACE = "{http://www.w3.org/XML/1998/namespace}space"
 # Figura ou tabela que não cabe no resto da página: o Word leva junto o parágrafo em que ela está presa
 # e deixa a coluna em branco, onde o LaTeX seguiria com o texto. Aqui se diz quantos parágrafos de texto
 # cada uma desce, para ficar presa a um parágrafo que já começa na página seguinte.
-# ponytail: ajuste manual, válido para o texto de 26/11/2026. Se o texto mudar e aparecer um vão,
+# ponytail: ajuste manual, válido para o texto de 04/12/2026. Se o texto mudar e aparecer um vão,
 # rode com --conferir e reajuste; automatizar pede ler a paginação do Word a cada tentativa.
-ADIAR: dict[str, int] = {"Figura 3": 6, "Figura 4": 13, "Figura 5": 18, "Tabela VI": 9, "Tabela X": 1}
+ADIAR: dict[str, int] = {"Figura 3": 2, "Figura 4": 6, "Figura 5": 4, "Tabela VII": 1, "Tabela VIII": 2, "Tabela IX": 3, "Tabela XI": 3, "Tabela XII": 5}
 
 
 def formatar(bruto: Path, plano: Plano, destino: Path) -> None:

@@ -1,0 +1,338 @@
+{
+  "apiUrl": "http://localhost:3000",
+  "runs": 10,
+  "byType": {
+    "eucalyptus_count": {
+      "plot": {
+        "id": "84285176-714d-48da-abc8-7106610c1903",
+        "name": "Talhão 12",
+        "kind": "eucalyptus"
+      },
+      "runs": [
+        {
+          "id": "bd7f23d1-7438-4241-b6cc-ee11fa2e85b6",
+          "status": "done",
+          "error": null,
+          "wallMs": 2596,
+          "stages": {
+            "captureMs": 702,
+            "queueMs": 218,
+            "processMs": 1153,
+            "totalMs": 2073,
+            "wallMs": 2596
+          }
+        },
+        {
+          "id": "40dc5999-2534-4ec0-83fd-410093a9785b",
+          "status": "done",
+          "error": null,
+          "wallMs": 1956,
+          "stages": {
+            "captureMs": 365,
+            "queueMs": 401,
+            "processMs": 970,
+            "totalMs": 1736,
+            "wallMs": 1956
+          }
+        },
+        {
+          "id": "b4810f2c-c1f1-416a-b33b-ef300d797bd3",
+          "status": "done",
+          "error": null,
+          "wallMs": 2101,
+          "stages": {
+            "captureMs": 306,
+            "queueMs": 271,
+            "processMs": 1079,
+            "totalMs": 1656,
+            "wallMs": 2101
+          }
+        },
+        {
+          "id": "c2ff0724-c9de-482c-973a-25d631cd2fae",
+          "status": "done",
+          "error": null,
+          "wallMs": 1923,
+          "stages": {
+            "captureMs": 327,
+            "queueMs": 442,
+            "processMs": 1009,
+            "totalMs": 1778,
+            "wallMs": 1923
+          }
+        },
+        {
+          "id": "9e217a6e-7385-49f5-baa4-1a12af69a42a",
+          "status": "done",
+          "error": null,
+          "wallMs": 2430,
+          "stages": {
+            "captureMs": 326,
+            "queueMs": 534,
+            "processMs": 1127,
+            "totalMs": 1987,
+            "wallMs": 2430
+          }
+        },
+        {
+          "id": "0b0cc231-f43d-44ec-8189-d637d551b731",
+          "status": "done",
+          "error": null,
+          "wallMs": 2015,
+          "stages": {
+            "captureMs": 341,
+            "queueMs": 153,
+            "processMs": 1249,
+            "totalMs": 1743,
+            "wallMs": 2015
+          }
+        },
+        {
+          "id": "22b407f6-5b4c-4088-a28d-259e84b6070c",
+          "status": "done",
+          "error": null,
+          "wallMs": 4248,
+          "stages": {
+            "captureMs": 874,
+            "queueMs": 178,
+            "processMs": 2142,
+            "totalMs": 3194,
+            "wallMs": 4248
+          }
+        },
+        {
+          "id": "19b7a694-f47f-48bf-92bd-63e2f2105e0b",
+          "status": "done",
+          "error": null,
+          "wallMs": 3558,
+          "stages": {
+            "captureMs": 490,
+            "queueMs": 776,
+            "processMs": 1719,
+            "totalMs": 2985,
+            "wallMs": 3558
+          }
+        },
+        {
+          "id": "1a03dba4-60b6-47aa-bd75-fbddf219bd57",
+          "status": "done",
+          "error": null,
+          "wallMs": 3886,
+          "stages": {
+            "captureMs": 604,
+            "queueMs": 623,
+            "processMs": 1486,
+            "totalMs": 2713,
+            "wallMs": 3886
+          }
+        },
+        {
+          "id": "4888f9a4-4743-4d8c-8cb6-b5900a8fd481",
+          "status": "done",
+          "error": null,
+          "wallMs": 4022,
+          "stages": {
+            "captureMs": 478,
+            "queueMs": 601,
+            "processMs": 2118,
+            "totalMs": 3197,
+            "wallMs": 4022
+          }
+        }
+      ],
+      "summary": {
+        "captureMs": {
+          "n": 10,
+          "median": 421.5,
+          "p95": 874
+        },
+        "queueMs": {
+          "n": 10,
+          "median": 421.5,
+          "p95": 776
+        },
+        "processMs": {
+          "n": 10,
+          "median": 1201,
+          "p95": 2142
+        },
+        "totalMs": {
+          "n": 10,
+          "median": 2030,
+          "p95": 3197
+        },
+        "wallMs": {
+          "n": 10,
+          "median": 2513,
+          "p95": 4248
+        }
+      }
+    },
+    "pool_capacity": {
+      "plot": {
+        "id": "19081381-488f-4326-ba86-521f73d5f7b9",
+        "name": "Reservatório Sede",
+        "kind": "reservoir"
+      },
+      "runs": [
+        {
+          "id": "4b70e6e3-4274-4f6a-94c2-28f28cc302ba",
+          "status": "done",
+          "error": null,
+          "wallMs": 786,
+          "stages": {
+            "captureMs": 145,
+            "queueMs": 417,
+            "processMs": 78,
+            "totalMs": 640,
+            "wallMs": 786
+          }
+        },
+        {
+          "id": "9776cbe8-472d-4f6b-9ff7-74c52f946f2d",
+          "status": "done",
+          "error": null,
+          "wallMs": 1169,
+          "stages": {
+            "captureMs": 124,
+            "queueMs": 830,
+            "processMs": 66,
+            "totalMs": 1020,
+            "wallMs": 1169
+          }
+        },
+        {
+          "id": "1b9ca78a-9c4c-407e-8af7-7f3d63f201a8",
+          "status": "done",
+          "error": null,
+          "wallMs": 1214,
+          "stages": {
+            "captureMs": 154,
+            "queueMs": 703,
+            "processMs": 180,
+            "totalMs": 1037,
+            "wallMs": 1214
+          }
+        },
+        {
+          "id": "86fd1749-6909-4614-a87e-c807b4f2a2a4",
+          "status": "done",
+          "error": null,
+          "wallMs": 1179,
+          "stages": {
+            "captureMs": 140,
+            "queueMs": 703,
+            "processMs": 40,
+            "totalMs": 883,
+            "wallMs": 1179
+          }
+        },
+        {
+          "id": "422842d4-e65b-4a5b-b0c2-9b58947345ab",
+          "status": "done",
+          "error": null,
+          "wallMs": 1181,
+          "stages": {
+            "captureMs": 132,
+            "queueMs": 568,
+            "processMs": 35,
+            "totalMs": 735,
+            "wallMs": 1181
+          }
+        },
+        {
+          "id": "05c4175d-3d49-4164-9c0f-4d3fced5cc6e",
+          "status": "done",
+          "error": null,
+          "wallMs": 642,
+          "stages": {
+            "captureMs": 107,
+            "queueMs": 463,
+            "processMs": 32,
+            "totalMs": 602,
+            "wallMs": 642
+          }
+        },
+        {
+          "id": "b178703f-65e7-4005-98f7-03c133dec315",
+          "status": "done",
+          "error": null,
+          "wallMs": 1152,
+          "stages": {
+            "captureMs": 115,
+            "queueMs": 854,
+            "processMs": 32,
+            "totalMs": 1001,
+            "wallMs": 1152
+          }
+        },
+        {
+          "id": "2333e9fe-eb2e-4187-b9f7-6a864865fb69",
+          "status": "done",
+          "error": null,
+          "wallMs": 1354,
+          "stages": {
+            "captureMs": 171,
+            "queueMs": 538,
+            "processMs": 57,
+            "totalMs": 766,
+            "wallMs": 1354
+          }
+        },
+        {
+          "id": "feeceb79-710f-4a5d-829e-cf61c2432b0e",
+          "status": "done",
+          "error": null,
+          "wallMs": 687,
+          "stages": {
+            "captureMs": 147,
+            "queueMs": 413,
+            "processMs": 48,
+            "totalMs": 608,
+            "wallMs": 687
+          }
+        },
+        {
+          "id": "3de9051d-c888-4608-9df8-95ab45249fcf",
+          "status": "done",
+          "error": null,
+          "wallMs": 1180,
+          "stages": {
+            "captureMs": 121,
+            "queueMs": 788,
+            "processMs": 62,
+            "totalMs": 971,
+            "wallMs": 1180
+          }
+        }
+      ],
+      "summary": {
+        "captureMs": {
+          "n": 10,
+          "median": 136,
+          "p95": 171
+        },
+        "queueMs": {
+          "n": 10,
+          "median": 635.5,
+          "p95": 854
+        },
+        "processMs": {
+          "n": 10,
+          "median": 52.5,
+          "p95": 180
+        },
+        "totalMs": {
+          "n": 10,
+          "median": 824.5,
+          "p95": 1037
+        },
+        "wallMs": {
+          "n": 10,
+          "median": 1174,
+          "p95": 1354
+        }
+      }
+    }
+  }
+}

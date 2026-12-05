@@ -12,6 +12,7 @@ interface PlotUploadFormProps {
 export function PlotUploadForm({ plot }: PlotUploadFormProps) {
   const queryClient = useQueryClient();
   const inputId = useId();
+  const hintId = useId();
   const upload = useMutation({
     mutationFn: api.createAnalysis,
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["analyses"] }),
@@ -31,7 +32,10 @@ export function PlotUploadForm({ plot }: PlotUploadFormProps) {
       <label className="field" htmlFor={inputId}>
         Imagem do mês
       </label>
-      <input id={inputId} name="image" type="file" accept="image/*" required />
+      <input id={inputId} name="image" type="file" accept="image/*" required aria-describedby={hintId} />
+      <p id={hintId} className="muted small">
+        A imagem precisa cobrir o retângulo da área, com o norte em cima, como na leitura por satélite. O tamanho do pixel sai das dimensões dela.
+      </p>
       <button type="submit" className="btn btn--small" disabled={upload.isPending}>
         {upload.isPending ? "Enviando..." : "Enviar imagem do mês"}
       </button>

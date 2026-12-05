@@ -31,6 +31,7 @@ Dados de demonstração (2 talhões de eucalipto e 4 reservatórios ao norte de 
 ```bash
 docker compose exec -T api npm run seed             # idempotente: cria o que falta e restaura as configurações padrão
 docker compose exec -T api npm run seed -- --reset  # apaga todas as análises, áreas e imagens e recria (use antes de cada sessão de avaliação)
+docker compose exec -T api npm run seed -- --reset --hoje=2026-11-25  # o mesmo, com as leituras de abril a novembro de 2026: é o estado que o artigo descreve
 ```
 
 O seed sem `--reset` restaura as configurações, mas não o contorno nem as leituras. Depois de atualizar o repositório para uma versão que mudou os dados de demonstração (como a de 25/11/2026, que pôs o Reservatório Sede sobre um reservatório real), rode com `--reset`.
@@ -53,7 +54,9 @@ Três cuidados com o resultado:
 
 Não ligado: a leitura da barra de escala do Google Earth, que depende do Tesseract.
 
-A imagem enviada pelo usuário ("Enviar imagem do mês" e "Enviar imagem própria") chega aos adaptadores sem área, contorno e tamanho de pixel. Com os dois algoritmos reais, esse envio termina recusado com o motivo na tela; a leitura que funciona é a captura por satélite.
+Desde 4/12/2026, a imagem enviada a uma área ("Enviar imagem do mês") chega ao adaptador com os mesmos parâmetros da captura por satélite. A imagem precisa cobrir o retângulo envolvente da área, com o norte em cima: o servidor deduz o tamanho do pixel das dimensões dela e recusa, com o motivo, a imagem de outra proporção, com rotação nos metadados ou com mais de cem milhões de pixels. O servidor confere só a proporção: uma imagem de mesma proporção e outro enquadramento passa com a escala errada. A imagem avulsa ("Enviar imagem própria"), sem área, continua recusada pelos dois algoritmos reais.
+
+Também desde 4/12/2026, o resultado do adaptador pode trazer `summary.basis`: `measured` (o padrão) ou `reference`. O adaptador de contagem marca como `reference` a densidade planejada × área que devolve quando o algoritmo não conta. A referência fica no histórico, com o rótulo "Referência (não é medida)", fora da leitura mensal e dos indicadores, e a tela da área avisa. O contrato (`contracts/adapter.openapi.yaml`) descreve esse campo e os parâmetros do pedido (`AnalyzeParams`).
 
 ## Fluxo principal
 

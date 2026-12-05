@@ -119,7 +119,7 @@ async def analyze(image: UploadFile = File(...), params: str | None = Form(None)
     contorno = _contorno_em_pixels(p)
     faltam = [nome for nome, valor in (("o tamanho do pixel", escala), ("o contorno da área", contorno)) if valor is None]
     if escala is None or contorno is None:
-        # Vale para a imagem avulsa e para a imagem enviada a uma área: nos dois casos a plataforma não manda esses dados
+        # Vale para a imagem avulsa, sem área: a plataforma não tem esses dados para mandar
         raise _recusar(
             f"A imagem chegou sem {' e sem '.join(faltam)}, e sem isso não há como medir o volume. "
             "Peça uma nova leitura pela imagem de satélite de uma área cadastrada."

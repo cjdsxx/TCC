@@ -10,6 +10,7 @@ export interface PlotDto {
   readonly id: string;
   readonly name: string;
   readonly kind: PlotKind;
+  readonly areaHa: number;
   readonly settings?: { readonly expectedTreesPerHa?: number };
 }
 

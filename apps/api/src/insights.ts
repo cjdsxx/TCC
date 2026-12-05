@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import type { AnalysisResult } from "./adapters.js";
+
 export const plotSettingsSchema = z.object({
   expectedTreesPerHa: z.number().positive().optional(),
   woodVolumePerTreeM3: z.number().positive().optional(),
@@ -91,6 +93,8 @@ export interface TypeInsight {
   readonly forecast: readonly ForecastPoint[];
   readonly indicators: readonly Indicator[];
   readonly events?: readonly RefillEvent[];
+  /** Referência mais recente, quando nenhuma medida veio depois dela; fica fora da série. */
+  readonly latestReference: { analysisId: string; at: string; value: number; unit: string } | null;
 }
 
 /** Recarga: intervalo entre duas análises consecutivas em que o volume subiu. */
@@ -105,6 +109,42 @@ export interface TypeInsightInput {
   readonly areaHa: number;
   readonly settings: PlotSettings;
   readonly series: readonly SeriesPoint[];
+  readonly latestReference?: SeriesPoint | null;
+}
+
+export interface DoneAnalysis {
+  readonly id: string;
+  readonly type: string;
+  readonly result: AnalysisResult | null;
+  readonly created_at: Date;
+}
+
+export interface TypeSeries {
+  readonly series: readonly SeriesPoint[];
+  readonly latestReference: SeriesPoint | null;
+}
+
+/**
+ * Separa por tipo as análises concluídas, que chegam em ordem cronológica. A referência (número que o
+ * adaptador põe no lugar da medida) não entra na série: não é leitura. A mais recente segue à parte,
+ * e só enquanto nenhuma medida vier depois dela, para a tela avisar o usuário.
+ */
+export function seriesByType(rows: readonly DoneAnalysis[]): ReadonlyMap<string, TypeSeries> {
+  const byType = new Map<string, { series: SeriesPoint[]; latestReference: SeriesPoint | null }>();
+  for (const row of rows) {
+    if (!row.result) continue;
+    const { value, unit, basis } = row.result.summary;
+    const point: SeriesPoint = { analysisId: row.id, at: row.created_at, value, unit };
+    const entry = byType.get(row.type) ?? { series: [], latestReference: null };
+    if (basis === "reference") {
+      entry.latestReference = point;
+    } else {
+      entry.series.push(point);
+      entry.latestReference = null;
+    }
+    byType.set(row.type, entry);
+  }
+  return byType;
 }
 
 export interface PlotAlert {
@@ -156,10 +196,15 @@ const round1 = (value: number): number => Math.round(value * 10) / 10;
 
 export const monthKey = (at: Date): string => MONTH_KEY_FORMAT.format(at);
 
+/** Posição de uma chave YYYY-MM numa contagem contínua de meses. */
+function monthIndex(month: string): number {
+  const [year, mon] = month.split("-").map(Number) as [number, number];
+  return year * 12 + (mon - 1);
+}
+
 /** Soma `n` meses a uma chave YYYY-MM. */
 export function addMonths(month: string, n: number): string {
-  const [year, mon] = month.split("-").map(Number) as [number, number];
-  const total = year * 12 + (mon - 1) + n;
+  const total = monthIndex(month) + n;
   return `${Math.floor(total / 12)}-${String((total % 12) + 1).padStart(2, "0")}`;
 }
 
@@ -196,18 +241,26 @@ export function compareMonths(monthly: readonly MonthlyPoint[]): MonthComparison
   };
 }
 
-/** Regressão linear com x = índice do mês lido; próximos 3 meses após o último, nunca negativo. */
+/**
+ * Regressão linear com x = meses de calendário desde a primeira leitura: um mês sem leitura fica como
+ * lacuna na reta, e não como se as duas leituras vizinhas fossem consecutivas. Próximos 3 meses após
+ * o último, nunca negativo.
+ */
 export function forecastMonths(monthly: readonly MonthlyPoint[]): ForecastPoint[] {
+  const first = monthly[0];
   const last = monthly[monthly.length - 1];
+  if (!first || !last) return [];
+  const origin = monthIndex(first.month);
   const line = fitLine(
-    monthly.map((_, i) => i),
+    monthly.map((p) => monthIndex(p.month) - origin),
     monthly.map((p) => p.value),
   );
-  if (!last || !line) return [];
-  return Array.from({ length: FORECAST_MONTHS }, (_, k) => {
-    const x = monthly.length + k;
-    return { month: addMonths(last.month, k + 1), value: Math.max(0, round1(line.intercept + line.slope * x)) };
-  });
+  if (!line) return [];
+  const lastX = monthIndex(last.month) - origin;
+  return Array.from({ length: FORECAST_MONTHS }, (_, k) => ({
+    month: addMonths(last.month, k + 1),
+    value: Math.max(0, round1(line.intercept + line.slope * (lastX + k + 1))),
+  }));
 }
 
 export function buildTypeInsight(input: TypeInsightInput): TypeInsight {
@@ -226,6 +279,7 @@ export function buildTypeInsight(input: TypeInsightInput): TypeInsight {
     comparison,
     forecast: forecastMonths(monthly),
     indicators: [],
+    latestReference: input.latestReference ? { ...input.latestReference, at: input.latestReference.at.toISOString() } : null,
   };
   if (!last) return base;
 
@@ -307,6 +361,12 @@ function eucalyptusIndicators(trees: number, areaHa: number, settings: PlotSetti
   return indicators;
 }
 
+/** Autonomia em dias e meses até esvaziar medem o mesmo prazo: uma régua só, a dos meses. */
+function emptyingStatus(days: number): IndicatorStatus {
+  const months = days / DAYS_PER_MONTH;
+  return months >= 3 ? "ok" : months >= 1 ? "warn" : "bad";
+}
+
 /** Dias até esvaziar: pelo consumo configurado quando existe, senão pela tendência (só se estiver caindo). */
 function daysToEmpty(volume: number, settings: PlotSettings, trend: Trend | null): number | null {
   if (settings.irrigationM3PerDay !== undefined) return volume / settings.irrigationM3PerDay;
@@ -353,7 +413,7 @@ function poolIndicators(
       label: "Autonomia de irrigação",
       value: round1(autonomyDays),
       unit: "dias",
-      status: autonomyDays >= 30 ? "ok" : autonomyDays >= 10 ? "warn" : "bad",
+      status: emptyingStatus(autonomyDays),
       hint: "Dias de irrigação que o volume atual sustenta no consumo diário configurado.",
     });
   }
@@ -365,7 +425,7 @@ function poolIndicators(
       label: "Meses até esvaziar",
       value: round1(months),
       unit: "meses",
-      status: months >= 3 ? "ok" : months >= 1 ? "warn" : "bad",
+      status: emptyingStatus(days),
       hint:
         irrigation !== undefined
           ? "Meses que o volume atual sustenta no consumo diário configurado; mesma base da autonomia em dias."

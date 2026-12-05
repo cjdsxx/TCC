@@ -55,6 +55,8 @@ Responda em uma ou duas frases.
 
 ---
 
+<div style="page-break-before: always"></div>
+
 ## Para o pesquisador: cálculo da pontuação
 
 Procedimento de Brooke (1996):

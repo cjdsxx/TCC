@@ -54,6 +54,8 @@ export interface TypeInsights {
   readonly comparison?: Comparison | null;
   /** Próximos 3 meses por regressão linear sobre `monthly`; [] sem base. */
   readonly forecast?: readonly MonthValue[];
+  /** Referência mais recente, quando nenhuma medida veio depois dela; fica fora da série. */
+  readonly latestReference?: SeriesPoint | null;
 }
 
 export interface RechargeEvent {

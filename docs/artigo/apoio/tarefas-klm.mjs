@@ -33,8 +33,8 @@
 //
 // Uso, com o sistema no ar e os dados de demonstração recém-carregados, a partir de apps/web:
 //   node ../../docs/artigo/apoio/tarefas-klm.mjs
-// As tarefas mudam configurações e criam leituras: rode depois
-//   docker compose exec api npm run seed -- --reset
+// As tarefas mudam configurações e criam leituras: rode depois, para repor os dados do artigo,
+//   docker compose exec api npm run seed -- --reset --hoje=2026-11-25
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 
@@ -122,6 +122,8 @@ async function inicio() {
 async function ajustar(nomeDaArea, rotuloDoCampo, valor) {
   await clicar(verArea(nomeDaArea));
   const p = painel(nomeDaArea);
+  // Espera a seção da área carregar: antes disso ela é curta, o botão cabe na tela e a rolagem deixaria de ser contada
+  await p.getByRole("region", { name: "Este mês vs mês anterior" }).waitFor();
   await clicar(p.getByRole("button", { name: "Configurações da área" }));
   await clicar(p.getByLabel(rotuloDoCampo));
   await trocarValor(valor);
@@ -139,7 +141,11 @@ const comparacaoDoMes = (nomeDaArea) =>
     return area?.querySelector('section[aria-label="Este mês vs mês anterior"]')?.innerText ?? null;
   }, nomeDaArea);
 
-/** Pede a leitura e mede, na tela, a espera até a leitura do mês mudar para o número novo. */
+/**
+ * Pede a leitura e mede, na tela, a espera até o resultado aparecer: a leitura do mês muda para o número
+ * novo ou, quando o adaptador devolve uma referência (que desde 4/12/2026 fica fora da leitura mensal),
+ * a área mostra o aviso da referência.
+ */
 async function novaLeitura(nomeDaArea) {
   await clicar(verArea(nomeDaArea));
   const p = painel(nomeDaArea);
@@ -151,7 +157,8 @@ async function novaLeitura(nomeDaArea) {
     ([nome, textoAntes]) => {
       const area = [...document.querySelectorAll("section")].find((s) => s.getAttribute("aria-label") === `Área ${nome}`);
       const agora = area?.querySelector('section[aria-label="Este mês vs mês anterior"]')?.innerText ?? null;
-      return agora !== null && agora !== textoAntes;
+      const aviso = area?.querySelector('[role="note"]')?.innerText ?? "";
+      return (agora !== null && agora !== textoAntes) || aviso.includes("devolveu uma referência");
     },
     [nomeDaArea, antes],
     { timeout: 60_000, polling: 50 },

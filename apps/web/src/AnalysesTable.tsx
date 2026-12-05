@@ -35,7 +35,10 @@ export function AnalysesTable({ analyses, plotsById, selectedId, onSelect }: Ana
               <td>
                 <StatusBadge kind="analysis" status={a.status} />
               </td>
-              <td>{a.result ? fmtValue(a.result.summary.value, a.result.summary.unit) : <span className="muted">{a.error ? "Erro" : "—"}</span>}</td>
+              <td>
+                {a.result ? fmtValue(a.result.summary.value, a.result.summary.unit) : <span className="muted">{a.error ? "Erro" : "—"}</span>}
+                {a.result?.summary.basis === "reference" && <span className="muted small"> (referência)</span>}
+              </td>
             </tr>
           ))}
         </tbody>

@@ -24,9 +24,13 @@ test.describe("Análise de área pela imagem de satélite", () => {
     await expect(reservoirPanel.getByLabel("Tipo de análise")).toHaveCount(0);
     await runPlotAnalysis(reservoirPanel, "Reservatório", 60_000);
 
+    // Na imagem de satélite o algoritmo de contagem não conta, e o adaptador devolve a referência: a análise
+    // conclui e fica no histórico, mas não vira leitura mensal nem indicador, e a tela da área avisa.
     const eucalyptusPanel = await selectPlotChip(page, eucalyptus.name);
     await runPlotAnalysis(eucalyptusPanel, "Eucalipto", 90_000);
-    await expect(eucalyptusPanel.getByRole("group", { name: "Produção estimada de madeira" })).toBeVisible();
+    await expect(eucalyptusPanel.getByRole("note")).toContainText("devolveu uma referência");
+    await expect(eucalyptusPanel.getByText("Ainda sem leituras")).toBeVisible();
+    await expect(eucalyptusPanel.getByRole("group", { name: "Produção estimada de madeira" })).toHaveCount(0);
 
     await gotoView(page, "Análises");
     const cases = [
@@ -38,6 +42,7 @@ test.describe("Análise de área pela imagem de satélite", () => {
       const doneRows = page.getByRole("row").filter({ hasText: plot.name }).filter({ hasText: "Concluída" });
       await expect(doneRows).toHaveCount(1);
       await expect(doneRows.filter({ hasText: type })).toHaveCount(1);
+      await expect(doneRows.filter({ hasText: "(referência)" })).toHaveCount(plot === eucalyptus ? 1 : 0);
     }
   });
 });

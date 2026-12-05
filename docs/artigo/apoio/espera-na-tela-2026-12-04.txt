@@ -1,0 +1,27 @@
+# Onde vai o tempo entre o clique em "Nova leitura" e o resultado na tela, num reservatório de contorno real
+# Três execuções de: cd apps/web && npx tsx e2e/_espera.ts  (04/12/2026, versão corrigida)
+# Instantes em ms depois do clique. A interface consulta /api/analyses a cada segundo enquanto a análise não termina.
+
+## execução 1
+  951 ms  GET /api/analyses?…  200
+ 1848 ms  POST /api/plots/:id/analyses  202
+ 1849 ms  pedido de /api/analyses
+ 3874 ms  GET /api/analyses?…  200
+ 4380 ms  resultado na tela
+
+## execução 2
+  509 ms  POST /api/plots/:id/analyses  202
+  521 ms  pedido de /api/analyses
+  611 ms  GET /api/analyses?…  200
+ 1619 ms  pedido de /api/analyses
+ 1651 ms  GET /api/analyses?…  200
+ 2075 ms  resultado na tela
+
+## execução 3
+  638 ms  GET /api/analyses?…  200
+ 1119 ms  POST /api/plots/:id/analyses  202
+ 1120 ms  pedido de /api/analyses
+ 1222 ms  GET /api/analyses?…  200
+ 2226 ms  pedido de /api/analyses
+ 2287 ms  GET /api/analyses?…  200
+ 2743 ms  resultado na tela

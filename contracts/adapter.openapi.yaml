@@ -31,7 +31,14 @@ paths:
                   format: binary
                 params:
                   type: string
-                  description: JSON com parâmetros específicos do adaptador (ex. bbox, escala)
+                  contentMediaType: application/json
+                  contentSchema:
+                    $ref: "#/components/schemas/AnalyzeParams"
+                  description: |
+                    Texto JSON com os dados da área e da imagem. A plataforma envia todos os campos de
+                    AnalyzeParams em toda análise de uma área, pela captura por satélite ou pela imagem
+                    que o usuário envia. Na análise avulsa, sem área, o campo vai vazio. O adaptador
+                    usa o que precisa e ignora o resto.
       responses:
         "200":
           content:
@@ -39,7 +46,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/AnalysisResult"
         "422":
-          description: Imagem inválida para este adaptador. O corpo traz `detail` (texto) com o motivo, que o painel exibe na análise.
+          description: Recusa. A imagem ou os parâmetros não servem a este adaptador; o painel exibe o motivo na análise.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Refusal"
 components:
   schemas:
     AdapterInfo:
@@ -72,6 +83,14 @@ components:
             error:
               type: number
               description: Erro estimado na mesma unidade do valor, se o modelo souber
+            basis:
+              type: string
+              enum: [measured, reference]
+              default: measured
+              description: |
+                Natureza do número. `measured` é o que o algoritmo mediu na imagem. `reference` é um
+                número que o adaptador pôs no lugar da medida (ex. densidade planejada × área): a
+                plataforma o guarda no histórico e o deixa fora da leitura mensal e dos indicadores.
         detections:
           type: array
           description: Objetos detectados, em pixels da imagem enviada
@@ -83,10 +102,13 @@ components:
               y: { type: number }
               w: { type: number }
               h: { type: number }
-              label: { type: string }
+              label:
+                type: string
+                description: Rótulo livre. O painel trata como falha de plantio a detecção de rótulo "falha".
               score: { type: number }
         source:
           type: string
+          maxLength: 200
           description: De onde veio o número (ex. "modelo", "parcelas anotadas (n=12)", "densidade de plantio de referência"). O painel exibe junto do resultado.
         warnings:
           type: array
@@ -96,3 +118,74 @@ components:
         overlay_png_base64:
           type: string
           description: Imagem de sobreposição com as detecções desenhadas, opcional
+    Refusal:
+      type: object
+      required: [detail]
+      properties:
+        detail:
+          type: string
+          minLength: 1
+          maxLength: 1000
+          description: Motivo da recusa, em texto para o usuário
+    AnalyzeParams:
+      type: object
+      description: |
+        Dados da área e da imagem, iguais para todo adaptador. Os seis primeiros vêm em toda análise
+        de uma área; os demais são as configurações que o usuário preencheu naquela área.
+      required: [metersPerPixel, width, height, areaHa, bbox, polygon]
+      properties:
+        metersPerPixel:
+          type: number
+          exclusiveMinimum: 0
+          description: Tamanho do pixel da imagem, em metros
+        width:
+          type: integer
+          description: Largura da imagem, em pixels
+        height:
+          type: integer
+          description: Altura da imagem, em pixels
+        areaHa:
+          type: number
+          description: Medida geográfica da área, em hectares
+        bbox:
+          type: object
+          description: Retângulo envolvente da área, em graus. A imagem cobre exatamente este retângulo, com o norte em cima.
+          required: [west, south, east, north]
+          properties:
+            west: { type: number }
+            south: { type: number }
+            east: { type: number }
+            north: { type: number }
+        polygon:
+          type: array
+          description: Contorno da área, anel fechado de pares [longitude, latitude] em graus
+          minItems: 3
+          items:
+            type: array
+            prefixItems: [{ type: number }, { type: number }]
+            minItems: 2
+            maxItems: 2
+        captureMs:
+          type: number
+          description: Só na captura por satélite. Tempo que a captura levou, em milissegundos
+        expectedTreesPerHa:
+          type: number
+          description: Talhão. Densidade planejada, em árvores por hectare
+        woodVolumePerTreeM3:
+          type: number
+          description: Talhão. Volume de madeira por árvore, em metros cúbicos
+        treeSpacingM:
+          type: number
+          description: Talhão. Distância entre árvores na linha de plantio, em metros
+        irrigationM3PerDay:
+          type: number
+          description: Reservatório. Consumo diário de irrigação, em metros cúbicos
+        poolCapacityM3:
+          type: number
+          description: Reservatório. Capacidade, em metros cúbicos
+        poolMaxDepthM:
+          type: number
+          description: Reservatório. Profundidade máxima, em metros
+        poolSlopeHV:
+          type: number
+          description: Reservatório. Talude, razão entre o avanço horizontal e a altura

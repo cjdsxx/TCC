@@ -4,11 +4,11 @@
 
 **Pesquisa:** Avaliação de usabilidade da plataforma Talhão Vista, sistema web de monitoramento de propriedades rurais por imagem de satélite.
 
-**Pesquisador responsável:** ______________________________ (aluno de Engenharia de Sistemas, ______________________________)
+**Pesquisador responsável:** Carlos Joabe Durães Soares (aluno de Engenharia de Sistemas, Universidade Estadual de Montes Claros)
 
-**Orientador(a):** ______________________________
+**Orientador:** Allysson Steve Mota Lacerda
 
-**Contato:** ______________________________
+**Contato:** joabesoares2001@gmail.com
 
 ## O que é esta pesquisa
 
@@ -16,10 +16,10 @@ Este estudo faz parte de um Trabalho de Conclusão de Curso. O objetivo é avali
 
 ## O que você vai fazer
 
-1. Realizar seis tarefas curtas no sistema, num notebook, com o pesquisador ao lado observando e anotando. Durante as tarefas, pedimos que você fale em voz alta o que está pensando.
+1. Realizar oito tarefas curtas no sistema, num notebook, com o pesquisador ao lado observando e anotando. Durante as tarefas, pedimos que você fale em voz alta o que está pensando.
 2. Responder a um questionário de dez afirmações sobre a experiência, três perguntas abertas e três perguntas de perfil (ocupação, familiaridade com mapas digitais e com agricultura).
 
-Duração total estimada: cerca de 25 minutos.
+Duração total estimada: cerca de 30 minutos.
 
 ## Dados coletados
 

@@ -15,6 +15,8 @@ const analysisResultSchema = z.object({
     value: z.number(),
     unit: z.string(),
     error: z.number().optional(),
+    /** Medida do algoritmo ou número de referência que o adaptador põe no lugar dela. Ausente vale como medida. */
+    basis: z.enum(["measured", "reference"]).optional(),
   }),
   detections: z
     .array(

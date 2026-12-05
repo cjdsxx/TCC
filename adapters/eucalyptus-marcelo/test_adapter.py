@@ -23,6 +23,7 @@ def recusa(params: dict, imagem: bytes) -> str:
     """O motivo pelo qual a contagem direta não rodou; falha se o número não for a referência."""
     r = analyze({"areaHa": 10, "expectedTreesPerHa": 1500, **params}, imagem)
     assert r["source"].startswith("densidade de plantio"), r["source"]
+    assert r["summary"]["basis"] == "reference", r["summary"]
     assert (r["summary"]["value"], r["summary"]["error"]) == (15000, 3750), r["summary"]
     return r["warnings"][0]
 

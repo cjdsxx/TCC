@@ -15,6 +15,8 @@ import {
   monthlySeries,
   projectWhen,
   refillEvents,
+  seriesByType,
+  type DoneAnalysis,
   type Indicator,
   type MonthlyPoint,
   type PlotAlert,
@@ -80,6 +82,7 @@ test("buildTypeInsight: série vazia devolve tudo nulo e sem indicadores", () =>
     comparison: null,
     forecast: [],
     indicators: [],
+    latestReference: null,
   });
 });
 
@@ -170,12 +173,25 @@ test("pool_capacity: nível, autonomia e esvaziamento pelo consumo configurado (
   assert.equal(ind["fillPct"]?.value, 60);
   assert.equal(ind["fillPct"]?.status, "ok");
   assert.equal(ind["autonomyDays"]?.value, 60);
-  assert.equal(ind["autonomyDays"]?.status, "ok");
   // 6000 m³ / 100 m³ por dia = 60 dias ≈ 2,0 meses, independentemente da queda observada (2000 m³ em 7 dias)
   assert.equal(ind["monthsToEmpty"]?.value, 2);
+  // Autonomia e meses são o mesmo prazo: a situação é a mesma nos dois
+  assert.equal(ind["autonomyDays"]?.status, "warn");
   assert.equal(ind["monthsToEmpty"]?.status, "warn");
   assert.equal(insight.projection?.reachesAt, daysAfter(7 + 60).toISOString());
   assert.deepEqual(insight.events, []);
+});
+
+test("pool_capacity: autonomia e meses até esvaziar nunca divergem de situação", () => {
+  const statuses = (volume: number): (string | undefined)[] => {
+    const ind = byKey(
+      buildTypeInsight({ type: "pool_capacity", areaHa: 1, settings: { poolCapacityM3: 10000, irrigationM3PerDay: 100 }, series: series([volume], "m³") }),
+    );
+    return [ind["autonomyDays"]?.status, ind["monthsToEmpty"]?.status];
+  };
+  assert.deepEqual(statuses(2500), ["bad", "bad"]); // 25 dias: antes ficava em atenção num e crítico no outro
+  assert.deepEqual(statuses(3100), ["warn", "warn"]); // 31 dias, pouco mais de 1 mês
+  assert.deepEqual(statuses(9200), ["ok", "ok"]); // 92 dias, pouco mais de 3 meses
 });
 
 test("pool_capacity: sem consumo configurado, esvaziamento e monthsToEmpty seguem a tendência", () => {
@@ -262,6 +278,16 @@ test("forecastMonths: reta conhecida projeta os 3 meses seguintes", () => {
   ]);
 });
 
+test("forecastMonths: mês sem leitura fica como lacuna na reta, não como mês consecutivo", () => {
+  // 100 em março e 120 em maio (abril sem leitura): 10 por mês de calendário, e não 20 por leitura
+  const monthly = monthlyOf([100, 110, 120]).filter((p) => p.month !== "2026-04");
+  assert.deepEqual(forecastMonths(monthly), [
+    { month: "2026-06", value: 130 },
+    { month: "2026-07", value: 140 },
+    { month: "2026-08", value: 150 },
+  ]);
+});
+
 test("forecastMonths: nunca negativo e [] com menos de 2 meses", () => {
   assert.deepEqual(
     forecastMonths(monthlyOf([30, 10])).map((p) => p.value),
@@ -292,6 +318,32 @@ test("buildTypeInsight: monthly tem um item por mês lido e forecast 3 meses ap�
     insight.forecast.map((f) => f.month),
     ["2026-07", "2026-08", "2026-09"],
   );
+});
+
+const done = (id: string, day: number, value: number, basis?: "measured" | "reference"): DoneAnalysis => ({
+  id,
+  type: "eucalyptus_count",
+  created_at: daysAfter(day),
+  result: { summary: { metric: "tree_count", value, unit: "árvores", ...(basis ? { basis } : {}) } },
+});
+
+test("seriesByType: referência fica fora da série e é avisada enquanto nenhuma medida vier depois", () => {
+  const afterReference = seriesByType([done("a", 0, 15000), done("b", 30, 16670, "reference")]).get("eucalyptus_count");
+  assert.deepEqual(afterReference?.series.map((p) => p.analysisId), ["a"]);
+  assert.equal(afterReference?.latestReference?.analysisId, "b");
+
+  const afterMeasure = seriesByType([done("b", 30, 16670, "reference"), done("c", 60, 15100, "measured")]).get("eucalyptus_count");
+  assert.deepEqual(afterMeasure?.series.map((p) => p.analysisId), ["c"]);
+  assert.equal(afterMeasure?.latestReference, null);
+});
+
+test("buildTypeInsight: área só com referência não tem leitura mensal nem indicadores, e leva o aviso", () => {
+  const only = seriesByType([done("b", 30, 16670, "reference")]).get("eucalyptus_count");
+  assert.ok(only);
+  const insight = buildTypeInsight({ type: "eucalyptus_count", areaHa: 10, settings: {}, ...only });
+  assert.deepEqual(insight.monthly, []);
+  assert.deepEqual(insight.indicators, []);
+  assert.deepEqual(insight.latestReference, { analysisId: "b", at: daysAfter(30).toISOString(), value: 16670, unit: "árvores" });
 });
 
 test("buildAlerts: frase de ação para queda de árvores, nível crítico e esvaziamento", () => {
@@ -340,4 +392,31 @@ test("tipo desconhecido: só série, latest e tendência", () => {
   assert.ok(insight.trend);
   assert.equal(insight.projection, null);
   assert.deepEqual(insight.indicators, []);
+});
+
+test("seriesByType: cada tipo tem a própria série, e uma referência nova volta a ser avisada depois de uma medida", () => {
+  const volume = (id: string, day: number, value: number): DoneAnalysis => ({
+    id,
+    type: "pool_capacity",
+    created_at: daysAfter(day),
+    result: { summary: { metric: "volume_m3", value, unit: "m³" } },
+  });
+  const byType = seriesByType([done("a", 0, 16670, "reference"), volume("v1", 5, 800), done("b", 30, 15100), done("c", 60, 16670, "reference"), volume("v2", 65, 900)]);
+  assert.deepEqual(byType.get("eucalyptus_count")?.series.map((p) => p.analysisId), ["b"]);
+  assert.equal(byType.get("eucalyptus_count")?.latestReference?.analysisId, "c");
+  assert.deepEqual(byType.get("pool_capacity")?.series.map((p) => p.analysisId), ["v1", "v2"]);
+  assert.equal(byType.get("pool_capacity")?.latestReference, null);
+});
+
+test("forecastMonths: a lacuna de meses atravessa a virada do ano", () => {
+  // 100 em novembro de 2026 e 130 em fevereiro de 2027: 10 por mês de calendário
+  const monthly: MonthlyPoint[] = [
+    { month: "2026-11", at: "2026-11-28T13:00:00.000Z", value: 100, analysisId: "n" },
+    { month: "2027-02", at: "2027-02-26T13:00:00.000Z", value: 130, analysisId: "f" },
+  ];
+  assert.deepEqual(forecastMonths(monthly), [
+    { month: "2027-03", value: 140 },
+    { month: "2027-04", value: 150 },
+    { month: "2027-05", value: 160 },
+  ]);
 });

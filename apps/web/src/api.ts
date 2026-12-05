@@ -31,6 +31,8 @@ export interface AnalysisResult {
     readonly value: number;
     readonly unit: string;
     readonly error?: number;
+    /** Medida do algoritmo ou número de referência posto no lugar dela; ausente vale como medida. */
+    readonly basis?: "measured" | "reference";
   };
   readonly detections?: readonly Detection[];
   readonly overlay_png_base64?: string;

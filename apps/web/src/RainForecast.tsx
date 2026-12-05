@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 import type { RainForecast as Forecast } from "./forecast";
-import { fmtDate, fmtDayMonth, fmtNumber } from "./format";
+import { fmtDate, fmtDayMonth, fmtNumber, rainDayTime } from "./format";
 
 interface RainForecastProps {
   readonly forecast: Forecast;
@@ -44,7 +44,7 @@ export function RainForecast({ forecast }: RainForecastProps) {
             <tbody>
               {forecast.days.map((d) => (
                 <tr key={d.date}>
-                  <td>{fmtDayMonth(d.date)}</td>
+                  <td>{fmtDayMonth(rainDayTime(d.date))}</td>
                   <td className="num">{fmtNumber(d.mm)} mm</td>
                   <td className="num">{d.gainM3 === null ? <span className="muted">sem base</span> : `+${fmtNumber(Math.round(d.gainM3))} m³`}</td>
                 </tr>
