@@ -1,6 +1,25 @@
 # Contexto do artigo-modelo: Talhão Vista
 
-Este é o contexto do projeto que a skill `paper-writing` exige antes de qualquer seção. Ele fixa o que o artigo-modelo afirma, com que evidência e com que palavras. A primeira seção abaixo descreve o `artigo.tex` de 5/12/2026, do sétimo ciclo. As seguintes descrevem as versões de 4/12 e de 25/11/2026 e valem como histórico onde divergirem.
+Este é o contexto do projeto que a skill `paper-writing` exige antes de qualquer seção. Ele fixa o que o artigo-modelo afirma, com que evidência e com que palavras. A primeira seção abaixo descreve o `artigo.tex` de 5/12/2026 à noite, do oitavo ciclo. As seguintes descrevem as versões anteriores e valem como histórico onde divergirem.
+
+## O que mudou em 5/12/2026 à noite (oitavo ciclo) e por quê
+
+Uma segunda revisão simulada por IA (no papel de banca), sobre a versão do sétimo ciclo, deu 77 em 100 (`C:\Projetos Joabe\TCC2\parecer-banca-v2.md`, fora do repositório). O oitavo ciclo responde aos itens que não pediam pessoas:
+
+- **Projeção do reservatório (N3).** O ritmo das três últimas leituras passou à frente do consumo configurado, que só entra com menos de duas leituras mensais. Motivo: no E3, o consumo foi o pior cálculo da data (84 contra 33 dias nas previsões que se cumpriram) e da projeção. A autonomia em dias continua pelo consumo e não gera alerta.
+- **Reanálise fora do pré-registro (N4 e N5).** Está em `reanalise-pos-parecer.ts`, que grava `reanalise-pos-parecer-2026-12-05.txt`.
+  - Contando as previsões censuradas, o erro da data passa de 30 dias em 81% pelo consumo e em 66% pelo ritmo.
+  - Contando todo alerta crítico, como diz o C7, a subcontagem da primeira leitura gera alerta crítico de falhas em 10 de 80 casos, por dois meses: o C7 não foi atendido.
+  - Placar: o C1 só confere a implementação; dos outros sete critérios, quatro foram atendidos e três não (C3, C6 e C7).
+- **Reprodutibilidade.** `setimo-analisar.ts` importa `insights-setimo-ciclo.ts`, a cópia da versão avaliada, e reproduz os registros byte a byte. A tag nova é `artigo-2026-12-v2`.
+- **Texto.**
+  - Resumo com até 250 palavras.
+  - Frases corrigidas sobre o OpenET, El Hachem e o levantamento da Maps4me.
+  - Uma frase por limiar transposto (COGERH, Cantareira, Embrapa).
+  - A anterioridade do pré-registro se apoia só nas datas do autor.
+  - A recarga simulada tem a forma da Eq. 3.
+  - O apêndice de parâmetros saiu para o pré-registro.
+  - Endereços sem quebra no hífen.
 
 ## O que mudou em 5/12/2026 (sétimo ciclo) e por quê
 

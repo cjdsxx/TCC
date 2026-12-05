@@ -52,7 +52,7 @@ export interface TypeInsights {
   /** Opcionais até o servidor publicar o contrato mensal. */
   readonly monthly?: readonly MonthlyPoint[];
   readonly comparison?: Comparison | null;
-  /** Próximos 3 meses no ritmo dos três últimos meses lidos, ou no consumo configurado; [] sem base. */
+  /** Próximos 3 meses no ritmo dos três últimos meses lidos, ou no consumo configurado se ainda não há duas leituras mensais; [] sem base. */
   readonly forecast?: readonly MonthValue[];
   /** Referência mais recente, quando nenhuma medida veio depois dela; fica fora da série. */
   readonly latestReference?: SeriesPoint | null;

@@ -66,8 +66,9 @@ const SEDE_RING: readonly (readonly [number, number])[] = [
 ];
 
 // Fazenda ao norte de Itamarandiba (MG), ao longo da MG-214, perto de [-17.79, -42.84].
-// Reservatórios: seca de abril a setembro, recarga em outubro. Consumo diário ≈ queda mensal / 30, para
-// autonomia (consumo configurado) e tendência (leituras) contarem a mesma história.
+// Reservatórios: seca até outubro e recarga em novembro. Consumo diário ≈ queda mensal
+// da seca / 30. Desde o oitavo ciclo, os meses até esvaziar seguem as três últimas leituras, que incluem a
+// recarga: a autonomia (pelo consumo) e o esvaziamento (pelas leituras) podem contar histórias diferentes.
 const SEED_PLOTS: readonly SeedPlot[] = [
   {
     name: "Talhão 12",
@@ -126,7 +127,7 @@ const SEED_PLOTS: readonly SeedPlot[] = [
     halfSizeM: [40, 38], // 0,6 ha
     settings: { poolCapacityM3: 6000, irrigationM3PerDay: 35 },
     color: "#4a6a8b",
-    values: reservoirValues(6000, [95, 97, 80, 62, 45, 27, 10, 16]), // crítico (16%, esvazia em < 1 mês)
+    values: reservoirValues(6000, [95, 97, 80, 62, 45, 27, 10, 16]), // crítico pelo nível (16%); esvazia em 2,9 meses no ritmo
   },
 ];
 

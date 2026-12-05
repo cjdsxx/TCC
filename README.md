@@ -64,14 +64,14 @@ Também desde 4/12/2026, o resultado do adaptador pode trazer `summary.basis`: `
 
 Há dois tipos de área: talhão de eucalipto (análise `eucalyptus_count`) e reservatório de irrigação (`pool_capacity`). A API recusa com 400 uma análise incompatível com o tipo da área, e o envio com `plotId` sem a data da imagem.
 
-As áreas são fixas e a cadência é mensal: uma leitura por área por mês, feita sobre a imagem enviada, no mês da data dela. Se houver mais de uma análise no mês, vale a última. `GET /api/plots/:id/insights` devolve, por tipo de análise, `monthly` (última leitura de cada mês, chave `YYYY-MM` no fuso America/Sao_Paulo), `comparison` (mês atual contra o mês lido antes dele, com delta absoluto e em %), `forecast` (3 meses à frente, a partir da última leitura, no ritmo dos três últimos meses lidos ou no consumo configurado do reservatório; nunca negativo, e a contagem nunca para cima) e os indicadores, mais `alerts` com frase de ação ("Talhão 7: perdeu 3% das árvores desde set. Verificar em campo.") ordenados por gravidade. Antes de entrar na série, cada leitura passa pela verificação de plausibilidade: valor negativo, volume acima de 110% da capacidade e contagem acima de 120% do plantio ficam de fora; a subida de mais de 5% espera uma segunda leitura no mesmo nível; e a queda de mais de 5% fica "a confirmar" (alerta de atenção) até a leitura seguinte desmenti-la ou confirmá-la (`pending` e `confirmedDrop` na resposta).
+As áreas são fixas e a cadência é mensal: uma leitura por área por mês, feita sobre a imagem enviada, no mês da data dela. Se houver mais de uma análise no mês, vale a última. `GET /api/plots/:id/insights` devolve, por tipo de análise, `monthly` (última leitura de cada mês, chave `YYYY-MM` no fuso America/Sao_Paulo), `comparison` (mês atual contra o mês lido antes dele, com delta absoluto e em %), `forecast` (3 meses à frente, a partir da última leitura, no ritmo dos três últimos meses lidos, ou no consumo configurado do reservatório enquanto não há duas leituras mensais; nunca negativo, e a contagem nunca para cima) e os indicadores, mais `alerts` com frase de ação ("Talhão 7: perdeu 3% das árvores desde set. Verificar em campo.") ordenados por gravidade. Antes de entrar na série, cada leitura passa pela verificação de plausibilidade: valor negativo, volume acima de 110% da capacidade e contagem acima de 120% do plantio ficam de fora; a subida de mais de 5% espera uma segunda leitura no mesmo nível; e a queda de mais de 5% fica "a confirmar" (alerta de atenção) até a leitura seguinte desmenti-la ou confirmá-la (`pending` e `confirmedDrop` na resposta).
 
 1. Desenhar uma área no mapa (cliques nos vértices, nome, tipo, salvar) ou importar um CSV `nome;tipo;latitude;longitude`, uma linha por vértice na ordem do contorno, mínimo 3 por área, separador `;` ou `,` e decimal com vírgula ou ponto (exemplo em `docs/exemplo-areas.csv`).
 2. Selecionar a área e enviar a imagem do mês com a data dela (`POST /api/analyses` multipart com `type`, `image`, `plotId` e `takenAt`; a análise entra no histórico mensal da área).
 3. A API enfileira a análise, e o processo de análises (`worker.ts`) chama o adaptador.
 4. O histórico atualiza sozinho; o detalhe mostra o overlay das detecções.
 
-Reservatórios com `irrigationM3PerDay` configurado têm autonomia (dias), meses até esvaziar e data de esvaziamento calculados pelo consumo, todos na mesma base; sem consumo configurado, os dois últimos seguem o ritmo dos três últimos meses lidos. Com o consumo configurado, o ganho de cada recarga soma o consumo do intervalo.
+Meses até esvaziar, data de esvaziamento e projeção do reservatório seguem o ritmo dos três últimos meses lidos, que já inclui consumo, evaporação e chuva; o `irrigationM3PerDay` configurado só entra enquanto não há duas leituras mensais (no oitavo ciclo, porque o consumo errou mais a data nas previsões de esvaziamento que se cumpriram e errou mais a projeção). Com o consumo configurado, a autonomia em dias divide o volume pelo consumo, sem gerar alerta, e o ganho de cada recarga soma o consumo do intervalo.
 
 Reservatórios mostram a chuva (`GET /api/plots/:id/weather`): precipitação diária da [Open-Meteo](https://open-meteo.com/en/docs) no centroide da área, 90 dias passados e 7 de previsão, cruzada com as recargas para estimar m³ ganhos por mm. Sem chave de API; a resposta fica 6 h em cache na memória da API. Sem internet a rota responde 503 e o resto do painel continua funcionando.
 
@@ -110,6 +110,12 @@ MSYS_NO_PATHCONV=1 docker compose run --rm --no-deps -v "$(pwd -W)/docs/artigo/a
 MSYS_NO_PATHCONV=1 docker compose run --rm --no-deps -v "$(pwd -W)/docs/artigo/apoio:/exp" adapter-pool python /exp/secagem2-gerar.py
 python docs/artigo/apoio/setimo-rodar.py
 cd apps/api && npx tsx ../../docs/artigo/apoio/setimo-analisar.ts AAAA-MM-DD   # data dos registros gravados
+```
+
+A plataforma mudou no oitavo ciclo: o reservatório passou a ser projetado pelo ritmo das três últimas leituras. As contas do sétimo ciclo usam a cópia da versão avaliada (`docs/artigo/apoio/insights-setimo-ciclo.ts`) e saem iguais; se os envios forem refeitos, a conferência pela API do E3, que compara a data pelo consumo, só bate com a plataforma do commit `454e1c1`. A reanálise pedida pela revisão simulada por IA de 5/12/2026, feita depois dos resultados e fora do pré-registro:
+
+```bash
+cd apps/api && npx tsx ../../docs/artigo/apoio/reanalise-pos-parecer.ts 2026-12-05
 ```
 
 Os do sexto ciclo, registrados em 4/12/2026 (a regra de plausibilidade mudou depois; o resultado gravado é o daquela versão):

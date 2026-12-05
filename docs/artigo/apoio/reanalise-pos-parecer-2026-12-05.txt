@@ -1,0 +1,31 @@
+REANÁLISE PÓS-PARECER (não pré-registrada), sobre os registros do sétimo ciclo de 2026-12-05
+
+N4. ERRO DA DATA DE ESVAZIAMENTO CONTANDO AS PREVISÕES CENSURADAS
+Categorias de cada previsão: exata (esvaziou e houve previsão); censurada (previu esvaziamento e o reservatório não esvaziou até 31/12/2027:
+o erro é de pelo menos horizonte − previsão); perdida (esvaziou sem previsão: erro sem limite); certa sem data (nem esvaziou nem houve previsão: erro 0).
+
+[volume lido pelo algoritmo] 79 previsões
+  consumo configurado certo: exatas 51 (mediana 84 dias), censuradas 28 (limite inferior mediano 315 dias), perdidas 0, certas sem data 0
+    mediana sobre as 79: de 222 dias (censura no limite inferior) a 223 dias (censura sem limite)
+    erro acima de 30 dias: entre 64/79 (81%) e 64/79 (81%); censuradas com limite inferior de até 30 dias, indefinidas: 0
+    erro de até 30 dias, certo: 15/79 (19%)
+  três últimos meses: exatas 49 (mediana 33 dias), censuradas 24 (limite inferior mediano 403 dias), perdidas 2, certas sem data 4
+    mediana sobre as 79: de 251 dias (censura no limite inferior) a 258 dias (censura sem limite)
+    erro acima de 30 dias: entre 52/79 (66%) e 52/79 (66%); censuradas com limite inferior de até 30 dias, indefinidas: 0
+    erro de até 30 dias, certo: 27/79 (34%)
+
+[volume verdadeiro (algoritmo perfeito)] 81 previsões
+  consumo configurado certo: exatas 53 (mediana 48 dias), censuradas 28 (limite inferior mediano 340 dias), perdidas 0, certas sem data 0
+    mediana sobre as 81: de 234 dias (censura no limite inferior) a 234 dias (censura sem limite)
+    erro acima de 30 dias: entre 61/81 (75%) e 61/81 (75%); censuradas com limite inferior de até 30 dias, indefinidas: 0
+    erro de até 30 dias, certo: 20/81 (25%)
+  três últimos meses: exatas 51 (mediana 25 dias), censuradas 24 (limite inferior mediano 383 dias), perdidas 2, certas sem data 4
+    mediana sobre as 81: de 227 dias (censura no limite inferior) a 238 dias (censura sem limite)
+    erro acima de 30 dias: entre 48/81 (59%) e 49/81 (60%); censuradas com limite inferior de até 30 dias, indefinidas: 1
+    erro de até 30 dias, certo: 32/81 (40%)
+
+N5. ALERTA CRÍTICO DE QUALQUER TIPO CRIADO PELA SUBCONTAGEM DE 30% NUM MÊS (talhões, regra do sétimo ciclo)
+Conta o alerta crítico novo no mês da injeção e, quando ele aparece, por quantos meses seguidos continua; só entra o alerta que não existiria sem a injeção.
+  leituras elegíveis: 80
+  com alerta crítico novo no mês da injeção: 10 (de queda: 0; de falhas de plantio: 10; com a injeção na primeira leitura: 10)
+  com o alerta crítico ainda no mês seguinte: 10; meses com o alerta, de 2 a 2

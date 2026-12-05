@@ -10,7 +10,7 @@ interface RainForecastProps {
 function emptyingWithRain(f: Forecast): string | null {
   if (f.emptiesAt === null) return null;
   if (f.emptiesAtWithRain === null || f.extraDays === null) {
-    return `No ritmo atual de consumo, esvazia por volta de ${fmtDate(f.emptiesAt)}. A chuva prevista não muda essa data.`;
+    return `No ritmo atual, esvazia por volta de ${fmtDate(f.emptiesAt)}. A chuva prevista não muda essa data.`;
   }
   // Ganho menor que um dia: a data não muda, e "ganha 1 dia e passa para" a mesma data confundiria
   if (fmtDate(f.emptiesAtWithRain) === fmtDate(f.emptiesAt)) {

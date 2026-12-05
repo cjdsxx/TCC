@@ -144,7 +144,7 @@ test("eucalyptus_count: não tem events", () => {
   assert.equal(insight.events, undefined);
 });
 
-test("pool_capacity: nível, autonomia e esvaziamento pelo consumo configurado (mesma base)", () => {
+test("pool_capacity: com uma leitura mensal só, autonomia e esvaziamento vêm do consumo configurado", () => {
   const insight = buildTypeInsight({
     type: "pool_capacity",
     areaHa: 1,
@@ -155,6 +155,7 @@ test("pool_capacity: nível, autonomia e esvaziamento pelo consumo configurado (
   assert.equal(ind["fillPct"]?.value, 60);
   assert.equal(ind["fillPct"]?.status, "ok");
   assert.equal(ind["autonomyDays"]?.value, 60);
+  // As duas leituras caem no mesmo mês: sem duas leituras mensais, vale o consumo.
   // 6000 m³ / 100 m³ por dia = 60 dias ≈ 2,0 meses, independentemente da queda observada (2000 m³ em 7 dias)
   assert.equal(ind["monthsToEmpty"]?.value, 2);
   // Autonomia e meses são o mesmo prazo: a situação é a mesma nos dois
@@ -164,7 +165,7 @@ test("pool_capacity: nível, autonomia e esvaziamento pelo consumo configurado (
   assert.deepEqual(insight.events, []);
 });
 
-test("pool_capacity: autonomia e meses até esvaziar nunca divergem de situação", () => {
+test("pool_capacity: pelo consumo, autonomia e meses até esvaziar têm a mesma situação", () => {
   const statuses = (volume: number): (string | undefined)[] => {
     const ind = byKey(
       buildTypeInsight({ type: "pool_capacity", areaHa: 1, settings: { poolCapacityM3: 10000, irrigationM3PerDay: 100 }, series: series([volume], "m³") }),
@@ -205,16 +206,33 @@ test("pool_capacity: depois de uma recarga, os três últimos meses sobem e não
   assert.deepEqual(insight.forecast.map((f) => f.value), [10000, 10000, 10000]);
 });
 
-test("pool_capacity: com o consumo configurado, a projeção desce no consumo a partir da última leitura", () => {
+test("pool_capacity: com uma leitura mensal só, a projeção desce no consumo configurado", () => {
   const insight = buildTypeInsight({
     type: "pool_capacity",
     areaHa: 1,
     settings: { poolCapacityM3: 10000, irrigationM3PerDay: 50 },
-    series: monthlySeriesOf([4000, 7000], "m³"),
+    series: monthlySeriesOf([7000], "m³"),
   });
-  // 50 m³ por dia × 30,44 dias = 1522 m³ por mês, mesmo com o volume subindo no último mês
+  // 50 m³ por dia × 30,44 dias = 1522 m³ por mês
   assert.deepEqual(insight.forecast.map((f) => f.value), [5478, 3956, 2434]);
   assert.ok(Math.abs((insight.trend?.perDay ?? 0) + 50) < 1e-9);
+});
+
+test("pool_capacity: com duas leituras mensais, o ritmo delas vale mesmo com o consumo configurado", () => {
+  const settings = { poolCapacityM3: 10000, irrigationM3PerDay: 100 };
+  const insight = buildTypeInsight({ type: "pool_capacity", areaHa: 1, settings, series: monthlySeriesOf([2000, 2500], "m³") });
+  const ind = byKey(insight);
+  // O volume subiu 500 m³ no mês: a projeção sobe, e não há data de esvaziamento, apesar dos 100 m³/dia
+  assert.deepEqual(insight.forecast.map((f) => f.value), [3000, 3500, 4000]);
+  assert.equal(insight.projection?.reachesAt, null);
+  assert.equal(ind["monthsToEmpty"], undefined);
+  // A autonomia continua a dividir o volume pelo consumo (25 dias, crítica), mas não vira alerta
+  assert.equal(ind["autonomyDays"]?.value, 25);
+  assert.equal(ind["autonomyDays"]?.status, "bad");
+  assert.deepEqual(
+    buildAlerts({ name: "R", type: "pool_capacity", insight, settings }).map((a) => a.message),
+    ["R: 25% da capacidade. Acompanhar o nível e priorizar a irrigação."],
+  );
 });
 
 test("pool_capacity: capacidade padrão é o maior valor da série; tendência positiva não projeta nem estima esvaziamento", () => {
@@ -379,10 +397,17 @@ test("buildAlerts: frase de ação para queda de árvores, nível crítico e esv
   assert.deepEqual(
     alerts.map((a) => [a.level, a.message]),
     [
-      // autonomia em dias não vira alerta quando o esvaziamento em meses já diz o mesmo
+      // autonomia em dias (12 dias) não vira alerta; o esvaziamento segue o ritmo das leituras:
+      // 960 m³ a 2040 m³ por mês dão 14 dias, ou 0,5 mês
       ["bad", "Reservatório Córrego Fundo: 16% da capacidade. Reduzir irrigação ou planejar captação."],
-      ["bad", "Reservatório Córrego Fundo: esvazia em 0,4 mês no consumo atual. Reduzir irrigação ou planejar captação."],
+      ["bad", "Reservatório Córrego Fundo: esvazia em 0,5 mês na tendência atual. Reduzir irrigação ou planejar captação."],
     ],
+  );
+  // Com uma leitura mensal só, o esvaziamento vem do consumo: 960 / 80 = 12 dias, ou 0,4 mês
+  const first = buildTypeInsight({ type: "pool_capacity", areaHa: 1, settings, series: monthlySeriesOf([960], "m³") });
+  assert.deepEqual(
+    buildAlerts({ name: "Reservatório Córrego Fundo", type: "pool_capacity", insight: first, settings }).map((a) => a.message).at(-1),
+    "Reservatório Córrego Fundo: esvazia em 0,4 mês no consumo atual. Reduzir irrigação ou planejar captação.",
   );
 });
 

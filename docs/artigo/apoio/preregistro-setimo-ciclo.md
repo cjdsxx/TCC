@@ -129,3 +129,12 @@ Registrados depois de rodar, em 5/dez, com o motivo. Nenhum muda parâmetro, cri
    - **Atendidos:** C1, C2, C4, C5, C7 e C8.
    - **C3 não atendido:** com o consumo certo, a mediana do erro da data foi de 84 dias com o volume lido, e de 48 dias com o volume verdadeiro.
    - **C6 não atendido em 10 de 80 casos:** em todos eles o erro foi injetado na primeira leitura, que não tem leitura anterior com que comparar. Com a regra do sexto ciclo foram 37 casos.
+
+## Depois da revisão simulada de 5/dez (oitavo ciclo)
+
+Registrado em 5/dez, à tarde (14h54), depois de uma revisão crítica simulada por um assistente de IA, no papel de examinador, que leu os resultados. Nada desta seção estava previsto, e nada muda os registros brutos. As contas novas estão em `reanalise-pos-parecer.ts`, com a saída em `reanalise-pos-parecer-2026-12-05.txt`.
+
+5. **C7 contado como o critério diz.** O roteiro `setimo-analisar.ts` contava só os alertas críticos de queda, e o critério fala de qualquer alerta crítico. Contando todos, a subcontagem gera alerta crítico de falhas de plantio em 10 de 80 casos, todos na primeira leitura da série, e o alerta dura dois meses. O C7 passa a não atendido.
+6. **Erro da data com as previsões censuradas.** A mediana do E3 deixava de fora as previsões de esvaziamento que não se cumpriram até 31/12/2027. Contando as 79, com o volume lido, o erro passa de 30 dias em 64 pelo consumo certo e em 52 pelos três últimos meses.
+7. **A plataforma mudou depois destes experimentos.** Por causa do C3, o oitavo ciclo passou a projetar o reservatório pelo ritmo das três últimas leituras. Para as contas deste pré-registro continuarem as mesmas, `setimo-analisar.ts` passou a importar `insights-setimo-ciclo.ts`, a cópia da versão avaliada, e reproduz os registros byte a byte.
+8. **Resultado contra os critérios, revisto.** O C1 só confere a implementação da regra. Atendidos: C2, C4, C5 e C8. Não atendidos: C3, C6 e C7.

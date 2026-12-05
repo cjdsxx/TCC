@@ -38,7 +38,7 @@ export interface RainForecast {
   readonly extraDays: number | null;
 }
 
-/** Cruza a previsão diária com a taxa m³/mm e a tendência de consumo. Função pura. */
+/** Cruza a previsão diária com a taxa m³/mm e o ritmo atual do reservatório. Função pura. */
 export function buildRainForecast(weather: PlotWeather, insights: TypeInsights): RainForecast {
   const days = weather.daily
     .filter((d) => d.forecast)

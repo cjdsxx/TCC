@@ -2,7 +2,7 @@
 
 > Rascunho para revisão do orientador. Antes de usar, conferir as exigências da instituição (coordenação de curso ou Comitê de Ética em Pesquisa, se aplicável) e ajustar nome da instituição, curso, orientador e contatos.
 
-**Pesquisa:** Avaliação de usabilidade da plataforma Talhão Vista, sistema web de monitoramento de propriedades rurais por imagem de satélite.
+**Pesquisa:** Avaliação de usabilidade da plataforma Talhão Vista, sistema web de monitoramento de propriedades rurais por imagem.
 
 **Pesquisador responsável:** Carlos Joabe Durães Soares (aluno de Engenharia de Sistemas, Universidade Estadual de Montes Claros)
 

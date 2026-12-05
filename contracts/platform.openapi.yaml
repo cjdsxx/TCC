@@ -252,8 +252,9 @@ components:
             Eucalipto: treesPerHa, expectedTreesPerHa, plantingGapPct, woodVolumeM3, woodVolumePerHa e
             treeChangePct (variação de árvores vs mês anterior em %; ok ≥ −2, warn < −2, bad < −5; ausente sem mês anterior).
             Reservatório: fillPct, levelChangePct (variação do volume vs mês anterior em %, info),
-            autonomyDays (só com irrigationM3PerDay) e monthsToEmpty (meses, 1 decimal; ok ≥ 3, warn ≥ 1, bad < 1;
-            pelo consumo configurado quando existe, senão pela tendência de queda; ausente se o volume não cai).
+            autonomyDays (só com irrigationM3PerDay; não gera alerta) e monthsToEmpty (meses, 1 decimal; ok ≥ 3,
+            warn ≥ 1, bad < 1; pelo ritmo dos três últimos meses lidos, ou pelo consumo configurado enquanto não há
+            duas leituras mensais; ausente se o volume não cai).
           examples: [treesPerHa, plantingGapPct, treeChangePct, woodVolumeM3, fillPct, levelChangePct, autonomyDays, monthsToEmpty]
         label: { type: string }
         value: { type: number }
@@ -321,8 +322,9 @@ components:
           type: object
           nullable: true
           description: |
-            Só pool_capacity. reachesAt = latest.at + latest.value / irrigationM3PerDay dias quando o consumo está
-            configurado (mesma base de autonomyDays e monthsToEmpty); sem consumo, pela tendência de queda; null se não cai.
+            Só pool_capacity. reachesAt = latest.at + os dias até zerar no ritmo dos três últimos meses lidos (mesma
+            base de monthsToEmpty); com menos de duas leituras mensais, latest.value / irrigationM3PerDay dias, se o
+            consumo estiver configurado; null se o volume não cai.
           required: [targetValue, targetLabel, reachesAt]
           properties:
             targetValue: { type: number }
@@ -424,7 +426,7 @@ components:
                   "<nome>: <fato>. <ação>." Valor com no máximo 1 decimal em pt-BR; quando há comparação, o mês anterior abreviado.
                 examples:
                   - "Talhão 7: perdeu 3% das árvores desde set. Verificar em campo."
-                  - "Reservatório Córrego Fundo: esvazia em 0,9 mês no consumo atual. Reduzir irrigação ou planejar captação."
+                  - "Reservatório Córrego Fundo: esvazia em 2,9 meses na tendência atual. Planejar captação antes do fim do período."
     AnalysisParams:
       type: object
       nullable: true

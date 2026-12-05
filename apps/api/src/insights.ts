@@ -248,7 +248,7 @@ export function compareMonths(monthly: readonly MonthlyPoint[]): MonthComparison
   };
 }
 
-// ---- Projeção: o ritmo recente, ou o consumo quando ele é conhecido ----
+// ---- Projeção: o ritmo recente; o consumo configurado só enquanto faltam leituras ----
 
 /** Quantos meses lidos entram na inclinação recente. */
 const RECENT_MONTHS = 3;
@@ -265,15 +265,26 @@ function recentSlope(monthly: readonly MonthlyPoint[]): number | null {
   );
 }
 
+interface MonthlyRate {
+  readonly perMonth: number;
+  /** O ritmo veio do consumo configurado, e não das leituras. */
+  readonly byConsumption: boolean;
+}
+
 /**
- * Ritmo da área por mês: o consumo configurado do reservatório, quando existe, senão a inclinação
- * recente. A contagem de árvores nunca é projetada para cima, porque árvore não surge sem replantio.
+ * Ritmo da área por mês: a inclinação dos três últimos meses lidos. O reservatório com menos de duas
+ * leituras mensais usa o consumo configurado. No experimento do sétimo ciclo, o ritmo das leituras errou
+ * menos que o consumo certo a data nas previsões de esvaziamento cumpridas (mediana de 33 contra 84 dias)
+ * e a projeção, porque o consumo não vê a evaporação nem a chuva e sofre mais com o viés do volume lido.
+ * Contando as previsões que não se cumpriram, os dois erram por meses (docs/artigo/apoio/
+ * reanalise-pos-parecer-2026-12-05.txt). A contagem de árvores nunca é projetada para cima, porque árvore
+ * não surge sem replantio.
  */
-function monthlyRate(type: string, settings: PlotSettings, monthly: readonly MonthlyPoint[]): number | null {
-  if (type === "pool_capacity" && settings.irrigationM3PerDay !== undefined) return -settings.irrigationM3PerDay * DAYS_PER_MONTH;
+function monthlyRate(type: string, settings: PlotSettings, monthly: readonly MonthlyPoint[]): MonthlyRate | null {
   const slope = recentSlope(monthly);
-  if (slope === null) return null;
-  return type === "eucalyptus_count" ? Math.min(0, slope) : slope;
+  if (slope !== null) return { perMonth: type === "eucalyptus_count" ? Math.min(0, slope) : slope, byConsumption: false };
+  const consumption = type === "pool_capacity" ? settings.irrigationM3PerDay : undefined;
+  return consumption === undefined ? null : { perMonth: -consumption * DAYS_PER_MONTH, byConsumption: true };
 }
 
 /**
@@ -287,7 +298,7 @@ export function forecastMonths(monthly: readonly MonthlyPoint[], type: string, s
   const ceiling = type === "pool_capacity" ? (settings.poolCapacityM3 ?? Infinity) : Infinity;
   return Array.from({ length: FORECAST_MONTHS }, (_, k) => ({
     month: addMonths(last.month, k + 1),
-    value: Math.min(ceiling, Math.max(0, round1(last.value + rate * (k + 1)))),
+    value: Math.min(ceiling, Math.max(0, round1(last.value + rate.perMonth * (k + 1)))),
   }));
 }
 
@@ -408,7 +419,7 @@ export function buildTypeInsight(input: TypeInsightInput): TypeInsight {
   const base: TypeInsight = {
     series: series.map((p) => ({ analysisId: p.analysisId, at: p.at.toISOString(), value: p.value, unit: p.unit })),
     latest: last ? { value: last.value, unit: last.unit, at: last.at.toISOString() } : null,
-    trend: rate === null ? null : { perDay: rate / DAYS_PER_MONTH },
+    trend: rate === null ? null : { perDay: rate.perMonth / DAYS_PER_MONTH },
     projection: null,
     monthly,
     comparison,
@@ -425,10 +436,10 @@ export function buildTypeInsight(input: TypeInsightInput): TypeInsight {
     case "eucalyptus_count":
       return { ...base, indicators: eucalyptusIndicators(last.value, input.areaHa, input.settings, comparison) };
     case "pool_capacity": {
-      const days = daysToEmpty(last.value, rate);
+      const days = daysToEmpty(last.value, rate?.perMonth ?? null);
       return {
         ...base,
-        indicators: poolIndicators({ volume: last.value, monthly, settings: input.settings, days, comparison }),
+        indicators: poolIndicators({ volume: last.value, monthly, settings: input.settings, days, byConsumption: rate?.byConsumption ?? false, comparison }),
         projection: { targetValue: 0, targetLabel: "Reservatório vazio", reachesAt: days === null ? null : new Date(last.at.getTime() + days * MS_PER_DAY).toISOString() },
         events: refillEvents(series, input.settings.irrigationM3PerDay),
       };
@@ -501,7 +512,7 @@ function eucalyptusIndicators(trees: number, areaHa: number, settings: PlotSetti
   return indicators;
 }
 
-/** Autonomia em dias e meses até esvaziar medem o mesmo prazo: uma régua só, a dos meses. */
+/** Autonomia em dias e meses até esvaziar usam a mesma régua, a dos meses. */
 function emptyingStatus(days: number): IndicatorStatus {
   const months = days / DAYS_PER_MONTH;
   return months >= 3 ? "ok" : months >= 1 ? "warn" : "bad";
@@ -518,10 +529,12 @@ interface PoolIndicatorsInput {
   readonly monthly: readonly MonthlyPoint[];
   readonly settings: PlotSettings;
   readonly days: number | null;
+  /** Os meses até esvaziar vieram do consumo configurado, por falta de leituras. */
+  readonly byConsumption: boolean;
   readonly comparison: MonthComparison | null;
 }
 
-function poolIndicators({ volume, monthly, settings, days, comparison }: PoolIndicatorsInput): Indicator[] {
+function poolIndicators({ volume, monthly, settings, days, byConsumption, comparison }: PoolIndicatorsInput): Indicator[] {
   const capacity = settings.poolCapacityM3 ?? Math.max(...monthly.map((p) => p.value));
   const indicators: Indicator[] = [];
   if (capacity > 0) {
@@ -555,7 +568,7 @@ function poolIndicators({ volume, monthly, settings, days, comparison }: PoolInd
       value: round1(autonomyDays),
       unit: "dias",
       status: emptyingStatus(autonomyDays),
-      hint: "Dias de irrigação que o volume atual sustenta no consumo diário configurado.",
+      hint: "Dias de irrigação que o volume atual sustenta no consumo diário configurado, sem contar chuva nem evaporação.",
     });
   }
   if (days !== null) {
@@ -566,10 +579,9 @@ function poolIndicators({ volume, monthly, settings, days, comparison }: PoolInd
       value: round1(months),
       unit: "meses",
       status: emptyingStatus(days),
-      hint:
-        irrigation !== undefined
-          ? "Meses que o volume atual sustenta no consumo diário configurado; mesma base da autonomia em dias."
-          : "Meses até o volume chegar a zero no ritmo dos três últimos meses lidos; configure o consumo diário para estimar pelo uso real.",
+      hint: byConsumption
+        ? "Meses que o volume atual sustenta no consumo diário configurado; com duas leituras mensais, passa a seguir o ritmo dos três últimos meses."
+        : "Meses até o volume chegar a zero no ritmo dos três últimos meses lidos, que já inclui consumo, evaporação e chuva.",
     });
   }
   return indicators;
@@ -599,12 +611,13 @@ type AlertLevel = PlotAlert["level"];
 /**
  * Uma ação por (indicador, status). Indicador sem entrada aqui não vira alerta. Replantio só vale até
  * cerca de 30 dias depois do plantio (Embrapa Florestas); num talhão já formado, a falha se confere em campo.
+ * A autonomia em dias não alerta: o risco de esvaziar fica com os meses até esvaziar, que seguem o ritmo
+ * das leituras; no experimento do sétimo ciclo, esse ritmo mostrou como críticos todos os meses críticos.
  */
 const ALERT_ACTIONS: Readonly<Record<string, Readonly<Record<AlertLevel, string>>>> = {
   plantingGapPct: { warn: "Verificar as falhas em campo; replantio só até 30 dias do plantio", bad: "Verificar as falhas em campo com urgência" },
   treeChangePct: { warn: "Verificar em campo", bad: "Verificar em campo com urgência" },
   fillPct: { warn: "Acompanhar o nível e priorizar a irrigação", bad: "Reduzir irrigação ou planejar captação" },
-  autonomyDays: { warn: "Revisar o consumo diário", bad: "Reduzir irrigação imediatamente" },
   monthsToEmpty: { warn: "Planejar captação antes do fim do período", bad: "Reduzir irrigação ou planejar captação" },
 };
 
@@ -619,8 +632,6 @@ function alertFact(ind: Indicator, since: string | null, byConsumption: boolean)
       return `perdeu ${fmt(Math.abs(ind.value))}% das árvores${since ? ` desde ${since}` : ""}`;
     case "fillPct":
       return `${fmt(ind.value)}% da capacidade`;
-    case "autonomyDays":
-      return `autonomia de ${fmt(ind.value)} dias no consumo atual`;
     case "monthsToEmpty":
       return `esvazia em ${fmt(ind.value)} ${ind.value <= 1 ? "mês" : "meses"} ${byConsumption ? "no consumo atual" : "na tendência atual"}`;
     default:
@@ -637,13 +648,10 @@ export interface BuildAlertsInput {
 
 export function buildAlerts({ name, type, insight, settings }: BuildAlertsInput): PlotAlert[] {
   const since = insight.comparison?.previous ? monthAbbr(insight.comparison.previous.month) : null;
-  const byConsumption = settings.irrigationM3PerDay !== undefined;
+  const byConsumption = monthlyRate(type, settings, insight.monthly)?.byConsumption ?? false;
   const alerts: PlotAlert[] = [];
-  // Autonomia em dias e esvaziamento em meses são o mesmo fato em unidades diferentes: um alerta basta
-  const hasMonthsToEmpty = insight.indicators.some((ind) => ind.key === "monthsToEmpty");
   for (const ind of insight.indicators) {
     if (ind.status !== "warn" && ind.status !== "bad") continue;
-    if (ind.key === "autonomyDays" && hasMonthsToEmpty) continue;
     const action = ALERT_ACTIONS[ind.key]?.[ind.status];
     if (!action) continue;
     const fact = alertFact(ind, since, byConsumption);

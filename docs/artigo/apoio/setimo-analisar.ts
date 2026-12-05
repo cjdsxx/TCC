@@ -1,7 +1,9 @@
 /**
  * Contas dos experimentos do sétimo ciclo (pré-registro: preregistro-setimo-ciclo.md), com as funções da
- * plataforma (apps/api/src/insights.ts e weather.ts) e, para comparar, as do sexto ciclo
- * (insights-sexto-ciclo.ts, cópia do commit 70bccb2).
+ * plataforma avaliada (insights-setimo-ciclo.ts, cópia do commit 454e1c1, e apps/api/src/weather.ts) e, para
+ * comparar, as do sexto ciclo (insights-sexto-ciclo.ts, cópia do commit 70bccb2). Até o commit 454e1c1, este
+ * arquivo importava apps/api/src/insights.ts direto; a cópia entrou quando a plataforma mudou a projeção do
+ * reservatório, e as contas continuam as mesmas, byte a byte.
  *
  * Entradas: desfalque2-verdade.json, secagem2-verdade.json e os registros de setimo-rodar.py da data dada.
  * Uso, a partir de apps/api:   npx tsx ../../docs/artigo/apoio/setimo-analisar.ts AAAA-MM-DD
@@ -10,7 +12,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-import * as atual from "../../../apps/api/src/insights.js";
+import * as atual from "./insights-setimo-ciclo.js";
 import { buildWeather, type DailyRain } from "../../../apps/api/src/weather.js";
 import * as sexto from "./insights-sexto-ciclo.js";
 

@@ -20,7 +20,7 @@ const SHOWN_ELSEWHERE: ReadonlySet<string> = new Set(["levelChangePct"]);
 
 function emptyingSentence({ series, projection, trend }: TypeInsights): string {
   if (series.length < 2) return "Faça uma segunda leitura para ver a tendência de esvaziamento.";
-  if (projection?.reachesAt) return `No ritmo atual de consumo, o reservatório esvazia por volta de ${fmtDate(projection.reachesAt)}.`;
+  if (projection?.reachesAt) return `No ritmo atual, o reservatório esvazia por volta de ${fmtDate(projection.reachesAt)}.`;
   if (trend && trend.perDay >= 0) return `O volume está estável ou subindo (${fmtSigned(trend.perDay, "m³")} por dia): sem previsão de esvaziamento.`;
   return "Sem previsão de esvaziamento calculada.";
 }
