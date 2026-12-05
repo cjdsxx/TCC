@@ -1,95 +1,176 @@
 NONO CICLO, FORA DO PLANO DE ANÁLISE DO SÉTIMO (registros do nono ciclo de 2026-12-05; do sétimo, de 2026-12-05)
-Regras: as da plataforma do nono ciclo (apps/api/src/insights.ts).
+Regras: as da plataforma do nono ciclo (apps/api/src/insights.ts). IC: Wilson e, quando indicado, por reamostragem de unidades.
 
-E6 E E7. TALHÕES: ERRO DO ALGORITMO ENTRE MESES E ALERTAS DE QUEDA (envios do commit b9d30cd)
-E2 (imagens do sétimo ciclo, sem alteração): 10 talhões, 80 imagens; 0 devolvidas como referência, 0 recusadas
-  erro da contagem nas 80 medidas: mediana -1,9%, de -2,9 a -0,9%; ruído entre meses em 70 comparações: desvio-padrão 0,30 p.p. (σ ≈ 0,21% por leitura), de -0,55 a 0,88 p.p.
-  alertas: alarme falso 0/20 (0%; IC95% 0–16%) (crítico 0); alerta no mês da perda de 2% 3/5 (60%; IC95% 23–88%), de 5% 5/5 (100%; IC95% 57–100%), de 10% 5/5 (100%; IC95% 57–100%) (crítico confirmado no mês seguinte à de 10% em 5/5); perda gradual com algum alerta de queda: 0/5
-E6 radiométrica (contraste, brilho, iluminação, desfoque): 10 talhões, 80 imagens; 0 devolvidas como referência, 0 recusadas
-  erro da contagem nas 80 medidas: mediana -2,0%, de -3,6 a 1,9%; ruído entre meses em 70 comparações: desvio-padrão 0,72 p.p. (σ ≈ 0,51% por leitura), de -3,30 a 3,56 p.p.
-  alertas: alarme falso 1/20 (5%; IC95% 1–24%) (crítico 0); alerta no mês da perda de 2% 2/5 (40%; IC95% 12–77%), de 5% 5/5 (100%; IC95% 57–100%), de 10% 5/5 (100%; IC95% 57–100%) (crítico confirmado no mês seguinte à de 10% em 5/5); perda gradual com algum alerta de queda: 2/5
-E6 completa (radiométrica + recorte deslocado 1–3 px + pixel 0,3–0,5 m): 10 talhões, 80 imagens; 0 devolvidas como referência, 0 recusadas
-  erro da contagem nas 80 medidas: mediana -2,6%, de -6,1 a 9,6%; ruído entre meses em 70 comparações: desvio-padrão 3,28 p.p. (σ ≈ 2,32% por leitura), de -8,30 a 11,35 p.p.
-  alertas: alarme falso 5/20 (25%; IC95% 11–47%) (crítico 0); alerta no mês da perda de 2% 1/5 (20%; IC95% 4–62%), de 5% 3/5 (60%; IC95% 23–88%), de 10% 4/5 (80%; IC95% 38–96%) (crítico confirmado no mês seguinte à de 10% em 2/5); perda gradual com algum alerta de queda: 5/5
-E7 (sementes novas, sem alteração): 10 talhões, 80 imagens; 0 devolvidas como referência, 0 recusadas
-  erro da contagem nas 80 medidas: mediana -1,9%, de -2,6 a -0,9%; ruído entre meses em 70 comparações: desvio-padrão 0,27 p.p. (σ ≈ 0,19% por leitura), de -0,54 a 0,78 p.p.
-  alertas: alarme falso 0/20 (0%; IC95% 0–16%) (crítico 0); alerta no mês da perda de 2% 3/5 (60%; IC95% 23–88%), de 5% 5/5 (100%; IC95% 57–100%), de 10% 5/5 (100%; IC95% 57–100%) (crítico confirmado no mês seguinte à de 10% em 5/5); perda gradual com algum alerta de queda: 0/5
-conferência pela API (E7): níveis dos alertas recalculados iguais aos da tela em 79 de 80 meses
-  (a divergência fica no limiar de 10% das falhas: a análise usa a área nominal de 1,44 ha, e a plataforma, a área do polígono no PostGIS)
+TALHÕES: ERRO DO ALGORITMO ENTRE MESES, ALERTAS DE QUEDA E PERDAS APAGADAS (envios do nono ciclo no commit bf28b58, sem código alterado)
+E2 (sétimo ciclo, 10 talhões): 10 talhões, 80 imagens; 0 devolvidas como referência, 0 recusadas
+  erro da contagem nas 80 medidas: mediana -1,9%, de -2,9 a -0,9%; ruído entre meses em 70 comparações: desvio-padrão 0,30 p.p. (σ ≈ 0,21% por leitura)
+  alarme falso: 0/20 (0%; Wilson 0–16%); por unidade 0–0%; crítico falso: 0
+  alerta no mês da perda de 2%: 3/5 (60%; Wilson 23–88%); de 5%: 5/5 (100%; Wilson 57–100%); por unidade 100–100%; de 10%: 5/5 (100%; Wilson 57–100%); por unidade 100–100%
+  crítico confirmado no mês seguinte à perda de 10%: 5/5; perdas verdadeiras descartadas como subcontagem: de 10% 0/5, de 5% 0/5; gradual com algum alerta de queda: 0/5
+E7 (sementes novas, sem alteração): 40 talhões, 320 imagens; 0 devolvidas como referência, 0 recusadas
+  erro da contagem nas 320 medidas: mediana -2,0%, de -2,9 a -0,9%; ruído entre meses em 280 comparações: desvio-padrão 0,27 p.p. (σ ≈ 0,19% por leitura)
+  alarme falso: 0/80 (0%; Wilson 0–5%); por unidade 0–0%; crítico falso: 0
+  alerta no mês da perda de 2%: 10/20 (50%; Wilson 30–70%); de 5%: 20/20 (100%; Wilson 84–100%); por unidade 100–100%; de 10%: 20/20 (100%; Wilson 84–100%); por unidade 100–100%
+  crítico confirmado no mês seguinte à perda de 10%: 20/20; perdas verdadeiras descartadas como subcontagem: de 10% 0/20, de 5% 0/20; gradual com algum alerta de queda: 0/20
+E6 radiométrica (talhões de E7; contraste, brilho, iluminação, desfoque): 40 talhões, 320 imagens; 0 devolvidas como referência, 0 recusadas
+  erro da contagem nas 320 medidas: mediana -2,1%, de -3,4 a 2,8%; ruído entre meses em 280 comparações: desvio-padrão 0,69 p.p. (σ ≈ 0,49% por leitura)
+  alarme falso: 1/80 (1%; Wilson 0–7%); por unidade 0–4%; crítico falso: 0
+  alerta no mês da perda de 2%: 7/20 (35%; Wilson 18–57%); de 5%: 20/20 (100%; Wilson 84–100%); por unidade 100–100%; de 10%: 20/20 (100%; Wilson 84–100%); por unidade 100–100%
+  crítico confirmado no mês seguinte à perda de 10%: 20/20; perdas verdadeiras descartadas como subcontagem: de 10% 0/20, de 5% 0/20; gradual com algum alerta de queda: 7/20
+E6 completa (talhões de E7; radiométrica + recorte deslocado 1–3 px + pixel 0,3–0,5 m): 40 talhões, 320 imagens; 0 devolvidas como referência, 0 recusadas
+  erro da contagem nas 320 medidas: mediana -2,2%, de -6,9 a 10,2%; ruído entre meses em 280 comparações: desvio-padrão 2,77 p.p. (σ ≈ 1,96% por leitura)
+  alarme falso: 9/80 (11%; Wilson 6–20%); por unidade 4–19%; crítico falso: 0
+  alerta no mês da perda de 2%: 8/20 (40%; Wilson 22–61%); de 5%: 18/20 (90%; Wilson 70–97%); por unidade 75–100%; de 10%: 18/20 (90%; Wilson 70–97%); por unidade 75–100%
+  crítico confirmado no mês seguinte à perda de 10%: 15/20; perdas verdadeiras descartadas como subcontagem: de 10% 2/20, de 5% 0/20; gradual com algum alerta de queda: 19/20
+
+VARIANTE DA CONFIRMAÇÃO, SÓ NA ANÁLISE (desmentir a queda só quando as duas leituras seguintes ficam mais perto do nível anterior)
+  E2 (sétimo ciclo, 10 talhões): perdas verdadeiras de 5% ou mais descartadas como subcontagem: 0 pela regra da plataforma, 0 pela variante (0 a confirmar no fim da série); quedas acima do limiar em mês com perda menor que 5%, desmentidas pela regra: 0, das quais 0 também pela variante, com um mês a mais a confirmar, e 0 confirmadas pela variante, alarme crítico falso
+  E7 (sementes novas, sem alteração): perdas verdadeiras de 5% ou mais descartadas como subcontagem: 0 pela regra da plataforma, 0 pela variante (0 a confirmar no fim da série); quedas acima do limiar em mês com perda menor que 5%, desmentidas pela regra: 0, das quais 0 também pela variante, com um mês a mais a confirmar, e 0 confirmadas pela variante, alarme crítico falso
+  E6 radiométrica (talhões de E7; contraste, brilho, iluminação, desfoque): perdas verdadeiras de 5% ou mais descartadas como subcontagem: 0 pela regra da plataforma, 0 pela variante (0 a confirmar no fim da série); quedas acima do limiar em mês com perda menor que 5%, desmentidas pela regra: 0, das quais 0 também pela variante, com um mês a mais a confirmar, e 0 confirmadas pela variante, alarme crítico falso
+  E6 completa (talhões de E7; radiométrica + recorte deslocado 1–3 px + pixel 0,3–0,5 m): perdas verdadeiras de 5% ou mais descartadas como subcontagem: 2 pela regra da plataforma, 0 pela variante (2 a confirmar no fim da série); quedas acima do limiar em mês com perda menor que 5%, desmentidas pela regra: 0, das quais 0 também pela variante, com um mês a mais a confirmar, e 0 confirmadas pela variante, alarme crítico falso
+conferência pela API (E7): níveis dos alertas recalculados iguais aos da tela em 312 de 320 meses (a análise usa a área nominal de 1,44 ha; a plataforma, a do polígono no PostGIS)
 
 E1 COM O σ MEDIDO (contagem verdadeira de E2 + erro aleatório independente entre meses; 2.000 réplicas por talhão)
-  E2 (imagens do sétimo ciclo, sem alteração): σ = 0,21%; alarme falso previsto 0,0% e alerta no mês da perda de 5% em 100,0%; limiar de queda para cerca de 5% de alarme falso: 0,5%
-  E6 radiométrica (contraste, brilho, iluminação, desfoque): σ = 0,51%; alarme falso previsto 0,2% e alerta no mês da perda de 5% em 100,0%; limiar de queda para cerca de 5% de alarme falso: 1,2%
-  E6 completa (radiométrica + recorte deslocado 1–3 px + pixel 0,3–0,5 m): σ = 2,32%; alarme falso previsto 28,6% e alerta no mês da perda de 5% em 81,0%; limiar de queda para cerca de 5% de alarme falso: 5,4%
-  E7 (sementes novas, sem alteração): σ = 0,19%; alarme falso previsto 0,0% e alerta no mês da perda de 5% em 100,0%; limiar de queda para cerca de 5% de alarme falso: 0,4%
+  E2 (sétimo ciclo, 10 talhões): σ = 0,21%; alarme falso previsto 0,0%; alerta no mês da perda de 5% em 100,0%; limiar para cerca de 5% de alarme falso: 0,5%, que uma perda de 5% passa em 100% dos meses
+  E7 (sementes novas, sem alteração): σ = 0,19%; alarme falso previsto 0,0%; alerta no mês da perda de 5% em 100,0%; limiar para cerca de 5% de alarme falso: 0,4%, que uma perda de 5% passa em 100% dos meses
+  E6 radiométrica (talhões de E7; contraste, brilho, iluminação, desfoque): σ = 0,49%; alarme falso previsto 0,1%; alerta no mês da perda de 5% em 100,0%; limiar para cerca de 5% de alarme falso: 1,1%, que uma perda de 5% passa em 100% dos meses
+  E6 completa (talhões de E7; radiométrica + recorte deslocado 1–3 px + pixel 0,3–0,5 m): σ = 1,96%; alarme falso previsto 24,3%; alerta no mês da perda de 5% em 85,5%; limiar para cerca de 5% de alarme falso: 4,6%, que uma perda de 5% passa em 56% dos meses
 
-E5 COM A REGRA DO NONO CICLO (erros injetados nas leituras do algoritmo; talhões)
+E5 COM A REGRA DO NONO CICLO (erros injetados nas leituras do algoritmo)
 [séries de E2 (as que mostraram o defeito da primeira leitura)] 10 séries, 80 leituras
-  contagem dobrada: barrada 80, a confirmar 0, aceita 0 de 80; erro barrado 80/80 (100%; IC95% 95–100%); leitura correta seguinte retida: 0; alerta crítico novo no mês (qualquer tipo): 0 (de falhas 0; na primeira leitura 0)
-  contagem 20% maior: barrada 70, a confirmar 0, aceita 10 de 80; erro barrado 70/80 (88%; IC95% 78–93%); leitura correta seguinte retida: 0; alerta crítico novo no mês (qualquer tipo): 0 (de falhas 0; na primeira leitura 0)
-  contagem 10% maior: barrada 55, a confirmar 0, aceita 25 de 80; erro barrado 55/80 (69%; IC95% 58–78%); leitura correta seguinte retida: 0; alerta crítico novo no mês (qualquer tipo): 0 (de falhas 0; na primeira leitura 0)
-  contagem 4% maior: barrada 0, a confirmar 0, aceita 80 de 80; erro barrado 0/80 (0%; IC95% 0–5%); leitura correta seguinte retida: 0; alerta crítico novo no mês (qualquer tipo): 0 (de falhas 0; na primeira leitura 0)
-  subcontagem de 30% num mês: barrada 70, a confirmar 10, aceita 0 de 80; erro barrado 70/80 (88%; IC95% 78–93%); leitura correta seguinte retida: 0; alerta crítico novo no mês (qualquer tipo): 0 (de falhas 0; na primeira leitura 0)
-  valor negativo: barrada 80, a confirmar 0, aceita 0 de 80; erro barrado 80/80 (100%; IC95% 95–100%); leitura correta seguinte retida: 0; alerta crítico novo no mês (qualquer tipo): 0 (de falhas 0; na primeira leitura 0)
-  controle: perda verdadeira de 5%: barrada 0, a confirmar 7, aceita 73 de 80; verdadeira não barrada 80/80 (100%; IC95% 95–100%)
-  controle: perda verdadeira de 10%: barrada 0, a confirmar 10, aceita 70 de 80; verdadeira não barrada 80/80 (100%; IC95% 95–100%)
-  controle: perda verdadeira de 30%: barrada 0, a confirmar 10, aceita 70 de 80; verdadeira não barrada 80/80 (100%; IC95% 95–100%)
-[séries de E7 (sementes novas)] 10 séries, 80 leituras
-  contagem dobrada: barrada 80, a confirmar 0, aceita 0 de 80; erro barrado 80/80 (100%; IC95% 95–100%); leitura correta seguinte retida: 0; alerta crítico novo no mês (qualquer tipo): 0 (de falhas 0; na primeira leitura 0)
-  contagem 20% maior: barrada 70, a confirmar 0, aceita 10 de 80; erro barrado 70/80 (88%; IC95% 78–93%); leitura correta seguinte retida: 0; alerta crítico novo no mês (qualquer tipo): 0 (de falhas 0; na primeira leitura 0)
-  contagem 10% maior: barrada 55, a confirmar 0, aceita 25 de 80; erro barrado 55/80 (69%; IC95% 58–78%); leitura correta seguinte retida: 0; alerta crítico novo no mês (qualquer tipo): 0 (de falhas 0; na primeira leitura 0)
-  contagem 4% maior: barrada 0, a confirmar 0, aceita 80 de 80; erro barrado 0/80 (0%; IC95% 0–5%); leitura correta seguinte retida: 0; alerta crítico novo no mês (qualquer tipo): 0 (de falhas 0; na primeira leitura 0)
-  subcontagem de 30% num mês: barrada 70, a confirmar 10, aceita 0 de 80; erro barrado 70/80 (88%; IC95% 78–93%); leitura correta seguinte retida: 0; alerta crítico novo no mês (qualquer tipo): 0 (de falhas 0; na primeira leitura 0)
-  valor negativo: barrada 80, a confirmar 0, aceita 0 de 80; erro barrado 80/80 (100%; IC95% 95–100%); leitura correta seguinte retida: 0; alerta crítico novo no mês (qualquer tipo): 0 (de falhas 0; na primeira leitura 0)
-  controle: perda verdadeira de 5%: barrada 0, a confirmar 6, aceita 74 de 80; verdadeira não barrada 80/80 (100%; IC95% 95–100%)
-  controle: perda verdadeira de 10%: barrada 0, a confirmar 10, aceita 70 de 80; verdadeira não barrada 80/80 (100%; IC95% 95–100%)
-  controle: perda verdadeira de 30%: barrada 0, a confirmar 10, aceita 70 de 80; verdadeira não barrada 80/80 (100%; IC95% 95–100%)
+  contagem dobrada: barrada 80, a confirmar 0, aceita 0 de 80; erro barrado 80/80 (100%; Wilson 95–100%); leitura correta seguinte retida: 0; alerta crítico novo no mês: 0; perda verdadeira de outro mês apagada: 0 (na variante da confirmação: 0; nela, só adiada para depois do fim da série: 0)
+  contagem 20% maior: barrada 70, a confirmar 0, aceita 10 de 80; erro barrado 70/80 (88%; Wilson 78–93%); leitura correta seguinte retida: 0; alerta crítico novo no mês: 0; perda verdadeira de outro mês apagada: 6 (na variante da confirmação: 0; nela, só adiada para depois do fim da série: 5)
+  contagem 10% maior: barrada 55, a confirmar 0, aceita 25 de 80; erro barrado 55/80 (69%; Wilson 58–78%); leitura correta seguinte retida: 0; alerta crítico novo no mês: 0; perda verdadeira de outro mês apagada: 6 (na variante da confirmação: 0; nela, só adiada para depois do fim da série: 5)
+  contagem 4% maior: barrada 0, a confirmar 0, aceita 80 de 80; erro barrado 0/80 (0%; Wilson 0–5%); leitura correta seguinte retida: 0; alerta crítico novo no mês: 0; perda verdadeira de outro mês apagada: 1 (na variante da confirmação: 0; nela, só adiada para depois do fim da série: 0)
+  subcontagem de 30% num mês: barrada 70, a confirmar 10, aceita 0 de 80; erro barrado 70/80 (88%; Wilson 78–93%); leitura correta seguinte retida: 0; alerta crítico novo no mês: 0; perda verdadeira de outro mês apagada: 0 (na variante da confirmação: 0; nela, só adiada para depois do fim da série: 0)
+  valor negativo: barrada 80, a confirmar 0, aceita 0 de 80; erro barrado 80/80 (100%; Wilson 95–100%); leitura correta seguinte retida: 0; alerta crítico novo no mês: 0; perda verdadeira de outro mês apagada: 0 (na variante da confirmação: 0; nela, só adiada para depois do fim da série: 0)
+  controle: perda verdadeira de 5%: barrada 0, a confirmar 7, aceita 73 de 80; verdadeira não barrada 80/80 (100%; Wilson 95–100%)
+  controle: perda verdadeira de 10%: barrada 0, a confirmar 10, aceita 70 de 80; verdadeira não barrada 80/80 (100%; Wilson 95–100%)
+  controle: perda verdadeira de 30%: barrada 0, a confirmar 10, aceita 70 de 80; verdadeira não barrada 80/80 (100%; Wilson 95–100%)
+[séries de E7 (sementes novas)] 40 séries, 320 leituras
+  contagem dobrada: barrada 320, a confirmar 0, aceita 0 de 320; erro barrado 320/320 (100%; Wilson 99–100%); leitura correta seguinte retida: 0; alerta crítico novo no mês: 0; perda verdadeira de outro mês apagada: 0 (na variante da confirmação: 0; nela, só adiada para depois do fim da série: 0)
+  contagem 20% maior: barrada 280, a confirmar 0, aceita 40 de 320; erro barrado 280/320 (88%; Wilson 83–91%); leitura correta seguinte retida: 0; alerta crítico novo no mês: 0; perda verdadeira de outro mês apagada: 25 (na variante da confirmação: 0; nela, só adiada para depois do fim da série: 20)
+  contagem 10% maior: barrada 218, a confirmar 0, aceita 102 de 320; erro barrado 218/320 (68%; Wilson 63–73%); leitura correta seguinte retida: 0; alerta crítico novo no mês: 0; perda verdadeira de outro mês apagada: 25 (na variante da confirmação: 0; nela, só adiada para depois do fim da série: 20)
+  contagem 4% maior: barrada 0, a confirmar 0, aceita 320 de 320; erro barrado 0/320 (0%; Wilson 0–1%); leitura correta seguinte retida: 0; alerta crítico novo no mês: 0; perda verdadeira de outro mês apagada: 5 (na variante da confirmação: 0; nela, só adiada para depois do fim da série: 0)
+  subcontagem de 30% num mês: barrada 280, a confirmar 40, aceita 0 de 320; erro barrado 280/320 (88%; Wilson 83–91%); leitura correta seguinte retida: 0; alerta crítico novo no mês: 0; perda verdadeira de outro mês apagada: 0 (na variante da confirmação: 0; nela, só adiada para depois do fim da série: 0)
+  valor negativo: barrada 320, a confirmar 0, aceita 0 de 320; erro barrado 320/320 (100%; Wilson 99–100%); leitura correta seguinte retida: 0; alerta crítico novo no mês: 0; perda verdadeira de outro mês apagada: 0 (na variante da confirmação: 0; nela, só adiada para depois do fim da série: 0)
+  controle: perda verdadeira de 5%: barrada 0, a confirmar 28, aceita 292 de 320; verdadeira não barrada 320/320 (100%; Wilson 99–100%)
+  controle: perda verdadeira de 10%: barrada 0, a confirmar 40, aceita 280 de 320; verdadeira não barrada 320/320 (100%; Wilson 99–100%)
+  controle: perda verdadeira de 30%: barrada 0, a confirmar 40, aceita 280 de 320; verdadeira não barrada 320/320 (100%; Wilson 99–100%)
 
-RESERVATÓRIOS: MÉTODOS E LINHAS DE BASE (data de esvaziamento e situação dos meses até esvaziar)
+RESERVATÓRIOS: CÁLCULOS E LINHAS DE BASE (data de esvaziamento e situação dos meses até esvaziar)
 
-[E3, sementes do sétimo ciclo (as que levaram à troca pelo ritmo)] 79 previsões (volume lido pelo algoritmo); situação verdadeira: em dia 61, atenção 10, crítico 8
-  maioria (sempre em dia):
-    data: exatas 0, mediana — dias (IC95% —–—); censuradas 0; perdidas 51; certas sem data 28; mediana sobre as 79, com a censura no limite inferior: sem limite; erro de até 30 dias: 28/79 (35%; IC95% 26–46%)
-    situação: certa 61/79 (77%; IC95% 67–85%); crítico mostrado como crítico 0/8 (0%; IC95% 0–32%); em risco (atenção ou crítico) avisado 0/18 (0%; IC95% 0–18%); alarme em mês em dia 0/61 (0%; IC95% 0–6%); crítico mostrado em dia 8
-    matriz (verdade → mostrado, colunas em dia/atenção/crítico): em dia 61/0/0; atenção 10/0/0; crítico 8/0/0
+[E3, sementes do sétimo ciclo, volume lido] 79 previsões de 12 reservatórios; situação verdadeira: sem risco 61, atenção 10, crítico 8
+  maioria (sempre sem risco):
+    data: exatas 0, mediana — dias (IC por reservatório —–—); censuradas 0; perdidas 51; certas sem data 28; erro de até 30 dias: 28/79 (35%; Wilson 26–46%); por unidade 9–64%
+    crítico como crítico: 0/8 (0%; Wilson 0–32%); por unidade 0–0%; alarme em mês sem risco: 0/61 (0%; Wilson 0–6%); por unidade 0–0%; situação certa: 61/79 (77%; Wilson 67–85%); por unidade 60–93%; crítico mostrado sem risco: 8
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 61/0/0; atenção 10/0/0; crítico 8/0/0
   consumo configurado exato:
-    data: exatas 51, mediana 84 dias (IC95% 42–207); censuradas 28; perdidas 0; certas sem data 0; mediana sobre as 79, com a censura no limite inferior: 222 dias; erro de até 30 dias: 15/79 (19%; IC95% 12–29%)
-    situação: certa 54/79 (68%; IC95% 57–78%); crítico mostrado como crítico 6/8 (75%; IC95% 41–93%); em risco (atenção ou crítico) avisado 13/18 (72%; IC95% 49–88%); alarme em mês em dia 17/61 (28%; IC95% 18–40%); crítico mostrado em dia 0
-    matriz (verdade → mostrado, colunas em dia/atenção/crítico): em dia 44/13/4; atenção 5/4/1; crítico 0/2/6
+    data: exatas 51, mediana 84 dias (IC por reservatório 35–220); censuradas 28; perdidas 0; certas sem data 0; erro de até 30 dias: 15/79 (19%; Wilson 12–29%); por unidade 5–35%
+    crítico como crítico: 6/8 (75%; Wilson 41–93%); por unidade 38–100%; alarme em mês sem risco: 17/61 (28%; Wilson 18–40%); por unidade 16–41%; situação certa: 54/79 (68%; Wilson 57–78%); por unidade 56–79%; crítico mostrado sem risco: 0
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 44/13/4; atenção 5/4/1; crítico 0/2/6
   ritmo das três últimas leituras (plataforma):
-    data: exatas 49, mediana 33 dias (IC95% 14–218); censuradas 24; perdidas 2; certas sem data 4; mediana sobre as 79, com a censura no limite inferior: 251 dias; erro de até 30 dias: 27/79 (34%; IC95% 25–45%)
-    situação: certa 56/79 (71%; IC95% 60–80%); crítico mostrado como crítico 8/8 (100%; IC95% 68–100%); em risco (atenção ou crítico) avisado 17/18 (94%; IC95% 74–99%); alarme em mês em dia 21/61 (34%; IC95% 24–47%); crítico mostrado em dia 0
-    matriz (verdade → mostrado, colunas em dia/atenção/crítico): em dia 40/18/3; atenção 1/8/1; crítico 0/0/8
+    data: exatas 49, mediana 33 dias (IC por reservatório 10–284); censuradas 24; perdidas 2; certas sem data 4; erro de até 30 dias: 27/79 (34%; Wilson 25–45%); por unidade 16–54%
+    crítico como crítico: 8/8 (100%; Wilson 68–100%); por unidade 100–100%; alarme em mês sem risco: 21/61 (34%; Wilson 24–47%); por unidade 24–43%; situação certa: 56/79 (71%; Wilson 60–80%); por unidade 62–79%; crítico mostrado sem risco: 0
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 40/18/3; atenção 1/8/1; crítico 0/0/8
+  reta de todas as leituras (sexto ciclo, linha de base do plano):
+    data: exatas 51, mediana 31 dias (IC por reservatório 11–262); censuradas 28; perdidas 0; certas sem data 0; erro de até 30 dias: 25/79 (32%; Wilson 22–43%); por unidade 11–56%
+    crítico como crítico: 8/8 (100%; Wilson 68–100%); por unidade 100–100%; alarme em mês sem risco: 29/61 (48%; Wilson 36–60%); por unidade 33–58%; situação certa: 48/79 (61%; Wilson 50–71%); por unidade 49–73%; crítico mostrado sem risco: 0
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 32/21/8; atenção 1/8/1; crítico 0/0/8
+  ritmo das seis últimas leituras (exploração):
+    data: exatas 51, mediana 29 dias (IC por reservatório 11–260); censuradas 28; perdidas 0; certas sem data 0; erro de até 30 dias: 26/79 (33%; Wilson 24–44%); por unidade 12–57%
+    crítico como crítico: 8/8 (100%; Wilson 68–100%); por unidade 100–100%; alarme em mês sem risco: 27/61 (44%; Wilson 33–57%); por unidade 30–57%; situação certa: 50/79 (63%; Wilson 52–73%); por unidade 52–75%; crítico mostrado sem risco: 0
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 34/19/8; atenção 1/8/1; crítico 0/0/8
   balanço hídrico (climatologia do simulador):
-    data: exatas 46, mediana 50 dias (IC95% 33–261); censuradas 0; perdidas 5; certas sem data 28; mediana sobre as 79, com a censura no limite inferior: 21 dias; erro de até 30 dias: 43/79 (54%; IC95% 43–65%)
-    situação: certa 65/79 (82%; IC95% 72–89%); crítico mostrado como crítico 2/8 (25%; IC95% 7–59%); em risco (atenção ou crítico) avisado 4/18 (22%; IC95% 9–45%); alarme em mês em dia 0/61 (0%; IC95% 0–6%); crítico mostrado em dia 6
-    matriz (verdade → mostrado, colunas em dia/atenção/crítico): em dia 61/0/0; atenção 8/2/0; crítico 6/0/2
+    data: exatas 46, mediana 50 dias (IC por reservatório 28–270); censuradas 0; perdidas 5; certas sem data 28; erro de até 30 dias: 43/79 (54%; Wilson 43–65%); por unidade 34–77%
+    crítico como crítico: 2/8 (25%; Wilson 7–59%); por unidade 0–63%; alarme em mês sem risco: 0/61 (0%; Wilson 0–6%); por unidade 0–0%; situação certa: 65/79 (82%; Wilson 72–89%); por unidade 68–95%; crítico mostrado sem risco: 6
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 61/0/0; atenção 8/2/0; crítico 6/0/2
   oráculo (volume, consumo e evaporação reais; chuva esperada):
-    data: exatas 50, mediana 35 dias (IC95% 24–219); censuradas 1; perdidas 1; certas sem data 27; mediana sobre as 79, com a censura no limite inferior: 17 dias; erro de até 30 dias: 49/79 (62%; IC95% 51–72%)
-    situação: certa 65/79 (82%; IC95% 72–89%); crítico mostrado como crítico 2/8 (25%; IC95% 7–59%); em risco (atenção ou crítico) avisado 4/18 (22%; IC95% 9–45%); alarme em mês em dia 0/61 (0%; IC95% 0–6%); crítico mostrado em dia 6
-    matriz (verdade → mostrado, colunas em dia/atenção/crítico): em dia 61/0/0; atenção 8/2/0; crítico 6/0/2
+    data: exatas 50, mediana 35 dias (IC por reservatório 19–269); censuradas 1; perdidas 1; certas sem data 27; erro de até 30 dias: 49/79 (62%; Wilson 51–72%); por unidade 38–83%
+    crítico como crítico: 2/8 (25%; Wilson 7–59%); por unidade 0–63%; alarme em mês sem risco: 0/61 (0%; Wilson 0–6%); por unidade 0–0%; situação certa: 65/79 (82%; Wilson 72–89%); por unidade 68–95%; crítico mostrado sem risco: 6
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 61/0/0; atenção 8/2/0; crítico 6/0/2
 
-[E7, sementes novas (envios do commit b9d30cd)] 81 previsões (volume lido pelo algoritmo); situação verdadeira: em dia 68, atenção 8, crítico 5
-  maioria (sempre em dia):
-    data: exatas 0, mediana — dias (IC95% —–—); censuradas 0; perdidas 53; certas sem data 28; mediana sobre as 81, com a censura no limite inferior: sem limite; erro de até 30 dias: 28/81 (35%; IC95% 25–45%)
-    situação: certa 68/81 (84%; IC95% 74–90%); crítico mostrado como crítico 0/5 (0%; IC95% 0–43%); em risco (atenção ou crítico) avisado 0/13 (0%; IC95% 0–23%); alarme em mês em dia 0/68 (0%; IC95% 0–5%); crítico mostrado em dia 5
-    matriz (verdade → mostrado, colunas em dia/atenção/crítico): em dia 68/0/0; atenção 8/0/0; crítico 5/0/0
+[E7, sementes novas (envios do commit bf28b58), volume lido] 681 previsões de 100 reservatórios; situação verdadeira: sem risco 605, atenção 48, crítico 28
+  maioria (sempre sem risco):
+    data: exatas 0, mediana — dias (IC por reservatório —–—); censuradas 0; perdidas 429; certas sem data 252; erro de até 30 dias: 252/681 (37%; Wilson 33–41%); por unidade 28–47%
+    crítico como crítico: 0/28 (0%; Wilson 0–12%); por unidade 0–0%; alarme em mês sem risco: 0/605 (0%; Wilson 0–1%); por unidade 0–0%; situação certa: 605/681 (89%; Wilson 86–91%); por unidade 85–93%; crítico mostrado sem risco: 28
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 605/0/0; atenção 48/0/0; crítico 28/0/0
   consumo configurado exato:
-    data: exatas 53, mediana 211 dias (IC95% 170–231); censuradas 28; perdidas 0; certas sem data 0; mediana sobre as 81, com a censura no limite inferior: 267 dias; erro de até 30 dias: 8/81 (10%; IC95% 5–18%)
-    situação: certa 48/81 (59%; IC95% 48–69%); crítico mostrado como crítico 3/5 (60%; IC95% 23–88%); em risco (atenção ou crítico) avisado 9/13 (69%; IC95% 42–87%); alarme em mês em dia 27/68 (40%; IC95% 29–52%); crítico mostrado em dia 0
-    matriz (verdade → mostrado, colunas em dia/atenção/crítico): em dia 41/18/9; atenção 4/4/0; crítico 0/2/3
+    data: exatas 429, mediana 210 dias (IC por reservatório 193–224); censuradas 252; perdidas 0; certas sem data 0; erro de até 30 dias: 63/681 (9%; Wilson 7–12%); por unidade 6–13%
+    crítico como crítico: 24/28 (86%; Wilson 69–94%); por unidade 71–97%; alarme em mês sem risco: 213/605 (35%; Wilson 32–39%); por unidade 31–40%; situação certa: 444/681 (65%; Wilson 62–69%); por unidade 61–69%; crítico mostrado sem risco: 0
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 392/164/49; atenção 18/28/2; crítico 0/4/24
   ritmo das três últimas leituras (plataforma):
-    data: exatas 48, mediana 230 dias (IC95% 38–260); censuradas 25; perdidas 5; certas sem data 3; mediana sobre as 81, com a censura no limite inferior: 296 dias; erro de até 30 dias: 20/81 (25%; IC95% 17–35%)
-    situação: certa 52/81 (64%; IC95% 53–74%); crítico mostrado como crítico 5/5 (100%; IC95% 57–100%); em risco (atenção ou crítico) avisado 13/13 (100%; IC95% 77–100%); alarme em mês em dia 29/68 (43%; IC95% 32–54%); crítico mostrado em dia 0
-    matriz (verdade → mostrado, colunas em dia/atenção/crítico): em dia 39/23/6; atenção 0/8/0; crítico 0/0/5
+    data: exatas 393, mediana 247 dias (IC por reservatório 218–268); censuradas 218; perdidas 36; certas sem data 34; erro de até 30 dias: 136/681 (20%; Wilson 17–23%); por unidade 15–25%
+    crítico como crítico: 28/28 (100%; Wilson 88–100%); por unidade 100–100%; alarme em mês sem risco: 248/605 (41%; Wilson 37–45%); por unidade 37–45%; situação certa: 422/681 (62%; Wilson 58–66%); por unidade 58–66%; crítico mostrado sem risco: 0
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 357/201/47; atenção 0/37/11; crítico 0/0/28
+  reta de todas as leituras (sexto ciclo, linha de base do plano):
+    data: exatas 429, mediana 245 dias (IC por reservatório 222–265); censuradas 250; perdidas 0; certas sem data 2; erro de até 30 dias: 103/681 (15%; Wilson 13–18%); por unidade 10–20%
+    crítico como crítico: 28/28 (100%; Wilson 88–100%); por unidade 100–100%; alarme em mês sem risco: 321/605 (53%; Wilson 49–57%); por unidade 49–57%; situação certa: 351/681 (52%; Wilson 48–55%); por unidade 48–56%; crítico mostrado sem risco: 0
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 284/232/89; atenção 0/39/9; crítico 0/0/28
+  ritmo das seis últimas leituras (exploração):
+    data: exatas 429, mediana 244 dias (IC por reservatório 218–263); censuradas 251; perdidas 0; certas sem data 1; erro de até 30 dias: 103/681 (15%; Wilson 13–18%); por unidade 10–20%
+    crítico como crítico: 28/28 (100%; Wilson 88–100%); por unidade 100–100%; alarme em mês sem risco: 312/605 (52%; Wilson 48–56%); por unidade 48–56%; situação certa: 360/681 (53%; Wilson 49–57%); por unidade 49–57%; crítico mostrado sem risco: 0
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 293/231/81; atenção 0/39/9; crítico 0/0/28
   balanço hídrico (climatologia do simulador):
-    data: exatas 52, mediana 33 dias (IC95% 25–43); censuradas 12; perdidas 1; certas sem data 16; mediana sobre as 81, com a censura no limite inferior: 31 dias; erro de até 30 dias: 40/81 (49%; IC95% 39–60%)
-    situação: certa 75/81 (93%; IC95% 85–97%); crítico mostrado como crítico 3/5 (60%; IC95% 23–88%); em risco (atenção ou crítico) avisado 8/13 (62%; IC95% 36–82%); alarme em mês em dia 0/68 (0%; IC95% 0–5%); crítico mostrado em dia 1
-    matriz (verdade → mostrado, colunas em dia/atenção/crítico): em dia 68/0/0; atenção 4/4/0; crítico 1/1/3
+    data: exatas 382, mediana 28 dias (IC por reservatório 22–33); censuradas 81; perdidas 47; certas sem data 171; erro de até 30 dias: 386/681 (57%; Wilson 53–60%); por unidade 49–64%
+    crítico como crítico: 16/28 (57%; Wilson 39–73%); por unidade 38–76%; alarme em mês sem risco: 1/605 (0%; Wilson 0–1%); por unidade 0–1%; situação certa: 651/681 (96%; Wilson 94–97%); por unidade 93–98%; crítico mostrado sem risco: 10
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 604/1/0; atenção 16/31/1; crítico 10/2/16
   oráculo (volume, consumo e evaporação reais; chuva esperada):
-    data: exatas 53, mediana 22 dias (IC95% 16–27); censuradas 14; perdidas 0; certas sem data 14; mediana sobre as 81, com a censura no limite inferior: 22 dias; erro de até 30 dias: 49/81 (60%; IC95% 50–70%)
-    situação: certa 77/81 (95%; IC95% 88–98%); crítico mostrado como crítico 4/5 (80%; IC95% 38–96%); em risco (atenção ou crítico) avisado 9/13 (69%; IC95% 42–87%); alarme em mês em dia 0/68 (0%; IC95% 0–5%); crítico mostrado em dia 1
-    matriz (verdade → mostrado, colunas em dia/atenção/crítico): em dia 68/0/0; atenção 3/5/0; crítico 1/0/4
+    data: exatas 391, mediana 21 dias (IC por reservatório 14–27); censuradas 94; perdidas 38; certas sem data 158; erro de até 30 dias: 415/681 (61%; Wilson 57–65%); por unidade 52–69%
+    crítico como crítico: 17/28 (61%; Wilson 42–76%); por unidade 40–79%; alarme em mês sem risco: 5/605 (1%; Wilson 0–2%); por unidade 0–2%; situação certa: 650/681 (95%; Wilson 94–97%); por unidade 93–98%; crítico mostrado sem risco: 10
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 600/4/1; atenção 14/33/1; crítico 10/1/17
+
+[E3, sementes do sétimo ciclo, volume verdadeiro] 81 previsões de 12 reservatórios; situação verdadeira: sem risco 61, atenção 10, crítico 10
+  consumo configurado exato:
+    data: exatas 53, mediana 48 dias (IC por reservatório 21–225); censuradas 28; perdidas 0; certas sem data 0; erro de até 30 dias: 20/81 (25%; Wilson 17–35%); por unidade 7–45%
+    crítico como crítico: 8/10 (80%; Wilson 49–94%); por unidade 50–100%; alarme em mês sem risco: 19/61 (31%; Wilson 21–44%); por unidade 20–43%; situação certa: 55/81 (68%; Wilson 57–77%); por unidade 58–78%; crítico mostrado sem risco: 0
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 42/15/4; atenção 4/5/1; crítico 0/2/8
+  ritmo das três últimas leituras (plataforma):
+    data: exatas 51, mediana 25 dias (IC por reservatório 5–251); censuradas 24; perdidas 2; certas sem data 4; erro de até 30 dias: 32/81 (40%; Wilson 30–50%); por unidade 18–62%
+    crítico como crítico: 10/10 (100%; Wilson 72–100%); por unidade 100–100%; alarme em mês sem risco: 20/61 (33%; Wilson 22–45%); por unidade 22–42%; situação certa: 59/81 (73%; Wilson 62–81%); por unidade 63–83%; crítico mostrado sem risco: 0
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 41/18/2; atenção 1/8/1; crítico 0/0/10
+  reta de todas as leituras (sexto ciclo, linha de base do plano):
+    data: exatas 53, mediana 27 dias (IC por reservatório 6–253); censuradas 28; perdidas 0; certas sem data 0; erro de até 30 dias: 28/81 (35%; Wilson 25–45%); por unidade 12–59%
+    crítico como crítico: 10/10 (100%; Wilson 72–100%); por unidade 100–100%; alarme em mês sem risco: 24/61 (39%; Wilson 28–52%); por unidade 25–53%; situação certa: 55/81 (68%; Wilson 57–77%); por unidade 56–79%; crítico mostrado sem risco: 0
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 37/17/7; atenção 1/8/1; crítico 0/0/10
+  oráculo (volume, consumo e evaporação reais; chuva esperada):
+    data: exatas 52, mediana 35 dias (IC por reservatório 19–269); censuradas 1; perdidas 1; certas sem data 27; erro de até 30 dias: 50/81 (62%; Wilson 51–72%); por unidade 38–83%
+    crítico como crítico: 3/10 (30%; Wilson 11–60%); por unidade 0–70%; alarme em mês sem risco: 0/61 (0%; Wilson 0–6%); por unidade 0–0%; situação certa: 66/81 (81%; Wilson 72–88%); por unidade 67–95%; crítico mostrado sem risco: 7
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 61/0/0; atenção 8/2/0; crítico 7/0/3
+
+[E7, sementes novas, volume verdadeiro] 684 previsões de 100 reservatórios; situação verdadeira: sem risco 606, atenção 48, crítico 30
+  consumo configurado exato:
+    data: exatas 432, mediana 220 dias (IC por reservatório 207–233); censuradas 252; perdidas 0; certas sem data 0; erro de até 30 dias: 83/684 (12%; Wilson 10–15%); por unidade 8–17%
+    crítico como crítico: 26/30 (87%; Wilson 70–95%); por unidade 72–98%; alarme em mês sem risco: 230/606 (38%; Wilson 34–42%); por unidade 34–42%; situação certa: 433/684 (63%; Wilson 60–67%); por unidade 59–67%; crítico mostrado sem risco: 0
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 376/176/54; atenção 15/31/2; crítico 0/4/26
+  ritmo das três últimas leituras (plataforma):
+    data: exatas 397, mediana 244 dias (IC por reservatório 209–264); censuradas 220; perdidas 35; certas sem data 32; erro de até 30 dias: 136/684 (20%; Wilson 17–23%); por unidade 15–25%
+    crítico como crítico: 30/30 (100%; Wilson 89–100%); por unidade 100–100%; alarme em mês sem risco: 221/606 (36%; Wilson 33–40%); por unidade 32–40%; situação certa: 456/684 (67%; Wilson 63–70%); por unidade 63–71%; crítico mostrado sem risco: 0
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 385/181/40; atenção 0/41/7; crítico 0/0/30
+  reta de todas as leituras (sexto ciclo, linha de base do plano):
+    data: exatas 432, mediana 235 dias (IC por reservatório 210–258); censuradas 252; perdidas 0; certas sem data 0; erro de até 30 dias: 104/684 (15%; Wilson 13–18%); por unidade 10–21%
+    crítico como crítico: 30/30 (100%; Wilson 89–100%); por unidade 100–100%; alarme em mês sem risco: 294/606 (49%; Wilson 45–52%); por unidade 44–52%; situação certa: 383/684 (56%; Wilson 52–60%); por unidade 52–60%; crítico mostrado sem risco: 0
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 312/219/75; atenção 0/41/7; crítico 0/0/30
+  oráculo (volume, consumo e evaporação reais; chuva esperada):
+    data: exatas 394, mediana 20 dias (IC por reservatório 14–27); censuradas 94; perdidas 38; certas sem data 158; erro de até 30 dias: 418/684 (61%; Wilson 57–65%); por unidade 52–69%
+    crítico como crítico: 19/30 (63%; Wilson 46–78%); por unidade 43–81%; alarme em mês sem risco: 5/606 (1%; Wilson 0–2%); por unidade 0–2%; situação certa: 653/684 (95%; Wilson 94–97%); por unidade 93–98%; crítico mostrado sem risco: 10
+    matriz (verdade → mostrado, sem risco/atenção/crítico): sem risco 601/4/1; atenção 14/33/1; crítico 10/1/19
+
+QUEDAS ESPÚRIAS INJETADAS NO RESERVATÓRIO (um mês, sem persistir; capacidade configurada, sem consumo)
+  E3, queda espúria de 30%: aceita 91/91 (100%; Wilson 96–100%); alerta crítico novo no mês 20/91 (22%; Wilson 15–32%)
+  E3, queda espúria de 50%: aceita 91/91 (100%; Wilson 96–100%); alerta crítico novo no mês 58/91 (64%; Wilson 53–73%)
+  E7, queda espúria de 30%: aceita 781/781 (100%; Wilson 100–100%); alerta crítico novo no mês 188/781 (24%; Wilson 21–27%)
+  E7, queda espúria de 50%: aceita 781/781 (100%; Wilson 100–100%); alerta crítico novo no mês 458/781 (59%; Wilson 55–62%)
+
+E4 NO E7: ERRO ABSOLUTO MEDIANO DA PROJEÇÃO EM 1, 2 E 3 MESES
+  reservatórios E7, ritmo das três últimas leituras: 5,6% da capacidade (n = 681); 9,8% da capacidade (n = 681); 16,1% da capacidade (n = 681)
+  reservatórios E7, consumo exato: 9,5% da capacidade (n = 681); 15,1% da capacidade (n = 681); 20,1% da capacidade (n = 681)
+  reservatórios E7, reta de todas as leituras: 7,7% da capacidade (n = 681); 12,2% da capacidade (n = 681); 18,6% da capacidade (n = 681)
+  talhões E7, ritmo das três últimas leituras: 2,2% (n = 240); 1,8% (n = 200); 2,1% (n = 160)
+  talhões E7, reta de todas as leituras: 2,0% (n = 240); 2,0% (n = 200); 2,4% (n = 160)
 
 E3, volume lido contra o verdadeiro nas 86 leituras acima de 1.000 m³: mediana 8,6%, de -2,9 a 17,3%; leituras recusadas: 5; maior nível verdadeiro nas leituras: 88,7% da capacidade
-E7, volume lido contra o verdadeiro nas 89 leituras acima de 1.000 m³: mediana 8,7%, de -2,4 a 17,1%; leituras recusadas: 3; maior nível verdadeiro nas leituras: 83,8% da capacidade
+E7, volume lido contra o verdadeiro nas 758 leituras acima de 1.000 m³: mediana 9,0%, de -10,0 a 18,6%; leituras recusadas: 19; maior nível verdadeiro nas leituras: 96,3% da capacidade
+
+CONFERÊNCIA DOS ENVIOS DO SÉTIMO CICLO (imagens de E2 e E3 reenviadas no commit bf28b58): leituras iguais às dos registros do sétimo ciclo em 176 de 176
+CONFERÊNCIA EM OUTRA LATITUDE (imagens de E2 em áreas de mesmo tamanho a -17,75°): contagens de 0,50 a 0,99% maiores; amplitude dentro de cada talhão de 0,14 a 0,32 p.p.; mudança da variação mensal: desvio-padrão 0,075 p.p. (0,079 com a variação arredondada a uma casa, como a tela)

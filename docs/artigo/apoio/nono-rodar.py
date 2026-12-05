@@ -154,12 +154,16 @@ def reservatorios(criados):
 
 
 def conferencia(criados):
-    """Reenvia as imagens de E2 e E3 do sétimo ciclo e grava só a leitura de cada uma."""
+    """Reenvia as imagens de E2 e E3 do sétimo ciclo, nas mesmas coordenadas de setimo-rodar.py, e grava só a
+    leitura de cada uma. As coordenadas importam: em áreas de mesmo tamanho a -17,75° em vez de -17,79°, as
+    contagens saíram de 0,5 a 1% maiores (nono-conferencia-outra-latitude-2026-12-05.json). O pixel calculado
+    muda só na sétima casa decimal, e ele sozinho não explica a diferença: enviada direto ao adaptador com
+    pixel de 0,299 a 0,301 m e o mesmo contorno, a mesma imagem deu a mesma contagem."""
     registros = []
     talhoes7 = json.loads((PASTA / "desfalque2-verdade.json").read_text(encoding="utf-8"))
     chaves = list(dict.fromkeys((v["cenario"], v["semente"]) for v in talhoes7))
     for i, (cenario, semente) in enumerate(chaves):
-        area = nova_area(f"Conferência E2 {cenario} s{semente} (experimento)", "eucalyptus", quadrado((-42.85 + 0.004 * i, -17.75), 120.0), None)
+        area = nova_area(f"Conferência E2 {cenario} s{semente} (experimento)", "eucalyptus", quadrado((-42.85 + 0.004 * i, -17.79), 120.0), None)
         criados.append(area["id"])
         for v in (x for x in talhoes7 if (x["cenario"], x["semente"]) == (cenario, semente)):
             analise, _ = enviar(area["id"], "eucalyptus_count", f"{v['mes']}-15", v["arquivo"], (PASTA / "desfalque2-imagens" / v["arquivo"]).read_bytes())
@@ -168,7 +172,7 @@ def conferencia(criados):
     reservatorios7 = json.loads((PASTA / "secagem2-verdade.json").read_text(encoding="utf-8"))
     config = {"poolMaxDepthM": reservatorios7["profundidadeM"], "poolSlopeHV": reservatorios7["talude"], "poolCapacityM3": reservatorios7["capacidade"]}
     for i, res in enumerate(reservatorios7["reservatorios"]):
-        area = nova_area(f"Conferência E3 {res['nome']} (experimento)", "reservoir", quadrado((-42.86 + 0.003 * i, -17.73), reservatorios7["bordaM"]), config)
+        area = nova_area(f"Conferência E3 {res['nome']} (experimento)", "reservoir", quadrado((-42.86 + 0.003 * i, -17.82), reservatorios7["bordaM"]), config)
         criados.append(area["id"])
         for v in res["leituras"]:
             analise, _ = enviar(area["id"], "pool_capacity", v["dia"], v["arquivo"], (PASTA / "secagem2-imagens" / v["arquivo"]).read_bytes())

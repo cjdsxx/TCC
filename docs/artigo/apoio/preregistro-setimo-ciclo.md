@@ -174,3 +174,25 @@ Registrado em 5/dez, à noite, depois de outra revisão crítica do artigo simul
     - No E6 completo, a confirmação pela leitura seguinte descartou como subcontagem 2 das 5 perdas verdadeiras de 10%: a leitura do mês seguinte saiu perto do nível anterior. Em um terceiro talhão, a perda só apareceu um mês depois.
     - O `setimo-rodar.py` conferia se havia código alterado com `git status -- apps adapters` a partir da pasta `apoio`, onde esses caminhos não existem. Por isso o campo `codigoAlterado` saiu sempre falso, e os registros do sétimo ciclo não garantem que o código estava igual ao do commit anotado. O arquivo fica como foi gravado.
     - No `nono-rodar.py`, a conferência passou a usar caminhos a partir da raiz. Os envios de E6 e E7 foram refeitos depois do commit `b9d30cd`, que tem o código do nono ciclo.
+
+## Segunda rodada do nono ciclo (5/dez, noite)
+
+Registrado em 5/dez, à noite, depois de mais uma revisão crítica do artigo simulada por um assistente de IA, e escrito junto com os resultados desta rodada. Nada desta seção estava no plano, e os registros brutos do sétimo ciclo não mudaram.
+
+15. **A plataforma mudou (commit `bf28b58`).** Nos tipos que têm tipo de área, o servidor compara a métrica e a unidade do resultado com as esperadas (`tree_count` em `árvores`; `volume_m3` em `m³`) e encerra com erro a análise que traz outra. Um teste cobre a recusa.
+16. **Experimentos ampliados e contas novas, fora do plano.**
+    - E7 passou a 40 talhões (os dez da primeira rodada e as sementes 1101 a 1115 e 1201 a 1215) e 100 reservatórios (sementes 201 a 300). O E6 passou a alterar as imagens dos talhões de E7, e não mais as de E2.
+    - No E3 e no E7, a tabela de reservatórios traz todos os métodos do plano do E3: o consumo configurado, o ritmo das três últimas leituras e a reta de todas as leituras (método c, do sexto ciclo), que a primeira rodada deixou fora da tabela do artigo. Os três também rodam com o volume verdadeiro. O ritmo das seis últimas leituras entra como exploração.
+    - O E4 foi repetido no E7.
+    - Os intervalos passaram a reamostrar unidades (talhão ou reservatório), porque os meses de uma unidade não são independentes.
+    - No E5, a análise conta também a perda verdadeira da série-base que cada erro injetado apaga, e injeta quedas espúrias de 30 e 50% no reservatório.
+    - Uma variante da confirmação, avaliada só na análise e ausente da plataforma: desmentir a queda só quando as duas leituras seguintes ficam mais perto do nível anterior.
+    - A fase `conferencia` de `nono-rodar.py` reenviou as imagens de E2 e E3 à versão final e comparou as leituras com as dos registros do sétimo ciclo.
+17. **Resultados da segunda rodada** (saída em `nono-resultado-2026-12-05.txt`; registros do commit `bf28b58`, sem código alterado).
+    - **Conferência:** reenviadas nas mesmas coordenadas, as imagens de E2 e E3 deram as mesmas leituras dos registros do sétimo ciclo em 176 de 176. Num primeiro reenvio, em áreas de mesmo tamanho a 4 km de distância (latitude -17,75 em vez de -17,79), as contagens de E2 saíram de 0,5 a 1,0% maiores, quase o mesmo em todos os meses de cada talhão (`nono-conferencia-outra-latitude-2026-12-05.json`); o volume não mudou. A contagem depende da posição da área, mas a variação entre meses mudou só 0,08 ponto percentual de desvio-padrão.
+    - **E7, talhões (40):** σ de 0,19% e nenhum alarme falso em 80 comparações; alerta no mês em 20 de 20 perdas de 5% e de 10%.
+    - **E6 (40 talhões):** radiométrica, σ de 0,49% e 1 alarme falso em 80; completa, σ de 1,96%, 9 alarmes falsos em 80 (intervalo por talhão de 4 a 19%), nenhum crítico, alerta no mês em 18 de 20 perdas de 5% e de 10%, e 2 de 20 perdas de 10% descartadas como subcontagem.
+    - **E5 com a regra nova:** os controles não foram barrados. Fora deles, a contagem 10 ou 20% maior no mês seguinte a uma perda verdadeira a apagou em 6 de 80 injeções nas séries de E2 e em 25 de 320 nas de E7; a 4% maior, em 1 e 5. A variante da confirmação salvou as perdas de agosto (3 e 15) e deixaria as de outubro a confirmar, porque a série acaba em novembro. No reservatório, quedas espúrias de 30 e 50% passaram todas e criaram alerta crítico novo em 22 e 64% dos casos no E3 e em 24 e 59% no E7.
+    - **Reservatórios:** no E7 (100 reservatórios, 681 previsões), o consumo, o ritmo e a reta erraram a data em 210, 247 e 245 dias na mediana; o balanço hídrico e o oráculo, em 28 e 21. O ritmo e a reta mostraram como críticos 28 de 28 meses críticos, com alarme em 41 e 53% dos meses sem risco; o consumo, 24 de 28, com 35%. No E3, a reta do sexto ciclo, que a tabela da primeira rodada deixou de fora, errou 31 dias, mostrou 8 de 8 críticos e deu alarme em 48% dos meses sem risco.
+    - **E4 no E7:** a projeção pelo ritmo errou 5,6, 9,8 e 16,1% da capacidade em um, dois e três meses, contra 7,7, 12,2 e 18,6% da reta e 9,5, 15,1 e 20,1% do consumo.
+18. **Resultado contra os critérios: o mesmo do item 8**, com o C5 lido como o plano o mede, nos controles.

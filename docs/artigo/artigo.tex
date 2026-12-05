@@ -40,7 +40,10 @@
 \usepackage{url}
 \usepackage{textcomp}
 \usepackage{balance}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Plataforma web que transforma resultados de algoritmos
+  de análise de imagem agrícola em indicadores mensais de apoio à decisão},
+  pdfauthor={Carlos Joabe Durães Soares; Allysson Steve Mota Lacerda}}
 % Deixa o endereço das referências quebrar entre letras e números, e não
 % nos hífens: o leitor de PDF apaga o hífen do fim da linha ao copiar o link
 \makeatletter\g@addto@macro{\UrlBreaks}{\do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m\do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}\makeatother
@@ -76,24 +79,23 @@
 % -------------------------------------------------------------------------
 \begin{abstract}
 Um algoritmo de análise de imagem agrícola devolve um número bruto, como a
-contagem de árvores de um talhão ou o volume de um reservatório, que não diz
-se é preciso agir nem se está certo. Nossa plataforma recebe os
-resultados de algoritmos de autores diferentes por um contrato de duas
-operações HTTP, verifica a plausibilidade de cada leitura mensal contra o
-contexto da área e a transforma em indicadores e alertas com ação
-recomendada. Construímos a plataforma em nove ciclos de \emph{Design Science
-Research}, a ligamos a dois algoritmos do grupo e a avaliamos em sete
-experimentos sintéticos de desfecho conhecido. Com imagens de mesma luz e
-resolução, o erro da contagem se repetiu entre meses, e os alertas
-acertaram o mês das perdas de 5 e 10\% sem alarme falso em 20 meses sem
-perda, em dois conjuntos de talhões. Com recorte e resolução variáveis,
-houve 5 alarmes falsos de atenção em 20, nenhum crítico, e a confirmação
-descartou 2 de 5 perdas de 10\%. Nos erros injetados, a verificação barrou
-os grosseiros sem barrar perda verdadeira. No reservatório, o consumo e o
-ritmo das últimas leituras erraram a data de esvaziamento por meses; o
-ritmo mostrou como críticos os 13 meses críticos, com alarme em 34 a 43\%
-dos meses em dia. Sem usuários e com dados sintéticos, os resultados
-indicam que a plataforma serve quando o erro do algoritmo é estável entre
+contagem de árvores ou o volume de um reservatório, que não diz se é preciso
+agir nem se está certo. Nossa plataforma, um painel desses algoritmos,
+recebe os resultados por um contrato de duas operações HTTP, confere cada
+leitura contra o contexto da área e a transforma em indicadores e
+alertas com ação recomendada. Construímos a plataforma em quatro ciclos de
+\emph{Design Science Research} e cinco rodadas de reprojeto, a ligamos a dois
+algoritmos do grupo e a avaliamos em sete experimentos simulados de
+desfecho conhecido. Com imagens de mesma luz e resolução, os alertas
+sinalizaram no mês as perdas de 5 e 10\%, sem alarme falso em 80 meses sem
+perda. Com recorte e resolução variáveis, houve 9 alarmes falsos de atenção
+em 80, nenhum crítico, e a confirmação descartou 2 de 20 perdas de 10\%. Nos erros injetados, a verificação barrou os grosseiros,
+mas uma leitura 10\% acima logo após uma perda a confirmar sempre a
+apagou. Em 100 reservatórios novos, os cálculos ao alcance da plataforma
+erraram a data de esvaziamento em mais de 200 dias na mediana; nos 112, o
+ritmo das leituras avisou todos os meses críticos, com alarme em 34 a 41\%
+dos meses sem risco. Sem usuários e com dados sintéticos, os resultados
+indicam que a plataforma serviria com erro do algoritmo estável entre
 meses e que, no reservatório, deve mostrar a situação, e não a data.
 \end{abstract}
 
@@ -105,27 +107,27 @@ dados, painel de monitoramento
 \begin{otherlanguage}{english}
 \renewcommand{\IEEEkeywordsname}{Keywords}
 \begin{abstract}
-An agricultural image analysis algorithm returns a raw number, such as the
-tree count of a stand or the volume of a reservoir, that tells neither
-whether action is needed nor whether it is right. Our platform receives
-results of algorithms by different authors through a two-endpoint HTTP
-contract, checks the plausibility of each monthly reading against the area
-context and turns it into indicators and alerts with a recommended action.
-We built the platform in nine Design Science Research cycles, connected it
-to two of the group's algorithms and evaluated it in seven synthetic
+An agricultural image analysis algorithm returns a raw number, such as a
+tree count or a reservoir volume, that tells neither whether action
+is needed nor whether it is right. Our platform, a dashboard for these
+algorithms, receives their results through a two-endpoint HTTP contract,
+checks each reading against the area context and turns it into
+indicators and alerts with a recommended action. We built the platform in
+four Design Science Research cycles and five redesign rounds, connected
+it to two of the group's algorithms and evaluated it in seven simulated
 experiments with known outcomes. With images of the same lighting and
-resolution, the counting error repeated from month to month, and the alerts
-hit the month of the 5 and 10\% losses with no false alarm in 20 no-loss
-months, in two sets of stands. With varying cropping and resolution, 5 of
-20 months raised a warning false alarm, none critical, and the confirmation
-discarded 2 of 5 losses of 10\%. With injected errors, the check blocked
-the gross ones without blocking any real loss. For reservoirs, the
-configured consumption and the rate of the last readings missed the
-emptying date by months; the rate showed the 13 critical months as
-critical, with alarms in 34 to 43\% of the safe months. Without users and
-on synthetic data, results indicate that the platform works when the
-algorithm error is stable between months and that, for reservoirs, it
-should show the status rather than the date.
+resolution, the alerts flagged the 5 and 10\% losses in the month they
+occurred, with no false alarm in 80 no-loss months. With varying cropping
+and resolution, 9 of 80 months raised a warning false alarm, none critical,
+and the confirmation discarded 2 of 20 losses of 10\%.
+With injected errors, the check blocked the gross ones, but a reading 10\%
+too high right after a pending loss always erased it. In 100 new
+reservoirs, the platform's calculations missed the emptying date by more
+than 200 days at the median; in all 112, the reading rate flagged every
+critical month, with alarms in 34 to 41\% of the safe months. Without users and on synthetic data, results indicate
+that the platform would work when the algorithm error is stable between
+months and that, for reservoirs, it should show the status rather than the
+date.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -142,20 +144,22 @@ monitoring dashboard
 % quem decide.
 Algoritmos de análise de imagem extraem números de imagens agrícolas, como
 a quantidade de árvores de um plantio e o volume de água de um reservatório.
-Em um grupo de pesquisa, cada trabalho entrega um algoritmo, mas não o
-sistema que leva o número até quem decide. Sculley \emph{et
+No grupo de pesquisa deste trabalho, cada integrante entrega um algoritmo,
+mas não o sistema que leva o número até quem decide. Sculley \emph{et
 al.}~\cite{sculley2015} observam que, em um sistema de aprendizado de
-máquina em uso, o código do algoritmo é uma fração pequena do sistema. Este
-trabalho parte da hipótese de que quem administra uma propriedade rural
-decide uma vez por mês se um talhão perdeu árvores desde o mês anterior e
-se um reservatório ainda sustenta a irrigação; nenhum usuário do domínio
-confirmou essa periodicidade, que é uma escolha de projeto.
+máquina em uso, o código do algoritmo é uma fração pequena do sistema. A
+plataforma deste artigo é esse sistema e funciona como um painel: ela não
+produz imagem nem número, e sim recebe, confere e mostra o que cada
+algoritmo devolve para as áreas que ele analisa. Ela agrupa as leituras por
+mês, que é a unidade de agrupamento, e não uma frequência exigida: o mês
+sem imagem fica sem leitura. Nenhum usuário do domínio confirmou que essa
+escala serve à decisão.
 
 % Função: lacuna. Duas limitações, numeradas, com um exemplo de cada.
 O que chega a quem decide, porém, é um número bruto, com duas limitações.
-(i)~Ele chega sem interpretação: saber que um talhão tem 18.415 árvores não
+(i)~Ele chega sem interpretação: saber que um talhão tem 18 mil árvores não
 diz se o plantio perdeu árvores desde o mês anterior, e saber que um
-reservatório guarda 960~\mcub{} não diz se ele esvazia antes da próxima leitura.
+reservatório guarda mil metros cúbicos não diz se ele esvazia antes da próxima leitura.
 (ii)~Ele chega sem conferência: os algoritmos vêm de autores diferentes e
 erram de modos que quem decide não vê. Uma contagem dobrada ou um volume
 acima do que o reservatório comporta chegam com a mesma aparência de um
@@ -186,20 +190,26 @@ Figura~\ref{fig:arquitetura} mostra as partes do sistema.
   \label{fig:arquitetura}
 \end{figure*}
 
-% Função: de onde vem a imagem mensal, a que custo e quem paga.
-A leitura mensal pede uma imagem datada, com o tamanho de pixel que o
-algoritmo exige: 0,5~m ou menos no algoritmo de
-contagem~\cite{freitas_tcc}. As imagens gratuitas não chegam lá: a banda
-pancromática da câmera WPM do CBERS-4A tem 2~m por pixel e revisita de 31
-dias~\cite{inpe2026}. A imagem de satélite de 0,5~m custa US\$~6 por km² em
-arquivo e de US\$~12 a 40 por km² sob encomenda, com pedido mínimo de
-25~km²~\cite{planet2026}, e um levantamento com 40 profissionais de 14
-estados dá mediana de R\$~35 por hectare para o ortomosaico de
-drone~\cite{maps4me2026}. Para um talhão de 10~ha, a leitura mensal por
-drone custaria cerca de R\$~4.200 por ano, sem o deslocamento; o pedido
-mínimo de satélite, de US\$~300 a 1.000 por mês, só compensa dividido entre
-áreas vizinhas. A plataforma não tem fonte própria de imagem: ela recebe a
-imagem que o usuário envia e paga, com a data em que ela foi feita.
+% Função: de onde vem a imagem, a que custo, e por que a plataforma aceita
+% leituras espaçadas.
+A leitura pede uma imagem datada, com o tamanho de pixel que o algoritmo
+exige: 0,5~m ou menos no algoritmo de contagem~\cite{freitas_tcc}. A banda
+pancromática da câmera WPM do CBERS-4A, gratuita, tem 2~m por pixel e
+revisita de 31 dias~\cite{inpe2026}. Na Planet, a imagem SkySat de 0,5~m
+custa US\$~6 por km² em arquivo e de US\$~12 a 40 por km² sob encomenda, com
+pedido mínimo de 25~km²~\cite{planet2026}, e um portal de serviços de drone
+dá, de 40 profissionais de 14 estados, mediana de R\$~35 por hectare para o
+ortomosaico~\cite{maps4me2026}, preço declarado e sem método descrito. A
+esse preço, um voo por mês em um talhão de 10~ha custaria cerca de
+R\$~4.200 por ano, sem o deslocamento. A leitura mensal faz sentido, então,
+quando a imagem já existe por outro motivo, como um voo feito para outro
+fim ou uma compra dividida entre áreas vizinhas, e por isso a plataforma
+aceita leituras espaçadas: compara cada uma com a do último mês que tem
+leitura. Ela não tem fonte própria de imagem e recebe a que o usuário
+envia, com a data em que foi feita. No reservatório, uma régua linimétrica
+ou um sensor de nível medem o nível sem imagem, e quem tem um deles
+dispensa a estimativa; o contrato atual exige uma imagem, e receber a
+leitura de um sensor pediria uma operação sem ela.
 
 % Função: a pergunta que a conclusão responde e os objetivos.
 A pergunta que orienta o trabalho é como transformar os resultados brutos de
@@ -227,41 +237,36 @@ As contribuições são quatro:
     e~\ref{sec:discussao}).
   \item \textbf{Regras de alerta medidas com e sem o algoritmo.} Com a
     contagem verdadeira e com o algoritmo real em imagens de mesma luz e
-    resolução, os alertas acertaram o mês das perdas de 5 e 10\% sem alarme
-    falso; com recorte e resolução variáveis, houve 5 alarmes falsos de
-    atenção em 20, nenhum crítico, e a confirmação descartou 2 de 5 perdas
-    de 10\%. Os limiares precisam vir do erro de cada fonte de imagem e
-    passaram a ser configuráveis (Seções~\ref{sec:res-regras}
-    e~\ref{sec:res-talhoes}).
+    resolução, os alertas sinalizaram no mês as perdas de 5 e 10\% sem
+    alarme falso, em 10 e em 40 talhões; com recorte e resolução variáveis,
+    houve 9 alarmes falsos de atenção em 80 meses, nenhum crítico, e a
+    confirmação descartou 2 de 20 perdas de 10\%. Os limiares precisam vir
+    do erro de cada fonte de imagem e são configuráveis
+    (Seções~\ref{sec:res-regras} e~\ref{sec:res-talhoes}).
   \item \textbf{Verificação de plausibilidade com leitura a confirmar.} Em
     erros injetados nas leituras dos algoritmos, ela barrou as contagens
-    dobradas, os valores negativos e, com a capacidade configurada, as
-    trocas de unidade, sem barrar perda verdadeira; erros moderados passam.
+    dobradas, os valores negativos e, com a capacidade configurada, os
+    volumes mil vezes maiores, sem barrar as perdas de controle; erros
+    moderados passam, e uma leitura 10\% acima logo após uma perda a
+    confirmar sempre a apagou.
     A falha da primeira leitura, corrigida no nono ciclo, não se repetiu em
-    sementes novas (Seção~\ref{sec:res-plausibilidade}).
-  \item \textbf{Situação do reservatório no lugar da data.} O consumo
-    configurado e o ritmo das leituras erraram a data de esvaziamento por
-    meses, e só cálculos com o clima do simulador chegaram perto do
-    critério. O ritmo das três últimas leituras mostrou como críticos os 13
-    meses críticos de dois
-    conjuntos de reservatórios, ao custo de alarme em 34 a 43\% dos meses em
-    dia, e a classe majoritária, com acerto maior, não avisou nenhum
+    40 talhões novos (Seção~\ref{sec:res-plausibilidade}).
+  \item \textbf{Situação do reservatório no lugar da data.} Em 100
+    reservatórios novos, o consumo configurado, o ritmo e a reta das
+    leituras erraram a data de esvaziamento em mais de 200 dias na mediana,
+    e só cálculos com o clima do simulador chegaram perto do critério. Nos
+    112 reservatórios, o ritmo das três últimas leituras e a reta de todas
+    as leituras mostraram como críticos os 36 meses críticos, o ritmo com menos alarmes, em 34 a 41\% dos meses sem
+    risco; a classe majoritária, que acerta mais meses por mostrar todos sem
+    risco, não avisou nenhum mês crítico
     (Seção~\ref{sec:res-reservatorios}).
 \end{enumerate}
 
 % Função: o que o artigo deixa de fora, dito de uma vez.
 A precisão dos algoritmos é objeto dos trabalhos dos demais integrantes do
-grupo. Este artigo mede o que as regras da plataforma fazem com o número
-que recebem, e relata o erro dos algoritmos onde ele muda o que chega a
-quem decide. Todos os resultados vêm de dados sintéticos, e nenhum usuário
-do domínio participou.
-
-% Função: mapa do artigo.
-A Seção~\ref{sec:fundamentacao} situa o trabalho na literatura. A
-Seção~\ref{sec:metodo} descreve o método, os ciclos e quando cada critério
-foi fixado. A Seção~\ref{sec:projeto} descreve a plataforma, a
-Seção~\ref{sec:avaliacao} traz a avaliação, e a
-Seção~\ref{sec:conclusao} conclui.
+grupo. Este artigo mede, em simulação, o que as regras da plataforma fazem
+com o número que recebem, e relata o erro dos algoritmos onde ele muda o
+que chega a quem decide.
 
 % =========================================================================
 \section{Fundamentação e trabalhos relacionados}
@@ -273,23 +278,19 @@ Seção~\ref{sec:conclusao} conclui.
 % Função: tirar da literatura de painéis e de apoio à decisão as escolhas de
 % projeto da tela.
 Few~\cite{few2004} define painel como a apresentação visual, em uma única
-tela, das informações de que o usuário mais precisa, acompanhadas em um
-relance. Sarikaya \emph{et al.}~\cite{sarikaya2019} mostram que o projeto de
-um painel depende de quem o lê e da decisão que ele sustenta, e
-Shneiderman~\cite{shneiderman1996} propõe a visão geral primeiro e o
-detalhe sob demanda. Na agricultura, Zhai \emph{et al.}~\cite{zhai2020}
-revisam os sistemas de apoio à decisão e os desafios de adoção deles, e Rose
-\emph{et al.}~\cite{rose2016} apontam, entre quinze fatores de uso, a
-facilidade de uso e a relevância. Gutiérrez \emph{et
-al.}~\cite{gutierrez2019} revisam 61 trabalhos, nos quais o mapa com
-imagem de satélite é a visualização central, e veem nos painéis a
-oportunidade de dar mais apoio à interação, e Tummers \emph{et
-al.}~\cite{tummers2019} listam, entre os obstáculos dos sistemas de gestão de
-fazendas, a falta de dados padronizados. Htun \emph{et al.}~\cite{htun2022}
-construíram seis sistemas visuais para casos agrícolas diferentes e os
-avaliaram com especialistas do domínio. Desses trabalhos vêm duas escolhas
-da tela: ela começa pelo que exige ação, e cada número vem com a variação, a
-situação e uma frase que o explica.
+tela, das informações mais importantes para atingir um ou mais objetivos,
+acompanhadas em um relance. O projeto dele depende de quem o lê e da
+decisão que sustenta~\cite{sarikaya2019}, com a visão geral primeiro,
+depois o zoom e o filtro, e o detalhe sob demanda~\cite{shneiderman1996}.
+Na agricultura, as revisões apontam os desafios de adoção dos sistemas de
+apoio à decisão~\cite{zhai2020}, a facilidade de uso e a relevância entre
+quinze fatores de uso~\cite{rose2016}, o mapa com imagem de satélite como a
+visualização central da maioria de 61 trabalhos~\cite{gutierrez2019} e a
+falta de dados padronizados entre os obstáculos~\cite{tummers2019}; Htun
+\emph{et al.}~\cite{htun2022} avaliaram com especialistas seis sistemas
+visuais agrícolas. Desses trabalhos vêm duas escolhas da tela: ela começa
+pelo que exige ação, e cada número vem com a variação, a situação e uma
+frase que o explica.
 
 % Função: os comparáveis reais e a frase de novidade.
 Os sistemas mais próximos recebem resultados de modelos ou publicam
@@ -297,16 +298,20 @@ indicadores tirados de imagem (Tabela~\ref{tab:relacionados}). Escolhemos os
 quatro por proximidade de função, e não por revisão sistemática. A
 plataforma IPM Decisions~\cite{ramsden2025} hospeda sistemas de apoio de
 fornecedores externos por uma API padronizada, liga a fazenda aos dados de
-tempo e confere a completude dos dados de entrada, mas não exige validação
+tempo e avisa quando faltam dados meteorológicos, mas não exige validação
 completa do modelo para aceitá-lo. Na descrição de 2022, o
 OpenET~\cite{melton2022} combina seis modelos de evapotranspiração por
-satélite pela média e prevê filtrar os valores que se afastam do conjunto.
-O AgroDSS~\cite{rupnik2019} oferece ferramentas próprias de análise para
-integrar a sistemas de gestão de fazendas. A TerraBrasilis~\cite{assis2019}
-publica os dados do PRODES e do DETER, conferidos antes da publicação, e os
-agrega por município e unidade de conservação. Nenhum desses trabalhos
-descreve a conferência de cada leitura de um algoritmo de terceiros contra o
-contexto da área antes do alerta. A plataforma não traz técnica nova:
+satélite pela média e cita, entre as opções, filtrar os valores que se
+afastam do conjunto. O AgroDSS~\cite{rupnik2019} oferece ferramentas
+próprias de análise para integrar a sistemas de gestão de fazendas. A
+TerraBrasilis~\cite{assis2019} publica os dados do PRODES e do DETER, com
+uma etapa de garantia de qualidade descrita de modo genérico, e os agrega
+por município e unidade de conservação. No acompanhamento de reservatórios,
+o SAR, que a ANA criou em 2013, permite acompanhar na web a operação dos
+principais reservatórios do país~\cite{ana_sar}. Nas descrições que lemos,
+nenhum desses sistemas confere cada leitura de um algoritmo de terceiros
+contra o contexto da área antes do alerta, e a comparação não cobre a
+literatura toda. A plataforma não traz técnica nova:
 combina um contrato mínimo que fixa métrica e unidade, testes de faixa e de
 variação com limites tirados da área e a confirmação pela leitura seguinte
 antes do alerta crítico, que os alertas de perturbação florestal já usam
@@ -323,10 +328,10 @@ antes do alerta crítico, que os alertas de perturbação florestal já usam
     \toprule
     Sistema & Recebe modelos de terceiros & Confere o resultado & Usa o contexto da área & Recomenda ação \\
     \midrule
-    IPM Decisions~\cite{ramsden2025} & sim, por API padrão & não; confere os dados de entrada & local e tempo & sim \\
+    IPM Decisions~\cite{ramsden2025} & sim, por API padrão & não; avisa dados de tempo faltantes & local e tempo & sim \\
     OpenET~\cite{melton2022} & seis modelos & entre os modelos & em parte & não \\
     AgroDSS~\cite{rupnik2019} & ferramentas próprias & avalia o modelo & dados do produtor & simula cenários \\
-    TerraBrasilis~\cite{assis2019} & não & antes de publicar & município e unidade de conservação & não \\
+    TerraBrasilis~\cite{assis2019} & não & garantia de qualidade, sem detalhe & município e unidade de conservação & não \\
     \midrule
     Esta plataforma & sim, por contrato & cada leitura & capacidade, plantio e leitura anterior & sim \\
     \bottomrule
@@ -341,32 +346,36 @@ Conferir o dado antes de usá-lo é prática antiga em redes de sensores. O
 manual QARTOD~\cite{qartod2021} define o teste de faixa, que sinaliza como
 falha ou suspeito o valor fora dos limites do sensor ou do operador, e os
 testes de pico e de taxa de variação, que sinalizam o salto grande demais em
-relação às leituras vizinhas; a marcação leva o dado à revisão, sem
-descartá-lo. El Hachem \emph{et al.}~\cite{elhachem2024} descrevem três
-algoritmos abertos de controle de qualidade da chuva medida por estações
-pessoais; os três conferem cada estação por estações próximas, e o GSDR-QC
-usa também dados de referência em grade e os testes que a Organização
-Meteorológica Mundial recomenda. Em aprendizado de máquina, Breck \emph{et
-al.}~\cite{polyzotis2019} e Shankar \emph{et al.}~\cite{shankar2023}
-validam os dados que alimentam um modelo antes do treino, e Paleyes
-\emph{et al.}~\cite{paleyes2023} apontam a validação de dados como etapa
-necessária da implantação. A verificação de plausibilidade da plataforma
-aplica um teste de faixa e um de taxa de variação ao outro lado do
-algoritmo, ao número que ele devolve, e barra sozinha o que o QARTOD
-marcaria para revisão, porque não há operador para rever cada leitura. O
-que ela acrescenta é o contexto da área: o limite de faixa vem da capacidade
+relação às leituras vizinhas; a marcação acompanha o dado, e o manual
+admite deixar de divulgar o que falha. El Hachem \emph{et
+al.}~\cite{elhachem2024} descrevem três algoritmos abertos de controle de
+qualidade da chuva medida por estações pessoais: dois conferem cada estação
+por estações próximas, o PWS-pyQC a compara com uma rede de referência, e o
+GSDR-QC usa também dados de referência em grade e os testes que a
+Organização Meteorológica Mundial recomenda. Em aprendizado de máquina,
+Breck \emph{et al.}~\cite{polyzotis2019} e Shankar \emph{et
+al.}~\cite{shankar2023} validam os dados que alimentam um modelo, inclusive
+em produção, a rubrica \emph{ML Test Score}~\cite{breck2017} reúne 28 testes
+e necessidades de monitoramento para levar um sistema de aprendizado de
+máquina à produção, e Paleyes \emph{et al.}~\cite{paleyes2023} apontam a
+validação de dados como etapa necessária da implantação. A verificação de
+plausibilidade da plataforma aplica um teste de faixa e um de taxa de
+variação ao outro lado do algoritmo, ao número que ele devolve. Ela tira da
+série, sem esperar revisão, a leitura que falha na faixa ou que sobe
+demais, e põe em espera a queda grande, com um pedido de nova imagem ou de
+verificação em campo, onde o QARTOD marcaria as duas. O que ela acrescenta é o contexto da área: o limite de faixa vem da capacidade
 do reservatório e do plantio planejado.
 
 % Função: os antecedentes da confirmação e do limiar sob erro de medida.
 A confirmação pela leitura seguinte tem antecedente direto no monitoramento
 florestal por satélite. Os alertas GLAD de perturbação florestal começam
-como prováveis e passam a confirmados quando as observações seguintes
-repetem a perda~\cite{hansen2016}, os alertas RADD, de radar, ganham
+como possíveis e passam a confirmados quando duas de quatro observações
+seguintes repetem a perda~\cite{hansen2016}, os alertas RADD, de radar, ganham
 confiança do mesmo modo~\cite{reiche2021}, e o DETER publica alertas de
 desmatamento quase em tempo real para a fiscalização~\cite{diniz2015}. A
 detecção de mudanças em séries de imagens, como o BFAST~\cite{verbesselt2010},
-separa tendência, sazonalidade e quebras em séries longas, e não em poucos
-meses de um número já extraído. Alertar uma queda sob erro de medida é o
+separa tendência, sazonalidade e quebras nas séries de imagens; a
+plataforma recebe poucos meses de um número já extraído. Alertar uma queda sob erro de medida é o
 problema dos gráficos de controle: as cartas de Shewhart, o
 CUSUM~\cite{page1954} e o EWMA~\cite{roberts1959} tiram o limiar do desvio
 do processo e da taxa de alarme falso tolerada~\cite{montgomery2021}. A
@@ -390,15 +399,14 @@ A OpenAPI Specification~\cite{openapi2021} descreve interfaces HTTP. O Open
 Inference Protocol~\cite{kserve_oip} padroniza a inferência com operações de
 estado, de metadados e de inferência e descreve cada saída por nome, forma e
 tipo de dado. A OGC API - Processes~\cite{ogc_processes} descreve as
-entradas e as saídas de cada processo, por JSON Schema na classe de
-descrição de processo; o par valor e unidade de medida aparece só em
-exemplos informativos, e nenhum requisito diz onde fica a unidade. A plataforma precisa ler do mesmo jeito o
-resultado de todos os algoritmos, e por isso adotamos um contrato menor, que
-fixa a métrica, o valor e a unidade. Um perfil da OGC API - Processes com
-essa saída fixa serviria ao mesmo fim, ao custo de cada algoritmo
-implementar também a página inicial, a definição da API, a declaração de
-conformidade, a lista e a descrição dos processos e os trabalhos que o
-núcleo do padrão exige.
+entradas e as saídas de cada processo por JSON Schema, e a unidade de
+medida aparece só em exemplos informativos. A plataforma precisa ler do
+mesmo jeito o resultado de todos os algoritmos, e por isso adotamos um
+contrato menor, que exige a métrica, o valor e a unidade, conferidas por
+tipo de área. Um perfil da OGC API - Processes com essa saída fixa serviria
+ao mesmo fim, ao custo de cada algoritmo implementar também a página
+inicial, a declaração de conformidade, a descrição dos processos e os
+trabalhos que o núcleo do padrão exige.
 
 \subsection{O erro dos algoritmos de contagem e de volume}
 \label{sec:fund-erro}
@@ -407,17 +415,18 @@ núcleo do padrão exige.
 A literatura dos algoritmos dá a ordem de grandeza do erro que a plataforma
 recebe. Na contagem de árvores em imagem aérea de 0,2~m, Li \emph{et
 al.}~\cite{li2023} relatam erro absoluto médio relativo de 16\% contra copas
-delineadas à mão e viés de 12,5\% para árvores grandes contra o inventário
-de campo; Fantinel \emph{et al.}~\cite{fantinel2026} contam eucaliptos de
+delineadas à mão e, contra o inventário de campo, viés de 12,5\% nas
+árvores de mais de 10~cm de diâmetro e de 46,6\% em todas as de mais de
+1,3~m de altura; Fantinel \emph{et al.}~\cite{fantinel2026} contam eucaliptos de
 180 dias em 4,45~ha de imagens de drone com erro relativo de 4,78\% no
 total, com 78\% de verdadeiros positivos e 14\% de falsos positivos. No volume de
 reservatórios, Zhang \emph{et al.}~\cite{zhang2021} estimam a variação de
-volume de 2.140 reservatórios do semiárido brasileiro com incerteza de 3,1
-a 5,6\% do volume máximo, e Teixeira \emph{et al.}~\cite{teixeira2024}
+volume de 2.140 reservatórios de quatro regiões do semiárido brasileiro,
+com acurácia de 3,1 a 5,6\% do volume máximo, e Teixeira \emph{et al.}~\cite{teixeira2024}
 segmentam a lâmina d'água em imagens Sentinel-2 com índice de Jaccard
 de 95,8\%.
-Esses erros têm a ordem de grandeza das variações mensais que a plataforma
-precisa ver, e por isso a Seção~\ref{sec:avaliacao} mede o que as regras
+Esses erros são da ordem das perdas mensais de 2 a 10\% que a avaliação
+simula, e por isso a Seção~\ref{sec:avaliacao} mede o que as regras
 fazem com erro de tamanho conhecido.
 
 % =========================================================================
@@ -429,16 +438,26 @@ Adotamos a \emph{Design Science Research} (DSR), abordagem voltada à
 criação e à avaliação de artefatos~\cite{hevner2004}, porque o resultado do
 trabalho é um artefato, a plataforma. Seguimos o processo de Peffers
 \emph{et al.}~\cite{peffers2007}, com retorno da avaliação ao projeto
-(Tabela~\ref{tab:ciclos}). Os ciclos 1 a 3 cobriram a identificação do
-problema, os objetivos, o projeto e a demonstração ao orientador; o ciclo 4,
-a demonstração com os dois algoritmos reais; e os ciclos 5 a 9, a avaliação
-e o retorno ao projeto. Os quatro primeiros ocorreram de outubro a novembro
-de 2026, e o primeiro registro do repositório, de 20 de outubro, já traz a
-maior parte do terceiro; os cinco últimos foram rodadas curtas de correção,
-em 4 e 5 de dezembro. Os requisitos vieram das reuniões semanais com o orientador,
-que representa o grupo de pesquisa. Nenhum usuário do domínio participou, e
-por isso falta a avaliação no ambiente de uso que a DSR
-pede~\cite{hevner2004} (Seção~\ref{sec:ameacas}).
+(Tabela~\ref{tab:ciclos}). Quatro ciclos, de outubro a novembro de 2026,
+construíram a primeira versão completa da plataforma: os três primeiros
+cobriram a identificação do
+problema, os objetivos, o projeto e a demonstração ao orientador, e o
+quarto, a demonstração com os dois algoritmos reais. O primeiro registro do
+repositório, de 20 de outubro, já traz a maior parte do terceiro. Seguiu-se
+uma etapa de avaliação e reprojeto em cinco rodadas, numeradas de 5 a 9,
+que couberam em dois dias, 4 e 5 de dezembro; nelas nasceram a verificação de plausibilidade (rodada 6)
+e a confirmação da queda (rodada 7). Cada rodada começou de uma revisão crítica do texto,
+simulada por um assistente de IA no papel de examinador, que avalia o
+texto, e não o artefato. Parte das mudanças do artefato veio dos
+experimentos, como a regra da primeira leitura, o ritmo recente, a faixa no
+lugar da data e os limiares configuráveis; outra parte veio de defeitos que
+a revisão achou ao conferir o texto contra o código, como o servidor que
+parava sem um adaptador e a unidade que ele não conferia. Os requisitos
+vieram das reuniões semanais com o orientador, que representa o grupo de
+pesquisa. Nenhum usuário do domínio participou, e por isso falta a
+avaliação no ambiente de uso, como o estudo de caso e o estudo de campo que
+Hevner \emph{et al.}~\cite{hevner2004} listam entre os métodos de avaliação
+(Seção~\ref{sec:ameacas}).
 
 % Função: as tecnologias e o motivo de cada uma.
 O servidor usa TypeScript, que dá os mesmos tipos à API e à interface, com
@@ -467,42 +486,37 @@ Todos os blocos rodam em contêineres Docker.
         de difícil leitura \\
     4 & out.--nov. & Leitura mensal, comparação, projeção, alertas, painel em
         abas e integração dos dois algoritmos
-      & duas leituras em imagem real, oito tarefas estimadas pelo
-        KLM~\cite{card1980} e conferência do texto contra o código & 8
+      & duas leituras em imagem real e conferência do texto contra o
+        código & 8
         defeitos: 2 corrigidos no ciclo (página rolada na troca de tela; área
         do contorno em outra base que a lâmina) e 6 no seguinte \\
     5 & 4/12 & Correção dos seis defeitos
-      & conferência das figuras contra o sistema & 3 defeitos: 1 corrigido
-        no ciclo (data da chuva) e 2 no seguinte (número do algoritmo sem
-        conferência; leitura enviada no mês do envio) \\
-    6 & 4/12 & Verificação de plausibilidade, data da imagem, testes do
-        contrato e três experimentos
-      & testes do contrato e experimentos & 10 defeitos: 1
-        corrigido no ciclo e 9 no seguinte, entre eles a leitura certa
-        retida depois de subcontagem, a projeção contrária ao último mês, a
-        recarga sem o consumo e a captura da Esri sem conta \\
-    7 & 5/12 & Correção dos nove defeitos e cinco experimentos com plano de
-        análise gravado antes
-      & experimentos E1 a E5 & data de esvaziamento acima do critério;
-        leitura retida depois de subcontagem na primeira leitura; fundo do
-        tanque sem o talude no algoritmo de volume \\
-    8 & 5/12 & Projeção do reservatório pelo ritmo recente, por causa do E3
-      & reanálise dos registros do sétimo ciclo
-      & alerta crítico de falhas depois de subcontagem na primeira leitura;
-        data errada por meses também pelo ritmo \\
-    9 & 5/12 & Regra da primeira leitura, limiares de queda configuráveis,
-        servidor que sobe sem um adaptador, faixa no lugar da data
-      & E6, E7 e linhas de base do E3 & com recorte e resolução variáveis,
-        alarme falso de atenção em 5 de 20 meses e 2 de 5 perdas de 10\%
-        descartadas; vantagem do ritmo na data não repetida em sementes
-        novas \\
+      & conferência das figuras contra o sistema & 3 defeitos, como a
+        leitura posta no mês do envio \\
+    6 & 4/12 & Verificação de plausibilidade, data da imagem e três
+        experimentos
+      & testes do contrato e experimentos & 10 defeitos, como a leitura
+        certa retida depois de subcontagem e a captura da Esri sem conta \\
+    7 & 5/12 & Correção de nove defeitos; plano de análise gravado antes de
+        E1 a E5
+      & E1 a E5 & data acima do critério; subcontagem na primeira leitura;
+        fundo do tanque sem o talude no algoritmo de volume \\
+    8 & 5/12 & Projeção do reservatório pelo ritmo recente
+      & reanálise do sétimo ciclo
+      & alerta crítico de falhas na primeira leitura; data errada por meses
+        também pelo ritmo \\
+    9 & 5/12 & Primeira leitura a confirmar, limiares configuráveis,
+        faixa no lugar da data, unidade conferida
+      & E6, E7, linhas de base, reenvio de E2 e E3 & data errada por meses
+        em 100 reservatórios; perdas de 10\% descartadas com imagens
+        variáveis; perda apagada por erro no mês seguinte \\
     \bottomrule
   \end{tabular}
   \\[2pt]
-  \raggedright\scriptsize Os ciclos 5 a 9 começaram de uma revisão
-  crítica do texto, simulada por um assistente de IA no papel de examinador.
-  Essa revisão avalia o texto, e não o artefato; o que ela apontou só entrou
-  depois de conferido no código e nos registros.
+  \raggedright\scriptsize Os ciclos 5 a 9 são as rodadas da etapa de
+  avaliação e reprojeto. Cada uma começou de uma revisão crítica do texto,
+  simulada por um assistente de IA no papel de examinador; o que ela apontou
+  só entrou depois de conferido no código e nos registros.
 \end{table*}
 
 % Função: os sete experimentos e por que simulação.
@@ -511,30 +525,38 @@ plataforma por simulação, um dos métodos de avaliação que Hevner \emph{et
 al.}~\cite{hevner2004} listam para a DSR. São sete experimentos com séries e
 imagens sintéticas de desfecho conhecido (Tabela~\ref{tab:parametros}). E1
 aplica as regras à contagem verdadeira, com e sem erro aleatório de tamanho
-conhecido. E2 e E3 enviam aos algoritmos reais, mês a mês e pelo mesmo
-caminho do usuário, imagens de talhões e de reservatórios. E4 mede a
-projeção, e E5 injeta erros nas leituras dos algoritmos. E6 repete E2 com
-cada imagem mensal alterada, como imagens reais de datas diferentes. E7
-repete E2, E3 e E5 com sementes novas, para avaliar as regras que mudaram
-depois dos resultados em dados que não serviram para escolhê-las. Na
+conhecido. E2 e E3 enviaram aos algoritmos reais, mês a mês e pelo mesmo
+pedido do formulário de envio, imagens de 10 talhões e de 12
+reservatórios. E4 mede a projeção, e E5 injeta erros nas leituras dos
+algoritmos. E7 repete E2, E3 e E4, e o E5 nos talhões, com sementes novas e
+mais unidades,
+40 talhões e 100 reservatórios, para avaliar as regras que mudaram depois
+dos resultados em dados que não serviram para escolhê-las. E6 envia as
+imagens dos talhões de E7 com cada imagem mensal alterada, como imagens
+reais de datas diferentes. Na
 classificação de Venable \emph{et al.}~\cite{venable2016}, é uma avaliação
 artificial e somativa; falta a naturalista, com usuários.
 
 % Função: quando cada critério foi fixado.
-A Tabela~\ref{tab:criterios} traz a métrica e o critério de cada objetivo.
-Os critérios do sexto ciclo foram escritos depois dos experimentos daquele
-ciclo: o registro da sessão mostra os experimentos das 22h22 às 22h37 e a
-tabela de critérios às 22h43 de 4 de dezembro. Deles, ficou como critério só
-o que tem justificativa independente do resultado. Para E1 a E5, gravamos no
-repositório, antes de rodá-los, um plano de análise com os parâmetros, os
-geradores, o roteiro de análise e os critérios (\emph{commit} 5597ef3). Esse
-\emph{commit} ficou na máquina do autor e chegou ao GitHub junto com os
-resultados, e por isso a anterioridade dele se apoia só nas datas que nós
-mesmos gravamos, sem carimbo de tempo externo. Duas correções da contagem,
-feitas depois dos resultados, favoreceram a plataforma e estão registradas
-no plano, com o motivo; a reanálise do oitavo ciclo, contando todos os
-tipos de alerta crítico, reverteu o veredito do C7. E6, E7 e as linhas de
-base do reservatório ficaram fora do plano.
+A Tabela~\ref{tab:criterios} traz a métrica e o critério de cada objetivo,
+com o momento em que cada critério foi fixado. Os critérios do sexto ciclo
+foram escritos depois dos experimentos daquele ciclo, e deles ficou como
+critério só o que tem justificativa independente do resultado. Para E1 a
+E5, gravamos no repositório, antes de rodá-los, um plano de análise com os
+parâmetros, os geradores, o roteiro de análise e os critérios
+(\emph{commit} 5597ef3). Esse \emph{commit} ficou na máquina do autor e
+chegou ao GitHub junto com os resultados, e por isso a anterioridade dele
+se apoia só nas datas que nós mesmos gravamos, sem carimbo de tempo
+externo. Depois dos resultados, mudamos duas contagens, ambas a favor da
+plataforma e registradas no plano com o motivo. A primeira tirou do alarme
+falso a confirmação de uma perda verdadeira, que por desenho sai no mês
+seguinte a ela; pela contagem original, a contagem verdadeira daria 7
+alarmes falsos em 20, todos confirmações de perdas, e o C1 e o C2 não
+seriam atendidos. A segunda contou no C7 só os alertas críticos que a
+injeção criou. A reanálise do oitavo ciclo, contando todos os tipos de
+alerta crítico, como o C7 diz, reverteu o veredito dele para não atendido.
+E6, E7, as linhas de base do reservatório e o reenvio de E2 e E3 ficaram
+fora do plano.
 
 \begin{table*}[!t]
   \caption{Objetivos, métricas e critérios}
@@ -543,28 +565,29 @@ base do reservatório ficaram fora do plano.
   \footnotesize
   \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.1\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
     \toprule
-    Objetivo & Métrica & Critério, fixado antes de E1 a E5 & Justificativa \\
+    Objetivo & Métrica & Critério e quando foi fixado & Justificativa \\
     \midrule
     1. Contrato & linhas alteradas na plataforma por integração
       & descritivo & o limite escrito no sexto ciclo, depois da medida,
         deixou de ser critério \\
     2. Verificação & erros injetados barrados; perdas verdadeiras
         barradas; leitura certa retida; alerta crítico
-      & C5 nenhuma perda verdadeira barrada; C6 nenhuma leitura certa retida
+      & no plano: C5 nenhuma perda verdadeira barrada; C6 nenhuma leitura certa retida
         depois de uma subcontagem; C7 subcontagem sem alerta crítico no
         mês; C8 contagem dobrada e valor negativo sempre barrados, troca de
         unidade barrada com a capacidade configurada
       & os requisitos da regra; C6 é o defeito que o sexto ciclo mostrou \\
     2. Projeção & erro da projeção em 1, 2 e 3 meses & descritivo & --- \\
     3. Alertas & alerta no mês da perda; alarme falso em mês sem perda
-      & C1 com a contagem verdadeira, alerta em toda perda acima de 2\% e
+      & no plano: C1 com a contagem verdadeira, alerta em toda perda acima de 2\% e
         nenhum alarme falso; C2 nenhum alarme falso com o algoritmo real
       & C1 só confere a implementação; um alarme falso manda alguém a campo
         sem motivo \\
     3. Data & erro da data de esvaziamento, em dias; situação dos meses até
         esvaziar
-      & C3 mediana abaixo de 30 dias pelo consumo exato (fixado no sexto
-        ciclo); C4 nenhum mês crítico mostrado em dia
+      & no sexto ciclo: C3 mediana abaixo de 30 dias pelo consumo exato; no
+        plano: C4 nenhum mês crítico mostrado sem risco; sem critério: o
+        alarme em mês sem risco
       & a decisão é mensal; deixar de avisar custa mais que um aviso a
         mais \\
     \bottomrule
@@ -587,7 +610,9 @@ base do reservatório ficaram fora do plano.
       2~m, 5\% de falhas de plantio, pixel de 0,3~m, imagem no dia 15 de
       cada mês, de abril a novembro de 2026; perdas espalhadas de 2, 5 e
       10\% das árvores vivas em junho, agosto e outubro, ou graduais de
-      1,5\% ao mês; sementes 23 a 61 (E2, E6) e 67 a 107 (E7) \\
+      1,5\% ao mês. Sementes: E2, 23, 29, 31, 37 e 41 (espalhadas) e 43,
+      47, 53, 59 e 61 (graduais); E6 e E7, 67, 71, 73, 79, 83 e 1101 a 1115
+      (espalhadas) e 89, 97, 101, 103, 107 e 1201 a 1215 (graduais) \\
     E6 & por imagem, sorteados: contraste $\times$0,85 a 1,15, brilho
       $\pm$15 níveis, iluminação $\pm$10\% de um lado ao outro, desfoque
       de até 1 pixel; na condição completa, também o recorte deslocado de
@@ -599,10 +624,10 @@ base do reservatório ficaram fora do plano.
       por dia sobre a lâmina; chuva diária com probabilidade de 0,02 (maio
       a agosto) a 0,35 (outubro a março) e média de 12~mm, sobre a lâmina e
       30.000~\mquad{} de bacia; volume inicial de 60 a 95\%; sementes 101 a
-      112 (E3) e 201 a 212 (E7) \\
+      112 (E3) e 201 a 300 (E7) \\
     E5 & em cada leitura, um erro: contagem $\times$2, $+$20, $+$10 e
       $+$4\%, $-$30\% em um mês, valor negativo; volume $\times$1.000,
-      $+$50\%, negativo; controles verdadeiros que persistem: perda de 5,
+      $+$50\%, $-$30 e $-$50\% em um mês, negativo; controles verdadeiros que persistem: perda de 5,
       10 e 30\%, queda de 50\% e reservatório vazio \\
     \bottomrule
   \end{tabular}
@@ -631,14 +656,18 @@ com a métrica, o valor e a unidade, que pode trazer também a margem de
 erro, a natureza do número, os pontos detectados, uma imagem com as
 marcações, a origem e avisos (Tabela~\ref{tab:contrato}). A descrição em
 OpenAPI~3.1.0~\cite{openapi2021}, a versão que segue o JSON Schema 2020-12,
-cobre as duas operações, a forma do resultado e os parâmetros do pedido. O
-servidor confere o contrato ao iniciar, quando chama \texttt{GET /health} de
-cada adaptador, e a cada análise, quando compara o resultado com a forma e
-encerra com erro a análise que foge dela. Resposta fora da forma ou tipo
-repetido param o início, porque são erro de configuração. Até o oitavo
-ciclo, um adaptador que não respondia também parava o servidor; desde o
-nono, o servidor sobe com os demais, procura o ausente a cada 30~s, e o
-envio de imagem para o tipo dele é recusado com o motivo.
+cobre as duas operações, a forma do resultado e os parâmetros do pedido. Os
+parâmetros trazem, além do pixel, do retângulo e do contorno, campos de
+cada tipo de área, como a densidade planejada e o talude: nessa parte, o
+contrato conhece o domínio. O servidor confere o contrato ao iniciar,
+quando chama \texttt{GET /health} de cada adaptador, e a cada análise,
+quando compara o resultado com a forma e, nos tipos que têm tipo de área,
+a métrica e a unidade com as esperadas, a contagem em árvores e o volume
+em \mcub{}; a análise que foge disso termina com erro. Resposta fora da
+forma ou tipo repetido param o início, porque são erro de configuração. Um
+adaptador que não responde não para o servidor: ele sobe com os demais,
+procura o ausente a cada 30~s e recusa, com o motivo, a imagem enviada para
+o tipo dele.
 
 % Função: justificar o contrato diante da alternativa direta.
 Escolhemos o contrato porque os algoritmos vêm de pessoas diferentes, em
@@ -684,36 +713,33 @@ algoritmo enquanto ele não existe, como no primeiro ciclo.
 % Função: dizer o que vale para qualquer algoritmo e o que não vale.
 Uma parte da plataforma vale para qualquer algoritmo que cumpra o contrato:
 o registro pelo tipo que o adaptador declara, a análise avulsa, a fila, a
-conferência do resultado e o histórico. Outra parte vale para qualquer tipo
-de área sem mudar o código: o envio de imagem a uma área, a leitura mensal,
-a comparação e a projeção. O resto a plataforma define por tipo de área: o tipo de análise aceito, os indicadores, os
+conferência do resultado e o histórico. Outra vale para qualquer tipo de
+área sem mudar o código: o envio de imagem, a leitura mensal, a comparação
+e a projeção. O resto a plataforma define por tipo de área: o tipo de
+análise aceito, a métrica e a unidade esperadas, os indicadores, os
 limiares, as regras de plausibilidade, as ações dos alertas, as
 configurações e a aba do painel. Cada tipo de área aceita um único tipo de
 análise, e por isso a tela de uma área nunca pede ao usuário que escolha o
-algoritmo; em troca, a plataforma não compara dois algoritmos do mesmo tipo
-nem troca a versão de um deles sem misturar as séries. Um terceiro tipo de
-área pede um acréscimo em cada item dessa última lista e o nome do tipo na
-lista do servidor, na interface, no contrato, no vocabulário da importação
-por planilha e em uma restrição do banco.
+algoritmo; em troca, a plataforma não compara dois algoritmos do mesmo
+tipo. Um terceiro tipo de área pede um acréscimo em cada item dessa última
+lista e o nome do tipo na lista do servidor, na interface, no contrato, na
+importação por planilha e em uma restrição do banco.
 
 \subsection{Envio da imagem e fila de análises}
 \label{sec:fila}
 
 % Função: o envio da imagem do mês e a saída da captura.
 O usuário envia a imagem do mês recortada no retângulo envolvente da área,
-com o norte em cima, e informa a data em que ela foi feita. A data é
-obrigatória, porque decide o mês da leitura: sem ela, uma imagem enviada
-com atraso cairia no mês do envio. A API deduz o tamanho do pixel das
-dimensões da imagem e do retângulo e recusa a imagem de outra proporção,
-com rotação nos metadados ou com mais de cem milhões de pixels. A escala
-depende, então, de o retângulo e o recorte coincidirem; um erro no desenho
-passa ao tamanho do pixel e, daí, à contagem. Ler a georreferência de um
-GeoTIFF evitaria isso e fica como trabalho futuro. Até o sexto
-ciclo, a plataforma também baixava a imagem do mosaico Esri World Imagery.
-Retiramos essa captura porque a licença do mosaico exige conta da Esri,
-até para exibi-lo~\cite{esri_basemap}; o mapa de fundo passou a ser o
-OpenStreetMap, com uma cena CBERS-4A do INPE sobre a região de
-demonstração.
+com o norte em cima, e informa a data em que ela foi feita, que decide o
+mês da leitura. A API deduz o tamanho do pixel das dimensões da imagem e do
+retângulo e recusa a imagem de outra proporção, com rotação nos metadados
+ou com mais de cem milhões de pixels. A escala depende, então, de o
+retângulo e o recorte coincidirem; ler a georreferência de um GeoTIFF fica
+como trabalho futuro. A plataforma não baixa imagem de nenhum serviço: o
+mapa de fundo é o OpenStreetMap, com uma cena CBERS-4A do INPE sobre a
+região de demonstração. A captura do mosaico Esri World Imagery, feita até
+o sexto ciclo, saiu porque o uso dos mapas-base da Esri exige conta ou
+assinatura e chave de acesso~\cite{esri_basemap}.
 
 % Função: a fila.
 A API registra a análise em uma tabela do banco que serve de fila. O processo
@@ -740,8 +766,8 @@ histórico e fora da série.
 Antes de entrar na série, cada leitura passa pelas regras da
 Tabela~\ref{tab:plausibilidade}. As três primeiras são testes de
 faixa~\cite{qartod2021}, com limites tirados do que a plataforma sabe da
-área. As duas últimas são testes de taxa de variação contra a última
-leitura aceita. A contagem que sobe mais de 5\% fica barrada; se a leitura
+área; as duas seguintes, testes de taxa de variação contra a última leitura
+aceita; e a última compara a primeira leitura com o plantio planejado. A contagem que sobe mais de 5\% fica barrada; se a leitura
 seguinte ficar no mesmo nível, ela entra na série como replantio, e a
 primeira segue barrada. A contagem que cai
 mais de 5\% fica a confirmar: a tela mostra o valor e um alerta de atenção
@@ -752,8 +778,8 @@ de uma nuvem, e sai da série; se ficar mais perto do nível da queda, ou no
 meio, a queda se confirma, entra na série e gera o alerta crítico: o meio
 favorece a perda, para que uma perda verdadeira não suma quando o erro do
 algoritmo é menor que ela. Uma leitura barrada fica no
-histórico, com o motivo na tela. Desde o nono ciclo, a primeira leitura de
-um talhão, que não tem anterior, compara-se com o plantio planejado: com
+histórico, com o motivo na tela. A primeira leitura de um talhão, que não
+tem anterior, compara-se com o plantio planejado: com
 falhas acima de 25\%, o limiar crítico, ela também fica a confirmar. Uma
 nuvem na primeira imagem deixa de gerar alerta crítico; o alerta de um
 talhão de fato ruim sai um mês depois. A Figura~\ref{fig:estados} resume os
@@ -796,12 +822,10 @@ estados de uma leitura.
 \subsection{Projeção e data de esvaziamento}
 \label{sec:projecao}
 
-% Função: a projeção e por que ela mudou.
+% Função: a projeção e o ritmo recente.
 Da série conferida, o servidor calcula a comparação com o mês anterior que
-tem leitura e a projeção dos três meses seguintes. Até o sexto ciclo, a
-projeção prolongava a reta ajustada a todas as leituras, que, depois de uma
-recarga, continuava a descer por carregar a seca dos meses anteriores. A
-projeção atual parte da última leitura $y_n$, no ritmo $b$ por mês:
+tem leitura e a projeção dos três meses seguintes, que parte da última
+leitura $y_n$, no ritmo $b$ por mês:
 \begin{equation}
   \hat{y}_k = \max\bigl(0,\; \min(C,\; y_n + b\,k)\bigr), \qquad k = 1, 2, 3,
   \label{eq:projecao}
@@ -813,19 +837,23 @@ meses de calendário no eixo; chamamos esse cálculo de \emph{ritmo recente}.
 Na contagem de árvores, $b$ não passa de zero: a projeção não sobe, e a
 subida verdadeira, de replantio ou de brotação, entra pela regra de
 replantio da Tabela~\ref{tab:plausibilidade}. Três meses bastam para a
-projeção responder a uma recarga ou a uma perda. O reservatório com menos de
-duas leituras mensais usa o consumo diário $c$ configurado, $b =
--30{,}44\,c$, o consumo de um mês médio. Até o sétimo ciclo, o consumo vinha
-antes das leituras; no oitavo, o ritmo recente passou à frente, porque no E3
-ele errou menos a data nas previsões de esvaziamento cumpridas e a projeção
-(Seções~\ref{sec:res-reservatorios} e~\ref{sec:res-projecao}). Com $b < 0$,
-os dias até esvaziar são
+projeção responder a uma recarga ou a uma perda; a reta ajustada a todas as
+leituras, a do sexto ciclo, que a avaliação usa como linha de base,
+continua a descer depois de uma recarga, por carregar a seca dos meses
+anteriores. O reservatório com menos de duas leituras mensais usa o consumo
+diário $c$ configurado, $b = -30{,}44\,c$, o consumo de um mês médio. O
+ritmo vem antes do consumo porque contém a chuva e a evaporação, que o
+consumo configurado não vê. A troca, feita no oitavo ciclo depois do E3,
+apoiou-se numa vantagem na data que não se repetiu em cem reservatórios
+novos; o que a sustenta é a projeção, que errou menos nos dois conjuntos, e
+a sensibilidade aos meses críticos (Seções~\ref{sec:res-reservatorios}
+e~\ref{sec:res-projecao}). Com $b < 0$, os dias até esvaziar são
 \begin{equation}
   d = \frac{30{,}44\; y_n}{-b},
   \label{eq:dias}
 \end{equation}
 que, pelo consumo, são $y_n/c$. A tela não mostra a data que sai de $d$:
-desde o nono ciclo, o alerta, a frase da área e a tabela do painel dão a
+o alerta, a frase da área e a tabela do painel dão a
 faixa dos meses até esvaziar (menos de 1, de 1 a 3 ou mais de 3), e o
 indicador dá o número de meses com o aviso de que vale a faixa, porque na
 avaliação a data errou por meses com os cálculos ao alcance da plataforma
@@ -837,31 +865,25 @@ avaliação a data errou por meses com os cálculos ao alcance da plataforma
 % Função: os indicadores, os alertas e de onde vem cada limiar.
 O servidor calcula dez indicadores, seis do talhão e quatro do
 reservatório; quatro têm limiar e geram alerta
-(Tabela~\ref{tab:indicadores}). Um indicador dessa tabela em atenção ou
-crítico gera uma frase com o nome da área, o fato e a ação, como ``Talhão
-7: perdeu 3\% das árvores desde out. Verificar em campo.''. A Embrapa
-recomenda replantio quando as falhas passam de 10\% cerca de 30 dias após o
-plantio~\cite{sturion2000}, com prazo máximo de 25 a 30
-dias~\cite{embrapa2019}; em um talhão já formado, por isso, a ação é
-verificar as falhas em campo, e o limiar de 10\%, feito para decidir o
-replantio, aqui marca só onde conferir. Os limiares de queda de 2 e 5\%
-foram escolhidos no quarto ciclo, sem fonte; a variação sem perda medida
-depois no gerador de E2, de $-0{,}9$ a $+1{,}5\%$, ficou abaixo do de 2\%,
-e a Seção~\ref{sec:res-talhoes} mostra que ele só vale para imagens de
-mesma resolução e bem registradas. Desde o nono ciclo, os dois se ajustam
-por talhão. Um corte ou um incêndio, que derrubam muitas árvores em um mês,
-passam do limiar crítico. Para o nível,
+(Tabela~\ref{tab:indicadores}), com uma frase que traz o nome da área, o
+fato e a ação, como ``Talhão 7: perdeu 3\% das árvores desde out. Verificar
+em campo.'' A Embrapa recomenda replantio quando as falhas passam de 10\%
+cerca de 30 dias após o plantio~\cite{sturion2000}, com prazo máximo de 25
+a 30 dias~\cite{embrapa2019}; em um talhão formado, por isso, o limiar de
+10\% marca só onde conferir em campo. Os limiares de queda de 2 e 5\% não
+têm fonte e se ajustam por talhão; a variação sem perda medida no sexto
+ciclo, com o gerador de E2, de $-0{,}9$ a $+1{,}5\%$, ficou abaixo do de
+2\%. Para o nível,
 transpomos dois limiares de fora da irrigação: a COGERH usa a reserva
 abaixo de 50\% como condição nas regras de alocação de água dos
 açudes~\cite{cogerh2015}, e a resolução do Sistema Cantareira põe em
-restrição o volume útil entre 20 e 30\%~\cite{ana2017}, faixa em que fica o
-crítico de 25\%, que aplicamos à capacidade total. Os dois vêm de açudes
-públicos de uso múltiplo e de um sistema metropolitano de abastecimento, e
-não de reservatórios de irrigação de uma propriedade; são ponto de partida
-para um especialista revisar. Os limiares de 25\% de falhas e de 3 e 1 mês
-até esvaziar não têm fonte: são escolhas de projeto, as do prazo ligadas ao
-ciclo mensal da leitura, porque com menos de um mês a leitura seguinte
-chega depois do esvaziamento.
+restrição o volume útil entre 20 e 30\%~\cite{ana2017}, faixa do crítico
+de 25\%, que aplicamos à capacidade total. Os dois vêm de açudes públicos e
+de um sistema metropolitano, e não de reservatórios de irrigação; são ponto
+de partida para um especialista revisar. Os limiares de 25\% de falhas e de
+3 e 1 mês até esvaziar são escolhas de projeto, as do prazo ligadas à
+leitura mensal: com menos de um mês, a seguinte chega depois do
+esvaziamento.
 
 \begin{table*}[!t]
   \caption{Indicadores com limiar, ação recomendada em cada alerta e fonte do limiar}
@@ -897,27 +919,21 @@ chega depois do esvaziamento.
 Os outros seis indicadores só informam: árvores por hectare, densidade
 planejada, madeira estimada, madeira por hectare, variação do volume e
 autonomia de irrigação. A autonomia divide o volume pelo consumo
-configurado, sem chuva nem evaporação. Até o oitavo ciclo, ela tinha cor de
-situação, e a tela dava duas respostas à mesma pergunta: no Reservatório
-Córrego Fundo da demonstração, 27 dias, crítica, e 2,9 meses pelo ritmo
-recente, em atenção. Desde o nono, ela só informa, e o texto de ajuda
-aponta os meses até esvaziar como a previsão. A madeira multiplica a
-contagem por um volume médio com casca por árvore plantada, de
-0,14~\mcub{} por padrão, que sai da produtividade média brasileira de
-34,5~\mcub{} por hectare e por ano na idade média de 7
-anos~\cite{iba2026}, dividida pelas 1.667 árvores por hectare do
-espaçamento de 3 por 2~m, um dos mais adotados~\cite{embrapa2019}. O valor
-vale para a idade de corte, e não para a idade do talhão; é uma ordem de
+configurado e não tem cor de situação, para que a tela não dê duas
+respostas à mesma pergunta. A madeira multiplica a contagem por
+0,14~\mcub{} por árvore plantada: a produtividade média brasileira de
+34,5~\mcub{} por hectare e por ano, vezes os 7 anos da idade média dos
+plantios do relatório~\cite{iba2026}, dividida pelas 1.667 árvores por
+hectare do espaçamento de 3 por 2~m, um dos mais adotados~\cite{embrapa2019}.
+A idade média dos plantios aproxima a de corte, e o valor é uma ordem de
 grandeza configurável, sem modelo volumétrico. O indicador de falhas sai da
 diferença entre o plantio planejado e a contagem, porque o contrato carrega
-um único valor: em um talhão formado, ele soma as falhas do plantio, a
-mortalidade e o erro da contagem. A margem de erro que o adaptador de
-contagem informa, o erro médio que o autor do algoritmo mediu em plantios
-simulados, de cerca de 12\% em uma imagem de 0,3~m, é a de uma contagem
-isolada e fica no detalhe da análise. A regra mensal compara
-meses sem ela, porque uma margem desse tamanho encobriria qualquer perda
-mensal, e supõe um erro entre meses bem menor, o que a
-Seção~\ref{sec:res-talhoes} testa.
+um único valor, e soma as falhas do plantio, a mortalidade e o erro da
+contagem. A margem de cerca de 12\% que o adaptador de contagem informa,
+medida pelo autor do algoritmo em plantios simulados de 0,3~m, é a de uma
+contagem isolada; a regra mensal compara meses sem ela, porque essa margem
+encobriria qualquer perda mensal, e supõe um erro entre meses bem menor, o
+que a Seção~\ref{sec:res-talhoes} testa.
 
 \subsection{Recarga e chuva}
 \label{sec:chuva}
@@ -934,13 +950,12 @@ no intervalo de $\Delta t_i$ dias:
   r = \frac{\sum_i \left(g_i + c\,\Delta t_i\right)}{\sum_i h_i},
   \label{eq:razao}
 \end{equation}
-em que $c$ é o consumo diário configurado, zero sem ele. Até o sexto ciclo,
-a soma usava só o aumento $g_i$, o saldo, e subestimava a entrada de água. A
-plataforma multiplica $r$ pela chuva prevista e mostra quanto ela deve
-encher o reservatório nos sete dias seguintes. Até o oitavo ciclo, ela
-também adiava a data de esvaziamento pela chuva prevista; como o ritmo
-recente já contém a chuva dos meses anteriores, somar a prevista contava
-parte da chuva duas vezes, e o adiamento saiu no nono ciclo.
+em que $c$ é o consumo diário configurado, zero sem ele; somar o consumo
+corrige o saldo $g_i$, que subestima a entrada de água. A plataforma
+multiplica $r$ pela chuva prevista e mostra quanto ela deve encher o
+reservatório nos sete dias seguintes. Ela não adia a previsão de
+esvaziamento pela chuva prevista, porque o ritmo recente já contém a chuva
+dos meses anteriores, e somá-la contaria parte da chuva duas vezes.
 
 \subsection{Interface}
 \label{sec:interface}
@@ -959,29 +974,33 @@ planilha.
 
 \begin{figure*}[!t]
   \centering
-  \begin{minipage}[t]{0.485\textwidth}
+  \begin{minipage}[t]{0.44\textwidth}
     \centering
     \vspace{0pt}
     \includegraphics[width=\linewidth]{painel-eucalipto}
   \end{minipage}
-  \hfill
-  \begin{minipage}[t]{0.485\textwidth}
+  \hspace{0.04\textwidth}
+  \begin{minipage}[t]{0.44\textwidth}
     \centering
     \vspace{0pt}
     \includegraphics[width=\linewidth]{painel-reservatorios}
   \end{minipage}
   \caption{Topo do painel com as áreas de demonstração: os alertas com a
     ação recomendada e os números principais do mês. À esquerda, a aba dos
-    talhões; à direita, a dos reservatórios.}
+    talhões; à direita, a dos reservatórios. Os valores das áreas de
+    demonstração são sintéticos, gravados pelo roteiro de demonstração, e não
+    saídas dos algoritmos.}
   \label{fig:painel}
 \end{figure*}
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=0.48\textwidth]{area-reservatorio}
-  \caption{Gráfico de um reservatório de demonstração: a série mensal, a
-    projeção tracejada pelo ritmo recente e a chuva estimada por mês nos 90
-    dias de dados; os meses anteriores ficam sem barra.}
+  \includegraphics[width=0.42\textwidth]{area-reservatorio}
+  \caption{Gráfico do Reservatório Córrego Fundo, de demonstração, com
+    capacidade de 6.000~\mcub{}: a série mensal, com valores sintéticos do
+    roteiro de demonstração, a projeção tracejada pelo ritmo recente e a
+    chuva estimada por mês nos 90 dias de dados; os meses anteriores ficam
+    sem barra.}
   \label{fig:reservatorio}
 \end{figure}
 
@@ -1011,10 +1030,12 @@ a um volume, o adaptador recusa a análise com o motivo.
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=0.36\textwidth]{detalhe-contagem}
+  \includegraphics[width=0.3\textwidth]{detalhe-contagem}
   \caption{Detalhe de uma análise de contagem em uma imagem sintética de
     0,3~m por pixel: a contagem, a margem que o adaptador informa e as
-    falhas marcadas sobre a imagem.}
+    falhas marcadas sobre a imagem. As 134 falhas são as posições sem árvore
+    que o algoritmo marcou e não entram no indicador de falhas da plataforma,
+    que sai do plantio planejado e da contagem.}
   \label{fig:contagem}
 \end{figure}
 
@@ -1024,14 +1045,46 @@ a um volume, o adaptador recusa a análise com o motivo.
 
 % Função: ambiente, caminho dos dados e versão da plataforma em cada experimento.
 Executamos o sistema em contêineres em um computador portátil com
-processador Intel Core i5-13420H e 32~GB de memória. Os experimentos E2,
-E3, E6 e E7 enviam cada imagem pelo mesmo pedido do formulário de envio,
-com a data do dia 15 de cada mês, de abril a novembro de 2026; E1, E4 e E5
-aplicam as funções da plataforma às séries gravadas. E1 a E5 usam a
-plataforma do sétimo ciclo, a do plano de análise. E6 e E7 enviam as
-imagens à plataforma do nono, no \emph{commit} b9d30cd, e as linhas de base
-são contas sobre os registros de E3 e E7. Os intervalos de 95\% de proporções são de Wilson, e
-os de medianas, por \emph{bootstrap} com 2.000 reamostragens.
+processador Intel Core i5-13420H e 32~GB de memória. Nos experimentos E2,
+E3, E6 e E7, um roteiro enviou cada imagem pelo mesmo pedido do formulário
+de envio, com a data do dia 15 de cada mês, de abril a novembro de 2026, e
+gravou a leitura do algoritmo e os alertas da tela. Os alertas e as
+previsões das tabelas saem das funções da plataforma aplicadas a essas
+leituras, com a área nominal de 1,44~ha nos talhões; nos talhões de E7, os
+níveis dos alertas coincidiram com os da tela em 312 de 320 meses, e os
+outros 8 são o alerta de falhas perto de 10\%, que a tela calcula com a
+área do polígono. E1, E4 e E5 aplicam as mesmas funções às séries
+gravadas. A Tabela~\ref{tab:versoes} liga cada experimento à versão da
+plataforma. Reenviadas à versão final, as imagens de E2 e E3 deram as
+mesmas leituras dos registros do sétimo ciclo em 176 de 176 casos; em áreas
+de mesmo tamanho em outra latitude, as contagens saíram de 0,5 a 1,0\%
+maiores, quase o mesmo em todos os meses de cada talhão, e a variação entre
+meses mudou menos de 0,1 ponto percentual de desvio-padrão. Os intervalos de
+95\% reamostram 2.000 vezes as unidades, talhões ou reservatórios, porque
+os meses de uma unidade não são independentes; sem eventos ou só com
+eventos, usamos o de Wilson.
+
+\begin{table}[!t]
+  \caption{Versões da plataforma usadas na avaliação}
+  \label{tab:versoes}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\columnwidth}>{\raggedright\arraybackslash}p{0.43\columnwidth}>{\raggedright\arraybackslash}p{0.28\columnwidth}@{}}
+    \toprule
+    Versão & Regras & Usada em \\
+    \midrule
+    Sexto ciclo, 70bccb2 & queda sem confirmação; projeção pela reta de
+      todas as leituras & linhas de base do E3, E4, E5 e E7 \\
+    Sétimo ciclo, 5597ef3 & confirmação da queda pela leitura seguinte;
+      reservatório projetado pelo consumo configurado, quando há, e senão
+      pelo ritmo recente & E1 a E5, no plano de análise \\
+    Nono ciclo, bf28b58 & ritmo recente antes do consumo (oitavo ciclo);
+      primeira leitura a confirmar; limiares configuráveis; faixa
+      no lugar da data; métrica e unidade conferidas & E6, E7, E5 refeito,
+      alertas e reenvio de E2 e E3; é a da Seção~\ref{sec:projeto} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \subsection{Custo das integrações}
 \label{sec:res-integracao}
@@ -1039,21 +1092,18 @@ os de medianas, por \emph{bootstrap} com 2.000 reamostragens.
 % Função: a métrica do custo e o custo de cada integração.
 Medimos o custo de uma integração em linhas alteradas: a soma das linhas
 inseridas e removidas que o Git registra nos arquivos de código do servidor
-e da interface, sem dados de demonstração, medição de desempenho nem
-testes, nos \emph{commits} da integração. Uma linha modificada conta duas
-vezes. A integração do algoritmo de contagem, em dois \emph{commits},
-alterou 47 linhas em seis arquivos da plataforma e 10 do contrato, que
-ganhou a origem, os avisos e o motivo da recusa
-(Tabela~\ref{tab:integracoes}). A do algoritmo de volume alterou 7 linhas
-em três arquivos e nada no contrato, porque o servidor já enviava o que o
-algoritmo pede. O quinto ciclo corrigiu depois três defeitos revelados
-pelas integrações, a imagem enviada sem o contorno nem o tamanho do pixel,
-a referência tomada por contagem e os parâmetros do pedido fora do
-contrato, junto com outros quatro sem relação com elas, em 323 linhas da
-plataforma e 99 do contrato. O custo das duas integrações fica, portanto,
-entre 54 linhas e um teto de 377, que inclui as correções sem relação. O
-primeiro autor escreveu os dois adaptadores, e por isso esses números não
-medem o custo para outra pessoa.
+e da interface, nos \emph{commits} da integração, sem testes, dados de
+demonstração, medição de desempenho, README e \texttt{docker-compose.yml},
+que mudou em 11, 2 e 9 linhas nesses \emph{commits}. Uma linha modificada
+conta duas vezes. A integração do algoritmo de contagem alterou 47 linhas
+em seis arquivos da plataforma e 10 do contrato, que ganhou a origem, os
+avisos e o motivo da recusa (Tabela~\ref{tab:integracoes}). A do algoritmo
+de volume alterou 7 linhas em três arquivos e nada no contrato, porque o
+servidor já enviava o que o algoritmo pede. O quinto ciclo corrigiu depois
+três defeitos revelados pelas integrações e quatro sem relação com elas, em
+323 linhas da plataforma e 99 do contrato, e por isso o custo das duas fica
+entre 54 linhas e um teto de 377. O primeiro autor escreveu os dois
+adaptadores, e esses números não medem o custo para outra pessoa.
 
 \begin{table}[!t]
   \caption{As duas integrações: o que cada algoritmo pede e o que cada uma
@@ -1081,13 +1131,12 @@ medem o custo para outra pessoa.
 
 % Função: o terceiro tipo, o alcance do contrato.
 No quarto ciclo, para medir o alcance do contrato, escrevemos um terceiro
-adaptador, de 30
-linhas, de um tipo de análise que a plataforma desconhecia: a fração da
-imagem em que o verde é o maior canal de cor. Sem alteração no código, o
-servidor o registrou, a interface o listou na análise avulsa e no filtro do
-histórico, e uma análise percorreu a fila e entrou no histórico em 0,9~s. O
-tipo novo ficou sem nome em português e sem indicadores, porque não há tipo
-de área para ele, e o custo de um tipo de área completo ficou sem medida.
+adaptador, de 30 linhas, de um tipo de análise que a plataforma
+desconhecia: a fração da imagem em que o verde é o maior canal de cor. Sem
+alteração no código, o servidor o registrou, a interface o listou na
+análise avulsa e no filtro do histórico, e uma análise percorreu a fila e
+entrou no histórico em 0,9~s. O tipo novo ficou sem indicadores, porque não
+há tipo de área para ele.
 
 \subsection{Regras sem o algoritmo (E1)}
 \label{sec:res-regras}
@@ -1100,8 +1149,8 @@ novembro. Repetimos a conta com erro aleatório multiplicativo, independente
 entre meses, de desvio $\sigma$ (Tabela~\ref{tab:ruido}).
 
 \begin{table}[!t]
-  % Origem: apoio/setimo-resultado-2026-12-05.txt (E1 e E2) e
-  % apoio/nono-resultado-2026-12-05.txt (E6 e E7).
+  % Origem: apoio/setimo-resultado-2026-12-05.txt (E1) e
+  % apoio/nono-resultado-2026-12-05.txt (E2, E6 e E7, com as regras do nono ciclo).
   \caption{Alertas de queda de árvores com erro de tamanho conhecido (E1) e
     com o algoritmo real (E2, E6 e E7)}
   \label{tab:ruido}
@@ -1114,25 +1163,28 @@ entre meses, de desvio $\sigma$ (Tabela~\ref{tab:ruido}).
     \cmidrule(lr){4-6}
     Contagem & $\sigma$ & falso & 2\% & 5\% & 10\% & com alerta \\
     \midrule
-    verdadeira & 0 & 0/20 & 0/5 & 5/5 & 5/5 & 0/5 \\
+    \multicolumn{7}{@{}l}{\emph{E1: contagem verdadeira, sem e com erro aleatório}} \\
+    sem erro & 0 & 0/20 & 0/5 & 5/5 & 5/5 & 0/5 \\
     com erro & 0,5\% & 0,1\% & 48\% & 100\% & 100\% & 88\% \\
     aleatório & 1\% & 7,5\% & 49\% & 98\% & 100\% & 99\% \\
      & 2\% & 25\% & 47\% & 85\% & 100\% & 100\% \\
      & 3\% & 34\% & 43\% & 74\% & 97\% & 100\% \\
      & 5\% & 42\% & 40\% & 63\% & 87\% & 100\% \\
     \midrule
-    E2, algoritmo & 0,2\% & 0/20 & 3/5 & 5/5 & 5/5 & 0/5 \\
-    E7, sementes novas & 0,2\% & 0/20 & 3/5 & 5/5 & 5/5 & 0/5 \\
-    E6, radiométrica & 0,5\% & 1/20 & 2/5 & 5/5 & 5/5 & 2/5 \\
-    E6, completa & 2,3\% & 5/20 & 1/5 & 3/5 & 4/5 & 5/5 \\
+    \multicolumn{7}{@{}l}{\emph{Algoritmo real: meses com alerta, entre os meses}} \\
+    E2, 10 talhões & 0,2\% & 0/20 & 3/5 & 5/5 & 5/5 & 0/5 \\
+    E7, 40 talhões & 0,2\% & 0/80 & 10/20 & 20/20 & 20/20 & 0/20 \\
+    E6, radiométrica & 0,5\% & 1/80 & 7/20 & 20/20 & 20/20 & 7/20 \\
+    E6, completa & 2,0\% & 9/80 & 8/20 & 18/20 & 18/20 & 19/20 \\
     \bottomrule
   \end{tabular}
   \\[2pt]
-  \raggedright\scriptsize Com erro aleatório, cada percentual vem de 40.000
-  comparações sem perda ou 10.000 meses com cada perda. Algoritmo: $\sigma$
-  é o desvio-padrão da diferença entre a variação lida e a verdadeira,
-  dividido por $\sqrt{2}$. Intervalos de 95\%: 0/20, de 0 a 16\%; 1/20, de
-  1 a 24\%; 5/20, de 11 a 47\%; 3/5, de 23 a 88\%; 5/5, de 57 a 100\%.
+  \raggedright\scriptsize E1: 40.000 comparações sem perda ou 10.000 meses
+  com cada perda por linha, com as regras do sétimo ciclo. Algoritmo: regras
+  do nono ciclo; $\sigma$ é o desvio-padrão da diferença entre a variação
+  lida e a verdadeira, dividido por $\sqrt{2}$. Intervalos de 95\%
+  reamostrando talhões: 1/80, de 0 a 4\%; 9/80, de 4 a 19\%; 18/20, de 75 a
+  100\%; sem eventos, o de Wilson: 0/20, de 0 a 16\%; 0/80, de 0 a 5\%.
   Gradual: séries com algum alerta de queda.
 \end{table}
 
@@ -1140,23 +1192,21 @@ entre meses, de desvio $\sigma$ (Tabela~\ref{tab:ruido}).
 Com a contagem verdadeira, a plataforma alertou no mês as perdas de 5 e
 10\%, confirmou como crítica no mês seguinte cada perda de 10\% e não
 alertou nenhuma das 20 comparações sem perda (intervalo de 0 a 16\%), o
-critério C1. O C1 só confere a implementação: com a contagem certa, a regra
-falharia apenas por defeito de código, e a informação nova está nas linhas
-com erro. A perda de exatamente 2\% não gera alerta, porque a regra é queda
-acima de 2\%, com a variação arredondada a uma casa decimal; com erro
-aleatório, ela é alertada em cerca de metade dos meses, o limite de
-detecção da regra. A perda gradual não dispara alerta de variação, e o
-indicador de falhas passa de 10\% em agosto, no quarto mês de perda. Com
-$\sigma = 0{,}5\%$, o alarme falso fica em 0,1\%; com 1\%, sobe a 7,5\%; e
-com 2\%, a 25\%, quando a detecção da perda de 5\% cai a 85\%. A regra
-mensal serve, então, a um algoritmo cujo erro entre meses fica perto de
-0,5\% por leitura, muito abaixo da margem de cerca de 12\% que o adaptador
-de contagem informa para uma contagem isolada.
+critério C1, que só confere a implementação; a informação nova está nas
+linhas com erro. A perda de exatamente 2\% não gera alerta, porque a regra
+é queda acima de 2\%; com erro aleatório, ela é alertada em cerca de
+metade dos meses, o limite de detecção da regra. A perda gradual não
+dispara alerta de variação, e o indicador de falhas passa de 10\% em
+agosto, no quarto mês de perda. Com $\sigma = 0{,}5\%$, o alarme falso fica
+em 0,1\%; com 1\%, sobe a 7,5\%; e com 2\%, a 25\%, quando a detecção da
+perda de 5\% cai a 85\%. A regra mensal serve, então, a um algoritmo cujo
+erro entre meses fica perto de 0,5\% por leitura, muito abaixo da margem de
+cerca de 12\% que o adaptador informa para uma contagem isolada.
 
 \subsection{Talhões com o algoritmo real (E2, E6 e E7)}
 \label{sec:res-talhoes}
 
-% Função: o resultado de E2 e o que ele deve ao cenário.
+% Função: o resultado de E2 e E7 e o que ele deve ao cenário.
 Os mesmos dez talhões passaram pelo algoritmo de contagem real, como imagens
 de 0,3~m por pixel enviadas mês a mês (E2). O algoritmo contou 1,9\% a
 menos na mediana, com erro máximo de 2,9\%, mas a variação que a plataforma
@@ -1167,126 +1217,143 @@ alertou no mês as perdas de 5 e 10\%, confirmou como crítica no mês
 seguinte cada perda de 10\% e alertou 3 das 5 perdas de 2\%. Na perda
 gradual não houve alerta de variação, como previsto antes do experimento, e
 o indicador de falhas disparou em julho ou agosto, porque o algoritmo conta
-a menos. O erro se repetiu de um mês para o outro por causa do cenário, e
-não só do algoritmo: as imagens de cada mês diferem apenas nas árvores
-removidas e no sorteio da renderização, com a mesma luz, o mesmo recorte e
-a mesma resolução. Em dez talhões de sementes novas (E7), o resultado se
-repetiu.
+a menos. Os 40 talhões de E7 repetiram o resultado, sem alarme falso em 80
+comparações (intervalo de 0 a 5\%) e com alerta no mês das 20 perdas de 5\%
+e das 20 de 10\% (Tabela~\ref{tab:ruido}). O erro se repetiu de um mês
+para o outro por causa do cenário, e não só do algoritmo: as imagens de
+cada mês diferem apenas nas árvores removidas e no sorteio da
+renderização, com a mesma luz, o mesmo recorte e a mesma resolução.
 
 % Função: E6, o que acontece quando as imagens variam como imagens reais.
-No E6, cada imagem mensal de E2 foi alterada como uma imagem real de outra
-data (Tabela~\ref{tab:parametros}). Com a variação radiométrica, de cor, luz
-e foco, $\sigma$ subiu a 0,5\%, e houve 1 alarme falso em 20. Com o recorte
-deslocado e o pixel entre 0,3 e 0,5~m, o erro da contagem foi de $-6{,}1$ a
-$+9{,}6\%$, $\sigma$ chegou a 2,3\%, o alarme falso a 5 de 20, e o alerta
-no mês da perda de 5\% caiu a 3 de 5. Nenhum alarme falso chegou a crítico:
-quatro foram quedas entre 2 e 5\%, em atenção, e o quinto, a perda de
-outubro de um talhão, que só apareceu em novembro porque a leitura de
-outubro saiu 9,6\% acima, ficou a confirmar no fim da série. O erro grande
-também apagou perdas verdadeiras: em dois talhões, a leitura seguinte à
-perda de 10\% saiu perto do nível anterior, e a confirmação descartou a
-perda como subcontagem. A confirmação supõe, portanto, um erro entre meses
-menor que a perda. Com $\sigma = 2{,}3\%$, o modelo de E1 prevê 29\% de
-alarme falso, e um limiar de queda de cerca de 5,4\% manteria o alarme
-falso perto de 5\%, mas deixaria passar cerca de metade das perdas de 5\% e
-quase todas as menores. O limiar de 2\% serve, assim, a imagens de mesma
-resolução e bem registradas; para outra fonte, ele precisa vir do erro
-medido nela, e por isso passou a ser configurável por talhão.
+No E6, cada imagem mensal dos talhões de E7 foi alterada como uma imagem
+real de outra data (Tabela~\ref{tab:parametros}). Com a variação
+radiométrica, de cor, luz e foco, $\sigma$ subiu a 0,5\%, com 1 alarme falso
+em 80. Com o recorte deslocado e o pixel entre 0,3 e 0,5~m, o erro da
+contagem foi de $-6{,}9$ a $+10{,}2\%$, $\sigma$ chegou a 2,0\%, o alarme
+falso a 9 em 80 (intervalo de 4 a 19\%), nenhum crítico, e o alerta no mês
+caiu a 18 das 20 perdas de 5\% e 18 das 20 de 10\%. O erro grande também
+apagou perdas verdadeiras: em 2 dos 20 talhões, a leitura de novembro saiu
+mais perto do nível anterior à perda de 10\% de outubro, e a confirmação
+descartou a perda como subcontagem. A confirmação falha, assim, quando o
+erro da leitura seguinte passa de cerca de metade da perda. Uma variante
+avaliada só na análise, que desmente a queda apenas quando as duas
+leituras seguintes ficam mais perto do nível anterior, manteria as duas
+perdas a confirmar; como a série acaba em novembro, ela só adiaria a
+decisão, e avaliá-la pede séries mais longas. Com $\sigma = 2{,}0\%$, o
+modelo de E1 prevê 24\% de alarme falso, acima dos 11\% observados, e um
+limiar de queda de 4,6\% daria cerca de 5\%, mas perderia no mês 44\% das
+perdas de 5\%. O limiar de 2\% serve, assim, a imagens de mesma resolução e
+bem registradas; para outra fonte, ele precisa vir do erro medido nela, e
+por isso é configurável por talhão.
 
 \subsection{Reservatórios: data e situação (E3 e E7)}
 \label{sec:res-reservatorios}
 
 % Função: o desenho de E3 e E7 e das linhas de base.
-No sexto ciclo, o consumo do mundo simulado era constante e igual ao
-configurado. No E3, simulamos dia a dia doze reservatórios com o tronco de
-pirâmide do algoritmo de volume, com consumo que muda com a estação e de um
-dia para o outro, evaporação pela lâmina e chuva sorteada também depois de
-cada leitura. A verdade de cada leitura é o primeiro dia seguinte em que o
-volume simulado zera. Comparamos o consumo configurado exato e o ritmo
-recente, com o volume lido pelo algoritmo real, e três linhas de base fora
-do plano: a classe majoritária, que mostra todo mês em dia; um balanço
+No E3, simulamos dia a dia doze reservatórios com o tronco de pirâmide do
+algoritmo de volume, com consumo que muda com a estação e de um dia para o
+outro, evaporação pela lâmina e chuva sorteada também depois de cada
+leitura. A verdade de cada leitura é o primeiro dia seguinte em que o
+volume simulado zera. Comparamos os três cálculos do plano, com o volume
+lido pelo algoritmo real e com o verdadeiro: o consumo configurado exato, o
+ritmo recente e a reta de todas as leituras, do sexto ciclo. Fora do plano,
+comparamos a classe majoritária, que mostra todo mês sem risco; um balanço
 hídrico, que parte do volume lido e simula o consumo configurado com o
 fator do mês, a evaporação e a chuva esperada, pela climatologia do próprio
-simulador; e um oráculo, igual ao balanço, mas com o volume verdadeiro e o
-consumo de cada dia, que desconhece só a chuva sorteada. O E7 repete tudo
-em doze reservatórios de sementes novas (Tabela~\ref{tab:secagem}).
+simulador; um oráculo, igual ao balanço, mas com o volume verdadeiro e o
+consumo de cada dia, que desconhece só a chuva sorteada; e o ritmo das seis
+últimas leituras. O E7 repete tudo em cem reservatórios de sementes novas
+(Tabela~\ref{tab:secagem}).
 
 \begin{table*}[!t]
   % Origem: apoio/nono-resultado-2026-12-05.txt (nono-analisar.ts). As
-  % linhas de consumo e ritmo do E3 reproduzem apoio/setimo-resultado-2026-12-05.txt.
+  % linhas de consumo e ritmo do E3, com o volume lido, reproduzem
+  % apoio/setimo-resultado-2026-12-05.txt.
   \caption{Reservatórios simulados: erro da data de esvaziamento e situação
-    dos meses até esvaziar, com o volume lido pelo algoritmo}
+    dos meses até esvaziar}
   \label{tab:secagem}
   \centering
   \footnotesize
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}lrrrrrrrrrr@{}}
     \toprule
-    & \multicolumn{5}{c}{E3, sementes do sétimo ciclo (79 previsões)} & \multicolumn{5}{c}{E7, sementes novas (81 previsões)} \\
+    & \multicolumn{5}{c}{E3: 12 reservatórios, 79 previsões} & \multicolumn{5}{c}{E7: 100 reservatórios, 681 previsões} \\
     \cmidrule(lr){2-6}\cmidrule(l){7-11}
     Cálculo & data & até 30 d & crítico & alarme & acerto & data & até 30 d & crítico & alarme & acerto \\
     \midrule
-    Maioria (sempre em dia) & --- & 35\% & 0/8 & 0/61 & 77\% & --- & 35\% & 0/5 & 0/68 & 84\% \\
-    Consumo configurado exato & 84 (51) & 19\% & 6/8 & 17/61 & 68\% & 211 (53) & 10\% & 3/5 & 27/68 & 59\% \\
-    Ritmo recente & 33 (49) & 34\% & 8/8 & 21/61 & 71\% & 230 (48) & 25\% & 5/5 & 29/68 & 64\% \\
-    Balanço hídrico & 50 (46) & 54\% & 2/8 & 0/61 & 82\% & 33 (52) & 49\% & 3/5 & 0/68 & 93\% \\
-    Oráculo sem a chuva & 35 (50) & 62\% & 2/8 & 0/61 & 82\% & 22 (53) & 60\% & 4/5 & 0/68 & 95\% \\
+    \multicolumn{11}{@{}l}{\emph{Volume lido pelo algoritmo}} \\
+    Maioria (sempre sem risco) & --- & 35\% & 0/8 & 0\% & 77\% & --- & 37\% & 0/28 & 0\% & 89\% \\
+    Consumo configurado exato & 84 (51) & 19\% & 6/8 & 28\% & 68\% & 210 (429) & 9\% & 24/28 & 35\% & 65\% \\
+    Ritmo recente (plataforma) & 33 (49) & 34\% & 8/8 & 34\% & 71\% & 247 (393) & 20\% & 28/28 & 41\% & 62\% \\
+    Reta de todas as leituras & 31 (51) & 32\% & 8/8 & 48\% & 61\% & 245 (429) & 15\% & 28/28 & 53\% & 52\% \\
+    Balanço hídrico & 50 (46) & 54\% & 2/8 & 0\% & 82\% & 28 (382) & 57\% & 16/28 & 0\% & 96\% \\
+    Oráculo sem a chuva & 35 (50) & 62\% & 2/8 & 0\% & 82\% & 21 (391) & 61\% & 17/28 & 1\% & 95\% \\
+    \midrule
+    \multicolumn{11}{@{}l}{\emph{Volume verdadeiro}} \\
+    Consumo configurado exato & 48 (53) & 25\% & 8/10 & 31\% & 68\% & 220 (432) & 12\% & 26/30 & 38\% & 63\% \\
+    Ritmo recente (plataforma) & 25 (51) & 40\% & 10/10 & 33\% & 73\% & 244 (397) & 20\% & 30/30 & 36\% & 67\% \\
+    Reta de todas as leituras & 27 (53) & 35\% & 10/10 & 39\% & 68\% & 235 (432) & 15\% & 30/30 & 49\% & 56\% \\
     \bottomrule
   \end{tabular}
   \\[2pt]
   \raggedright\scriptsize Data: mediana do erro absoluto, em dias, nas
   previsões em que o reservatório esvaziou e houve data (\emph{n} entre
-  parênteses); intervalos de 95\% de 42 a 207 e de 14 a 218 no E3 (consumo
-  e ritmo), e de 170 a 231, 38 a 260, 25 a 43 e 16 a 27 no E7. Até 30 d:
-  previsões, entre todas, com erro de até 30 dias, contando como certas as
-  que não deram data a um reservatório que não esvaziou até 31/12/2027.
-  Crítico: meses críticos mostrados como críticos. Alarme: meses em dia
-  mostrados em atenção ou crítico. Acerto: situação certa.
+  parênteses); intervalos de 95\% por reservatório, com o volume lido: no
+  E3, de 35 a 220 (consumo), 10 a 284 (ritmo) e 11 a 262 (reta); no E7, de
+  193 a 224, 218 a 268, 222 a 265, 22 a 33 (balanço) e 14 a 27 (oráculo).
+  Até 30 d: previsões com erro de até 30 dias, contando como certas as que
+  não deram data a um reservatório que não esvaziou até 31/12/2027.
+  Crítico: meses críticos mostrados como críticos. Alarme: meses sem risco,
+  61 no E3 e 605 no E7, mostrados em atenção ou crítico. Acerto: situação
+  certa. Com o volume verdadeiro, há 81 e 684 previsões e 10 e 30 meses
+  críticos. O oráculo parte sempre do volume verdadeiro.
 \end{table*}
 
 % Função: a data, contra o C3, e quais cálculos chegam perto dele.
-Com o consumo exato, a data errou 84 dias na mediana com o volume lido e
-48 com o verdadeiro, e o critério C3, de 30 dias, não foi atendido.
-Contando também as previsões que não se cumpriram, o erro passou de um mês
-em 81\% delas pelo consumo e em 66\% pelo ritmo, no E3. O ritmo, que tinha
-errado 33 dias na mediana no E3, errou 230 nas sementes novas, e a vantagem
-na data que levou à troca do oitavo ciclo não se repetiu. Só os cálculos
-que conhecem o clima e o consumo do simulador chegaram perto do critério: o
-balanço hídrico, com 50 e 33 dias, e o oráculo, com 35 e 22, abaixo do
-critério no E7. Mesmo eles erraram a situação dos meses críticos do E3: no
-começo das chuvas, a chuva esperada salvava o reservatório que a chuva
-sorteada deixou secar, e os dois mostraram em dia 6 dos 8 meses críticos.
-A plataforma não conhece esse clima, e a data depende da chuva que ainda
-vai cair; por isso a tela mostra a faixa dos meses até esvaziar, e não a
-data.
+Com o consumo exato, a data errou 84 dias na mediana no E3 com o volume
+lido e 48 com o verdadeiro, e o critério C3, de 30 dias, não foi atendido.
+No E3, o ritmo e a reta erraram 33 e 31 dias com o volume lido e 25 e 27
+com o verdadeiro; nos cem reservatórios de E7, todos os cálculos ao alcance
+da plataforma erraram de 210 a 247 dias, também com o volume verdadeiro. A
+vantagem
+do ritmo sobre o consumo no E3, de doze reservatórios, não se repetiu, o
+que aponta para o acaso das sementes. No E7, só os cálculos que conhecem o
+clima e o consumo do simulador chegaram perto do critério: o balanço
+hídrico, com 28 dias, e o oráculo, com 21; no E3, eles erraram 50 e 35.
+Mesmo eles erraram a situação: no começo das
+chuvas, a chuva esperada salvava o reservatório que a chuva sorteada deixou
+secar, e os dois mostraram sem risco 6 dos 8 meses críticos do E3 e 10 dos
+28 do E7. A plataforma não conhece esse clima, e a data depende da chuva
+que ainda vai cair; por isso a tela mostra a faixa dos meses até esvaziar,
+e não a data.
 
-% Função: a situação, contra o C4, com as linhas de base.
-A classe majoritária acertou a situação de 77 e de 84\% dos meses sem
+% Função: a situação, contra o C4, com sensibilidade e alarme.
+A classe majoritária acertou a situação de 77 e de 89\% dos meses sem
 avisar nenhum mês crítico, e por isso o acerto global não serve de medida:
-o que pesa na decisão é quantos meses críticos aparecem como críticos e
-quantos meses em dia viram alarme. O ritmo recente foi o único cálculo que
-mostrou como críticos todos os meses críticos nos dois conjuntos, 8 de 8 e
-5 de 5 (intervalos de 68 a 100\% e de 57 a 100\%), e o único que pôs em
-atenção ou crítico todos os meses em risco do E7; o custo foi alarme em 34
-e 43\% dos meses em dia. O consumo deixou de mostrar como críticos 2 de 8 e
-2 de 5 meses críticos. O balanço hídrico não deu alarme em mês em dia, mas
-mostrou em dia 6 dos 8 meses críticos do E3 e 1 dos 5 do E7. Nenhum mês
-crítico apareceu em dia pelo consumo nem pelo ritmo, o critério C4.
+pesa quantos meses críticos aparecem como críticos, a sensibilidade, e
+quantos meses sem risco viram alarme. O ritmo recente e a reta de todas as
+leituras mostraram como críticos todos os meses críticos, 8 de 8 no E3 e
+28 de 28 no E7 (intervalos de 68 a 100\% e de 88 a 100\%), também com o
+volume verdadeiro; o ritmo deu menos alarmes, em 34 e 41\% dos meses sem
+risco, contra 48 e 53\% da reta. O ritmo de seis meses ficou entre os
+dois. O consumo deixou de mostrar como críticos 2 de 8 e 4 de 28 meses
+críticos, com alarme em 28 e 35\%. O balanço hídrico e o oráculo quase não
+deram alarme, mas mostraram como críticos só 2 de 8 e 16 ou 17 de 28.
+Nenhum mês crítico apareceu sem risco pelo consumo, pelo ritmo nem pela
+reta, o critério C4; uma regra que mostrasse todo mês como crítico também o
+cumpriria, e por isso o alarme vem ao lado.
 
 % Função: de onde vem o excesso do volume lido.
 O volume lido ficou acima do verdadeiro em 8,6\% na mediana no E3, de
-$-2{,}9$ a $+17{,}3\%$, e em 8,7\% no E7, de $-2{,}4$ a $+17{,}1\%$, nas
-leituras acima de 1.000~\mcub{}. O excesso nasce no algoritmo de volume. Ele calcula a
-profundidade $d$ da água com o talude $s$ informado, mas calcula o lado do
-fundo do tronco de pirâmide como se o talude fosse 1: $\sqrt{A} - 2d$ no
-lugar de $\sqrt{A} - 2sd$, em que $A$ é a área da lâmina. Com $s = 3$,
-isso dá cerca de $+1\%$ com pouca água e $+18\%$ com o tanque cheio, e com
-$s = 1$ o erro some. No sexto ciclo, dois defeitos do primeiro autor
-somavam-se ao do algoritmo, e nós os corrigimos: o gerador desenhava a
-lâmina com 0,3~m por pixel em uma imagem que a plataforma lê com 0,3003~m,
-e o adaptador deixava a limpeza da máscara encher a faixa de solo junto à
-borda da imagem. A correção do cálculo do fundo cabe ao autor do
-algoritmo, que já foi avisado.
+$-2{,}9$ a $+17{,}3\%$, e em 9,0\% no E7, de $-10{,}0$ a $+18{,}6\%$, nas
+leituras acima de 1.000~\mcub{}; o algoritmo recusou 5 e 19 leituras, todas
+de reservatório vazio ou com menos de 100~\mcub{}. As leituras abaixo do
+verdadeiro vêm do gerador, que com pouca água desenha a lâmina menor. O excesso nasce no algoritmo de volume. Ele calcula a profundidade $d$ da água com o talude
+$s$ informado, mas calcula o lado do fundo do tronco de pirâmide como se o
+talude fosse 1: $\sqrt{A} - 2d$ no lugar de $\sqrt{A} - 2sd$, em que $A$ é
+a área da lâmina. Com $s = 3$, isso dá cerca de $+1\%$ com pouca água e
+$+18\%$ com o tanque cheio, e com $s = 1$ o erro some. A correção cabe ao
+autor do algoritmo, que já foi avisado.
 
 \subsection{Projeção dos três meses (E4)}
 \label{sec:res-projecao}
@@ -1296,8 +1363,11 @@ Nos reservatórios de E3, com o volume lido, a projeção pelo ritmo recente
 errou na mediana 4,8, 8,1 e 14,1\% da capacidade em um, dois e três meses
 ($n = 79$), contra 5,9, 10,1 e 14,8\% da reta de todas as leituras, do
 sexto ciclo, e 8,7, 14,5 e 19,7\% do consumo exato, que não vê a
-evaporação nem a chuva. Nos talhões de E2, as duas projeções erraram de
-1,7 a 2,9\% da contagem verdadeira em até três meses ($n$ de 40 a 60).
+evaporação nem a chuva. Nos cem reservatórios de E7, a ordem se repetiu:
+5,6, 9,8 e 16,1\% pelo ritmo ($n = 681$), 7,7, 12,2 e 18,6\% pela reta e
+9,5, 15,1 e 20,1\% pelo consumo. Nos talhões, as duas projeções erraram de
+1,7 a 2,9\% da contagem verdadeira em até três meses em E2 ($n$ de 40 a
+60) e de 1,8 a 2,4\% em E7 ($n$ de 160 a 240).
 
 \subsection{Verificação de plausibilidade com erros injetados (E5)}
 \label{sec:res-plausibilidade}
@@ -1307,20 +1377,18 @@ Sobre as leituras reais de E2 e E3, injetamos erros, um de cada vez, em
 cada mês de cada série, e perdas verdadeiras de 5, 10 e 30\% que persistem,
 como controle (Tabela~\ref{tab:injecao}). A regra do sétimo ciclo barrou
 todas as contagens dobradas e os valores negativos e, com a capacidade
-configurada, todas as trocas de unidade, o critério C8; sem a capacidade,
-nenhuma troca de unidade, condição que o critério declara. Nenhuma perda
-verdadeira foi barrada, o critério C5. A verificação deixa passar o erro
-que cabe no plausível: 25 das 80 contagens 10\% maiores, todas as 4\%
-maiores e 72 dos 91 volumes 50\% maiores, os do volume lido abaixo de 73\%
-da capacidade. A subcontagem de 30\% em um mês deixou de gerar alerta
-crítico de queda no mês dela, 0 em 80 contra 64 com a regra do sexto ciclo.
-Contando qualquer alerta crítico, como o critério C7 diz, ela gerou alerta
-crítico de falhas de plantio em 10 das 80 injeções, por dois meses, e o C7
-não foi atendido; o roteiro do plano contava só os de queda, e a reanálise
-do oitavo ciclo corrigiu a contagem. A leitura correta seguinte ficou fora
-da série nos mesmos 10 casos, contra 37 com a regra anterior, e o C6 não
-foi atendido. Os dez são as subcontagens da primeira leitura de uma área,
-que não tinha leitura anterior com que comparar.
+configurada, todos os volumes mil vezes maiores, o critério C8; sem a
+capacidade, nenhum, condição que o critério declara. Nenhuma perda de
+controle foi barrada, o critério C5. A verificação deixa passar o erro que
+cabe no plausível: 25 das 80 contagens 10\% maiores, todas as 4\% maiores
+e 72 dos 91 volumes 50\% maiores, os do volume lido abaixo de 73\% da
+capacidade. A subcontagem de 30\% em um mês deixou de gerar alerta crítico
+de queda no mês dela, 0 em 80 contra 64 com a regra do sexto ciclo, mas
+gerou alerta crítico de falhas de plantio em 10 das 80 injeções, por dois
+meses, e o C7 não foi atendido. A leitura correta seguinte ficou fora da
+série nos mesmos 10 casos, contra 37 com a regra anterior, e o C6 não foi
+atendido. Os dez são as subcontagens da primeira leitura de uma área, que
+não tinha leitura anterior com que comparar.
 
 \begin{table}[!t]
   % Origem: apoio/setimo-resultado-2026-12-05.txt, seção E5 (setimo-analisar.ts).
@@ -1358,113 +1426,99 @@ que não tinha leitura anterior com que comparar.
   \raggedright\scriptsize Perdas e quedas verdadeiras persistem nos meses
   seguintes. A confirmar: a leitura injetada no último mês, que ainda
   espera a seguinte. Com a regra do nono ciclo, a subcontagem fica 70, 10 e
-  0, nas séries de E2 e nas de E7.
+  0 nas séries de E2, e 280, 40 e 0 nas 320 leituras de E7.
 \end{table}
 
-% Função: a regra da primeira leitura, avaliada em sementes novas.
+% Função: a regra nova, as perdas que a confirmação apaga e o reservatório.
 A regra da primeira leitura, do nono ciclo, foi escrita depois de ver esses
-dez casos, e por isso a avaliamos também nas séries de E7, fora do plano.
-Nas duas, a subcontagem da primeira leitura ficou a confirmar, a leitura
-seguinte a desmentiu, nenhuma leitura correta ficou retida e nenhum alerta
-crítico novo apareceu; nas séries de E2, as outras injeções tiveram o mesmo
-desfecho da regra do sétimo ciclo. O custo da confirmação continua o mesmo: no mês de uma
-perda verdadeira acima de 5\%, a tela mostra atenção e pede nova imagem, e
-o alerta crítico sai um mês depois, o que agora vale também para o talhão
-que já começa com mais de 25\% de falhas.
+dez casos, e por isso a avaliamos também nas 40 séries de E7, fora do
+plano. Nas duas, a subcontagem da primeira leitura ficou a confirmar, a
+leitura seguinte a desmentiu, nenhuma leitura correta ficou retida e nenhum
+alerta crítico novo apareceu. Os controles, perdas verdadeiras que
+persistem, não foram barrados, o C5; mas o C5 só olha os controles, em que a
+leitura seguinte é sempre certa. Quando o erro cai na leitura que
+confirmaria uma perda verdadeira, a confirmação a apaga: a contagem 10 ou
+20\% maior apagou todas as perdas a confirmar, 6 nas séries de E2 e 25 nas
+de E7, e a 4\% maior, as de agosto, 1 e 5. A variante que só desmente a
+queda com duas leituras salvou essas perdas de agosto, em 3 e 15 injeções,
+e deixaria as de outubro a confirmar, à espera de uma
+leitura que a série não tem; o custo dela é a queda a confirmar por dois
+meses, e não um. No reservatório, a verificação só tem a faixa: uma queda espúria de 30 ou
+50\% em um mês passou em todos os casos, 91 nas séries de E3 e 781 nas de
+E7, e criou alerta crítico novo em 22 e 64\% deles no E3 e em 24 e 59\% no
+E7.
+O custo da confirmação continua o mesmo: no mês de uma perda verdadeira
+acima de 5\%, a tela mostra atenção e pede nova imagem, e o alerta crítico
+sai um mês depois.
 
 \subsection{Leituras em imagem real}
 \label{sec:res-real}
 
 % Função: as duas leituras reais e o que elas mostram.
 No quarto ciclo, a plataforma leu duas imagens reais de satélite, com
-0,57~m por pixel, do mosaico da Esri que ela então capturava. No Talhão 12,
-de 9,9~ha, as copas não se separaram, e o adaptador devolveu a referência,
-a densidade planejada vezes a área (16.579 árvores), com o aviso; naquele
-ciclo, a plataforma ainda punha a referência na série como contagem,
-defeito que o quinto ciclo corrigiu. No reservatório, o algoritmo mediu
-28.416~\mcub{}, mas a lâmina ocupou 98\% do contorno desenhado, e o volume
-ficou limitado pelo desenho: a plataforma o mostrou como 100\% da
-capacidade, com o aviso do adaptador. Com um contorno mais largo, o
-algoritmo recusou a análise com o motivo. Nenhuma das duas mediu o que se
-queria medir, e nenhum resultado em imagem real entrou na avaliação.
+0,57~m por pixel, do mosaico da Esri que ela então capturava sem a conta que
+o uso exige (Seção~\ref{sec:fila}). No Talhão 12, de 9,9~ha, as copas não
+se separaram, e o adaptador devolveu a referência, 16.579 árvores, com o
+aviso. No reservatório, a lâmina ocupou 98\% do contorno desenhado, e o
+volume, de 28.416~\mcub{}, ficou limitado pelo desenho; com um contorno
+mais largo, o algoritmo recusou a análise. Nenhuma das duas mediu o que se
+queria medir, e as duas ficam fora da avaliação.
 
 \subsection{Recarga, testes e tempo de análise}
 \label{sec:res-testes}
 
 % Função: a razão da recarga, os testes e o tempo.
 Com a chuva e as leituras de E3, sete reservatórios tiveram recarga com
-chuva entre leituras. A razão da Equação~\eqref{eq:razao} errou 4,9\% na
-mediana contra a razão verdadeira da simulação; sem o consumo somado, como
-até o sexto ciclo, errou 59,6\%. A plataforma tem 107 testes unitários, 78
-no servidor e 29 na interface web, e 10 de ponta a ponta, que rodam no
-navegador contra o sistema completo, com o banco e os dois adaptadores;
-cada adaptador tem ainda um teste próprio. Os testes do contrato sobem
-adaptadores falsos e verificam o registro, a parada na inicialização com
-\texttt{GET /health} fora da forma ou com tipo repetido, a procura em
-segundo plano do adaptador que não respondeu, a recusa com o motivo e a
-resposta fora da forma. Todos passaram em 5 de dezembro de 2026, com o
-registro no repositório; a cobertura de código ficou sem medida. Nos
-envios de E2 e E3, uma análise levou no servidor, do pedido à conclusão,
-1,61~s na mediana na contagem ($n = 80$; máximo de 1,87~s) e 0,89~s no
-volume ($n = 96$; máximo de 1,04~s).
+chuva entre leituras, e a razão da Equação~\eqref{eq:razao} errou 4,9\% na
+mediana contra a razão verdadeira da simulação; sem o consumo somado,
+errou 59,6\%. A plataforma tem 108 testes unitários, 79 no servidor e 29 na
+interface web, e 10 de ponta a ponta, no navegador contra o sistema
+completo; cada adaptador tem um teste próprio. Os testes do contrato sobem
+adaptadores falsos e cobrem o registro, a parada na inicialização, a
+procura do adaptador ausente, a recusa com o motivo, a resposta fora da
+forma e a métrica ou a unidade inesperada. Todos passaram em 5 de dezembro
+de 2026, com o registro no repositório; a cobertura ficou sem medida. Nos
+envios de E2 e E3, uma análise levou no servidor 1,61~s na mediana na
+contagem ($n = 80$; máximo de 1,87~s) e 0,89~s no volume ($n = 96$;
+máximo de 1,04~s).
 
 \subsection{Discussão}
 \label{sec:discussao}
 
 % Função: o que é da plataforma e o que é do algoritmo, no talhão.
-Separados do algoritmo, os alertas do talhão fazem o que a regra diz. Com o
-algoritmo real, eles se mantêm enquanto o erro dele se repete entre meses,
-como nas imagens sintéticas de mesma luz e resolução. Com recorte e
-resolução variáveis, o alarme falso de atenção chegou a um em quatro meses
-sem perda; a confirmação pela leitura seguinte manteve os alarmes falsos
-fora do crítico, mas descartou duas perdas verdadeiras de 10\%. A
-confirmação supõe um erro entre meses menor que a perda, e o limiar, um
-erro menor que ele. Por isso os limiares de queda passaram a ser
-configuráveis por talhão; tirá-los do erro do algoritmo na fonte de imagem
-do usuário, à maneira dos gráficos de
+Separados do algoritmo, os alertas do talhão fazem o que a regra diz; com o
+algoritmo real, eles se mantêm enquanto o erro dele se repete entre meses.
+A confirmação supõe um erro entre meses menor que metade da perda, e o
+limiar, um erro menor que ele. Tirar o limiar do erro do algoritmo na fonte
+de imagem do usuário, à maneira dos gráficos de
 controle~\cite{montgomery2021,page1954,roberts1959}, pede medir esse erro
 em imagens reais, o que este trabalho não fez.
 
-% Função: o reservatório, a data e a situação.
-No reservatório, os cálculos ao alcance da plataforma, o consumo
-configurado e o ritmo das leituras, erraram a data por meses. Só os que
-conheciam o clima e o consumo do simulador chegaram perto do critério, e
-mesmo eles deixaram de avisar meses críticos no começo das chuvas. A
-plataforma entrega, então, a situação. Entre os cálculos que partem do
-volume lido, o ritmo recente foi o mais sensível aos meses críticos, ao
-custo de mais alarmes; um balanço hídrico, mesmo conhecendo os parâmetros
-do simulador, deu menos alarmes, mas deixou de avisar meses críticos nos
-dois conjuntos. Por isso a plataforma mantém o ritmo e mostra a faixa no lugar
-da data.
-
-% Função: o que a avaliação mudou na plataforma (retorno ao projeto).
-A avaliação voltou ao projeto duas vezes depois do plano. No oitavo ciclo,
-o ritmo recente substituiu o consumo por causa do E3; nas sementes novas, a
-vantagem dele na data não se repetiu, mas a sensibilidade aos meses
-críticos, sim. No nono, a primeira leitura passou a ser conferida contra o
-plantio, os limiares de queda passaram a ser configuráveis, o servidor
-deixou de parar quando um adaptador não responde, a tela trocou a data pela
-faixa, a autonomia passou a só informar, e o adiamento pela chuva, que
-contava parte da chuva duas vezes, saiu.
+% Função: o reservatório, a data, a situação e o custo do alarme.
+No reservatório, a data depende da chuva que ainda vai cair, e a plataforma
+entrega a situação. O ritmo recente e a reta mostraram como críticos todos
+os meses críticos, e o ritmo, com menos alarmes e com a melhor projeção;
+por isso a plataforma mantém o ritmo e mostra a faixa no lugar da data. O
+preço é alarme em mais de um terço dos meses sem risco, que no talhão o C2
+não tolera. A diferença é escolha nossa, sem modelo de custo: no talhão, o
+alarme manda alguém a campo, e a perda que escapa num mês reaparece na
+leitura seguinte, porque árvore morta não volta; no reservatório, o alarme
+pede reduzir a irrigação ou planejar a captação, e o mês crítico que escapa
+pode terminar com o reservatório vazio antes da leitura seguinte.
 
 % Função: o que as integrações mostraram sobre o contrato.
-As integrações mostraram onde o contrato deixava o algoritmo aparecer. Até o
-quarto ciclo, ele fixava a forma do resultado e deixava os parâmetros do
-pedido em formato livre, e o servidor e cada adaptador combinaram os nomes
-deles fora do contrato; na saída, ele não distinguia uma contagem de uma
-referência. As duas descrições entraram no contrato no quinto ciclo. A
-verificação de plausibilidade completa o contrato pelo conteúdo, que a
-forma não confere. O valor único limita os indicadores: o de falhas sai da
-diferença entre plantio e contagem, e as falhas que o algoritmo marca na
-imagem só chegariam a eles com uma segunda métrica no contrato.
+As integrações mostraram onde o contrato deixava o algoritmo aparecer: até
+o quarto ciclo, os parâmetros do pedido ficavam fora dele, e a saída não
+distinguia uma contagem de uma referência; as duas descrições entraram no
+quinto ciclo. O valor único limita os indicadores: as
+falhas que o algoritmo marca na imagem só chegariam a eles com uma segunda
+métrica no contrato.
 
 % Função: onde o erro do algoritmo aperta uma regra da plataforma.
-O erro do algoritmo também aperta uma tolerância da plataforma. Escolhemos
-folgado o limite de 110\% da capacidade, mas o excesso do algoritmo de
-volume chega a 18\% com o tanque cheio: pela fórmula do algoritmo, enquanto
-o cálculo do fundo não for corrigido, a leitura deste tanque de talude 3
-acima de 93,6\% da capacidade passa de 110\% e fica barrada. Nenhuma
-leitura simulada chegou a esse nível; a maior foi de 88,7\%.
+O erro do algoritmo também aperta uma tolerância da plataforma: com o
+excesso de até 18\% do algoritmo de volume, a leitura deste tanque acima de
+93,6\% da capacidade passa de 110\% e fica barrada, o que aconteceu uma vez
+no E7, com o tanque a 96,3\%.
 
 \subsection{Ameaças à validade}
 \label{sec:ameacas}
@@ -1473,45 +1527,40 @@ leitura simulada chegou a esse nível; a maior foi de 88,7\%.
 \emph{Validade interna.} O primeiro autor escreveu a plataforma, os
 adaptadores, os geradores e as análises, e as regras do oitavo e do nono
 ciclos foram escolhidas depois de ver os resultados. O E7 reduz esse viés,
-mas usa o mesmo gerador e o mesmo mundo simulado. Duas correções da
-contagem feitas depois dos resultados favoreceram a plataforma, e o plano de
-análise não tem carimbo de tempo externo. O roteiro de envio do sétimo ciclo
-conferia o código alterado na pasta errada e registrou sempre que não havia
-alteração; no nono, a conferência foi corrigida, e os envios de E6 e E7
-foram refeitos com o código já gravado no repositório.
+mas usa o mesmo gerador e o mesmo mundo simulado. Duas mudanças na
+contagem, feitas depois dos resultados, favoreceram a plataforma
+(Seção~\ref{sec:metodo}), e o plano de análise não tem carimbo de tempo
+externo. Os registros do sétimo ciclo não garantem que o código era o do
+\emph{commit} anotado; o reenvio de E2 e E3 à versão final
+(Seção~\ref{sec:avaliacao}) mostra que as leituras se repetem.
 
 % Função: validade externa.
 \emph{Validade externa.} Todos os resultados vêm de dados sintéticos. As
 imagens do talhão saem do gerador do próprio algoritmo, que o autor dele
-chama de plausível e não calibrado, e o limiar de 2\%, escolhido sem
-fonte, ficou acima da variação medida depois nesse gerador. As do
-reservatório vêm de um tanque regular de lâmina uniforme, e o clima e o
-consumo do mundo simulado são escolhas nossas, assim como as faixas das
-alterações do E6, que não foram calibradas em imagens reais. As duas
-leituras em imagem real não mediram o que se queria medir. Os dois
-algoritmos são do mesmo grupo, e nenhum terceiro integrou um algoritmo
-sozinho.
+chama de plausível e não calibrado. As do reservatório vêm de um tanque
+regular de lâmina uniforme, com a geometria que o algoritmo de volume
+supõe, e o clima e o consumo do mundo simulado são escolhas nossas, assim
+como as faixas das alterações do E6, que não foram calibradas em imagens
+reais. Os dois algoritmos são do mesmo grupo, e nenhum terceiro integrou um
+algoritmo sozinho.
 
 % Função: validade de construto.
 \emph{Validade de construto.} O custo de integração em linhas, medido pelo
-próprio autor, não mede o esforço nem a dificuldade de entender o
-contrato. ``Quando agir'' é o limiar que escolhemos: parte dos limiares não
-tem fonte, parte foi transposta de açudes públicos e do Sistema Cantareira,
-e nenhum especialista os revisou. O indicador de falhas soma mortalidade,
-falhas do plantio e erro da contagem. A recarga simulada cresce em linha
-reta com a chuva, a mesma forma da Equação~\eqref{eq:razao}, e por isso o
-erro de 4,9\% da razão mede a correção do consumo, e não a adequação do
-modelo.
+próprio autor, não mede o esforço de entender o contrato. ``Quando agir'' é
+o limiar que escolhemos, e nenhum especialista o revisou. A recarga
+simulada cresce em linha reta com a chuva, a forma da
+Equação~\eqref{eq:razao}, e por isso o erro de 4,9\% mede a correção do
+consumo, e não a adequação do modelo.
 
 % Função: validade de conclusão e os limites do sistema.
-\emph{Validade de conclusão.} As amostras são pequenas: 20 comparações sem
-perda por condição, 5 perdas de cada tamanho e 5 a 8 meses críticos por
-conjunto, e os intervalos de 95\% são largos. Nenhuma pessoa de fora do
+\emph{Validade de conclusão.} Os meses de uma unidade não são
+independentes, e os intervalos reamostram unidades; E2 e E3 têm 10 e 12, e
+os meses críticos são 8 e 28 por conjunto. Nenhuma pessoa de fora do
 desenvolvimento usou a plataforma, e a avaliação não diz se o usuário
 entende os alertas, só se eles estão certos. Como sistema, a plataforma
 atende a um único usuário, sem autenticação, depende de o usuário obter a
-imagem mensal e, sem a capacidade configurada, não barra a troca de
-unidade.
+imagem e, sem a capacidade configurada, não barra um volume mil vezes
+maior declarado em \mcub{}.
 
 % =========================================================================
 \section{Conclusão}
@@ -1525,47 +1574,55 @@ contexto da área e calcula dela a comparação, a projeção e os alertas com a
 ação recomendada. O primeiro objetivo foi atendido em parte: o contrato
 ligou dois algoritmos de autores diferentes com 47 e 7 linhas alteradas na
 plataforma, mas o integrador foi o próprio autor. O segundo foi atendido em
-parte: nos erros injetados, a verificação barrou os erros grosseiros sem
-barrar perda verdadeira, mas deixa passar erros moderados, falhou na
-primeira leitura, o que o nono ciclo corrigiu, e, com o erro grande do E6,
-descartou perdas verdadeiras. O terceiro foi atendido com a ressalva dos
-dados sintéticos: separamos o efeito das regras do efeito do algoritmo, e
-os alertas do talhão acertaram o mês das perdas de 5 e 10\% enquanto o erro
-do algoritmo se repetiu entre meses.
+parte: nos erros injetados, a verificação barrou os erros grosseiros e não
+barrou as perdas de controle, mas deixa passar erros moderados, apaga a
+perda verdadeira quando a leitura seguinte erra para cima mais que metade
+dela e, no reservatório, aceita qualquer queda dentro da faixa. O terceiro
+foi atendido em simulação: separamos o efeito das regras do efeito do
+algoritmo, e os alertas do talhão acertaram o mês das perdas de 5 e 10\%
+enquanto o erro do algoritmo se repetiu entre meses.
 
 % Função: os critérios atendidos e não atendidos.
 Dos oito critérios fixados antes dos experimentos, o C1 só confere a
 implementação. Dos sete que testam algo, quatro foram atendidos: sem alarme
-falso com o algoritmo real nas imagens de E2 (C2), nenhum mês crítico em dia (C4), nenhuma
-perda verdadeira barrada (C5) e os erros grosseiros barrados (C8). Três não
-foram: a data pelo consumo exato errou 84 dias na mediana (C3), e a
-subcontagem da primeira leitura reteve a leitura seguinte (C6) e gerou
-alerta crítico (C7). A regra da primeira leitura, do nono ciclo, eliminou as
-falhas do C6 e do C7 nas séries do plano e nas de sementes novas, fora do
-plano.
+falso com o algoritmo real nas imagens de E2 (C2), nenhum mês crítico sem
+risco (C4), nenhuma perda verdadeira barrada nos controles (C5) e os erros
+grosseiros barrados (C8). Três não foram: a data pelo consumo exato errou
+84 dias na mediana (C3), e a subcontagem da primeira leitura reteve a
+leitura seguinte (C6) e gerou alerta crítico (C7). Fora do plano, a regra da
+primeira leitura eliminou as falhas do C6 e do C7, e o C2 se manteve nos 40
+talhões de sementes novas; o C5 não cobre a perda que um erro na leitura
+seguinte apaga: uma contagem 10\% maior logo após uma perda a confirmar
+sempre a apagou.
 
 % Função: a resposta à pergunta.
-A resposta à pergunta é que os indicadores mensais sinalizam o mês de agir
-no talhão quando a fonte de imagem mantém estável o erro do algoritmo entre
-meses e o limiar acompanha esse erro, e que, no reservatório, sinalizam a
-situação, e não a data.
+A resposta à pergunta, nos limites da simulação, é que os indicadores
+mensais sinalizariam o mês de agir no talhão quando a fonte de imagem
+mantivesse estável o erro do algoritmo entre meses e o limiar acompanhasse
+esse erro, e que, no reservatório, sinalizariam a situação, e não a data.
 
 % Função: o que vem depois, em ordem de prioridade.
-O trabalho futuro mais urgente é envolver quem decide. Especialistas
-precisam revisar os limiares e as ações, e três a cinco pessoas do domínio
-precisam usar a plataforma, para saber se entendem os alertas e se ela é
-usável no sentido da ISO 9241-11~\cite{iso9241}; o protocolo de tarefas e o
-questionário SUS~\cite{brooke1996} em português~\cite{lourenco2022} estão
-escritos. Em seguida vêm o erro do algoritmo em imagens reais de várias
-datas, para tirar dele o limiar de cada fonte, a integração de um algoritmo
-por outra pessoa só pelo contrato, a georreferência lida de GeoTIFF e as
-falhas marcadas pelo algoritmo como segunda métrica do contrato.
+O trabalho futuro mais urgente é medir o erro do algoritmo em imagens reais
+de várias datas, para tirar dele o limiar de cada fonte, e envolver quem
+decide: especialistas precisam revisar os limiares e as ações, e três a
+cinco pessoas do domínio precisam usar a plataforma, para saber se entendem
+os alertas e se ela é usável no sentido da ISO 9241-11~\cite{iso9241}; o
+protocolo de tarefas e o questionário SUS~\cite{brooke1996} em
+português~\cite{lourenco2022} estão escritos. Em seguida vêm a confirmação
+por duas leituras, um limite de taxa no reservatório, a integração de um
+algoritmo por outra pessoa só pelo contrato e a georreferência lida de
+GeoTIFF.
 
 % =========================================================================
 \section*{Agradecimentos}
 A Marcelo Henrique de Freitas e a Orlando Gabriel Borem Menezes, autores
 dos algoritmos de contagem de árvores e de volume de reservatório ligados à
 plataforma.
+
+\section*{Contribuição dos autores}
+C. J. D. Soares projetou, construiu e avaliou a plataforma e escreveu o
+texto. A. S. M. Lacerda orientou o trabalho e definiu, nas reuniões
+semanais, os requisitos da Seção~\ref{sec:metodo}.
 
 \section*{Declaração de uso de inteligência artificial}
 Na escrita deste artigo e do código da plataforma, o primeiro autor usou
@@ -1575,13 +1632,15 @@ conteúdo.
 
 \section*{Disponibilidade de código e dados}
 O repositório \url{https://github.com/cjdsxx/TCC}, na versão marcada como
-\texttt{artigo-2026-12-v3}, guarda o código da plataforma e dos adaptadores
-e os geradores com as sementes. Guarda também o plano de análise com os
-parâmetros de cada experimento, os roteiros de análise, a reanálise do
-oitavo ciclo, os experimentos do nono e os registros brutos de cada tabela.
-As versões do sétimo e do oitavo ciclos são a \texttt{artigo-2026-12} e a
-\texttt{artigo-2026-12-v2}. O algoritmo de volume está no repositório do
-autor dele~\cite{acudevisao}; o de contagem não está publicado.
+\texttt{artigo-2026-12-v4}, guarda o código da plataforma e dos
+adaptadores, os geradores com as sementes, o plano de análise, os roteiros
+de análise e os registros brutos de cada tabela. O algoritmo de
+volume está no repositório do autor dele~\cite{acudevisao}, no
+\emph{commit} ec1f24e. O de contagem, versão 0.1.0, do \emph{commit}
+820e228 do repositório do autor dele, não é público, e os geradores das
+imagens de talhão também o usam: sem ele, terceiros refazem as contas a
+partir dos registros brutos, mas não geram as imagens de E2, E6 e E7 nem
+refazem os envios delas.
 
 % =========================================================================
 \balance

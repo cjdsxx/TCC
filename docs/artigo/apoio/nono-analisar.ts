@@ -168,6 +168,19 @@ function quedasDoTalhao(regs: readonly LeituraTalhao[]): QuedaNoMes[] {
     };
   });
 }
+/**
+ * Variante da confirmação, só na análise (a plataforma não a tem): a queda só é desmentida quando as duas
+ * leituras seguintes ficam mais perto do nível anterior. A queda do ponto j, desmentida pela leitura j+1,
+ * seria desmentida na variante se a regra da plataforma também a desmentisse com a leitura j+2 no lugar da
+ * j+1. Sem leitura j+2, ela segue a confirmar no fim da série.
+ */
+const desmentidaNaVariante = (serie: readonly nono.SeriesPoint[], j: number): boolean => {
+  if (j + 2 >= serie.length) return false;
+  const sem = serie.filter((_, k) => k !== j + 1);
+  return nono
+    .screenReadings({ type: "eucalyptus_count", areaHa: AREA_HA, settings: {}, series: sem })
+    .suspect.some((x) => x.analysisId === serie[j]!.analysisId && /subcontagem/.test(x.reason));
+};
 const alarmeFalso = (q: QuedaNoMes, perdaPorMes: ReadonlyMap<string, number>): boolean =>
   q.doMes || (q.confirmada !== null && (perdaPorMes.get(q.confirmada.dropMonth) ?? 0) === 0);
 
@@ -286,6 +299,41 @@ for (const { rotulo, grupos } of conjuntos) {
 }
 numeros.talhoes = talhoesNumeros;
 
+escrever("\nVARIANTE DA CONFIRMAÇÃO, SÓ NA ANÁLISE (desmentir a queda só quando as duas leituras seguintes ficam mais perto do nível anterior)");
+{
+  const variante: Record<string, unknown> = {};
+  for (const { rotulo, grupos } of conjuntos) {
+    const v = { verdadeirasAtual: 0, verdadeirasVariante: 0, verdadeirasPendentes: 0, falsasAtual: 0, falsasDesmentidasNaVariante: 0, falsasConfirmadasNaVariante: 0 };
+    for (const regs of grupos) {
+      const medidas = regs.filter((r) => r.valorLido !== null && r.basis === "measured");
+      const serie = medidas.map((r, j) => ponto(`${r.mes}-15`, r.valorLido!, j, "árvores"));
+      const tela = nono.screenReadings({ type: "eucalyptus_count", areaHa: AREA_HA, settings: {}, series: serie });
+      for (const s of tela.suspect) {
+        if (!/subcontagem/.test(s.reason)) continue;
+        const j = serie.findIndex((p) => p.analysisId === s.analysisId);
+        const semJ2 = j + 2 >= serie.length;
+        const desmentida = desmentidaNaVariante(serie, j);
+        if (medidas[j]!.perdaNoMes >= 0.05) {
+          v.verdadeirasAtual++;
+          if (desmentida) v.verdadeirasVariante++;
+          else if (semJ2) v.verdadeirasPendentes++;
+        } else {
+          v.falsasAtual++;
+          if (desmentida) v.falsasDesmentidasNaVariante++;
+          else if (!semJ2) v.falsasConfirmadasNaVariante++;
+        }
+      }
+    }
+    escrever(
+      `  ${rotulo}: perdas verdadeiras de 5% ou mais descartadas como subcontagem: ${v.verdadeirasAtual} pela regra da plataforma, ${v.verdadeirasVariante} pela variante ` +
+        `(${v.verdadeirasPendentes} a confirmar no fim da série); quedas acima do limiar em mês com perda menor que 5%, desmentidas pela regra: ${v.falsasAtual}, ` +
+        `das quais ${v.falsasDesmentidasNaVariante} também pela variante, com um mês a mais a confirmar, e ${v.falsasConfirmadasNaVariante} confirmadas pela variante, alarme crítico falso`,
+    );
+    variante[rotulo] = v;
+  }
+  numeros.varianteDaConfirmacao = variante;
+}
+
 // Conferência: os alertas recalculados contra os que a tela mostrou nos envios de E7
 {
   let iguais = 0;
@@ -368,6 +416,8 @@ for (const [rotulo, series] of [
     let retidas = 0;
     let criticoNovo = 0;
     let apagaPerda = 0;
+    let apagaPerdaVariante = 0;
+    let apagaPerdaSoAdiada = 0;
     let elegiveis = 0;
     for (const { pontos: s, perdas } of series) {
       const telaBase = nono.screenReadings({ type: "eucalyptus_count", areaHa: AREA_HA, settings: {}, series: s });
@@ -388,16 +438,25 @@ for (const [rotulo, series] of [
           const sem = new Set(criticos(s, i));
           if (criticos(injetada, i).some((m) => !sem.has(m))) criticoNovo++;
           // Uma perda verdadeira de 5% ou mais, em outro mês, que estava na série e o erro injetado apagou
-          if (s.some((q, j) => j !== i && perdas[j]! >= 0.05 && naSerieBase.has(q.analysisId) && barradas.has(q.analysisId))) apagaPerda++;
+          const apagadas = s.flatMap((q, j) => (j !== i && perdas[j]! >= 0.05 && naSerieBase.has(q.analysisId) && barradas.has(q.analysisId) ? [j] : []));
+          if (apagadas.length > 0) apagaPerda++;
+          // Na variante da confirmação, a perda apagada como subcontagem só some se a leitura j+2 também a desmentir
+          const apagadaNaVariante = (j: number): boolean => {
+            const motivo = tela.suspect.find((x) => x.analysisId === s[j]!.analysisId)?.reason ?? "";
+            return !/subcontagem/.test(motivo) || desmentidaNaVariante(injetada, j);
+          };
+          if (apagadas.some(apagadaNaVariante)) apagaPerdaVariante++;
+          // Sem a leitura de dois meses depois, a variante não decide: a perda fica a confirmar no fim da série
+          else if (apagadas.some((j) => j + 2 >= s.length)) apagaPerdaSoAdiada++;
         }
       });
     }
     const certo = inj.erro ? barrada : aceita + aConfirmar;
     escrever(
       `  ${inj.nome}: barrada ${barrada}, a confirmar ${aConfirmar}, aceita ${aceita} de ${elegiveis}; ${inj.erro ? "erro barrado" : "verdadeira não barrada"} ${pct(certo, elegiveis)}` +
-        (inj.persiste ? "" : `; leitura correta seguinte retida: ${retidas}; alerta crítico novo no mês: ${criticoNovo}; perda verdadeira de outro mês apagada: ${apagaPerda}`),
+        (inj.persiste ? "" : `; leitura correta seguinte retida: ${retidas}; alerta crítico novo no mês: ${criticoNovo}; perda verdadeira de outro mês apagada: ${apagaPerda} (na variante da confirmação: ${apagaPerdaVariante}; nela, só adiada para depois do fim da série: ${apagaPerdaSoAdiada})`),
     );
-    e5[`${rotulo} | ${inj.nome}`] = { barrada, aConfirmar, aceita, elegiveis, retidas, criticoNovo, apagaPerda };
+    e5[`${rotulo} | ${inj.nome}`] = { barrada, aConfirmar, aceita, elegiveis, retidas, criticoNovo, apagaPerda, apagaPerdaVariante, apagaPerdaSoAdiada };
   }
 }
 numeros.e5 = e5;
@@ -704,6 +763,41 @@ for (const [rotulo, verdade, registros] of [["E3", verdadeE3, regsE3], ["E7", ve
   }
   escrever(`\nCONFERÊNCIA DOS ENVIOS DO SÉTIMO CICLO (imagens de E2 e E3 reenviadas no commit ${conf.commit}): leituras iguais às dos registros do sétimo ciclo em ${iguais} de ${total}`);
   numeros.conferenciaSetimo = { iguais, total, commit: conf.commit };
+}
+
+// Conferência em outra latitude: as mesmas imagens de E2 em áreas de mesmo tamanho a -17,75° (e não -17,79°)
+{
+  const outra = ler<{ registros: { experimento: string; cenario?: string; semente?: number; mes?: string; valorLido: number | null }[] }>(
+    `nono-conferencia-outra-latitude-${data}.json`,
+  );
+  const razoes: number[] = [];
+  const amplitudes: number[] = [];
+  const mudancas: number[] = [];
+  const mudancasTela: number[] = [];
+  for (const regs of gruposE2) {
+    const ordenados = [...regs].sort((a, b) => a.mes.localeCompare(b.mes));
+    const deOutra = ordenados.map(
+      (r) => outra.registros.find((x) => x.experimento === "E2" && x.cenario === r.cenario && x.semente === r.semente && x.mes === r.mes)?.valorLido ?? Number.NaN,
+    );
+    const rs = ordenados.map((r, i) => (deOutra[i]! / r.valorLido! - 1) * 100);
+    razoes.push(...rs);
+    amplitudes.push(Math.max(...rs) - Math.min(...rs));
+    for (let i = 1; i < ordenados.length; i++) {
+      const aqui = (ordenados[i]!.valorLido! / ordenados[i - 1]!.valorLido! - 1) * 100;
+      const la = (deOutra[i]! / deOutra[i - 1]! - 1) * 100;
+      mudancas.push(la - aqui);
+      mudancasTela.push(Math.round(la * 10) / 10 - Math.round(aqui * 10) / 10);
+    }
+  }
+  escrever(
+    `CONFERÊNCIA EM OUTRA LATITUDE (imagens de E2 em áreas de mesmo tamanho a -17,75°): contagens de ${br(Math.min(...razoes), 2)} a ${br(Math.max(...razoes), 2)}% maiores; ` +
+      `amplitude dentro de cada talhão de ${br(Math.min(...amplitudes), 2)} a ${br(Math.max(...amplitudes), 2)} p.p.; mudança da variação mensal: desvio-padrão ` +
+      `${br(desvio(mudancas), 3)} p.p. (${br(desvio(mudancasTela), 3)} com a variação arredondada a uma casa, como a tela)`,
+  );
+  numeros.conferenciaOutraLatitude = {
+    razaoMin: Math.min(...razoes), razaoMax: Math.max(...razoes), amplitudeMin: Math.min(...amplitudes), amplitudeMax: Math.max(...amplitudes),
+    dpMudanca: desvio(mudancas), dpMudancaTela: desvio(mudancasTela),
+  };
 }
 
 writeFileSync(`${pasta}nono-resultado-${data}.txt`, linhas.join("\n") + "\n", "utf-8");

@@ -1,0 +1,1238 @@
+{
+ "commit": "bf28b58",
+ "codigoAlterado": false,
+ "registros": [
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 23,
+   "mes": "2026-04",
+   "valorLido": 2225
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 23,
+   "mes": "2026-05",
+   "valorLido": 2220
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 23,
+   "mes": "2026-06",
+   "valorLido": 2174
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 23,
+   "mes": "2026-07",
+   "valorLido": 2178
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 23,
+   "mes": "2026-08",
+   "valorLido": 2077
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 23,
+   "mes": "2026-09",
+   "valorLido": 2076
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 23,
+   "mes": "2026-10",
+   "valorLido": 1869
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 23,
+   "mes": "2026-11",
+   "valorLido": 1871
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 29,
+   "mes": "2026-04",
+   "valorLido": 2213
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 29,
+   "mes": "2026-05",
+   "valorLido": 2216
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 29,
+   "mes": "2026-06",
+   "valorLido": 2167
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 29,
+   "mes": "2026-07",
+   "valorLido": 2179
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 29,
+   "mes": "2026-08",
+   "valorLido": 2073
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 29,
+   "mes": "2026-09",
+   "valorLido": 2074
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 29,
+   "mes": "2026-10",
+   "valorLido": 1880
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 29,
+   "mes": "2026-11",
+   "valorLido": 1878
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 31,
+   "mes": "2026-04",
+   "valorLido": 2229
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 31,
+   "mes": "2026-05",
+   "valorLido": 2227
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 31,
+   "mes": "2026-06",
+   "valorLido": 2181
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 31,
+   "mes": "2026-07",
+   "valorLido": 2194
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 31,
+   "mes": "2026-08",
+   "valorLido": 2087
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 31,
+   "mes": "2026-09",
+   "valorLido": 2087
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 31,
+   "mes": "2026-10",
+   "valorLido": 1888
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 31,
+   "mes": "2026-11",
+   "valorLido": 1889
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 37,
+   "mes": "2026-04",
+   "valorLido": 2234
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 37,
+   "mes": "2026-05",
+   "valorLido": 2237
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 37,
+   "mes": "2026-06",
+   "valorLido": 2195
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 37,
+   "mes": "2026-07",
+   "valorLido": 2197
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 37,
+   "mes": "2026-08",
+   "valorLido": 2085
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 37,
+   "mes": "2026-09",
+   "valorLido": 2088
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 37,
+   "mes": "2026-10",
+   "valorLido": 1883
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 37,
+   "mes": "2026-11",
+   "valorLido": 1884
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 41,
+   "mes": "2026-04",
+   "valorLido": 2236
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 41,
+   "mes": "2026-05",
+   "valorLido": 2226
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 41,
+   "mes": "2026-06",
+   "valorLido": 2195
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 41,
+   "mes": "2026-07",
+   "valorLido": 2183
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 41,
+   "mes": "2026-08",
+   "valorLido": 2085
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 41,
+   "mes": "2026-09",
+   "valorLido": 2079
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 41,
+   "mes": "2026-10",
+   "valorLido": 1879
+  },
+  {
+   "experimento": "E2",
+   "cenario": "espalhada",
+   "semente": 41,
+   "mes": "2026-11",
+   "valorLido": 1878
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 43,
+   "mes": "2026-04",
+   "valorLido": 2241
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 43,
+   "mes": "2026-05",
+   "valorLido": 2210
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 43,
+   "mes": "2026-06",
+   "valorLido": 2178
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 43,
+   "mes": "2026-07",
+   "valorLido": 2143
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 43,
+   "mes": "2026-08",
+   "valorLido": 2118
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 43,
+   "mes": "2026-09",
+   "valorLido": 2085
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 43,
+   "mes": "2026-10",
+   "valorLido": 2052
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 43,
+   "mes": "2026-11",
+   "valorLido": 2021
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 47,
+   "mes": "2026-04",
+   "valorLido": 2243
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 47,
+   "mes": "2026-05",
+   "valorLido": 2202
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 47,
+   "mes": "2026-06",
+   "valorLido": 2182
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 47,
+   "mes": "2026-07",
+   "valorLido": 2152
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 47,
+   "mes": "2026-08",
+   "valorLido": 2112
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 47,
+   "mes": "2026-09",
+   "valorLido": 2082
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 47,
+   "mes": "2026-10",
+   "valorLido": 2056
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 47,
+   "mes": "2026-11",
+   "valorLido": 2031
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 53,
+   "mes": "2026-04",
+   "valorLido": 2252
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 53,
+   "mes": "2026-05",
+   "valorLido": 2207
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 53,
+   "mes": "2026-06",
+   "valorLido": 2174
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 53,
+   "mes": "2026-07",
+   "valorLido": 2142
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 53,
+   "mes": "2026-08",
+   "valorLido": 2116
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 53,
+   "mes": "2026-09",
+   "valorLido": 2086
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 53,
+   "mes": "2026-10",
+   "valorLido": 2054
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 53,
+   "mes": "2026-11",
+   "valorLido": 2021
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 59,
+   "mes": "2026-04",
+   "valorLido": 2226
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 59,
+   "mes": "2026-05",
+   "valorLido": 2202
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 59,
+   "mes": "2026-06",
+   "valorLido": 2173
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 59,
+   "mes": "2026-07",
+   "valorLido": 2138
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 59,
+   "mes": "2026-08",
+   "valorLido": 2109
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 59,
+   "mes": "2026-09",
+   "valorLido": 2080
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 59,
+   "mes": "2026-10",
+   "valorLido": 2048
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 59,
+   "mes": "2026-11",
+   "valorLido": 2012
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 61,
+   "mes": "2026-04",
+   "valorLido": 2236
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 61,
+   "mes": "2026-05",
+   "valorLido": 2203
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 61,
+   "mes": "2026-06",
+   "valorLido": 2162
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 61,
+   "mes": "2026-07",
+   "valorLido": 2149
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 61,
+   "mes": "2026-08",
+   "valorLido": 2105
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 61,
+   "mes": "2026-09",
+   "valorLido": 2088
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 61,
+   "mes": "2026-10",
+   "valorLido": 2049
+  },
+  {
+   "experimento": "E2",
+   "cenario": "gradual",
+   "semente": 61,
+   "mes": "2026-11",
+   "valorLido": 2024
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R101",
+   "dia": "2026-04-15",
+   "status": "done",
+   "valorLido": 27079.4
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R101",
+   "dia": "2026-05-15",
+   "status": "done",
+   "valorLido": 23201.9
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R101",
+   "dia": "2026-06-15",
+   "status": "done",
+   "valorLido": 17108.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R101",
+   "dia": "2026-07-15",
+   "status": "done",
+   "valorLido": 11264.9
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R101",
+   "dia": "2026-08-15",
+   "status": "done",
+   "valorLido": 6167.2
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R101",
+   "dia": "2026-09-15",
+   "status": "done",
+   "valorLido": 2727.5
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R101",
+   "dia": "2026-10-15",
+   "status": "done",
+   "valorLido": 263
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R101",
+   "dia": "2026-11-15",
+   "status": "done",
+   "valorLido": 557.4
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R102",
+   "dia": "2026-04-15",
+   "status": "done",
+   "valorLido": 27079.4
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R102",
+   "dia": "2026-05-15",
+   "status": "done",
+   "valorLido": 23741
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R102",
+   "dia": "2026-06-15",
+   "status": "done",
+   "valorLido": 19063.6
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R102",
+   "dia": "2026-07-15",
+   "status": "done",
+   "valorLido": 15228.7
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R102",
+   "dia": "2026-08-15",
+   "status": "done",
+   "valorLido": 10846.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R102",
+   "dia": "2026-09-15",
+   "status": "done",
+   "valorLido": 6904.6
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R102",
+   "dia": "2026-10-15",
+   "status": "done",
+   "valorLido": 6167.2
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R102",
+   "dia": "2026-11-15",
+   "status": "done",
+   "valorLido": 8821.9
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R103",
+   "dia": "2026-04-15",
+   "status": "done",
+   "valorLido": 22138.3
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R103",
+   "dia": "2026-05-15",
+   "status": "done",
+   "valorLido": 18076.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R103",
+   "dia": "2026-06-15",
+   "status": "done",
+   "valorLido": 13422
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R103",
+   "dia": "2026-07-15",
+   "status": "done",
+   "valorLido": 8821.9
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R103",
+   "dia": "2026-08-15",
+   "status": "done",
+   "valorLido": 4396.4
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R103",
+   "dia": "2026-09-15",
+   "status": "done",
+   "valorLido": 3053.2
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R103",
+   "dia": "2026-10-15",
+   "status": "done",
+   "valorLido": 4054.6
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R103",
+   "dia": "2026-11-15",
+   "status": "done",
+   "valorLido": 9218.2
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R104",
+   "dia": "2026-04-15",
+   "status": "done",
+   "valorLido": 28232.2
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R104",
+   "dia": "2026-05-15",
+   "status": "done",
+   "valorLido": 23741
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R104",
+   "dia": "2026-06-15",
+   "status": "done",
+   "valorLido": 17590.5
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R104",
+   "dia": "2026-07-15",
+   "status": "done",
+   "valorLido": 12114.3
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R104",
+   "dia": "2026-08-15",
+   "status": "done",
+   "valorLido": 6904.6
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R104",
+   "dia": "2026-09-15",
+   "status": "done",
+   "valorLido": 2727.5
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R104",
+   "dia": "2026-10-15",
+   "status": "done",
+   "valorLido": 557.4
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R104",
+   "dia": "2026-11-15",
+   "status": "done",
+   "valorLido": 263
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R105",
+   "dia": "2026-04-15",
+   "status": "done",
+   "valorLido": 32427.5
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R105",
+   "dia": "2026-05-15",
+   "status": "done",
+   "valorLido": 27653.2
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R105",
+   "dia": "2026-06-15",
+   "status": "done",
+   "valorLido": 22138.3
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R105",
+   "dia": "2026-07-15",
+   "status": "done",
+   "valorLido": 18076.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R105",
+   "dia": "2026-08-15",
+   "status": "done",
+   "valorLido": 13422
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R105",
+   "dia": "2026-09-15",
+   "status": "done",
+   "valorLido": 9218.2
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R105",
+   "dia": "2026-10-15",
+   "status": "done",
+   "valorLido": 7658.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R105",
+   "dia": "2026-11-15",
+   "status": "done",
+   "valorLido": 6167.2
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R106",
+   "dia": "2026-04-15",
+   "status": "done",
+   "valorLido": 20579.4
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R106",
+   "dia": "2026-05-15",
+   "status": "done",
+   "valorLido": 15691.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R106",
+   "dia": "2026-06-15",
+   "status": "done",
+   "valorLido": 10023.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R106",
+   "dia": "2026-07-15",
+   "status": "done",
+   "valorLido": 4396.4
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R106",
+   "dia": "2026-08-15",
+   "status": "failed",
+   "valorLido": null
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R106",
+   "dia": "2026-09-15",
+   "status": "failed",
+   "valorLido": null
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R106",
+   "dia": "2026-10-15",
+   "status": "done",
+   "valorLido": 855.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R106",
+   "dia": "2026-11-15",
+   "status": "failed",
+   "valorLido": null
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R107",
+   "dia": "2026-04-15",
+   "status": "done",
+   "valorLido": 25946.7
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R107",
+   "dia": "2026-05-15",
+   "status": "done",
+   "valorLido": 21094.2
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R107",
+   "dia": "2026-06-15",
+   "status": "done",
+   "valorLido": 16159.5
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R107",
+   "dia": "2026-07-15",
+   "status": "done",
+   "valorLido": 10846.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R107",
+   "dia": "2026-08-15",
+   "status": "done",
+   "valorLido": 5804.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R107",
+   "dia": "2026-09-15",
+   "status": "done",
+   "valorLido": 1464
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R107",
+   "dia": "2026-10-15",
+   "status": "failed",
+   "valorLido": null
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R107",
+   "dia": "2026-11-15",
+   "status": "done",
+   "valorLido": 1464
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R108",
+   "dia": "2026-04-15",
+   "status": "done",
+   "valorLido": 29405.2
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R108",
+   "dia": "2026-05-15",
+   "status": "done",
+   "valorLido": 24285
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R108",
+   "dia": "2026-06-15",
+   "status": "done",
+   "valorLido": 19564.1
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R108",
+   "dia": "2026-07-15",
+   "status": "done",
+   "valorLido": 13422
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R108",
+   "dia": "2026-08-15",
+   "status": "done",
+   "valorLido": 8042.2
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R108",
+   "dia": "2026-09-15",
+   "status": "done",
+   "valorLido": 3716.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R108",
+   "dia": "2026-10-15",
+   "status": "done",
+   "valorLido": 2727.5
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R108",
+   "dia": "2026-11-15",
+   "status": "done",
+   "valorLido": 2405.7
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R109",
+   "dia": "2026-04-15",
+   "status": "done",
+   "valorLido": 31812.7
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R109",
+   "dia": "2026-05-15",
+   "status": "done",
+   "valorLido": 28816.2
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R109",
+   "dia": "2026-06-15",
+   "status": "done",
+   "valorLido": 23201.9
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R109",
+   "dia": "2026-07-15",
+   "status": "done",
+   "valorLido": 18076.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R109",
+   "dia": "2026-08-15",
+   "status": "done",
+   "valorLido": 13422
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R109",
+   "dia": "2026-09-15",
+   "status": "done",
+   "valorLido": 8429.9
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R109",
+   "dia": "2026-10-15",
+   "status": "done",
+   "valorLido": 11687.4
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R109",
+   "dia": "2026-11-15",
+   "status": "done",
+   "valorLido": 12545.7
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R110",
+   "dia": "2026-04-15",
+   "status": "done",
+   "valorLido": 25387.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R110",
+   "dia": "2026-05-15",
+   "status": "done",
+   "valorLido": 20069.4
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R110",
+   "dia": "2026-06-15",
+   "status": "done",
+   "valorLido": 13866.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R110",
+   "dia": "2026-07-15",
+   "status": "done",
+   "valorLido": 8429.9
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R110",
+   "dia": "2026-08-15",
+   "status": "done",
+   "valorLido": 3383
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R110",
+   "dia": "2026-09-15",
+   "status": "failed",
+   "valorLido": null
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R110",
+   "dia": "2026-10-15",
+   "status": "done",
+   "valorLido": 3383
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R110",
+   "dia": "2026-11-15",
+   "status": "done",
+   "valorLido": 4054.6
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R111",
+   "dia": "2026-04-15",
+   "status": "done",
+   "valorLido": 23201.9
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R111",
+   "dia": "2026-05-15",
+   "status": "done",
+   "valorLido": 20069.4
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R111",
+   "dia": "2026-06-15",
+   "status": "done",
+   "valorLido": 15228.7
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R111",
+   "dia": "2026-07-15",
+   "status": "done",
+   "valorLido": 10846.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R111",
+   "dia": "2026-08-15",
+   "status": "done",
+   "valorLido": 7658.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R111",
+   "dia": "2026-09-15",
+   "status": "done",
+   "valorLido": 4396.4
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R111",
+   "dia": "2026-10-15",
+   "status": "done",
+   "valorLido": 5092.4
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R111",
+   "dia": "2026-11-15",
+   "status": "done",
+   "valorLido": 10846.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R112",
+   "dia": "2026-04-15",
+   "status": "done",
+   "valorLido": 31812.7
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R112",
+   "dia": "2026-05-15",
+   "status": "done",
+   "valorLido": 28816.2
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R112",
+   "dia": "2026-06-15",
+   "status": "done",
+   "valorLido": 24285
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R112",
+   "dia": "2026-07-15",
+   "status": "done",
+   "valorLido": 19564.1
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R112",
+   "dia": "2026-08-15",
+   "status": "done",
+   "valorLido": 17108.8
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R112",
+   "dia": "2026-09-15",
+   "status": "done",
+   "valorLido": 12981.6
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R112",
+   "dia": "2026-10-15",
+   "status": "done",
+   "valorLido": 12981.6
+  },
+  {
+   "experimento": "E3",
+   "reservatorio": "R112",
+   "dia": "2026-11-15",
+   "status": "done",
+   "valorLido": 13422
+  }
+ ]
+}
